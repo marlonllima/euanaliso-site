@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Entrar · euanaliso</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="icon" href="assets/favicon.png">
+<link rel="stylesheet" href="site.css">
+<style>
+html,body{height:100%}
+body{margin:0;background:#fff}
+.dois{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:100vh}
+.form{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 22px}
+.caixa{width:100%;max-width:390px}
+.marca{display:block;margin:0 auto 34px;width:250px;max-width:80%}
+h1{margin:0 0 8px;font-size:24px;letter-spacing:-.02em}
+.sub{margin:0 0 16px;color:var(--ink2);font-size:14.5px}
+.sub span,.senha span{color:var(--musgo);font-weight:700}
+.aviso{background:var(--musgo-bg);color:var(--ink2);border-radius:10px;padding:11px 13px;font-size:13px;line-height:1.5;margin-bottom:20px}
+.aviso b{color:var(--musgo)}
+label{display:block;font-size:12.5px;font-weight:600;color:var(--ink2);margin-bottom:16px}
+input{display:block;width:100%;box-sizing:border-box;margin-top:6px;height:42px;border:1px solid var(--line);border-radius:10px;background:var(--soft);padding:0 13px;font:500 14px var(--f);color:var(--ink)}
+input:disabled{cursor:not-allowed}
+.entrar{width:100%;height:48px;border:0;border-radius:10px;background:var(--musgo);opacity:.45;color:#fff;font:700 15px var(--f);margin-top:8px;cursor:not-allowed}
+.senha{text-align:center;font-size:14px;margin:20px 0 24px;color:var(--ink2)}
+.ou{display:flex;align-items:center;gap:14px;color:var(--stone);font-size:12.5px;margin-bottom:20px}
+.ou:before,.ou:after{content:"";flex:1;height:1px;background:var(--line)}
+.sociais{display:grid;grid-template-columns:repeat(4,46px) minmax(0,1fr);gap:10px}
+.sociais svg,.sociais i{display:block;width:20px;height:20px;margin:0 auto}
+.sociais i{-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+.olho{display:block;position:relative}.olho input{padding-right:44px}.olho svg{position:absolute;right:13px;top:17px;width:20px;height:20px;color:var(--stone)}
+.sociais button{height:46px;padding:0;border:1px solid var(--line);border-radius:10px;background:#fff;font:700 13.5px var(--f);color:var(--ink2);cursor:not-allowed}
+.volta{display:block;text-align:center;margin-top:22px;font-size:13.5px;font-weight:700;color:var(--stone)}
+.volta:hover{color:var(--musgo)}
+.lado{background:var(--dk);position:relative;overflow:hidden}
+.lado svg{position:absolute;inset:0;width:100%;height:100%}
+@media(max-width:900px){.dois{grid-template-columns:minmax(0,1fr)}.lado{display:none}}
+</style>
+</head>
+<body>
+<div class="dois">
+  <main class="form">
+    <div class="caixa">
+      <a href="index.html"><img class="marca" src="assets/logo-claro.svg" alt="euanaliso"></a>
+      <h1>Entrar</h1>
+      <p class="sub">Ainda não tem conta? <span>Cadastro em breve</span></p>
+      <div class="aviso"><b>O acesso ainda não abriu.</b> O site está em construção: não há contas, e nada que esteja nesta tela é enviado.</div>
+      <label>E-mail<input type="email" disabled autocomplete="off"></label>
+      <label>Senha<span class="olho"><input type="password" disabled autocomplete="off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span></label>
+      <button class="entrar" type="button" disabled>Entrar</button>
+      <p class="senha">Esqueceu a senha? <span>Recuperação em breve</span></p>
+      <div class="ou">ou acessar com</div>
+      <div class="sociais">
+        <button type="button" disabled aria-label="Apple"><i style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@11/icons/apple.svg);background:#111214"></i></button>
+        <button type="button" disabled aria-label="Facebook"><i style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@11/icons/facebook.svg);background:#1877F2"></i></button>
+        <button type="button" disabled aria-label="Google"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg></button>
+        <button type="button" disabled aria-label="Microsoft"><svg viewBox="0 0 22 22" aria-hidden="true"><path fill="#F25022" d="M0 0h10v10H0z"/><path fill="#7FBA00" d="M12 0h10v10H12z"/><path fill="#00A4EF" d="M0 12h10v10H0z"/><path fill="#FFB900" d="M12 12h10v10H12z"/></svg></button>
+        <button type="button" disabled class="sso">SSO Corporativo</button>
+      </div>
+      <a class="volta" href="index.html">← Voltar para o site</a>
+    </div>
+  </main>
+  <aside class="lado">
+    <svg viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g transform="translate(-10 58)">
+      <g fill="none" stroke="#6FA68F" stroke-width="1.5">
+        <circle cx="430" cy="250" r="70" stroke-opacity=".45"/><circle cx="430" cy="250" r="140" stroke-opacity=".30"/>
+        <circle cx="430" cy="250" r="215" stroke-opacity=".20"/><circle cx="430" cy="250" r="295" stroke-opacity=".13"/>
+        <circle cx="430" cy="250" r="380" stroke-opacity=".08"/><circle cx="430" cy="250" r="470" stroke-opacity=".05"/>
+      </g>
+      <g fill="#2D5A4C">
+        <rect x="150" y="430" width="44" height="130" rx="9" opacity=".35"/><rect x="212" y="380" width="44" height="180" rx="9" opacity=".5"/>
+        <rect x="274" y="400" width="44" height="160" rx="9" opacity=".62"/><rect x="336" y="300" width="44" height="260" rx="9" opacity=".78"/>
+        <rect x="398" y="250" width="44" height="310" rx="9" opacity=".9"/><rect x="460" y="180" width="44" height="380" rx="9"/>
+      </g>
+      <path d="M110 500 C 220 440 260 410 330 370 S 440 220 500 130" fill="none" stroke="#6FA68F" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="500" cy="130" r="9" fill="#6FA68F"/>
+    </g></svg>
+  </aside>
+</div>
+</body>
+</html>

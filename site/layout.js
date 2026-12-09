@@ -26,7 +26,7 @@
         '<div class="mg"><a href="index.html#ferramentas">Ferramentas</a></div>' +
         '<a href="#">Notícias</a>' +
       '</nav>' +
-      '<div class="cta"><span class="btn p">Em breve</span></div>' +
+      '<div class="cta"><a class="btn p" href="entrar.html">Entrar</a></div>' +
     '</div></header>';
   var rodape =
     '<footer><div class="w"><div class="cols">' +
