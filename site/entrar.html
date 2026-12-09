@@ -36,7 +36,7 @@ input:disabled{cursor:not-allowed}
 .volta{display:block;text-align:center;margin-top:22px;font-size:13.5px;font-weight:700;color:var(--stone)}
 .volta:hover{color:var(--musgo)}
 .lado{background:var(--dk);position:relative;overflow:hidden}
-.lado svg{position:absolute;inset:0;width:100%;height:100%}
+.lado canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 @media(max-width:900px){.dois{grid-template-columns:minmax(0,1fr)}.lado{display:none}}
 </style>
 </head>
@@ -64,19 +64,9 @@ input:disabled{cursor:not-allowed}
     </div>
   </main>
   <aside class="lado">
-    <svg viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <g fill="none" stroke="#6FA68F" stroke-width="1.5">
-        <circle cx="430" cy="270" r="55" stroke-opacity=".55"/>
-        <circle cx="430" cy="270" r="120" stroke-opacity=".40"/>
-        <circle cx="430" cy="270" r="195" stroke-opacity=".28"/>
-        <circle cx="430" cy="270" r="280" stroke-opacity=".19"/>
-        <circle cx="430" cy="270" r="375" stroke-opacity=".12"/>
-        <circle cx="430" cy="270" r="480" stroke-opacity=".07"/>
-        <circle cx="430" cy="270" r="600" stroke-opacity=".05"/>
-      </g>
-      <circle cx="430" cy="270" r="11" fill="#6FA68F"/>
-    </svg>
+    <canvas id="radar" aria-hidden="true"></canvas>
   </aside>
 </div>
+<script src="radar.js"></script>
 </body>
 </html>
