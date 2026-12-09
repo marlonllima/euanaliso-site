@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>euanaliso · dados e ferramentas para investir por conta própria</title>
+<title>Euanaliso - Dados e ferramentas para investir</title>
 <meta name="description" content="Rankings, ações, FIIs, ETFs, exterior, dividendos, carteira e calculadoras num lugar só.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap">
-<link rel="icon" href="assets/favicon.png">
+<link rel="icon" type="image/svg+xml" href="assets/icone-app-escuro.svg">
+<link rel="apple-touch-icon" href="assets/favicon.png">
 <link rel="stylesheet" href="site.css">
 <style>
 :root{--w:1240px}
@@ -126,6 +127,45 @@ footer{margin-top:0}
   .miolo{grid-template-columns:minmax(0,1fr);min-height:0}.lado{display:flex;gap:6px;overflow:auto;border-right:0;border-bottom:1px solid var(--line);padding:10px}.lado h6{display:none}.lado button{width:auto}.tela{padding:14px}
   .nums .w{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.g4,.calc{grid-template-columns:minmax(0,1fr)}.w{padding:0 14px}.barras{gap:3px;font-size:9px}.hero-g .sb{width:100%}}
+/* animacao: informacoes soltas entram e saem como uma visao da carteira */
+.fx{padding:6px 0 64px}
+.fx .tit{margin-bottom:14px}
+.fx-palco{position:relative;height:360px;max-width:1640px;margin:0 auto;overflow:hidden}
+.fx-in{position:absolute;left:0;top:0;bottom:0;width:calc(50% - 60px)}
+.fx-chip{position:absolute;left:0;top:var(--y);display:flex;align-items:center;gap:8px;white-space:nowrap;font-size:13.5px;font-weight:700;color:var(--ink2);animation:fxEntra 13s linear infinite;animation-delay:calc(var(--d) * -1s)}
+.fx-chip i{width:16px;height:16px;border-radius:5px;background:var(--c)}
+.fx-chip.nota{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 13px;box-shadow:0 8px 20px rgba(17,18,20,.07);font-size:12.5px}
+.fx-chip.nota small{display:block;color:var(--stone);font-weight:500;font-size:11.5px}
+@keyframes fxEntra{0%{left:-16%;top:var(--y);opacity:0;transform:scale(1)}12%{opacity:1}70%{opacity:1}100%{left:calc(100% - 30px);top:calc(50% - 10px);opacity:0;transform:scale(.4)}}
+.fx-nucleo{position:absolute;left:50%;top:50%;width:150px;height:150px;transform:translate(-50%,-50%);z-index:2}
+.fx-nucleo img{position:relative;display:block;width:100%;height:100%;z-index:1;filter:drop-shadow(0 18px 28px rgba(17,18,20,.32))}
+.fx-nucleo:before,.fx-nucleo:after{content:"";position:absolute;inset:0;border-radius:33px;border:2px solid var(--musgo2);animation:fxPulso 2.8s ease-out infinite}
+.fx-nucleo:after{animation-delay:1.4s}
+@keyframes fxPulso{0%{transform:scale(1);opacity:.65}100%{transform:scale(1.6);opacity:0}}
+.fx-out{position:absolute;right:0;top:0;bottom:0;width:calc(50% - 100px);overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 16%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 16%,#000 90%,transparent)}
+.fx-trilho{display:flex;width:max-content;height:100%;animation:fxSai 52s linear infinite}
+@keyframes fxSai{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+.fx-col{display:flex;flex-direction:column;justify-content:center;gap:14px;width:220px;margin-right:14px}
+.fx-card{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:14px 16px;height:158px;box-sizing:border-box;font-variant-numeric:tabular-nums}
+.fx-card small{display:block;color:var(--stone);font-size:12px;font-weight:700;margin-bottom:6px}
+.fx-card b{display:block;font-size:21px;letter-spacing:-.02em}
+.fx-card em{font-style:normal;font-size:12px;color:var(--musgo);font-weight:700}
+.fx-card .ln{padding:4px 0;font-size:12px}
+.fx-card svg{display:block;width:100%;height:60px;margin-top:6px}
+.fx-meio{display:flex;align-items:center;gap:14px}
+.fx-meio .rosca{width:86px;height:86px;margin:2px 0;flex:none}
+.fx-meio .rosca:after{inset:20px;background:var(--soft)}
+.fx-meio span{display:block;font-size:11.5px;font-weight:600;color:var(--ink2);line-height:1.8}
+@media(max-width:820px){
+  .fx-palco{height:600px}
+  .fx-in{width:100%;height:190px;bottom:auto}
+  .fx-chip{animation-name:fxCai;left:var(--x);font-size:12px}
+  .fx-chip:nth-child(even){display:none}
+  @keyframes fxCai{0%{left:var(--x);top:-40px;opacity:0;transform:scale(1)}14%{opacity:1}68%{opacity:1}100%{left:calc(50% - 40px);top:190px;opacity:0;transform:scale(.4)}}
+  .fx-nucleo{top:228px;width:92px;height:92px}
+  .fx-out{left:0;width:100%;top:286px}
+}
+@media(prefers-reduced-motion:reduce){.fx *,.fx *:before,.fx *:after{animation-play-state:paused!important}}
 </style>
 </head>
 <body>
@@ -134,8 +174,8 @@ footer{margin-top:0}
 <div class="hero-g">
   <svg class="arte" viewBox="0 0 600 500" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><circle cx="430" cy="250" r="90" fill="none" stroke="#2D5A4C" stroke-opacity="0.3" stroke-width="1.5"/><circle cx="430" cy="250" r="150" fill="none" stroke="#2D5A4C" stroke-opacity="0.22" stroke-width="1.5"/><circle cx="430" cy="250" r="210" fill="none" stroke="#2D5A4C" stroke-opacity="0.16" stroke-width="1.5"/><circle cx="430" cy="250" r="270" fill="none" stroke="#2D5A4C" stroke-opacity="0.11" stroke-width="1.5"/><circle cx="430" cy="250" r="330" fill="none" stroke="#2D5A4C" stroke-opacity="0.07" stroke-width="1.5"/><rect x="250" y="390" width="38" height="110" rx="8" fill="#DCE9E3"/><rect x="300" y="330" width="38" height="170" rx="8" fill="#B9D3C7"/><rect x="350" y="350" width="38" height="150" rx="8" fill="#8FB9A7"/><rect x="400" y="250" width="38" height="250" rx="8" fill="#6FA68F"/><rect x="450" y="170" width="38" height="330" rx="8" fill="#2D5A4C"/><rect x="500" y="100" width="38" height="400" rx="8" fill="#15161A"/><path d="M180 400 C 270 360 300 330 360 300 S 460 170 540 70" fill="none" stroke="#2D5A4C" stroke-width="3" stroke-linecap="round"/><circle cx="540" cy="70" r="8" fill="#2D5A4C"/></svg>
   <div class="w">
-    <h1>Do mercado à sua carteira, tudo num lugar para você analisar</h1>
-    <p>Cotações, indicadores, dividendos, rankings e calculadoras, com fonte e data. Sem dizer o que comprar: a decisão é sua.</p>
+    <h1>Clareza para decidir os seus investimentos</h1>
+    <p>O mercado e a sua carteira no mesmo lugar, com a fonte e a data de cada número, para você entender antes de agir.</p>
     <div class="acoes-h">
       <div class="sb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" autocomplete="off" placeholder="Busque um ativo: PETR4, HGLG11, IVVB11…"><div class="res" id="res"></div></div>
       <a class="btn d" href="#mercado">Ver o mercado</a>
@@ -143,6 +183,16 @@ footer{margin-top:0}
     <div class="chips"><span>Mais buscados:</span><a href="acao.html?t=PETR4">PETR4</a><a href="acao.html?t=VALE3">VALE3</a><a href="acao.html?t=ITUB4">ITUB4</a><a href="acao.html?t=HGLG11">HGLG11</a><a href="acao.html?t=KNCR11">KNCR11</a><a href="acao.html?t=IVVB11">IVVB11</a></div>
   </div>
 </div>
+
+<section class="fx">
+  <div class="w"><div class="tit"><h2>A gente mostra. Você decide.</h2><p>Ações, FIIs, exterior, cripto e renda fixa reunidos numa visão só.</p></div></div>
+  <div class="fx-palco" aria-hidden="true">
+    <div class="fx-in" id="fxIn"></div>
+    <div class="fx-nucleo"><img src="assets/icone-app-escuro.svg" alt=""></div>
+    <div class="fx-out"><div class="fx-trilho" id="fxOut"></div></div>
+  </div>
+  <p class="nota-ex" style="text-align:center">Ilustração com valores de exemplo.</p>
+</section>
 
 <div class="w">
   <div class="palco">
@@ -416,6 +466,28 @@ footer{margin-top:0}
   $("lado").onclick = function(e){ var b = e.target.closest("button"); if (!b) return;
     [].forEach.call($("lado").querySelectorAll("button"), function(x){ x.classList.toggle("on", x === b); });
     [].forEach.call($("tela").children, function(x){ x.classList.toggle("on", x.dataset.v === b.dataset.v); }); };
+
+  /* animacao da consolidacao */
+  var V = "#2D5A4C", V2 = "#6FA68F", O = "#B08468", C = "#C9CDD5", K = "#15161A";
+  $("fxIn").innerHTML = [["Ações",V],["n","PETR4","DY 12m: 12,40%"],["FIIs",O],["Tesouro Direto",K],["n","Dividendo de VALE3","R$ 1,54 por ação"],["BDRs",C],["ETFs",V2],["n","HGLG11","P/VP: 0,95"],["Cripto",O],["CDB e LCI",K],["n","Selic","15,00% ao ano"],["Exterior",V2],["Opções",C]]
+    .map(function(c, i){
+      var y = [10,66,34,84,50,18,74,6,58,40,90,26,70][i], x = [6,52,24,66,10,44,62,18,4,56,30,70,38][i];
+      var pos = ' style="--d:' + i + ';--y:' + y + '%;--x:' + x + '%' + (c[0] === "n" ? "" : ";--c:" + c[1]) + '"';
+      return c[0] === "n" ? '<span class="fx-chip nota"' + pos + '><span>' + c[1] + '<small>' + c[2] + '</small></span></span>' : '<span class="fx-chip"' + pos + '><i></i>' + c[0] + '</span>';
+    }).join("");
+  function cartao(titulo, corpo){ return '<div class="fx-card"><small>' + titulo + '</small>' + corpo + '</div>'; }
+  function par(l){ return l.map(function(x){ return '<div class="ln"><span>' + x[0] + '</span><span>' + x[1] + '</span></div>'; }).join(""); }
+  var curvaFx = '<svg viewBox="0 0 190 78" preserveAspectRatio="none"><path d="M0 66 L22 58 L44 61 L66 46 L88 50 L110 34 L132 38 L154 22 L190 10" fill="none" stroke="#2D5A4C" stroke-width="2.4"/><path d="M0 68 L190 24" fill="none" stroke="#C9CDD5" stroke-width="2" stroke-dasharray="4 4"/></svg>';
+  var barrasFx = '<svg viewBox="0 0 190 78" preserveAspectRatio="none">' + [34,40,52,30,46,60,38,48,56,42,50,66].map(function(h, i){ return '<rect x="' + (i * 16) + '" y="' + (72 - h) + '" width="10" height="' + h + '" rx="2" fill="' + (i % 2 ? "#6FA68F" : "#2D5A4C") + '"/>'; }).join("") + '</svg>';
+  var colunas = [
+    [cartao("Patrimônio total", '<b>R$ 250.000,00</b><em>+2,1% no mês</em>' + par([["Investido","R$ 208.000,00"],["Ganho","R$ 42.000,00"]])),
+     cartao("Alocação", '<div class="fx-meio"><div class="rosca"></div><div><span>Ações 38%</span><span>Renda fixa 26%</span><span>FIIs 18%</span><span>Exterior 18%</span></div></div>')],
+    [cartao("Rentabilidade em 12 meses", '<b>13,8%</b><em>CDI: 14,1%</em>' + curvaFx),
+     cartao("Proventos em 12 meses", '<b>R$ 14.380,00</b>' + barrasFx)],
+    [cartao("Por classe", par([["Ações","R$ 95.000,00"],["Renda fixa","R$ 65.000,00"],["FIIs","R$ 45.000,00"],["Exterior","R$ 45.000,00"]])),
+     cartao("Próximos pagamentos", par([["HGLG11","22/12"],["BBAS3","30/12"],["ITUB4","02/01"],["KNCR11","14/01"]]))]
+  ].map(function(c){ return '<div class="fx-col">' + c.join("") + '</div>'; }).join("");
+  $("fxOut").innerHTML = colunas + colunas + colunas + colunas;
 
   var q = $("q"), res = $("res");
   q.oninput = function(){

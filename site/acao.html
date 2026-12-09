@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>euanaliso · ficha do ativo</title>
+<title>Euanaliso - Ficha do ativo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap">
-<link rel="icon" href="assets/favicon.png">
+<link rel="icon" type="image/svg+xml" href="assets/icone-app-escuro.svg">
+<link rel="apple-touch-icon" href="assets/favicon.png">
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
@@ -22,7 +23,7 @@
   var t = (new URLSearchParams(location.search).get("t") || "PETR4").toUpperCase();
   var a = E.ativos.filter(function(x){ return x.t === t; })[0] || E.ativos[0];
   var cl = a.cl, nomeCl = cl === "acoes" ? "Ações" : cl === "fiis" ? "FIIs" : "ETFs";
-  document.title = a.t + " · " + a.n + " · euanaliso";
+  document.title = a.t + " - " + a.n + " - Euanaliso";
   var HOJE = "04/12/2026";
   /* série de exemplo, determinística por ticker */
   function serie(n){ var s = 0; for (var i = 0; i < a.t.length; i++) s += a.t.charCodeAt(i);
