@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>euanaliso · dados e ferramentas para investir por conta própria</title>
+<meta name="description" content="Rankings, ações, FIIs, ETFs, exterior, dividendos, carteira e calculadoras num lugar só.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="icon" href="assets/favicon.png">
+<link rel="stylesheet" href="site.css">
+<style>
+:root{--w:1240px}
+body{background:#fff}
+section{padding:72px 0}
+.hero-g{position:relative;overflow:hidden;padding:76px 0 52px}
+.hero-g .w{position:relative;z-index:1}
+.hero-g h1{margin:0 0 20px;font-size:clamp(36px,5.2vw,66px);line-height:1.08;letter-spacing:-.035em;font-weight:800;max-width:880px}
+.hero-g p{margin:0 0 30px;font-size:clamp(16px,1.4vw,19px);line-height:1.65;color:var(--ink2);max-width:640px}
+.acoes-h{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.hero-g .sb{width:440px;max-width:100%;margin:0}
+.hero-g .sb input{border:1px solid var(--line);border-radius:10px;height:50px;box-shadow:0 8px 24px rgba(17,18,20,.07);background:#fff}
+.btn.d{background:var(--ink);color:#fff;height:50px;padding:0 22px;border-radius:10px;display:inline-flex;align-items:center}
+.btn.v{background:var(--musgo);color:#fff;height:50px;padding:0 22px;border-radius:10px;display:inline-flex;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px;font-size:12.5px;color:var(--stone)}
+.chips a{padding:4px 11px;border-radius:8px;border:1px solid var(--line);font-weight:700;color:var(--ink2);background:#fff}
+.chips a:hover{border-color:var(--musgo)}
+.arte{position:absolute;right:24px;top:24px;height:calc(100% - 52px);width:40%;pointer-events:none}
+/* janela do produto */
+.palco{background:radial-gradient(120% 90% at 20% 0%,#4B6A5E 0%,#1F2A27 45%,#121315 100%);border-radius:20px;padding:44px 48px}
+.janela{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.barra{height:40px;background:var(--dk);color:#C9CDD5;display:flex;align-items:center;justify-content:space-between;padding:0 16px;font-size:12px;font-weight:700}
+.barra span:last-child{white-space:nowrap;margin-left:10px}
+.barra i{display:inline-block;width:10px;height:10px;border-radius:50%;background:#3A3D45;margin-left:7px}
+.miolo{display:grid;grid-template-columns:216px minmax(0,1fr);min-height:500px}
+.lado{border-right:1px solid var(--line);padding:16px 12px}
+.lado h6{margin:4px 10px 8px;font-size:11.5px;color:var(--stone);font-weight:700}
+.lado button{display:flex;gap:10px;align-items:center;width:100%;border:0;background:none;text-align:left;padding:10px;border-radius:9px;font:600 13.5px var(--f);color:var(--ink2);cursor:pointer;white-space:nowrap}
+.lado button.on{background:var(--musgo-bg);color:var(--musgo)}
+.lado svg{width:17px;height:17px;flex:none}
+.tela{padding:20px 22px;min-width:0;background:#fff}
+.tela>div{display:none}.tela>div.on{display:block}
+.tela .cab{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline;margin-bottom:14px}
+.tela .cab b{font-size:17px}.tela .cab small{color:var(--stone);font-size:12px}
+.barras{display:flex;align-items:flex-end;gap:8px;height:250px;padding-top:10px}
+.barras div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;height:100%;font-size:11px;color:var(--stone);min-width:0}
+.barras i{display:block;width:100%;background:var(--musgo);border-radius:5px 5px 0 0}
+.barras div:nth-child(even) i{background:var(--musgo2)}
+/* faixa de frases */
+.nums{background:var(--dk);color:#fff;padding:56px 0}
+.nums .w{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;text-align:center}
+.nums b{display:block;font-size:clamp(30px,3.4vw,44px);font-weight:800;letter-spacing:-.02em}
+.nums b em{font-style:normal;color:var(--musgo2)}
+.nums span{color:#9AA0AC;font-size:14.5px;display:block;max-width:260px;margin:4px auto 0}
+.tape .pos{color:#4FD08E}.tape .neg{color:#FF8A73}
+.tit{text-align:center;margin:0 auto 34px;max-width:760px}
+.tit h2{margin:0 0 10px;font-size:clamp(24px,2.8vw,36px);line-height:1.2;letter-spacing:-.025em}
+.tit p{margin:0;color:var(--stone);font-size:15.5px;line-height:1.6}
+.tit .tabs{justify-content:center;margin:18px 0 0;display:flex}
+.cinza{background:var(--soft)}
+.noite{background:var(--dk);color:#fff}
+.noite .tit p{color:#9AA0AC}
+.noite .bx{background:var(--dk2);border-color:var(--dkline);color:#fff}
+.noite .rk{border-color:var(--dkline)}
+.noite .rk small,.noite .rk i{color:#8A90A0}
+.noite .tabs button{background:transparent;border-color:var(--dkline);color:#C9CDD5}
+.noite .tabs button.on{background:#fff;color:var(--ink);border-color:#fff}
+.noite .bd.ok{box-shadow:none}
+.tt{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.tt h3{margin:0;font-size:19px;letter-spacing:-.01em}
+.tabs{margin:0}
+.tabs button{padding:6px 14px;font-size:13px}
+.bx{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px;min-width:0}
+.bx h3{margin:0 0 10px;font-size:14.5px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.bx h3 small{font-weight:600;color:var(--stone);font-size:12px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.g23{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px;align-items:start}
+.col{display:grid;gap:16px;min-width:0}
+.rk{display:grid;grid-template-columns:22px 32px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:13px}
+.rk i{font-style:normal;color:var(--stone);font-size:11.5px;font-weight:700}
+.rk b{display:block;font-size:13px}
+.rk small{display:block;color:var(--stone);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rk strong{font-variant-numeric:tabular-nums;text-align:right}
+.rola{overflow:auto}
+.tb{font-size:13px}
+.tb td{padding:9px 10px;white-space:nowrap}
+.tb th{padding:8px 10px;white-space:nowrap}
+.escuro{background:var(--dk);color:#fff;border-color:var(--dk)}
+.escuro h3 small{color:#8A90A0}
+.grande{font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.graf{width:100%;height:190px;display:block;margin-top:10px}
+.per button{padding:5px 9px;font-size:12px}
+.ln{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:13px;font-variant-numeric:tabular-nums}
+.ln span:first-child{color:var(--ink2);font-weight:600}
+.escuro .ln{border-color:var(--dkline)}.escuro .ln span:first-child{color:#C9CDD5}
+.tile{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;gap:12px;align-items:center;font-weight:700;font-size:13.5px}
+.tile small{display:block;font-weight:500;color:var(--stone);font-size:12px}
+.tile .ico{margin:0;width:38px;height:38px;flex:none}
+.tile svg{width:20px;height:20px}
+.mini{background:var(--soft);border-radius:12px;padding:13px 14px;min-width:0}
+.mini small{display:block;color:var(--stone);font-size:12px;font-weight:600}
+.mini b{font-size:18px;display:block;font-variant-numeric:tabular-nums}
+.mini i{font-style:normal;font-size:12px;font-weight:700}
+.rosca{width:140px;height:140px;border-radius:50%;margin:6px auto 12px;position:relative;background:conic-gradient(var(--musgo) 0 38%,var(--musgo2) 38% 64%,var(--ouro) 64% 82%,#C9CDD5 82% 100%)}
+.rosca:after{content:"";position:absolute;inset:32px;background:#fff;border-radius:50%}
+.pt{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:7px}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.calc label{font-size:12px;font-weight:600;color:var(--stone)}
+.calc input{width:100%;margin-top:4px;padding:9px 11px;border:1px solid var(--line);border-radius:10px;font-family:var(--f);font-size:14px}
+.res-c{background:var(--musgo-bg);border-radius:12px;padding:12px 14px;font-size:13px;color:var(--ink2)}
+.res-c b{display:block;font-size:22px;color:var(--musgo)}
+.faixa{background:var(--dk);color:#fff;border-radius:var(--r);padding:28px 32px;display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}
+.faixa h3{margin:0 0 4px;font-size:20px}.faixa p{margin:0;color:#B8BDC8;font-size:14px}
+.nt{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--line);align-items:center}
+.nt:hover b{color:var(--musgo)}
+.nt b{display:block;font-size:13px;line-height:1.35}
+.nt small{color:var(--stone);font-size:11.5px}
+.nota-ex{font-size:12px;color:var(--stone);margin:8px 0 0}
+details{padding:13px 0}details summary{font-size:14.5px}
+footer{margin-top:0}
+@media(max-width:980px){.g3,.g23,.g2{grid-template-columns:minmax(0,1fr)}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.arte{display:none}
+  section{padding:46px 0}.hero-g{padding:44px 0 34px}.palco{padding:14px;border-radius:14px}
+  .miolo{grid-template-columns:minmax(0,1fr);min-height:0}.lado{display:flex;gap:6px;overflow:auto;border-right:0;border-bottom:1px solid var(--line);padding:10px}.lado h6{display:none}.lado button{width:auto}.tela{padding:14px}
+  .nums .w{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.g4,.calc{grid-template-columns:minmax(0,1fr)}.w{padding:0 14px}.barras{gap:3px;font-size:9px}.hero-g .sb{width:100%}}
+</style>
+</head>
+<body>
+<div id="topo"></div>
+
+<div class="hero-g">
+  <svg class="arte" viewBox="0 0 600 500" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><circle cx="430" cy="250" r="90" fill="none" stroke="#2D5A4C" stroke-opacity="0.3" stroke-width="1.5"/><circle cx="430" cy="250" r="150" fill="none" stroke="#2D5A4C" stroke-opacity="0.22" stroke-width="1.5"/><circle cx="430" cy="250" r="210" fill="none" stroke="#2D5A4C" stroke-opacity="0.16" stroke-width="1.5"/><circle cx="430" cy="250" r="270" fill="none" stroke="#2D5A4C" stroke-opacity="0.11" stroke-width="1.5"/><circle cx="430" cy="250" r="330" fill="none" stroke="#2D5A4C" stroke-opacity="0.07" stroke-width="1.5"/><rect x="250" y="390" width="38" height="110" rx="8" fill="#DCE9E3"/><rect x="300" y="330" width="38" height="170" rx="8" fill="#B9D3C7"/><rect x="350" y="350" width="38" height="150" rx="8" fill="#8FB9A7"/><rect x="400" y="250" width="38" height="250" rx="8" fill="#6FA68F"/><rect x="450" y="170" width="38" height="330" rx="8" fill="#2D5A4C"/><rect x="500" y="100" width="38" height="400" rx="8" fill="#15161A"/><path d="M180 400 C 270 360 300 330 360 300 S 460 170 540 70" fill="none" stroke="#2D5A4C" stroke-width="3" stroke-linecap="round"/><circle cx="540" cy="70" r="8" fill="#2D5A4C"/></svg>
+  <div class="w">
+    <h1>Do mercado à sua carteira, tudo num lugar para você analisar</h1>
+    <p>Cotações, indicadores, dividendos, rankings e calculadoras, com fonte e data. Sem dizer o que comprar: a decisão é sua.</p>
+    <div class="acoes-h">
+      <div class="sb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" autocomplete="off" placeholder="Busque um ativo: PETR4, HGLG11, IVVB11…"><div class="res" id="res"></div></div>
+      <a class="btn d" href="#mercado">Ver o mercado</a>
+    </div>
+    <div class="chips"><span>Mais buscados:</span><a href="acao.html?t=PETR4">PETR4</a><a href="acao.html?t=VALE3">VALE3</a><a href="acao.html?t=ITUB4">ITUB4</a><a href="acao.html?t=HGLG11">HGLG11</a><a href="acao.html?t=KNCR11">KNCR11</a><a href="acao.html?t=IVVB11">IVVB11</a></div>
+  </div>
+</div>
+
+<div class="w">
+  <div class="palco">
+    <div class="janela">
+      <div class="barra"><span>euanaliso · demonstração</span><span><i></i><i></i><i></i></span></div>
+      <div class="miolo">
+        <div class="lado" id="lado">
+          <h6>Sua carteira</h6>
+          <button class="on" data-v="geral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16M8 15l4-5 3 3 5-7"/></svg>Visão geral</button>
+          <button data-v="posicoes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Posições</button>
+          <button data-v="proventos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20V10M12 20V4M18 20v-7"/></svg>Proventos</button>
+          <h6 style="margin-top:16px">Contas</h6>
+          <button data-v="juros"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-6 4 4 4-8 5 6"/></svg>Juros compostos</button>
+          <button data-v="teto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M7 8h8a2.5 2.5 0 010 5H9a2.5 2.5 0 000 5h8"/></svg>Preço teto</button>
+        </div>
+        <div class="tela" id="tela">
+          <div class="on" data-v="geral">
+            <div class="cab"><b>Visão geral</b><small>12 meses · valores de exemplo</small></div>
+            <div class="g4" id="kpis"></div>
+            <div class="g23" style="margin-top:16px">
+              <div class="bx"><h3>Evolução do patrimônio</h3><svg class="graf" id="patr" viewBox="0 0 800 190" preserveAspectRatio="none"></svg></div>
+              <div class="bx"><h3>Distribuição</h3><div class="rosca"></div><div id="dist"></div></div>
+            </div>
+          </div>
+          <div data-v="posicoes"><div class="cab"><b>Maiores posições</b><small>preço de exemplo</small></div><div class="rola"><table class="tb" id="posi"></table></div></div>
+          <div data-v="proventos"><div class="cab"><b>Proventos recebidos por mês</b><small>R$ 14.380,00 em 12 meses</small></div><div class="barras" id="prov"></div></div>
+          <div data-v="juros">
+            <div class="cab"><b>Juros compostos</b><small>já funciona com os seus números</small></div>
+            <div style="max-width:520px">
+              <div class="calc">
+                <label>Valor inicial (R$)<input id="jc0" type="number" min="0" value="10000"></label>
+                <label>Aporte por mês (R$)<input id="jcm" type="number" min="0" value="1000"></label>
+                <label>Juros ao ano (%)<input id="jcj" type="number" min="0" step="0.1" value="10"></label>
+                <label>Prazo (anos)<input id="jcn" type="number" min="1" max="60" value="10"></label>
+              </div>
+              <div class="res-c" id="jcr"></div>
+            </div>
+          </div>
+          <div data-v="teto">
+            <div class="cab"><b>Preço teto pelo método de Bazin</b><small>já funciona com os seus números</small></div>
+            <div style="max-width:520px">
+              <div class="calc">
+                <label>Dividendos por ação em 12 meses (R$)<input id="bzd" type="number" min="0" step="0.01" value="2.40"></label>
+                <label>Retorno que você exige ao ano (%)<input id="bzr" type="number" min="1" step="0.5" value="6"></label>
+              </div>
+              <div class="res-c" id="bzres"></div>
+              <p class="nota-ex">É uma conta com os seus parâmetros, não uma recomendação de preço.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="nums" style="margin-top:56px">
+  <div class="w">
+    <div><b><em>6</em> mercados</b><span>ações, FIIs, ETFs, exterior, cripto e Tesouro no mesmo lugar</span></div>
+    <div><b><em>0</em> palpites</b><span>nenhum "compre" ou "venda": só dado e ferramenta</span></div>
+    <div><b><em>R$</em> 0</b><span>para começar</span></div>
+  </div>
+</div>
+<div class="tape"><div class="tr" id="tape"></div></div>
+
+<section id="mercado">
+  <div class="w">
+    <div class="tit"><h2>O mercado de hoje, em uma tela</h2><p>Índices, maiores movimentos, moedas, juros e criptomoedas.</p></div>
+    <div class="g23">
+      <div class="col">
+        <div class="bx">
+          <h3><span>Ibovespa</span><span class="per" id="per"><button data-n="30">1M</button><button data-n="130">6M</button><button class="on" data-n="250">1A</button><button data-n="600">5A</button></span></h3>
+          <div class="grande">128.450 <span class="neg" style="font-size:15px">−0,42%</span></div>
+          <svg class="graf" id="ibov" viewBox="0 0 800 190" preserveAspectRatio="none"></svg>
+        </div>
+        <div class="g2">
+          <div class="bx"><h3>Maiores altas</h3><div id="altas"></div></div>
+          <div class="bx"><h3>Maiores baixas</h3><div id="baixas"></div></div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="bx"><h3>Moedas</h3><div id="moedas"></div></div>
+        <div class="bx"><h3>Juros e inflação</h3><div id="juros"></div></div>
+        <div class="bx"><h3>Criptomoedas</h3><div id="criptos"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="noite">
+  <div class="w">
+    <div class="tit"><h2>Quem lidera cada mercado</h2><p>Ordene por tamanho, dividendo, receita ou variação.</p><div class="tabs" data-g="rank"><button class="on" data-k="acoes">Ações</button><button data-k="fiis">FIIs</button><button data-k="ext">Exterior</button><button data-k="cripto">Cripto</button></div></div>
+    <div class="g3" id="rank"></div>
+  </div>
+</section>
+
+<section>
+  <div class="w">
+    <div class="tit"><h2>Compare ações, FIIs e ETFs lado a lado</h2><p>Os indicadores principais em uma tabela só.</p><div class="tabs" data-g="lista"><button class="on" data-k="acoes">Ações</button><button data-k="fiis">FIIs</button><button data-k="etfs">ETFs</button></div></div>
+    <div class="g23">
+      <div class="bx rola" style="padding:6px 8px"><table class="tb" id="tb"></table></div>
+      <div class="col">
+        <div class="bx escuro"><h3><span>IFIX</span><small>fundos imobiliários</small></h3><div class="grande">3.612 <span style="font-size:15px;color:#4FD08E">+0,31%</span></div><svg class="graf" id="ifix" style="height:92px" viewBox="0 0 400 92" preserveAspectRatio="none"></svg></div>
+        <div class="bx"><h3><span>Fiagros</span><small>DY 12m</small></h3><div id="fiagros"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cinza">
+  <div class="w">
+    <div class="tit"><h2>Dividendos e notícias</h2><p>Quem paga, quando paga e o que saiu sobre as empresas.</p></div>
+    <div class="g23">
+      <div class="bx rola" style="padding:6px 8px"><table class="tb" id="agenda"></table></div>
+      <div class="bx"><h3><span>Notícias</span><small>manchetes reais</small></h3><div id="news"></div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="w">
+    <div class="tit"><h2>Além da bolsa daqui</h2><p>Ações americanas, ETFs de fora, BDRs, Tesouro Direto e commodities.</p></div>
+    <div class="g3" id="exterior"></div>
+    <div class="g23" style="margin-top:16px">
+      <div class="bx rola" style="padding:14px 8px 6px"><h3 style="padding:0 10px">Tesouro Direto</h3><table class="tb" id="tesouro"></table></div>
+      <div class="bx"><h3><span>Commodities</span><small>12 meses</small></h3><div id="commod"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="cinza" id="ferramentas">
+  <div class="w">
+    <div class="tit"><h2>As ferramentas</h2><p>Em construção, uma de cada vez.</p></div>
+    <div class="g4" id="ferr"></div>
+    <div class="faixa" style="margin-top:16px"><div><h3>Imposto de renda sem planilha</h3><p>Apuração mês a mês, DARF e o que declarar, a partir da sua carteira.</p></div><span class="btn g">Em breve</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="w" style="max-width:860px">
+    <div class="tit"><h2>Perguntas frequentes</h2></div>
+      <details><summary>O euanaliso recomenda ações ou fundos?</summary><p>Não. O site é de dados, indicadores e ferramentas. Nada aqui é recomendação, oferta ou aconselhamento de investimento: a decisão é sempre sua.</p></details>
+      <details><summary>Já dá para criar conta?</summary><p>Ainda não. O site está em construção e não pede nenhum dado seu.</p></details>
+      <details><summary>De onde vão vir os dados?</summary><p>De fontes de mercado e fontes públicas. Cada número vai mostrar a fonte e a data de atualização. Os que aparecem hoje são exemplos.</p></details>
+  </div>
+</section>
+
+<div id="rodape"></div>
+
+<script src="dados.js"></script>
+<script src="noticias.js"></script>
+<script src="layout.js"></script>
+<script>
+(function(){
+  /* todos os números abaixo são de exemplo */
+  var E = EX, F = fmt, $ = function(i){ return document.getElementById(i); };
+  var badge = logo;
+  function link(t){ return E.ativos.some(function(a){ return a.t === t; }) ? "acao.html?t=" + t : "#"; }
+  function pc(v){ return '<span class="chg ' + F.cls(v) + '">' + F.pct(v) + '</span>'; }
+  function ranking(titulo, lista){
+    return '<div class="bx"><h3>' + titulo + '</h3>' + lista.map(function(x, i){
+      return '<a class="rk" href="' + link(x[0]) + '"><i>' + (i + 1) + '</i>' + badge(x[0]) + '<span style="min-width:0"><b>' + x[0] + '</b><small>' + x[1] + '</small></span><strong>' + x[2] + '</strong></a>'; }).join("") + '</div>';
+  }
+  var RANK = {
+    acoes: [["Maior valor de mercado", [["PETR4","Petrobras","R$ 498 bi"],["ITUB4","Itaú Unibanco","R$ 340 bi"],["VALE3","Vale","R$ 280 bi"],["WEGE3","WEG","R$ 185 bi"],["BBAS3","Banco do Brasil","R$ 142 bi"]]],
+            ["Maior dividend yield", [["PETR4","Petrobras","12,40%"],["BBAS3","Banco do Brasil","9,80%"],["VALE3","Vale","8,20%"],["GGBR4","Gerdau","7,00%"],["ITUB4","Itaú Unibanco","6,10%"]]],
+            ["Maiores receitas", [["PETR4","Petrobras","R$ 490 bi"],["ITUB4","Itaú Unibanco","R$ 310 bi"],["BBAS3","Banco do Brasil","R$ 280 bi"],["VALE3","Vale","R$ 206 bi"],["GGBR4","Gerdau","R$ 67 bi"]]]],
+    fiis: [["Maior patrimônio", [["KNCR11","Kinea Rendimentos","R$ 6,3 bi"],["HGLG11","CSHG Logística","R$ 5,1 bi"],["XPML11","XP Malls","R$ 4,4 bi"],["BTLG11","BTG Logística","R$ 4,2 bi"],["MXRF11","Maxi Renda","R$ 3,0 bi"]]],
+           ["Maior dividend yield", [["MXRF11","Maxi Renda","12,60%"],["KNCR11","Kinea Rendimentos","12,10%"],["XPML11","XP Malls","9,10%"],["BTLG11","BTG Logística","8,90%"],["HGLG11","CSHG Logística","8,60%"]]],
+           ["Menor P/VP", [["XPML11","XP Malls","0,94"],["HGLG11","CSHG Logística","0,95"],["BTLG11","BTG Logística","0,96"],["MXRF11","Maxi Renda","0,99"],["KNCR11","Kinea Rendimentos","1,00"]]]],
+    ext: [["Maior valor de mercado", [["AAPL","Apple","US$ 3,4 tri"],["MSFT","Microsoft","US$ 3,1 tri"],["NVDA","Nvidia","US$ 3,0 tri"],["GOOGL","Alphabet","US$ 2,2 tri"],["AMZN","Amazon","US$ 2,0 tri"]]],
+          ["Maior alta em 12 meses", [["NVDA","Nvidia","+48,0%"],["AMZN","Amazon","+22,5%"],["GOOGL","Alphabet","+18,3%"],["AAPL","Apple","+12,1%"],["MSFT","Microsoft","+9,4%"]]],
+          ["Maior dividend yield", [["KO","Coca-Cola","3,10%"],["PG","Procter & Gamble","2,40%"],["MSFT","Microsoft","0,75%"],["AAPL","Apple","0,45%"],["NVDA","Nvidia","0,03%"]]]],
+    cripto: [["Maior capitalização", [["BTC","Bitcoin","US$ 1,8 tri"],["ETH","Ethereum","US$ 380 bi"],["USDT","Tether","US$ 140 bi"],["BNB","BNB","US$ 90 bi"],["SOL","Solana","US$ 85 bi"]]],
+             ["Maior alta em 24 horas", [["SOL","Solana","+3,2%"],["BNB","BNB","+1,1%"],["ETH","Ethereum","+0,4%"],["USDT","Tether","0,0%"],["BTC","Bitcoin","−1,9%"]]],
+             ["Mais negociadas em 24 horas", [["USDT","Tether","US$ 62 bi"],["BTC","Bitcoin","US$ 38 bi"],["ETH","Ethereum","US$ 19 bi"],["SOL","Solana","US$ 4,1 bi"],["BNB","BNB","US$ 1,7 bi"]]]]
+  };
+  function rank(k){ $("rank").innerHTML = RANK[k].map(function(r){ return ranking(r[0], r[1]); }).join(""); }
+  var FIIX = { KNCR11:["32,4 mi",11.3], HGLG11:["16,4 mi",-2.2], BTLG11:["24,1 mi",3.3], MXRF11:["14,8 mi",6.7], XPML11:["11,2 mi",4.1] };
+  function lista(cl){
+    var cols = cl === "acoes" ? ["Ativo","Preço","Dia","DY 12m","P/L","P/VP","ROE","Valor de mercado"] : cl === "fiis" ? ["Ativo","Preço","Dia","DY 12m","P/VP","Liquidez","12 meses","Segmento"] : ["Ativo","Preço","Dia","DY 12m","Categoria"];
+    $("tb").innerHTML = "<tr>" + cols.map(function(c){ return "<th>" + c + "</th>"; }).join("") + "</tr>" + E.ativos.filter(function(a){ return a.cl === cl; }).map(function(a){
+      var h = '<tr><td><div class="cel">' + logo(a.t) + '<span><b><a href="acao.html?t=' + a.t + '">' + a.t + '</a></b><small>' + a.n + '</small></span></div></td><td>' + F.brl(a.p) + '</td><td>' + pc(a.c) + '</td><td>' + F.pct(a.dy, false) + '</td>';
+      if (cl === "acoes") h += '<td>' + F.num(a.pl, 1) + '</td><td>' + F.num(a.pvp, 1) + '</td><td>' + F.pct(a.roe, false) + '</td><td>R$ ' + a.vm + '</td>';
+      else if (cl === "fiis") h += '<td>' + F.num(a.pvp) + '</td><td>' + FIIX[a.t][0] + '</td><td>' + pc(FIIX[a.t][1]) + '</td><td>' + a.s + '</td>';
+      else h += '<td>' + a.s + '</td>';
+      return h + "</tr>";
+    }).join("");
+  }
+  [].forEach.call(document.querySelectorAll(".tabs"), function(g){
+    g.onclick = function(e){ var b = e.target.closest("button"); if (!b) return;
+      [].forEach.call(g.children, function(x){ x.classList.toggle("on", x === b); });
+      (g.dataset.g === "rank" ? rank : lista)(b.dataset.k); };
+  });
+  rank("acoes"); lista("acoes");
+
+  var tp = E.idx.concat(E.ativos.slice(0, 8)).map(function(x){
+    var nome = x.n && x.v ? x.n : x.t, val = x.v || F.brl(x.p);
+    return '<span><b>' + nome + '</b>' + val + ' <span class="' + F.cls(x.c) + '">' + (x.c == null ? "" : F.pct(x.c)) + '</span></span>'; }).join("");
+  $("tape").innerHTML = tp + tp;
+
+  /* gráficos de exemplo */
+  function curva(id, n, W, H, semente, alta, tom){
+    var s = semente, v = 100, d = [];
+    for (var i = 0; i < n; i++){ s = (s * 9301 + 49297) % 233280; v *= 1 + (s / 233280 - 0.5) * 0.022 + alta / n; d.push(v); }
+    var mn = Math.min.apply(0, d), mx = Math.max.apply(0, d);
+    var p = d.map(function(y, i){ return (i ? "L" : "M") + (i * W / (n - 1)).toFixed(1) + " " + (H - 8 - (y - mn) / (mx - mn || 1) * (H - 18)).toFixed(1); }).join(" ");
+    $(id).innerHTML = '<defs><linearGradient id="g' + id + '" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="' + tom + '" stop-opacity=".28"/><stop offset="1" stop-color="' + tom + '" stop-opacity="0"/></linearGradient></defs>' +
+      '<path d="' + p + ' L' + W + " " + H + ' L0 ' + H + 'Z" fill="url(#g' + id + ')"/><path d="' + p + '" fill="none" stroke="' + tom + '" stroke-width="2" vector-effect="non-scaling-stroke"/>';
+  }
+  curva("ibov", 250, 800, 190, 41, .16, "#2D5A4C");
+  curva("ifix", 120, 400, 92, 7, .10, "#6FA68F");
+  curva("patr", 120, 800, 190, 93, .24, "#2D5A4C");
+  $("per").onclick = function(e){ var b = e.target.closest("button"); if (!b) return;
+    [].forEach.call($("per").children, function(x){ x.classList.toggle("on", x === b); }); curva("ibov", +b.dataset.n, 800, 190, 41, .16, "#2D5A4C"); };
+
+  var ac = E.ativos.filter(function(a){ return a.cl === "acoes"; }).sort(function(a, b){ return b.c - a.c; });
+  function mov(l){ return l.map(function(a){ return '<div class="ln"><span>' + logo(a.t, "p") + '<a href="acao.html?t=' + a.t + '">' + a.t + '</a></span><span>' + F.brl(a.p) + ' &nbsp;' + pc(a.c) + '</span></div>'; }).join(""); }
+  $("altas").innerHTML = mov(ac.slice(0, 4)); $("baixas").innerHTML = mov(ac.slice(-4).reverse());
+  function linhas(id, l){ $(id).innerHTML = l.map(function(x){ return '<div class="ln"><span>' + x[0] + '</span><span>' + x[1] + (x[2] == null ? "" : " &nbsp;" + pc(x[2])) + '</span></div>'; }).join(""); }
+  linhas("moedas", [["Dólar","R$ 5,71",.18],["Euro","R$ 6,20",-.22],["Libra","R$ 7,24",.05],["Yuan","R$ 0,80",.10]]);
+  linhas("juros", [["Selic","15,00% a.a."],["CDI","14,90% a.a."],["IPCA do mês","0,35%"],["IPCA 12 meses","4,60%"]]);
+  linhas("criptos", [["Bitcoin","US$ 91.200",-1.9],["Ethereum","US$ 3.150",.4],["Solana","US$ 178",3.2]]);
+  linhas("fiagros", [["KNCA11","13,8%"],["RURA11","14,2%"],["VGIA11","15,1%"],["SNAG11","12,9%"]]);
+  linhas("commod", [["Petróleo Brent","US$ 74,10",-6.2],["Minério de ferro","US$ 103,40",-3.8],["Ouro","US$ 2.640",18.5],["Cobre","US$ 9.150",7.1],["Soja","US$ 10,05",-9.3],["Milho","US$ 4,38",-4.4],["Café","US$ 3,12",42.0]]);
+  linhas("dist", [['<span class="pt" style="background:#2D5A4C"></span>Ações',"38%"],['<span class="pt" style="background:#6FA68F"></span>Renda fixa',"26%"],['<span class="pt" style="background:#B08468"></span>FIIs',"18%"],['<span class="pt" style="background:#C9CDD5"></span>Exterior',"18%"]]);
+
+  var FE = [["Carteira","contra CDI e Ibovespa","M4 19V5M4 19h16M8 15l4-5 3 3 5-7"],["Rankings de ações","por qualquer indicador","M6 20V10M12 20V4M18 20v-7"],["Rankings de FIIs","papel, tijolo e fundos","M4 21V7l8-4 8 4v14M9 21v-6h6v6"],["Rastreador","filtre os papéis","M4 6h16M7 12h10M10 18h4"],
+            ["Comparador","ativos lado a lado","M8 4v16M16 4v16M3 9h10M11 15h10"],["Agenda de dividendos","quem paga e quando","M3 7h18v13H3zM3 11h18M8 4v5M16 4v5"],["Opções e estruturas","cenários e risco","M3 17l5-6 4 4 4-8 5 6"],["DARF e imposto","apuração mensal","M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"]];
+  $("ferr").innerHTML = FE.map(function(f){ return '<a class="tile" href="#"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="' + f[2] + '"/></svg></span><span>' + f[0] + '<small>' + f[1] + '</small></span></a>'; }).join("");
+
+  $("agenda").innerHTML = "<tr><th>Ativo</th><th>Tipo</th><th>Data com</th><th>Pagamento</th><th>Valor por ação ou cota</th></tr>" +
+    [["PETR4","Dividendo","11/12","20/01","0,62"],["ITUB4","JCP","14/12","02/01","0,28"],["HGLG11","Rendimento","15/12","22/12","1,10"],["VALE3","Dividendo","16/12","12/03","1,54"],["KNCR11","Rendimento","30/12","14/01","1,05"],["BBAS3","JCP","18/12","30/12","0,33"],["MXRF11","Rendimento","30/12","14/01","0,10"]]
+    .map(function(d){ return '<tr><td>' + logo(d[0], "p") + '<b style="display:inline"><a href="' + link(d[0]) + '">' + d[0] + '</a></b></td><td>' + d[1] + '</td><td>' + d[2] + '</td><td>' + d[3] + '</td><td>R$ ' + d[4] + '</td></tr>'; }).join("");
+
+  var esc = function(t){ return String(t).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); };
+  $("news").innerHTML = (window.NOTICIAS || []).map(function(n){
+    return '<a class="nt" href="' + esc(n.link) + '" target="_blank" rel="noopener"><span><small>Agência Brasil · ' + esc(n.quando) + '</small><b>' + esc(n.t) + '</b></span></a>'; }).join("") ||
+    '<p class="nota-ex">As manchetes voltam em instantes.</p>';
+
+  $("kpis").innerHTML = [["Patrimônio","R$ 250.000,00",'<i class="pos">+2,1% no mês</i>'],["Total investido","R$ 208.000,00",'<i>aportes</i>'],["Proventos em 12 meses","R$ 14.380,00",'<i>R$ 1.198,33 por mês</i>'],["Rentabilidade em 12 meses","13,8%",'<i>CDI: 14,1%</i>']]
+    .map(function(k){ return '<div class="mini"><small>' + k[0] + '</small><b>' + k[1] + '</b>' + k[2] + '</div>'; }).join("");
+
+  $("exterior").innerHTML = ranking("Ações americanas", RANK.ext[0][1]) + ranking("ETFs do exterior", [["VOO","Vanguard S&P 500","US$ 540"],["QQQ","Invesco Nasdaq 100","US$ 510"],["VT","Vanguard Total World","US$ 120"],["SCHD","Schwab Dividendos","US$ 28"],["BND","Vanguard Renda Fixa","US$ 72"]]) +
+    ranking("BDRs", [["AAPL34","Apple","R$ 66,20"],["MSFT34","Microsoft","R$ 98,40"],["NVDC34","Nvidia","R$ 18,70"],["AMZO34","Amazon","R$ 58,10"],["GOGL34","Alphabet","R$ 92,30"]]);
+
+  $("tesouro").innerHTML = "<tr><th>Título</th><th>Taxa ao ano</th><th>Preço</th><th>Vencimento</th></tr>" +
+    [["Tesouro Selic","Selic + 0,08%","R$ 17.420,00","2031"],["Tesouro Prefixado","13,90%","R$ 512,00","2032"],["Tesouro IPCA+","IPCA + 7,10%","R$ 2.310,00","2035"],["Tesouro IPCA+","IPCA + 6,90%","R$ 1.180,00","2045"],["Tesouro Renda+","IPCA + 6,95%","R$ 910,00","2040"]]
+    .map(function(t){ return '<tr><td><b>' + t[0] + ' ' + t[3] + '</b></td><td>' + t[1] + '</td><td>' + t[2] + '</td><td>' + t[3] + '</td></tr>'; }).join("");
+
+  /* calculadoras: contas reais com o que o visitante digitar */
+  var brl = function(v){ return v.toLocaleString("pt-BR", {style:"currency", currency:"BRL"}); };
+  function juros(){
+    var v0 = +$("jc0").value || 0, m = +$("jcm").value || 0, aa = (+$("jcj").value || 0) / 100, n = Math.min(Math.max(+$("jcn").value || 0, 0), 60) * 12;
+    var i = Math.pow(1 + aa, 1 / 12) - 1, f = Math.pow(1 + i, n), tot = v0 * f + (i ? m * (f - 1) / i : m * n), inv = v0 + m * n;
+    $("jcr").innerHTML = 'No fim do prazo<b>' + brl(tot) + '</b>Você aplicou ' + brl(inv) + ' e os juros somam ' + brl(tot - inv) + ', antes de impostos.';
+  }
+  function bazin(){
+    var d = +$("bzd").value || 0, r = (+$("bzr").value || 0) / 100;
+    $("bzres").innerHTML = r ? 'Preço teto pela fórmula<b>' + brl(d / r) + '</b>Dividendos de ' + brl(d) + ' divididos por ' + (r * 100).toLocaleString("pt-BR") + '%.' : 'Informe o retorno exigido.';
+  }
+  ["jc0","jcm","jcj","jcn"].forEach(function(i){ $(i).oninput = juros; });
+  ["bzd","bzr"].forEach(function(i){ $(i).oninput = bazin; });
+  juros(); bazin();
+
+  $("posi").innerHTML = "<tr><th>Ativo</th><th>Quantidade</th><th>Preço</th><th>Valor</th><th>Peso</th></tr>" +
+    [["PETR4",800],["VALE3",400],["ITUB4",600],["WEGE3",445],["HGLG11",150],["KNCR11",200],["IVVB11",60]].map(function(p){
+      var a = E.ativos.filter(function(x){ return x.t === p[0]; })[0]; if (!a) return ""; var v = a.p * p[1];
+      return '<tr><td><div class="cel">' + logo(a.t) + '<span><b><a href="acao.html?t=' + a.t + '">' + a.t + '</a></b><small>' + a.n + '</small></span></div></td><td>' + p[1] + '</td><td>' + F.brl(a.p) + '</td><td>' + v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"}) + '</td><td>' + F.pct(v / 2500, false) + '</td></tr>'; }).join("");
+  $("prov").innerHTML = [["jan",980],["fev",1050],["mar",1320],["abr",890],["mai",1180],["jun",1450],["jul",1010],["ago",1240],["set",1390],["out",1120],["nov",1260],["dez",1490]]
+    .map(function(m){ return '<div title="R$ ' + m[1].toLocaleString("pt-BR") + ',00"><i style="height:' + (m[1] / 1490 * 85).toFixed(0) + '%"></i>' + m[0] + '</div>'; }).join("");
+  $("lado").onclick = function(e){ var b = e.target.closest("button"); if (!b) return;
+    [].forEach.call($("lado").querySelectorAll("button"), function(x){ x.classList.toggle("on", x === b); });
+    [].forEach.call($("tela").children, function(x){ x.classList.toggle("on", x.dataset.v === b.dataset.v); }); };
+
+  var q = $("q"), res = $("res");
+  q.oninput = function(){
+    var s = q.value.trim().toLowerCase(); if (!s){ res.style.display = "none"; return; }
+    var l = E.ativos.filter(function(a){ return a.t.toLowerCase().indexOf(s) > -1 || a.n.toLowerCase().indexOf(s) > -1; }).slice(0, 6);
+    res.innerHTML = l.length ? l.map(function(a){ return '<a href="acao.html?t=' + a.t + '"><span>' + logo(a.t, "p") + '<b>' + a.t + '</b> <small>' + a.n + '</small></span><span class="' + F.cls(a.c) + '">' + F.pct(a.c) + '</span></a>'; }).join("") : '<a><small>Nenhum ativo encontrado</small></a>';
+    res.style.display = "block";
+  };
+  document.addEventListener("click", function(e){ if (!e.target.closest(".sb")) res.style.display = "none"; });
+})();
+</script>
+</body>
+</html>

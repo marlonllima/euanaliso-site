@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>euanaliso · ficha do ativo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="icon" href="assets/favicon.png">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div id="topo"></div>
+<main class="w" id="ficha"></main>
+<div id="rodape"></div>
+<script src="dados.js"></script>
+<script src="layout.js"></script>
+<script>
+(function(){
+  var E = EX, F = fmt, $ = function(i){ return document.getElementById(i); };
+  var t = (new URLSearchParams(location.search).get("t") || "PETR4").toUpperCase();
+  var a = E.ativos.filter(function(x){ return x.t === t; })[0] || E.ativos[0];
+  var cl = a.cl, nomeCl = cl === "acoes" ? "Ações" : cl === "fiis" ? "FIIs" : "ETFs";
+  document.title = a.t + " · " + a.n + " · euanaliso";
+  var HOJE = "04/12/2026";
+  /* série de exemplo, determinística por ticker */
+  function serie(n){ var s = 0; for (var i = 0; i < a.t.length; i++) s += a.t.charCodeAt(i);
+    var v = a.p * 0.8, out = [];
+    for (var i = 0; i < n; i++){ s = (s * 9301 + 49297) % 233280; v *= 1 + ((s / 233280) - 0.5) * 0.024; out.push(v); }
+    var k = a.p / out[out.length - 1]; return out.map(function(x){ return x * k; }); }
+  var PER = {"1M":22, "6M":126, "1A":252, "5A":600};
+  function grafico(per){
+    var d = serie(PER[per]), W = 900, H = 290, pd = 8, mn = Math.min.apply(0, d), mx = Math.max.apply(0, d);
+    var y = function(v){ return H - 24 - (v - mn) / (mx - mn || 1) * (H - 48); }, x = function(i){ return pd + i * (W - 2 * pd) / (d.length - 1); };
+    var lin = d.map(function(v, i){ return (i ? "L" : "M") + x(i).toFixed(1) + " " + y(v).toFixed(1); }).join(" ");
+    var grade = [0, .25, .5, .75, 1].map(function(f){ var v = mn + (mx - mn) * f, yy = y(v);
+      return '<line x1="0" x2="' + W + '" y1="' + yy + '" y2="' + yy + '" stroke="#E3E6EA"/><text x="' + (W - 4) + '" y="' + (yy - 5) + '" text-anchor="end" font-size="11" fill="#6B7280" font-family="JetBrains Mono,monospace">' + F.num(v) + '</text>'; }).join("");
+    var sobe = d[d.length - 1] >= d[0], cor = sobe ? "#1E8A5B" : "#C2412D";
+    $("gsvg").innerHTML = '<defs><linearGradient id="gg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="' + cor + '" stop-opacity=".18"/><stop offset="1" stop-color="' + cor + '" stop-opacity="0"/></linearGradient></defs>' +
+      grade + '<path d="' + lin + ' L' + x(d.length - 1) + " " + H + ' L' + x(0) + " " + H + 'Z" fill="url(#gg)"/><path d="' + lin + '" fill="none" stroke="' + cor + '" stroke-width="2" vector-effect="non-scaling-stroke"/>';
+    var v = (d[d.length - 1] / d[0] - 1) * 100; $("gvar").innerHTML = 'Variação no período: <b class="' + F.cls(v) + '">' + F.pct(v) + '</b>';
+  }
+  var ind = cl === "acoes" ?
+    [["Preço / Lucro", F.num(a.pl, 1), "Quantos anos de lucro o preço paga"], ["Dividend yield 12m", F.pct(a.dy, false), "Proventos ÷ preço"], ["Preço / Valor patrimonial", F.num(a.pvp, 1), "P/VP"], ["ROE", F.pct(a.roe, false), "Retorno sobre o patrimônio"],
+     ["Valor de mercado", "R$ " + a.vm, "Preço × ações emitidas"], ["Setor", a.s, "Classificação B3"], ["Variação no dia", F.pct(a.c), "Fechamento anterior"], ["Preço atual", F.brl(a.p), "Último negócio"]] :
+    cl === "fiis" ?
+    [["Dividend yield 12m", F.pct(a.dy, false), "Rendimentos ÷ preço"], ["P/VP", F.num(a.pvp), "Preço ÷ valor patrimonial"], ["Segmento", a.s, "Classificação"], ["Patrimônio", "R$ " + a.vm, "Valor de mercado"],
+     ["Último rendimento", F.brl(a.p * a.dy / 1200), "Por cota"], ["Liquidez diária", "R$ 9,4 mi", "Média 30 dias"], ["Variação no dia", F.pct(a.c), "Fechamento anterior"], ["Preço atual", F.brl(a.p), "Último negócio"]] :
+    [["Categoria", a.s, "Classificação"], ["Taxa de administração", "0,30% a.a.", "Cobrada pelo gestor"], ["Liquidez diária", "R$ 85 mi", "Média 30 dias"], ["Patrimônio", "R$ 14 bi", "Total do fundo"],
+     ["Variação no dia", F.pct(a.c), "Fechamento anterior"], ["Preço atual", F.brl(a.p), "Último negócio"], ["Retorno 12m", "+8,4%", "Cota ajustada"], ["Retorno 5 anos", "+61,2%", "Cota ajustada"]];
+  var prov = [["30/11/2026", "Dividendo", 0.62], ["29/08/2026", "JCP", 0.48], ["30/05/2026", "Dividendo", 0.55], ["28/02/2026", "Dividendo", 0.51], ["29/11/2025", "JCP", 0.44]];
+  var vizinhos = E.ativos.filter(function(x){ return x.cl === cl && x.t !== a.t; }).slice(0, 4);
+  $("ficha").innerHTML =
+    '<div class="crumb"><a href="index.html">Início</a> › <a href="#">' + nomeCl + '</a> › ' + a.t + '</div>' +
+    '<div class="fh"><div><h1>' + logo(a.t, "g") + a.n + ' <span class="tk">' + a.t + '</span></h1><div class="sub">' + a.s + ' · ' + nomeCl + ' · B3</div></div>' +
+    '<div class="cot"><b>' + F.brl(a.p) + '</b><span class="chg ' + F.cls(a.c) + '">' + F.pct(a.c) + ' hoje</span><br><small>Atualizado em ' + HOJE + ' (exemplo)</small></div></div>' +
+    '<div class="fnav"><a class="on" href="#">Visão geral</a><a href="#graf">Gráfico</a><a href="#prov">Dividendos</a><a href="#setor">Comparação</a><a href="#">Notícias</a></div>' +
+    '<div class="flay"><div>' +
+      '<div class="ind">' + ind.map(function(i){ return '<div><small>' + i[0] + '</small><b>' + i[1] + '</b><i>' + i[2] + '</i></div>'; }).join("") + '</div>' +
+      '<h2 class="sec" id="graf">Cotação</h2>' +
+      '<div class="gr"><div class="gh"><span id="gvar"></span><div class="per" id="per">' + Object.keys(PER).map(function(k, i){ return '<button class="' + (i === 2 ? "on" : "") + '" data-p="' + k + '">' + k + '</button>'; }).join("") + '</div></div><svg id="gsvg" viewBox="0 0 900 290" preserveAspectRatio="none"></svg></div>' +
+      '<h2 class="sec" id="prov">Dividendos pagos</h2>' +
+      '<div class="card" style="padding:6px 10px"><table class="tb"><tr><th>Data</th><th>Tipo</th><th>Valor por ' + (cl === "acoes" ? "ação" : "cota") + '</th></tr>' +
+        prov.map(function(p){ return '<tr><td>' + p[0] + '</td><td>' + p[1] + '</td><td>' + F.brl(p[2]) + '</td></tr>'; }).join("") + '</table></div>' +
+      '<p class="fonte">Fonte: exemplo para o protótipo. No site, cada tabela mostra a fonte (B3 e fornecedor de dados) e a data da atualização.</p>' +
+      '<h2 class="sec" id="setor">Comparação com o setor</h2>' +
+      '<div class="trava"><div class="fake"><table class="tb"><tr><th>Indicador</th><th>' + a.t + '</th><th>Mediana do setor</th><th>Posição</th></tr><tr><td>P/L</td><td>5,1</td><td>7,8</td><td>2º de 14</td></tr><tr><td>Dividend yield</td><td>12,4%</td><td>8,0%</td><td>1º de 14</td></tr><tr><td>ROE</td><td>22,0%</td><td>14,0%</td><td>3º de 14</td></tr></table></div>' +
+        '<div class="lock"><b>Compare ' + a.t + ' com o setor e com até 4 papéis</b><span>Filtro, comparador e 10 anos de histórico estão a caminho.</span><span class="btn p">Em breve</span></div></div>' +
+    '</div><aside>' +
+      '<div class="card up"><h3>Alerta de provento e de preço</h3><p>Receba no e-mail ou no Telegram quando ' + a.t + ' anunciar proventos ou chegar no preço que você definiu.</p><span class="btn g" style="margin-top:14px;width:100%">Em breve</span></div>' +
+      '<div class="card"><h3>Calculadora de preço teto</h3><p>Veja quanto ' + (cl === "acoes" ? "esta ação" : "este ativo") + ' pagaria pela fórmula de Bazin, com os seus parâmetros.</p><a class="btn o" style="margin-top:12px;width:100%" href="#">Abrir calculadora</a></div>' +
+      '<div class="card"><h3>Compare com</h3><div class="cmp" style="margin-top:12px">' + vizinhos.map(function(v){ return '<a href="acao.html?t=' + v.t + '"><span>' + v.t + '</span><span class="' + F.cls(v.c) + '">' + F.pct(v.c) + '</span></a>'; }).join("") + '</div></div>' +
+      '<div class="card"><h3>Sobre este ativo</h3><div class="ctx" style="margin-top:12px"><div><span>Código</span><b>' + a.t + '</b></div><div><span>Setor</span><b>' + a.s + '</b></div><div><span>Classe</span><b>' + nomeCl + '</b></div><div><span>Bolsa</span><b>B3</b></div></div></div>' +
+    '</aside></div>' +
+    '<p class="fonte" style="margin:30px 0 0">Conteúdo informativo, sem recomendação de investimento. Dados de exemplo neste protótipo.</p>';
+  grafico("1A");
+  $("per").onclick = function(e){ var b = e.target.closest("button"); if (!b) return;
+    [].forEach.call($("per").children, function(x){ x.classList.toggle("on", x === b); }); grafico(b.dataset.p); };
+})();
+</script>
+</body>
+</html>
