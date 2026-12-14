@@ -293,3 +293,27 @@ th.expl button{text-decoration:inherit;text-underline-offset:3px}
 /* assunto de comunicado quebra a linha em vez de alargar a tabela */
 .tb .ass{display:block;white-space:normal;min-width:180px;max-width:460px}.tb .ass small{display:block;font-size:10.5px}
 .tb-s td:first-child:has(+ td .ass){min-width:0;width:1%}
+
+/* balanços na ficha */
+.tb-fin th:not(:first-child),.tb-fin td:not(:first-child){text-align:right}
+.tb-fin td:first-child,.tb-fin th:first-child{position:sticky;left:0;background:var(--card);z-index:1}
+.tb-fin tr.forte td{font-weight:800}
+.tb-fin td.neg{color:#A93624}
+.dupl{display:flex;gap:6px;align-items:stretch}
+.dupl button{flex:1;min-width:0;display:flex;flex-direction:column;background:none;border:0;border-radius:8px;padding:4px 0;cursor:pointer;font:inherit;color:inherit}
+.dupl button:hover,.dupl button:focus-visible{background:#F4F5F7}
+.dupl .sobe,.dupl .desce{display:flex;justify-content:center;gap:2px;width:100%}
+.dupl .sobe{align-items:flex-end;border-bottom:1px solid var(--ln)}
+.dupl .desce{align-items:flex-start}
+.dupl i{display:block;width:min(18px,38%);border-radius:4px 4px 0 0}
+.dupl .desce i{border-radius:0 0 4px 4px}
+.dupl small{font:500 10px var(--mono);color:var(--mut);margin-top:5px;white-space:nowrap}
+.dupl-l{margin:8px 0 0;font-size:12px;font-weight:700;min-height:18px}
+.acs{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr) 56px;gap:10px;align-items:center;font-size:12px;padding:5px 0}
+.acs .tr{height:8px;background:#EFF0F3;border-radius:4px;overflow:hidden}.acs .tr i{display:block;height:100%;background:var(--ac);border-radius:0 4px 4px 0}
+.acs b{text-align:right;font-variant-numeric:tabular-nums}
+details.faq summary{cursor:pointer;font-weight:700;padding:3px 0}
+details.faq p{margin:4px 0 4px;color:var(--t2)}
+@media(max-width:860px){.dupl{gap:2px}.dupl small{font-size:9px}.acs{grid-template-columns:minmax(0,3fr) minmax(0,2fr) 52px}}
+.card>header>div{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:860px){.tb-fin td,.tb-fin th{padding-left:6px;padding-right:6px}.tb.tb-s.tb-fin td:first-child{min-width:112px;max-width:132px;white-space:normal}}

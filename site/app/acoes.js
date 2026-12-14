@@ -24,10 +24,21 @@
     var vm = parseFloat(String(a.vm).replace(",", "."));
     return { t: a.t, n: a.n, s: a.s, p: a.p, d: a.c, a: v12, dy: a.dy, pl: a.pl, pvp: a.pvp, roe: a.roe, vm: vm };
   }).concat(MAIS.map(function (x) { return { t: x[0], n: x[1], s: x[2], p: x[3], d: x[4], a: x[5], dy: x[6], pl: x[7], pvp: x[8], roe: x[9], vm: x[10] }; }));
+  /* prévia com a brapi: os papéis coletados trocam o exemplo por dado real */
+  var BR = (window.BRAPI && window.BRAPI.ativos) || {};
+  A.forEach(function (x) { var b = BR[x.t]; if (!b) return; ["p", "d", "a", "dy", "pl", "pvp", "roe", "vm"].forEach(function (k) { x[k] = b[k]; }); if (x.roe != null) x.roe = Math.round(x.roe * 10) / 10; x.br = b; });
   A.forEach(function (x) { x.teto = x.dy ? x.p * x.dy / 100 / 0.06 : null; });
 
   var PROV = [["PETR4", "Dividendo", "09/12", "22/12", 0.94], ["VALE3", "Juros sobre capital", "11/12", "29/12", 1.54], ["ITUB4", "Juros sobre capital", "15/12", "08/01", 0.27],
     ["BBAS3", "Juros sobre capital", "16/12", "30/12", 0.31], ["TAEE11", "Dividendo", "18/12", "15/01", 0.88], ["VIVT3", "Juros sobre capital", "22/12", "20/01", 0.19]];
+
+  /* o ano só aparece quando não é o atual: há pagamento já anunciado para o ano seguinte */
+  var hoje = new Date().toISOString().slice(0, 10), curta = function (iso) { return iso.slice(8, 10) + "/" + iso.slice(5, 7) + (iso.slice(0, 4) === hoje.slice(0, 4) ? "" : "/" + iso.slice(2, 4)); };
+  PROV = PROV.filter(function (p) { return !BR[p[0]]; });
+  /* os dois pagamentos mais próximos de cada papel, e a lista toda na ordem em que caem */
+  var prox = [], porData = function (a, b) { return a[1][2] < b[1][2] ? -1 : a[1][2] > b[1][2] ? 1 : 0; };
+  Object.keys(BR).forEach(function (t) { BR[t].prov.filter(function (p) { return p[2] >= hoje; }).map(function (p) { return [t, p]; }).sort(porData).slice(0, 2).forEach(function (x) { prox.push(x); }); });
+  prox.sort(porData).forEach(function (x) { var p = x[1]; PROV.push([x[0], p[0], curta(p[1]), curta(p[2]), p[3]]); });
 
   /* série de exemplo que termina no valor atual; a semente fixa faz o desenho ser sempre o mesmo */
   function serie(semente, n, inicio, fim, ruido) {
@@ -52,8 +63,10 @@
   var um = function (v) { return v == null ? "—" : F.num(v, 1); };
   var link = function (t) { return "#/acoes/" + t.toLowerCase(); };
   function mini(t, var12, w, h) {
-    var v = serie(semente(t), 26, 100, 100 * (1 + var12 / 100), 0.045), mn = Math.min.apply(null, v), mx = Math.max.apply(null, v);
-    var d = v.map(function (y, i) { return (i ? "L" : "M") + (1 + i * (w - 2) / 25).toFixed(1) + " " + (h - 2 - (y - mn) / (mx - mn || 1) * (h - 4)).toFixed(1); }).join("");
+    var v = serie(semente(t), 26, 100, 100 * (1 + var12 / 100), 0.045);
+    if (BR[t]) { var hs = BR[t].hist.filter(function (p) { return p[0] >= new Date(Date.now() - 365 * 864e5).toISOString().slice(0, 10); }); v = hs.filter(function (p, i) { return i % Math.ceil(hs.length / 26) === 0 || i === hs.length - 1; }).map(function (p) { return p[1]; }); }
+    var mn = Math.min.apply(null, v), mx = Math.max.apply(null, v);
+    var d = v.map(function (y, i) { return (i ? "L" : "M") + (1 + i * (w - 2) / (v.length - 1 || 1)).toFixed(1) + " " + (h - 2 - (y - mn) / (mx - mn || 1) * (h - 4)).toFixed(1); }).join("");
     return '<svg class="spk" width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + " " + h + '" aria-hidden="true"><path d="' + d + '"/></svg>';
   }
   function nome(x) { return '<a class="atv" href="' + link(x.t) + '">' + window.logo(x.t) + '<span><b>' + x.t + '</b><small>' + x.n + '</small></span></a>'; }
@@ -140,7 +153,8 @@
     var ag = cartao("Próximos dividendos", '<div class="tw"><table class="tb"><thead><tr><th>Empresa</th><th>Tipo</th><th>Data com</th><th>Pagamento</th><th>Valor por ação</th></tr></thead><tbody>' +
       PROV.map(function (p) { var x = A.filter(function (a) { return a.t === p[0]; })[0]; return '<tr><td>' + nome(x) + '</td><td>' + p[1] + '</td><td>' + p[2] + '</td><td>' + p[3] + '</td><td>' + F.brl(p[4]) + '</td></tr>'; }).join("") + '</tbody></table></div>',
       '<a class="mais" href="#/agenda-dividendos">Ver agenda</a>');
-    return '<p class="sub ex">Atualizado em 05/12/2026 · números de exemplo, para ver o desenho da página</p>' + atalhos + tiles + '<div class="two-c">' + graf + dia + '</div>' + trio + todas + ag;
+    var reais = Object.keys(BR), aviso = reais.length ? reais.join(", ") + " com dados da brapi; as outras ações e o Ibovespa são exemplo" : "Atualizado em 05/12/2026 · números de exemplo, para ver o desenho da página";
+    return '<p class="sub ex">' + aviso + '</p>' + atalhos + tiles + '<div class="two-c">' + graf + dia + '</div>' + trio + todas + ag;
   }
 
   function marcar(grupo, botao) { [].forEach.call(grupo.children, function (x) { x.classList.toggle("on", x === botao); x.setAttribute("aria-pressed", x === botao); }); }

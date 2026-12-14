@@ -26,7 +26,10 @@
   });
 
   var IFIX = 3612, PER = { "1M": [22, 3588, 1], "6M": [60, 3470, 6], "1A": [52, 3355, 12], "5A": [60, 2790, 60] };
+  /* o IFIX de verdade, quando a brapi entregou */
+  var ifix = function () { var g = window.EU_BR && window.EU_BR.H.ifix && window.EU_BR.dados.gv.ifix; return g || null; };
   function pontos(per) {
+    if (ifix()) return window.EU_BR.serie(window.EU_BR.H.ifix, per);
     var c = PER[per], v = X.serie(X.semente(per + "ifix"), c[0], c[1], IFIX, per === "1M" ? 0.004 : 0.008);
     return v.map(function (y, i) { return { d: new Date(HOJE.getTime() - Math.round(c[2] * 30.4 * (1 - i / (c[0] - 1))) * 864e5), v: i === c[0] - 1 ? IFIX : y }; });
   }
@@ -34,16 +37,18 @@
   var dois = function (n) { return (n < 10 ? "0" : "") + n; };
   var data = function (d) { return dois(d.getDate()) + "/" + dois(d.getMonth() + 1) + "/" + String(d.getFullYear()).slice(2); };
   var milhar = function (v) { return Math.round(v).toLocaleString("pt-BR"); };
-  var pct = function (v) { return '<span class="pc ' + F.cls(v) + '">' + F.pct(v) + '</span>'; };
+  var pct = function (v) { return v == null ? "—" : '<span class="pc ' + F.cls(v) + '">' + F.pct(v) + '</span>'; };
   var um = function (v) { return F.num(v, 1); };
+  var tr_ = function (v, f) { return v == null ? "—" : f(v); };
   var link = function (t) { return "#/fiis/" + t.toLowerCase(); };
   function mini(t, v12, w, h) {
+    if (window.EU_BR && window.EU_BR.H[t]) return window.EU_KIT.mini(t, v12, w, h);
     var v = X.serie(X.semente(t), 26, 100, 100 * (1 + v12 / 100), 0.03), mn = Math.min.apply(null, v), mx = Math.max.apply(null, v);
     var d = v.map(function (y, i) { return (i ? "L" : "M") + (1 + i * (w - 2) / 25).toFixed(1) + " " + (h - 2 - (y - mn) / (mx - mn || 1) * (h - 4)).toFixed(1); }).join("");
     return '<svg class="spk" width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + " " + h + '" aria-hidden="true"><path d="' + d + '"/></svg>';
   }
   function nome(x) { return '<a class="atv" href="' + link(x.t) + '">' + window.logo(x.t) + '<span><b>' + x.t + '</b><small>' + x.n + '</small></span></a>'; }
-  var por = function (campo, sinal) { return A.slice().sort(function (a, b) { return sinal * (a[campo] - b[campo]); }); };
+  var por = function (campo, sinal) { return A.filter(function (x) { return x[campo] != null; }).sort(function (a, b) { return sinal * (a[campo] - b[campo]); }); };
   function linha(x, valor) { return '<div class="lin">' + nome(x) + valor + '</div>'; }
   function cartao(t, corpo, dir) { return '<section class="card"><header><h3>' + t + '</h3><div>' + (dir || "") + '</div></header><div class="cb">' + corpo + '</div></section>'; }
   function botoes(cls, itens, on) { return '<div class="per ' + cls + '">' + itens.map(function (x) { return '<button type="button" data-v="' + x + '"' + (x === on ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"') + '>' + x + '</button>'; }).join("") + '</div>'; }
@@ -56,7 +61,7 @@
   function filtrados() {
     var q = est.busca.trim().toLowerCase(), c = est.ordem;
     return A.filter(function (x) { return (est.tipo === "Todos" || x.tipo === est.tipo) && (!q || (x.t + " " + x.n + " " + x.s).toLowerCase().indexOf(q) >= 0); })
-      .sort(function (a, b) { return est.sinal * (typeof a[c] === "string" ? a[c].localeCompare(b[c]) : a[c] - b[c]); });
+      .sort(function (a, b) { if (a[c] == null) return 1; if (b[c] == null) return -1; return est.sinal * (typeof a[c] === "string" ? a[c].localeCompare(b[c]) : a[c] - b[c]); });
   }
   function tabela() {
     var l = filtrados(), v = est.tudo ? l : l.slice(0, 12);
@@ -66,8 +71,8 @@
       return '<th' + (on ? ' aria-sort="' + (est.sinal > 0 ? "ascending" : "descending") + '"' : '') + '><button type="button" data-o="' + c[0] + '">' + c[1] + (on ? (est.sinal > 0 ? " ▲" : " ▼") : "") + '</button></th>';
     }).join("");
     var tr = v.map(function (x) {
-      return '<tr><td>' + nome(x) + '</td><td>' + F.brl(x.p) + '</td><td>' + pct(x.d) + '</td><td>' + pct(x.a) + '</td><td>' + F.num(x.pvp) + '</td><td>' + F.pct(x.dy, false) + '</td><td>' + F.pct(x.dy5, false) + '</td><td>' + F.brl(x.ult) +
-        '</td><td>R$ ' + um(x.liq) + ' mi</td><td>R$ ' + um(x.patr) + ' bi</td><td>' + x.s + '</td><td>' + mini(x.t, x.a, 90, 26) + '</td></tr>';
+      return '<tr><td>' + nome(x) + '</td><td>' + F.brl(x.p) + '</td><td>' + pct(x.d) + '</td><td>' + pct(x.a) + '</td><td>' + tr_(x.pvp, F.num) + '</td><td>' + F.pct(x.dy, false) + '</td><td>' + F.pct(x.dy5, false) + '</td><td>' + tr_(x.ult, F.brl) +
+        '</td><td>' + tr_(x.liq, function (v) { return "R$ " + um(v) + " mi"; }) + '</td><td>' + tr_(x.patr, function (v) { return "R$ " + um(v) + " bi"; }) + '</td><td>' + x.s + '</td><td>' + mini(x.t, x.a, 90, 26) + '</td></tr>';
     }).join("");
     var rodape = l.length > 12 ? '<button type="button" class="btn o sm" data-tudo>' + (est.tudo ? "Mostrar menos" : "Mostrar todos (" + l.length + ")") + '</button>' : '';
     return (l.length ? '<div class="tw"><table class="tb tb-a"><thead><tr>' + th + '</tr></thead><tbody>' + tr + '</tbody></table></div>' : '<p class="mut">Nenhum fundo com esse filtro.</p>') + '<div class="pe">' + rodape + '</div>';
@@ -77,9 +82,10 @@
   var per = "1A";
   function diaLista(qual) { return por("d", qual === "Altas" ? -1 : 1).slice(0, 6).map(function (x) { return linha(x, '<span class="vl"><b>' + F.brl(x.p) + '</b>' + pct(x.d) + '</span>'); }).join(""); }
   function html() {
-    var alta = por("d", -1)[0], baixa = por("d", 1)[0], dy = por("dy", -1)[0];
+    var com = function (c, s) { return por(c, s).filter(function (x) { return x[c] != null; }); };
+    var alta = com("d", -1)[0], baixa = com("d", 1)[0], dy = com("dy", -1)[0];
     var bloco = function (rot, x, valor, extra) { return '<a class="tile dest" href="' + link(x.t) + '"><small>' + rot + '</small><span class="cab">' + window.logo(x.t) + '<b>' + x.t + '</b></span><span class="vv">' + valor + '</span><small>' + extra + '</small></a>'; };
-    var tiles = '<div class="tiles t4"><div class="tile dest"><small>IFIX</small><span class="cab"><b>' + milhar(IFIX) + '</b></span><span class="vv">' + pct(0.31) + '</span>' + mini("IFIX", 7.7, 110, 22) + '</div>' +
+    var g = ifix(), tiles = '<div class="tiles t4"><div class="tile dest"><small>IFIX</small><span class="cab"><b>' + milhar(g ? g.v : IFIX) + '</b></span><span class="vv">' + pct(g ? g.d : 0.31) + '</span>' + mini(g ? "ifix" : "IFIX", g ? g.a : 7.7, 110, 22) + '</div>' +
       bloco("Maior alta do dia", alta, pct(alta.d), F.brl(alta.p)) + bloco("Maior baixa do dia", baixa, pct(baixa.d), F.brl(baixa.p)) + bloco("Maior dividend yield", dy, F.pct(dy.dy, false), "em 12 meses") + '</div>';
     var atalhos = '<div class="filt">' + [["fiis/rankings", "Rankings"], ["rastreador?c=fiis", "Rastreador"], ["comparador?c=fiis", "Comparador"], ["agenda-dividendos?c=fiis", "Agenda de dividendos"], ["fatos-relevantes?c=fiis", "Fatos relevantes"]].map(function (x) { return '<a class="chip f" href="#/' + x[0] + '">' + x[1] + '</a>'; }).join("") + '</div>';
     var graf = cartao("IFIX", '<div class="ic" id="fvar"></div><div id="gf"></div>', botoes("pf", Object.keys(PER), per));
@@ -93,19 +99,28 @@
     var todos = cartao("Todos os fundos", '<div class="filt tp">' + TIPOS.map(function (t) { return '<button type="button" class="chip f' + (t === est.tipo ? " on" : "") + '" data-t="' + t + '">' + t + '</button>'; }).join("") + '</div>' +
       '<div class="ft"><input type="search" id="ffb" placeholder="Filtrar por nome, código ou segmento" aria-label="Filtrar fundos" value="' + est.busca.replace(/"/g, "&quot;") + '"></div><div id="ftab">' + tabela() + '</div>', '<span class="mut">clique no título para ordenar</span>');
     var prox = [["KNCR11", "01/12", "12/12"], ["HGLG11", "30/11", "12/12"], ["MXRF11", "01/12", "14/12"], ["XPML11", "10/12", "22/12"], ["BTLG11", "15/12", "24/12"], ["TRXF11", "15/12", "22/12"]];
+    /* com a brapi: os rendimentos já anunciados e ainda não pagos */
+    if (window.EU_BR && window.EU_BR.dados.fiis) {
+      var hoje = new Date().toISOString().slice(0, 10), dm = function (i) { return i.slice(8, 10) + "/" + i.slice(5, 7); };
+      prox = [];
+      A.forEach(function (x) { (x.prov || []).filter(function (p) { return p[2] >= hoje; }).slice(-1).forEach(function (p) { prox.push([x.t, dm(p[1]), dm(p[2]), p[3], p[2]]); }); });
+      prox = prox.sort(function (a, b) { return a[4] < b[4] ? -1 : 1; }).slice(0, 8);
+    }
     var ag = cartao("Próximos rendimentos", '<div class="tw"><table class="tb"><thead><tr><th>Fundo</th><th>Data com</th><th>Pagamento</th><th>Valor por cota</th></tr></thead><tbody>' +
-      prox.map(function (p) { var x = achar(p[0]); return '<tr><td>' + nome(x) + '</td><td>' + p[1] + '</td><td>' + p[2] + '</td><td>' + F.brl(x.ult) + '</td></tr>'; }).join("") + '</tbody></table></div>', '<a class="mais" href="#/agenda-dividendos?c=fiis">Ver agenda</a>');
-    return '<div id="pfiis"><p class="sub ex">Atualizado em 05/12/2026 · números de exemplo, para ver o desenho da página</p>' + (window.EU_CVM.notaPatr(A) ? '<p class="sub">' + window.EU_CVM.notaPatr(A) + '</p>' : '') + '' + atalhos + tiles + '<div class="two-c">' + graf + dia + '</div>' + trio + sim + todos + ag + '</div>';
+      prox.map(function (p) { var x = achar(p[0]); return '<tr><td>' + nome(x) + '</td><td>' + p[1] + '</td><td>' + p[2] + '</td><td>' + F.brl(p[3] == null ? x.ult : p[3]) + '</td></tr>'; }).join("") + '</tbody></table></div>', '<a class="mais" href="#/agenda-dividendos?c=fiis">Ver agenda</a>');
+    var ex = '<p class="sub ex">Atualizado em 05/12/2026 · números de exemplo, para ver o desenho da página</p>';
+    return '<div id="pfiis">' + (window.EU_BR ? window.EU_BR.nota(A, ex) : ex) + (window.EU_CVM.notaPatr(A) ? '<p class="sub">' + window.EU_CVM.notaPatr(A) + '</p>' : '') + '' + atalhos + tiles + '<div class="two-c">' + graf + dia + '</div>' + trio + sim + todos + ag + '</div>';
   }
 
   function desenhar(m) {
-    var P = pontos(per), v = (IFIX / P[0].v - 1) * 100;
-    m.querySelector("#fvar").innerHTML = '<b>' + milhar(IFIX) + '</b><span>' + pct(v) + ' <span class="mut">no período</span></span>';
+    var P = pontos(per), fim = P[P.length - 1].v, v = (fim / P[0].v - 1) * 100;
+    m.querySelector("#fvar").innerHTML = '<b>' + milhar(fim) + '</b><span>' + pct(v) + ' <span class="mut">no período</span></span>';
     window.EU_FICHA.linhas(m.querySelector("#gf"), [{ n: "IFIX", c: "#2D5A4C", p: P }], milhar, "IFIX");
   }
   function simular(m) {
     var x = achar(m.querySelector("#rf").value), v = parseFloat(m.querySelector("#rv").value.replace(/\./g, "").replace(",", ".")), out = m.querySelector("#rr");
     var cotas = isFinite(v) && v > 0 ? Math.floor(v / x.p) : 0;
+    if (x.ult == null) { out.innerHTML = '<p class="mut">Sem rendimento registrado para este fundo nesta fonte.</p>'; return; }
     if (!cotas) { out.innerHTML = '<p class="mut">Digite um valor que compre pelo menos uma cota (' + F.brl(x.p) + ').</p>'; return; }
     var mes = cotas * x.ult, k = function (r, v, e) { return '<div class="kp"><small>' + r + '</small><b class="kv">' + v + '</b><small class="mut">' + e + '</small></div>'; };
     out.innerHTML = '<div class="kps">' + k("Cotas", cotas.toLocaleString("pt-BR"), F.brl(cotas * x.p) + " a " + F.brl(x.p)) + k("Por mês", F.brl(mes), F.brl(x.ult) + " por cota") + k("Em 12 meses", F.brl(mes * 12), "se o rendimento se repetir") + '</div>';

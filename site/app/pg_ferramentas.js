@@ -5,7 +5,11 @@
   var NOMES = { acoes: "Ações", fiis: "FIIs", stocks: "Stocks", bdrs: "BDRs", etfs: "ETFs", criptomoedas: "Criptomoedas", reits: "REITs", fundos: "Fundos" };
   var guardar = function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } };
   var ler = function (k, padrao) { try { return JSON.parse(localStorage.getItem(k)) || padrao; } catch (e) { return padrao; } };
-  var subDe = function (cl) { var n = cl === "fiis" && window.EU_CVM.notaPatr(U.fiis); return n ? '<p class="sub">' + n + '</p>' : sub; };
+  var BR = window.EU_BR, nota = function (l) { return BR ? BR.nota(l, sub) : sub; };
+  var subDe = function (cl) { var n = cl === "fiis" && window.EU_CVM.notaPatr(U.fiis); return (BR ? nota(U[cl]) : "") + (n ? '<p class="sub">' + n + '</p>' : BR ? "" : sub); };
+  /* variação num prazo: pelo histórico quando existe; senão, a conta de exemplo */
+  var varia = function (x, per, ex) { return x.real ? BR.variacao(x.hist, per) : ex; };
+  var balanco = function (x, campo) { var b = x.br && x.br.bal && x.br.bal.ltm; return b ? b[campo] : null; };
   var tam = function (x) { return x.cl === "fiis" ? x.patr : x.vm; };
   var abas = function (p, c) { return p.abas ? K.abas(p.abas.map(function (a) { return [a, NOMES[a], p.r + "?c=" + a]; }), c) : ""; };
 
@@ -35,17 +39,17 @@
     "mais-baratas-graham": ["Preço ÷ conta de Graham", function (x) { var g = graham(x); return g ? x.p / g : null; }, function (v) { return K.num(v); }, true],
     "mais-baratas-bazin": ["Preço ÷ conta de Bazin", function (x) { var b = bazin(x); return b ? x.p / b : null; }, function (v) { return K.num(v); }, true],
     "buy-and-hold": ["ROE", function (x) { return x.roe; }, function (v) { return K.pc(v, 1); }, false, function (x) { return x.roe > 12 && x.dy > 2; }],
-    "nunca-tiveram-prejuizo": ["P/L", function (x) { return x.pl; }, function (v) { return K.num(v, 1); }, true, function (x) { return x.pl > 0; }],
+    "nunca-tiveram-prejuizo": ["P/L", function (x) { return x.pl; }, function (v) { return K.num(v, 1); }, true, function (x) { var b = x.br && x.br.bal; return b ? Object.keys(b.anos).every(function (y) { return b.anos[y].lucro > 0; }) : x.pl > 0; }],
     "maiores-lucros": ["Lucro em 12 meses (bi)", function (x) { return x.pl ? x.vm / x.pl : null; }, function (v) { return K.num(v, 1); }],
-    "maiores-receitas": ["Receita em 12 meses (bi)", function (x) { return x.vm * rz(x, "rec", 0.3, 2.2); }, function (v) { return K.num(v, 1); }],
-    "maiores-margens-liquidas": ["Margem líquida", function (x) { return rz(x, "mg", 6, 48); }, function (v) { return K.pc(v, 1); }],
+    "maiores-receitas": ["Receita em 12 meses (bi)", function (x) { if (!x.real) return x.vm * rz(x, "rec", 0.3, 2.2); var r = balanco(x, "rec"); return r != null ? r / 1e6 : x.br.receita != null ? x.br.receita / 1e9 : null; }, function (v) { return K.num(v, 1); }],
+    "maiores-margens-liquidas": ["Margem líquida", function (x) { if (!x.real) return rz(x, "mg", 6, 48); var r = balanco(x, "rec"), l = balanco(x, "lucro"); return r && l != null ? l / r * 100 : x.br.ml != null ? x.br.ml : null; }, function (v) { return K.pc(v, 1); }],
     "maiores-altas": ["Alta no dia", function (x) { return x.d; }, function (v) { return K.pct(v); }], "maiores-altas-24h": ["Alta em 24h", function (x) { return x.d; }, function (v) { return K.pct(v); }],
-    "maiores-altas-30d": ["Alta em 30 dias", function (x) { return x.a / 8 + x.d; }, function (v) { return K.pct(v); }], "maiores-altas-30-dias": ["Alta em 30 dias", function (x) { return x.a / 8 + x.d; }, function (v) { return K.pct(v); }],
-    "maiores-altas-6m": ["Alta em 6 meses", function (x) { return x.a * 0.55; }, function (v) { return K.pct(v); }], "maiores-altas-12m": ["Alta em 12 meses", function (x) { return x.a; }, function (v) { return K.pct(v); }],
-    "maiores-altas-24-meses": ["Alta em 24 meses", function (x) { return x.a * 1.9; }, function (v) { return K.pct(v); }],
+    "maiores-altas-30d": ["Alta em 30 dias", function (x) { return varia(x, "1M", x.a / 8 + x.d); }, function (v) { return K.pct(v); }], "maiores-altas-30-dias": ["Alta em 30 dias", function (x) { return varia(x, "1M", x.a / 8 + x.d); }, function (v) { return K.pct(v); }],
+    "maiores-altas-6m": ["Alta em 6 meses", function (x) { return varia(x, "6M", x.a * 0.55); }, function (v) { return K.pct(v); }], "maiores-altas-12m": ["Alta em 12 meses", function (x) { return x.a; }, function (v) { return K.pct(v); }],
+    "maiores-altas-24-meses": ["Alta em 24 meses", function (x) { return varia(x, "24M", x.a * 1.9); }, function (v) { return K.pct(v); }],
     "maior-liquidez": ["Liquidez diária (mi)", function (x) { return x.liq; }, function (v) { return K.num(v, 1); }],
-    "mais-queridas": ["Pessoas acompanhando", function (x) { return Math.round(rz(x, "q", 3, 90) * 100); }, K.milhar], "mais-buscados": ["Buscas no mês", function (x) { return Math.round(rz(x, "b", 3, 90) * 100); }, K.milhar],
-    "mais-negociadas-24h": ["Volume em 24h (bi)", function (x) { return x.vm * rz(x, "v1", 0.01, 0.1); }, function (v) { return K.num(v, 1); }], "mais-negociadas-30d": ["Volume em 30 dias (bi)", function (x) { return x.vm * rz(x, "v30", 0.3, 2); }, function (v) { return K.num(v, 1); }], "mais-negociadas-90d": ["Volume em 90 dias (bi)", function (x) { return x.vm * rz(x, "v90", 1, 6); }, function (v) { return K.num(v, 1); }]
+    "mais-queridas": ["Pessoas acompanhando (exemplo)", function (x) { return Math.round(rz(x, "q", 3, 90) * 100); }, K.milhar], "mais-buscados": ["Buscas no mês (exemplo)", function (x) { return Math.round(rz(x, "b", 3, 90) * 100); }, K.milhar],
+    "mais-negociadas-24h": ["Volume em 24h (bi)", function (x) { return x.real ? (x.br.vol ? x.br.vol / 1e9 : null) : x.vm * rz(x, "v1", 0.01, 0.1); }, function (v) { return K.num(v, 1); }], "mais-negociadas-30d": ["Volume em 30 dias, exemplo (bi)", function (x) { return x.vm * rz(x, "v30", 0.3, 2); }, function (v) { return K.num(v, 1); }], "mais-negociadas-90d": ["Volume em 90 dias, exemplo (bi)", function (x) { return x.vm * rz(x, "v90", 1, 6); }, function (v) { return K.num(v, 1); }]
   };
   var SETOR = { financeiro: ["Bancos", "Serviços financeiros", "Financeiro"], "energia-eletrica": ["Energia elétrica"], saude: ["Saúde"], "materiais-basicos": ["Materiais básicos", "Mineração", "Siderurgia"], energia: ["Energia"], tecnologia: ["Tecnologia"], logistico: ["Logística"], hibrido: ["Híbrido", "Lajes e logística"], nacionais: ["Nacionais"], americanos: ["Americanos"], irlandeses: ["Outros países"], tijolo: ["Tijolo"], papel: ["Papel"], fiagros: ["Fiagro"], "fundos-de-fundos": ["Fundo de fundos"], "renda-fixa": ["Renda fixa"] };
   function itensDe(cl, slug) {
@@ -60,7 +64,7 @@
     var cl = p.cl || "acoes", slug = p.r.split("/").pop(), r = REGRA[slug];
     if (p.r === "reits" || p.r === "fundos") return api.cab(p) + K.hub(p.r) + api.AVISO;
     if (p.r === "small-caps") return api.cab(p) + sub + K.card("Small caps (valor de mercado até R$ 50 bilhões)", K.grade({ itens: function () { return U.acoes.filter(function (x) { return x.vm <= 50; }); }, cols: base().concat(colsDe("acoes")), ordem: 8, texto: function (x) { return x.t + " " + x.n; }, grupo: function (x) { return x.s; }, max: 15 })) + api.AVISO;
-    if (p.r === "acoes/indice-basileia") return api.cab(p) + sub + K.card("Bancos", K.grade({ itens: function () { return U.acoes.filter(function (x) { return x.s === "Bancos"; }); }, cols: [base()[0], ["Índice de Basileia", function (x) { return rz(x, "bas", 12, 19); }, function (x) { return K.pc(rz(x, "bas", 12, 19), 1); }], COL.vm, COL.pl, COL.pvp, COL.dy], ordem: 1 })) + K.card("O que é", '<p>Mede quanto capital próprio o banco tem para cada real emprestado, ponderado pelo risco. Quanto maior, mais folga. O Banco Central exige um mínimo.</p>') + api.AVISO;
+    if (p.r === "acoes/indice-basileia") return api.cab(p) + sub + K.card("Bancos", K.grade({ itens: function () { return U.acoes.filter(function (x) { return x.s === "Bancos"; }); }, cols: [base()[0], ["Índice de Basileia (exemplo)", function (x) { return rz(x, "bas", 12, 19); }, function (x) { return K.pc(rz(x, "bas", 12, 19), 1); }], COL.vm, COL.pl, COL.pvp, COL.dy], ordem: 1 })) + K.card("O que é", '<p>Mede quanto capital próprio o banco tem para cada real emprestado, ponderado pelo risco. Quanto maior, mais folga. O Banco Central exige um mínimo.</p>') + api.AVISO;
     if (!U[cl]) return null;
     var cols = [["#", null, null]], lista = itensDe(cl, slug);
     var extra = r ? [r[0], r[1], function (x) { var v = r[1](x); return v == null ? "—" : '<b>' + r[2](v) + '</b>'; }] : null;
@@ -69,7 +73,9 @@
     cols.unshift(["#", null, function (x) { return ordenada.indexOf(x) + 1; }]);
     var irm = CL[cl] ? CL[cl].rank.map(function (x) { return [x[1], x[0], cl + "/rankings/" + x[1]]; }) : [];
     if (SETOR[slug] && CL[cl]) irm = CL[cl].lst.map(function (x) { return [x[1].split("/").pop(), x[0], cl + "/" + x[1]]; });
-    return api.cab(p) + subDe(cl) + ((r || SETOR[slug]) && irm.length ? K.abas(irm, slug) : "") + K.card(p.t, K.grade({ itens: function () { return ordenada; }, cols: cols, texto: function (x) { return x.t + " " + x.n; }, max: 15 }), '<span class="mut">clique no título para ordenar</span>') +
+    /* ETFs de fora têm lista própria: a nota fala deles, não dos nacionais */
+    var aviso = cl === "etfs" && (slug === "americanos" || slug === "irlandeses") ? nota(lista) : subDe(cl);
+    return api.cab(p) + aviso + ((r || SETOR[slug]) && irm.length ? K.abas(irm, slug) : "") + K.card(p.t, K.grade({ itens: function () { return ordenada; }, cols: cols, texto: function (x) { return x.t + " " + x.n; }, max: 15 }), '<span class="mut">clique no título para ordenar</span>') +
       K.card("Como o ranking é montado", '<p>' + (r ? "A lista usa " + r[0].toLowerCase() + ", " + (r[3] ? "do menor para o maior" : "do maior para o menor") + "." : "A lista mostra os ativos deste grupo, do maior para o menor.") + ' É uma ordenação de números, não uma indicação de compra.</p>') + api.AVISO;
   };
   P.rankings = function (p, q, b, api) {
@@ -104,7 +110,10 @@
     var series = function () { return escolhidos().map(function (x) { var i = sel.indexOf(x.t), s = K.precos(x, "1A"); return { n: x.t, c: cores[i], p: s.map(function (v) { return { d: v.d, v: v.v / s[0].v * 100 }; }) }; }); };
     var tabela = function () {
       var e = escolhidos(), linhas = [["Preço", function (x) { return K.din(x); }], ["Dia", function (x) { return K.pct(x.d); }], ["12 meses", function (x) { return K.pct(x.a); }]].concat(colsDe(c).map(function (k) { return [k[0], k[2]]; }));
-      return K.tb(["Indicador"].concat(e.map(function (x) { return K.nome(x); })), linhas.map(function (li) { return [li[0]].concat(e.map(li[1])); }), "tb-c");
+      /* quem não tem dado real é nomeado embaixo da tabela */
+      var falso = window.EU_BR ? e.filter(function (x) { return !x.real; }) : [];
+      return K.tb(["Indicador"].concat(e.map(function (x) { return K.nome(x); })), linhas.map(function (li) { return [li[0]].concat(e.map(li[1])); }), "tb-c") +
+        (falso.length ? '<p class="aviso">Números de <b>exemplo</b>, não são cotações reais: ' + falso.map(function (x) { return x.t; }).join(", ") + '.</p>' : '');
     };
     var slots = '<div class="slots" id="' + id + '">' + [0, 1, 2].map(function (i) { return '<label><i style="background:' + cores[i] + '"></i><select class="inp" data-i="' + i + '" aria-label="Ativo ' + (i + 1) + '">' + (i > 0 ? '<option value="">Adicionar ativo</option>' : '') + l.map(function (x) { return '<option' + (x.t === sel[i] ? " selected" : "") + '>' + x.t + '</option>'; }).join("") + '</select></label>'; }).join("") + '</div>';
     var redes;
@@ -131,19 +140,31 @@
     var meses = ["Nov/2026", "Dez/2026", "Jan/2027", "Fev/2027", "Mar/2027"], idx = [10, 11, 0, 1, 2];
     var corpo = function (m) {
       var k = meses.indexOf(m), mm = K.dois(idx[k] + 1);
+      if (BR && U[c].some(function (x) { return x.real; })) {
+        var ym = m.slice(4) + "-" + mm, ev = [];
+        U[c].forEach(function (x) { (x.real ? x.prov : []).forEach(function (p) { if (p[1].slice(0, 7) === ym) ev.push([x, p]); }); });
+        ev.sort(function (a, b) { return a[1][1] < b[1][1] ? -1 : 1; });
+        return ev.length ? K.tb(["Ativo", "Data com", "Pagamento", "Valor", "Rendimento"], ev.map(function (e) { return [K.nome(e[0]), BR.curta(e[1][1]), e[1][2] ? BR.curta(e[1][2]) : "a definir", K.din(e[0], e[1][3]), K.pc(e[1][3] / e[0].p * 100)]; })) : '<p class="mut">Nada anunciado para este mês até a última coleta.</p>';
+      }
       return K.tb(["Empresa", "Data com", "Pagamento", "Valor", "Rendimento"], eventos(c, m).map(function (e) { return [K.nome(e.x), K.dois(e.com) + "/" + mm, K.dois(e.pag) + "/" + mm, K.din(e.x, e.v), K.pc(e.v / e.x.p * 100)]; }));
     };
     var id = K.id("ag"), idc = K.id("agc");
     K.aoClicar(id, function (v, m) { m.querySelector("#" + idc).innerHTML = corpo(v); });
-    return api.cab(p) + sub + abas(p, c) + K.card("Pagamentos do mês", '<div id="' + idc + '">' + corpo("Dez/2026") + '</div>', K.botoes(id, meses, "Dez/2026")) + api.AVISO;
+    return api.cab(p) + nota(U[c]) + abas(p, c) + K.card("Pagamentos do mês", '<div id="' + idc + '">' + corpo("Dez/2026") + '</div>', K.botoes(id, meses, "Dez/2026")) + api.AVISO;
   };
   P.radar = function (p, q, b, api) {
     var c = q.get("c"); if (!U[c]) c = p.abas[0];
     var l = U[c].filter(function (x) { return x.dy > 0; });
-    var mesesDe = function (x) { if (c === "fiis" || c === "etfs") return MES3.map(function (m, i) { return i; }); var o = Math.floor(K.rnd(x.t + "rad")(0, 3)); return [o, o + 3, o + 6, o + 9]; };
-    return api.cab(p) + sub + abas(p, c) + K.card("Em que meses cada um costuma pagar", '<div class="tw"><table class="tb tb-r"><thead><tr><th>Ativo</th>' + MES3.map(function (m) { return '<th>' + m + '</th>'; }).join("") + '<th>DY</th></tr></thead><tbody>' + l.map(function (x) { var mm = mesesDe(x); return '<tr><td>' + K.nome(x) + '</td>' + MES3.map(function (m, i) { var on = mm.indexOf(i) >= 0; return '<td><span class="dt' + (on ? " on" : "") + '" title="' + (on ? "Costuma pagar em " + m : "") + '"></span><span class="sr">' + (on ? "paga" : "") + '</span></td>'; }).join("") + '<td>' + K.pc(x.dy) + '</td></tr>'; }).join("") + '</tbody></table></div><p class="aviso">Histórico de exemplo. Pagamento passado não garante o próximo.</p>') + api.AVISO;
+    var mesesDe = function (x) { if (x.real) { var ini = (new Date().getFullYear() - 3) + new Date().toISOString().slice(4, 10); return x.prov.filter(function (p) { return (p[2] || p[1]) >= ini; }).map(function (p) { return +(p[2] || p[1]).slice(5, 7) - 1; }); } if (c === "fiis" || c === "etfs") return MES3.map(function (m, i) { return i; }); var o = Math.floor(K.rnd(x.t + "rad")(0, 3)); return [o, o + 3, o + 6, o + 9]; };
+    return api.cab(p) + nota(U[c]) + abas(p, c) + K.card("Em que meses cada um costuma pagar", '<div class="tw"><table class="tb tb-r"><thead><tr><th>Ativo</th>' + MES3.map(function (m) { return '<th>' + m + '</th>'; }).join("") + '<th>DY</th></tr></thead><tbody>' + l.map(function (x) { var mm = mesesDe(x); return '<tr><td>' + K.nome(x) + '</td>' + MES3.map(function (m, i) { var on = mm.indexOf(i) >= 0; return '<td><span class="dt' + (on ? " on" : "") + '" title="' + (on ? "Costuma pagar em " + m : "") + '"></span><span class="sr">' + (on ? "paga" : "") + '</span></td>'; }).join("") + '<td>' + K.pc(x.dy) + '</td></tr>'; }).join("") + '</tbody></table></div><p class="aviso">' + (l.some(function (x) { return x.real; }) ? "Meses com pagamento nos últimos três anos. Fonte: brapi." : "Histórico de exemplo.") + ' Pagamento passado não garante o próximo.</p>') + api.AVISO;
   };
   P.resultados = function (p, q, b, api) {
+    var cal = BR && BR.dados.calendario;
+    if (cal && cal.length) {
+      var lc = cal.map(function (c) { var x = K.achar("acoes", c[0]); return x ? { x: x, d: c[1], st: c[2], h: c[3], per: c[4], ano: c[5] } : null; }).filter(Boolean);
+      var HORA = { beforeMarket: "Antes da abertura", afterMarket: "Após o fechamento" };
+      return api.cab(p) + '<p class="sub ex">Datas coletadas na brapi em ' + BR.coletado + ' · prévia</p>' + K.card("Próximas divulgações de resultado", K.grade({ itens: function () { return lc; }, cols: [["Empresa", function (e) { return e.x.t; }, function (e) { return K.nome(e.x); }], ["Data", function (e) { return e.d; }, function (e) { return BR.curta(e.d); }], ["Período", null, function (e) { return (e.per === "FY" ? "Ano de " : e.per + " de ") + e.ano; }], ["Situação", function (e) { return e.st; }, function (e) { return e.st === "confirmed" ? "Confirmada" : "Estimada"; }], ["Horário", null, function (e) { return HORA[e.h] || "—"; }]], ordem: 1, sinal: 1, texto: function (e) { return e.x.t + " " + e.x.n; }, max: 15 })) + api.AVISO;
+    }
     var r = K.rnd("resultados");
     var l = U.acoes.map(function (x) { return { x: x, dia: Math.floor(r(1, 28)), mes: [2, 2, 3][Math.floor(r(0, 3))], h: r(0, 1) < 0.5 ? "Antes da abertura" : "Após o fechamento" }; }).sort(function (a, b) { return a.mes - b.mes || a.dia - b.dia; });
     return api.cab(p) + sub + K.card("Resultados do 4º trimestre de 2026", K.grade({ itens: function () { return l; }, cols: [["Empresa", function (e) { return e.x.t; }, function (e) { return K.nome(e.x); }], ["Data", function (e) { return e.mes * 100 + e.dia; }, function (e) { return K.dois(e.dia) + "/" + K.dois(e.mes) + "/27"; }], ["Horário", null, function (e) { return e.h; }], ["Setor", function (e) { return e.x.s; }, function (e) { return e.x.s; }]], ordem: 1, sinal: 1, texto: function (e) { return e.x.t + " " + e.x.n; }, max: 15 })) + api.AVISO;

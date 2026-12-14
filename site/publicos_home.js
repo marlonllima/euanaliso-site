@@ -42,7 +42,8 @@
     if (s.parentNode.firstChild.textContent === "Selic") s.textContent = selic + " ao ano";
   });
 
-  /* avisos: dizer o que é real */
+  /* avisos: dizer o que é real (com a brapi carregada, quem avisa é a própria página) */
+  if (window.BRAPI) return;
   function aviso(id, texto){ var el = $(id); el = el && el.closest("section").querySelector(".ex-aviso span"); if (el) el.textContent = texto; }
   aviso("juros", "Selic, dólar e inflação são oficiais, com data. O restante é exemplo, não cotação real.");
   aviso("tesouro", "O Tesouro Direto é oficial, com data. O restante é exemplo, não cotação real.");

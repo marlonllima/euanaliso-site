@@ -257,7 +257,9 @@
     if (p) html = R[p.tipo](p, q);
     else {
       var s = path.split("/");
-      if (s.length === 2 && (CL[s[0]] || GRUPOS[s[0]] || s[0] === "reits" || s[0] === "fundos")) { html = R.ficha(null, s[0], s[1]); ativo = s[0]; }
+      if (s.length === 2 && (CL[s[0]] || GRUPOS[s[0]] || s[0] === "reits" || s[0] === "fundos")) { html = R.ficha(null, s[0], s[1]); ativo = s[0];
+          var K = window.EU_KIT, ativoAqui = CL[s[0]] && K && K.achar(s[0], s[1]);
+          if (ativoAqui) html += K.card("Alerta de provento e de preço", '<p>Receba no e-mail ou no Telegram quando ' + K.esc(ativoAqui.t) + ' anunciar proventos ou chegar no preço que você definiu.</p><p class="aviso">Em breve.</p>'); }
       else html = path === "assistente" ? R.generic({ t: "Assistente euanaliso", sec: "", plano: "depois", fonte: "-", desc: "Pergunte sobre o mercado e sobre a sua carteira. Entra depois das ferramentas principais." }) : naoAchei();
     }
     if (html.indexOf('class="sh"') >= 0 || html.indexOf(" sh\"") >= 0) html = naoAchei();

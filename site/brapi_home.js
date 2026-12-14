@@ -1,0 +1,100 @@
+/* Página inicial: monta com os dados da brapi os quadros que no protótipo eram escritos à mão.
+   Carrega antes do script da home.html; sem brapi_previa.js não faz nada. */
+(function () {
+  var B = window.BRAPI;
+  if (!B) return;
+  var A = B.ativos || {}, FI = B.fiis || {}, S = B.stocks || {}, BD = B.bdrs || {}, E = B.etfs || {}, C = B.criptomoedas || {}, G = B.gv || {};
+  var APP = window.EU_APP || "app/index.html";
+  var hoje = new Date().toISOString().slice(0, 10);
+  var dm = function (iso) { return iso.slice(8, 10) + "/" + iso.slice(5, 7); };
+  var quando = dm(B.coletado) + "/" + B.coletado.slice(0, 4) + " às " + B.coletado.slice(11, 16);
+
+  var NOMES = { PETR4: "Petrobras", VALE3: "Vale", ITUB4: "Itaú Unibanco", BBAS3: "Banco do Brasil", WEGE3: "WEG", SBSP3: "Sabesp", EMBJ3: "Embraer",
+    GGBR4: "Gerdau", BBDC4: "Bradesco", BPAC11: "BTG Pactual", ITSA4: "Itaúsa", SANB11: "Santander", ABEV3: "Ambev", AXIA3: "Axia Energia", EQTL3: "Equatorial",
+    CPLE3: "Copel", TAEE11: "Taesa", EGIE3: "Engie Brasil", CMIG4: "Cemig", PRIO3: "PRIO", SUZB3: "Suzano", KLBN11: "Klabin", CSNA3: "CSN", RDOR3: "Rede D'Or",
+    RADL3: "RD Saúde", HAPV3: "Hapvida", VIVT3: "Vivo", TIMS3: "TIM", RENT3: "Localiza", LREN3: "Lojas Renner", MGLU3: "Magazine Luiza", B3SA3: "B3",
+    AAPL: "Apple", MSFT: "Microsoft", NVDA: "Nvidia", GOOGL: "Alphabet", AMZN: "Amazon", META: "Meta", TSLA: "Tesla", TSM: "TSMC", JPM: "JPMorgan", V: "Visa",
+    KO: "Coca-Cola", JNJ: "Johnson & Johnson", PG: "Procter & Gamble", XOM: "Exxon", DIS: "Disney",
+    BTC: "Bitcoin", ETH: "Ethereum", USDT: "Tether", BNB: "BNB", SOL: "Solana", XRP: "XRP", USDC: "USD Coin", TRX: "Tron", ADA: "Cardano", DOGE: "Dogecoin" };
+  var FUNDOS = {KNCR11: "Kinea Rendimentos", KNIP11: "Kinea Índices", KNSC11: "Kinea Securities", HGCR11: "CSHG Recebíveis", CPTS11: "Capitânia Securities", IRDM11: "Iridium Recebíveis", RBRR11: "RBR Rendimento", MCCI11: "Mauá Capital", HGLG11: "CSHG Logística", BTLG11: "BTG Logística", XPLG11: "XP Log", BRCO11: "Bresco Logística", XPML11: "XP Malls", VISC11: "Vinci Shopping Centers", HGBS11: "Hedge Brasil Shopping", PVBI11: "VBI Prime Properties", HGRE11: "CSHG Real Estate", TRXF11: "TRX Real Estate", KNRI11: "Kinea Renda Imobiliária", MXRF11: "Maxi Renda", TGAR11: "TG Ativo Real", HFOF11: "Hedge Top FOFII", KFOF11: "Kinea FoF", RURA11: "Itaú Asset Rural", SNAG11: "Suno Agro", XPCA11: "XP Crédito Agro", KNCA11: "Kinea Crédito Agro", VGIA11: "Valora Agro"};
+  Object.keys(FUNDOS).forEach(function (k) { NOMES[k] = FUNDOS[k]; });
+  var nomeDe = function (t) { return NOMES[t] || (FI[t] && FI[t].nome ? FI[t].nome.split(" ").slice(0, 3).join(" ") : t); };
+
+  function n(v, c) { return v.toLocaleString("pt-BR", { minimumFractionDigits: c, maximumFractionDigits: c }); }
+  function pctS(v) { return (v > 0 ? "+" : v < 0 ? "−" : "") + n(Math.abs(v), 1) + "%"; }
+  function grande(v, moeda) { return v >= 1000 ? moeda + " " + n(v / 1000, 1) + " tri" : moeda + " " + n(v, v < 10 ? 1 : 0) + " bi"; }
+  /* papel sem negócio há mais de 30 dias fica fora dos quadros */
+  function vivo(o) { var h = o && o.hist; return !!(o && o.p != null && (!h || !h.length || Date.now() - Date.parse(h[h.length - 1][0]) < 30 * 864e5)); }
+
+  function topo(obj, valor, sinal, formato) {
+    return Object.keys(obj).filter(function (t) { return vivo(obj[t]) && valor(obj[t]) != null && isFinite(valor(obj[t])); })
+      .sort(function (a, b) { return sinal * (valor(obj[a]) - valor(obj[b])); }).slice(0, 5)
+      .map(function (t) { return [t, nomeDe(t), formato(valor(obj[t]))]; });
+  }
+  var porDy = function (o) { return o.dy > 0 ? o.dy : null; };
+  var dyTxt = function (v) { return n(v, 2) + "%"; };
+  var receita = function (o) { var l = o.bal && o.bal.ltm; return l && l.rec != null ? l.rec / 1e6 : null; };
+  var negociado = function (o) { return o.vol > 0 ? o.vol / 1e9 : null; };
+
+  var H = window.HB = { quando: quando };
+  H.aviso = "Cotações da brapi.dev coletadas em " + quando + " · conteúdo informativo, não é recomendação";
+  H.rank = {
+    acoes: [["Maior valor de mercado", topo(A, function (o) { return o.vm; }, -1, function (v) { return grande(v, "R$"); })],
+            ["Maior dividend yield", topo(A, porDy, -1, dyTxt)],
+            ["Maiores receitas", topo(A, receita, -1, function (v) { return grande(v, "R$"); })]],
+    fiis: [["Maior patrimônio", topo(FI, function (o) { return o.patr; }, -1, function (v) { return grande(v, "R$"); })],
+           ["Maior dividend yield", topo(FI, porDy, -1, dyTxt)],
+           ["Menor P/VP", topo(FI, function (o) { return o.pvp > 0 ? o.pvp : null; }, 1, function (v) { return n(v, 2); })]],
+    ext: [["Maior valor de mercado", topo(S, function (o) { return o.vm; }, -1, function (v) { return grande(v, "US$"); })],
+          ["Maior alta em 12 meses", topo(S, function (o) { return o.a; }, -1, pctS)],
+          ["Maior dividend yield", topo(S, porDy, -1, dyTxt)]],
+    /* a brapi não entrega o valor de mercado das criptomoedas: a primeira coluna é a variação em 12 meses */
+    cripto: [["Maior alta em 12 meses", topo(C, function (o) { return o.a; }, -1, pctS)],
+             ["Maior alta em 24 horas", topo(C, function (o) { return o.d; }, -1, pctS)],
+             ["Mais negociadas em 24 horas", topo(C, negociado, -1, function (v) { return grande(v, "R$"); })]]
+  };
+
+  H.fiix = function (t) { var o = FI[t] || {}; return [o.liq ? n(o.liq, 1) + " mi" : "—", o.a == null ? null : o.a]; };
+
+  var moeda = function (rot, k) { var g = G[k]; return g ? [rot, "R$ " + n(g.v, 2), g.d] : null; };
+  H.moedas = [moeda("Dólar", "dolar"), moeda("Euro", "euro"), moeda("Libra", "libra"), moeda("Yuan", "yuan")].filter(Boolean);
+  H.criptos = ["BTC", "ETH", "SOL"].filter(function (t) { return C[t]; }).map(function (t) { return [NOMES[t], "R$ " + n(C[t].p, 0), C[t].d]; });
+  H.commod = [["Petróleo Brent", "petroleo-brent", "US$"], ["Minério de ferro", "minerio-de-ferro", "US$"], ["Ouro", "ouro", "US$"], ["Cobre", "cobre", "US$"],
+              ["Soja", "soja", "US$"], ["Milho", "milho", "US$"], ["Café", "cafe", "US$"]]
+    .filter(function (c) { return G[c[1]]; }).map(function (c) { var g = G[c[1]]; return [c[0], c[2] + " " + n(g.v, 2), g.a]; });
+  H.fiagros = ["KNCA11", "RURA11", "VGIA11", "SNAG11", "XPCA11"].filter(function (t) { return vivo(FI[t]) && FI[t].dy > 0; }).slice(0, 4)
+    .map(function (t) { return [t, n(FI[t].dy, 1) + "%"]; });
+  H.etfsFora = ["VOO", "QQQ", "VT", "SCHD", "BND"].filter(function (t) { return E[t]; })
+    .map(function (t) { var nm = { VOO: "Vanguard S&P 500", QQQ: "Invesco Nasdaq 100", VT: "Vanguard Total World", SCHD: "Schwab Dividendos", BND: "Vanguard Renda Fixa" }[t]; return [t, nm, "US$ " + n(E[t].p, 2)]; });
+  H.bdrs = ["AAPL34", "MSFT34", "NVDC34", "AMZO34", "GOGL34"].filter(function (t) { return BD[t]; })
+    .map(function (t) { var de = { AAPL34: "Apple", MSFT34: "Microsoft", NVDC34: "Nvidia", AMZO34: "Amazon", GOGL34: "Alphabet" }[t]; return [t, de, "R$ " + n(BD[t].p, 2)]; });
+
+  /* próximos pagamentos: o mais próximo de cada papel depois de hoje, quatro ações e três fundos, na ordem em que caem */
+  var porData = function (a, b) { return a[1][2] < b[1][2] ? -1 : a[1][2] > b[1][2] ? 1 : 0; };
+  var proximos = function (grupo, quantos) {
+    return Object.keys(grupo).map(function (t) {
+      var l = (grupo[t].prov || []).filter(function (p) { return p[2] > hoje; }).sort(function (a, b) { return a[2] < b[2] ? -1 : 1; });
+      return l.length ? [t, l[0]] : null;
+    }).filter(Boolean).sort(porData).slice(0, quantos);
+  };
+  H.agenda = proximos(A, 4).concat(proximos(FI, 3)).sort(porData).map(function (x) {
+    var p = x[1], v = p[3];
+    return [x[0], p[0], p[1] ? dm(p[1]) + (p[1].slice(0, 4) === hoje.slice(0, 4) ? "" : "/" + p[1].slice(2, 4)) : "—", dm(p[2]) + (p[2].slice(0, 4) === hoje.slice(0, 4) ? "" : "/" + p[2].slice(2, 4)), n(v, v < 0.1 ? 4 : 2)];
+  });
+
+  /* cartões da primeira tela */
+  var vale = ((A.VALE3 || {}).prov || []).filter(function (p) { return p[2] <= hoje; }).sort(function (a, b) { return a[2] < b[2] ? 1 : -1; })[0];
+  H.chips = { petr: A.PETR4 && A.PETR4.dy ? "DY 12m: " + dyTxt(A.PETR4.dy) : null,
+    vale: vale ? "R$ " + n(((A.VALE3 || {}).prov || []).filter(function (p) { return p[2] === vale[2]; }).reduce(function (s, p) { return s + p[3]; }, 0), 2) + " por ação" : null,
+    hglg: FI.HGLG11 && FI.HGLG11.pvp ? "P/VP: " + n(FI.HGLG11.pvp, 2) : null };
+  H.pagar = H.agenda.slice(0, 4).map(function (x) { return [x[0], x[3]]; });
+
+  /* gráficos: fechamentos de verdade */
+  H.serie = function (id, pregoes) {
+    var g = G[id === "ibov" ? "ibov" : id === "ifix" ? "ifix" : ""];
+    if (!g || !g.hist) return null;
+    var l = pregoes >= 600 ? g.hist : g.hist.slice(-(pregoes <= 30 ? 22 : pregoes <= 130 ? 126 : 250));
+    return l.map(function (p) { return p[1]; });
+  };
+  H.cabeca = function (k) { var g = G[k]; return g ? [n(g.v, 0), g.d] : null; };
+})();

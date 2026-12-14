@@ -343,7 +343,10 @@ footer{margin-top:0}
 
 <div id="rodape"></div>
 
+<script src="mercado.js"></script>
 <script src="dados.js"></script>
+<script src="app/brapi_liga.js"></script>
+<script src="brapi_home.js"></script>
 <script src="noticias.js"></script>
 <script src="layout.js"></script>
 <script>
@@ -351,6 +354,7 @@ footer{margin-top:0}
   /* todos os números abaixo são de exemplo */
   var E = EX, F = fmt, $ = function(i){ return document.getElementById(i); };
   var badge = logo;
+  var HB = window.HB || {}; /* quadros com dado da brapi; sem ele ficam os de exemplo */
   /* só vira link o que tem página; no site publicado, o resto é só texto */
   function link(t){
     if (E.ativos.some(function(a){ return a.t === t; })) return "acao.html?t=" + t;
@@ -378,6 +382,7 @@ footer{margin-top:0}
              ["Maior alta em 24 horas", [["SOL","Solana","+3,2%"],["BNB","BNB","+1,1%"],["ETH","Ethereum","+0,4%"],["USDT","Tether","0,0%"],["BTC","Bitcoin","−1,9%"]]],
              ["Mais negociadas em 24 horas", [["USDT","Tether","US$ 62 bi"],["BTC","Bitcoin","US$ 38 bi"],["ETH","Ethereum","US$ 19 bi"],["SOL","Solana","US$ 4,1 bi"],["BNB","BNB","US$ 1,7 bi"]]]]
   };
+  RANK = HB.rank || RANK;
   function rank(k){ $("rank").innerHTML = RANK[k].map(function(r){ return ranking(r[0], r[1]); }).join(""); }
   var FIIX = { KNCR11:["32,4 mi",11.3], HGLG11:["16,4 mi",-2.2], BTLG11:["24,1 mi",3.3], MXRF11:["14,8 mi",6.7], XPML11:["11,2 mi",4.1] };
   function lista(cl){
@@ -385,7 +390,7 @@ footer{margin-top:0}
     $("tb").innerHTML = "<tr>" + cols.map(function(c){ return "<th>" + c + "</th>"; }).join("") + "</tr>" + E.ativos.filter(function(a){ return a.cl === cl; }).map(function(a){
       var h = '<tr><td><div class="cel">' + logo(a.t) + '<span><b><a href="acao.html?t=' + a.t + '">' + a.t + '</a></b><small>' + a.n + '</small></span></div></td><td>' + F.brl(a.p) + '</td><td>' + pc(a.c) + '</td><td>' + F.pct(a.dy, false) + '</td>';
       if (cl === "acoes") h += '<td>' + F.num(a.pl, 1) + '</td><td>' + F.num(a.pvp, 1) + '</td><td>' + F.pct(a.roe, false) + '</td><td>R$ ' + a.vm + '</td>';
-      else if (cl === "fiis") h += '<td>' + F.num(a.pvp) + '</td><td>' + FIIX[a.t][0] + '</td><td>' + pc(FIIX[a.t][1]) + '</td><td>' + a.s + '</td>';
+      else if (cl === "fiis") { var fx = HB.fiix ? HB.fiix(a.t) : FIIX[a.t]; h += '<td>' + F.num(a.pvp) + '</td><td>' + fx[0] + '</td><td>' + (fx[1] == null ? "—" : pc(fx[1])) + '</td><td>' + a.s + '</td>'; }
       else h += '<td>' + a.s + '</td>';
       return h + "</tr>";
     }).join("");
@@ -404,8 +409,8 @@ footer{margin-top:0}
 
   /* gráficos de exemplo */
   function curva(id, n, W, H, semente, alta, tom){
-    var s = semente, v = 100, d = [];
-    for (var i = 0; i < n; i++){ s = (s * 9301 + 49297) % 233280; v *= 1 + (s / 233280 - 0.5) * 0.022 + alta / n; d.push(v); }
+    var s = semente, v = 100, d = HB.serie && HB.serie(id, n) || [];
+    if (d.length) n = d.length; else for (var i = 0; i < n; i++){ s = (s * 9301 + 49297) % 233280; v *= 1 + (s / 233280 - 0.5) * 0.022 + alta / n; d.push(v); }
     var mn = Math.min.apply(0, d), mx = Math.max.apply(0, d);
     var p = d.map(function(y, i){ return (i ? "L" : "M") + (i * W / (n - 1)).toFixed(1) + " " + (H - 8 - (y - mn) / (mx - mn || 1) * (H - 18)).toFixed(1); }).join(" ");
     $(id).innerHTML = '<defs><linearGradient id="g' + id + '" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="' + tom + '" stop-opacity=".28"/><stop offset="1" stop-color="' + tom + '" stop-opacity="0"/></linearGradient></defs>' +
@@ -421,11 +426,11 @@ footer{margin-top:0}
   function mov(l){ return l.map(function(a){ return '<div class="ln"><span>' + logo(a.t, "p") + '<a href="acao.html?t=' + a.t + '">' + a.t + '</a></span><span>' + F.brl(a.p) + ' &nbsp;' + pc(a.c) + '</span></div>'; }).join(""); }
   $("altas").innerHTML = mov(ac.slice(0, 4)); $("baixas").innerHTML = mov(ac.slice(-4).reverse());
   function linhas(id, l){ $(id).innerHTML = l.map(function(x){ return '<div class="ln"><span>' + x[0] + '</span><span>' + x[1] + (x[2] == null ? "" : " &nbsp;" + pc(x[2])) + '</span></div>'; }).join(""); }
-  linhas("moedas", [["Dólar","R$ 5,71",.18],["Euro","R$ 6,20",-.22],["Libra","R$ 7,24",.05],["Yuan","R$ 0,80",.10]]);
+  linhas("moedas", HB.moedas || [["Dólar","R$ 5,71",.18],["Euro","R$ 6,20",-.22],["Libra","R$ 7,24",.05],["Yuan","R$ 0,80",.10]]);
   linhas("juros", [["Selic","15,00% a.a."],["CDI","14,90% a.a."],["IPCA do mês","0,35%"],["IPCA 12 meses","4,60%"]]);
-  linhas("criptos", [["Bitcoin","US$ 91.200",-1.9],["Ethereum","US$ 3.150",.4],["Solana","US$ 178",3.2]]);
-  linhas("fiagros", [["KNCA11","13,8%"],["RURA11","14,2%"],["VGIA11","15,1%"],["SNAG11","12,9%"]]);
-  linhas("commod", [["Petróleo Brent","US$ 74,10",-6.2],["Minério de ferro","US$ 103,40",-3.8],["Ouro","US$ 2.640",18.5],["Cobre","US$ 9.150",7.1],["Soja","US$ 10,05",-9.3],["Milho","US$ 4,38",-4.4],["Café","US$ 3,12",42.0]]);
+  linhas("criptos", HB.criptos || [["Bitcoin","US$ 91.200",-1.9],["Ethereum","US$ 3.150",.4],["Solana","US$ 178",3.2]]);
+  linhas("fiagros", HB.fiagros || [["KNCA11","13,8%"],["RURA11","14,2%"],["VGIA11","15,1%"],["SNAG11","12,9%"]]);
+  linhas("commod", HB.commod || [["Petróleo Brent","US$ 74,10",-6.2],["Minério de ferro","US$ 103,40",-3.8],["Ouro","US$ 2.640",18.5],["Cobre","US$ 9.150",7.1],["Soja","US$ 10,05",-9.3],["Milho","US$ 4,38",-4.4],["Café","US$ 3,12",42.0]]);
   linhas("dist", [['<span class="pt" style="background:#2D5A4C"></span>Ações',"38%"],['<span class="pt" style="background:#6FA68F"></span>Renda fixa',"26%"],['<span class="pt" style="background:#B08468"></span>FIIs',"18%"],['<span class="pt" style="background:#C9CDD5"></span>Exterior',"18%"]]);
 
   var FE = [["Carteira","contra CDI e Ibovespa","M4 19V5M4 19h16M8 15l4-5 3 3 5-7"],["Rankings de ações","por qualquer indicador","M6 20V10M12 20V4M18 20v-7"],["Rankings de FIIs","papel, tijolo e fundos","M4 21V7l8-4 8 4v14M9 21v-6h6v6"],["Rastreador","filtre os papéis","M4 6h16M7 12h10M10 18h4"],
@@ -435,7 +440,7 @@ footer{margin-top:0}
   $("ferr").innerHTML = FE.map(function(f, i){ var vai = window.EU_APP && ROTA[i] ? window.EU_APP + "#/" + ROTA[i] : null; return (vai ? '<a class="tile" href="' + vai + '">' : '<div class="tile">') + '<span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="' + f[2] + '"/></svg></span><span>' + f[0] + '<small>' + (vai ? f[1] : "em breve") + '</small></span>' + (vai ? '</a>' : '</div>'); }).join("");
 
   $("agenda").innerHTML = "<tr><th>Ativo</th><th>Tipo</th><th>Data com</th><th>Pagamento</th><th>Valor por ação ou cota</th></tr>" +
-    [["PETR4","Dividendo","11/12","20/01","0,62"],["ITUB4","JCP","14/12","02/01","0,28"],["HGLG11","Rendimento","15/12","22/12","1,10"],["VALE3","Dividendo","16/12","12/03","1,54"],["KNCR11","Rendimento","30/12","14/01","1,05"],["BBAS3","JCP","18/12","30/12","0,33"],["MXRF11","Rendimento","30/12","14/01","0,10"]]
+    (HB.agenda || [["PETR4","Dividendo","11/12","20/01","0,62"],["ITUB4","JCP","14/12","02/01","0,28"],["HGLG11","Rendimento","15/12","22/12","1,10"],["VALE3","Dividendo","16/12","12/03","1,54"],["KNCR11","Rendimento","30/12","14/01","1,05"],["BBAS3","JCP","18/12","30/12","0,33"],["MXRF11","Rendimento","30/12","14/01","0,10"]])
     .map(function(d){ return '<tr><td>' + logo(d[0], "p") + '<b style="display:inline"><a href="' + link(d[0]) + '">' + d[0] + '</a></b></td><td>' + d[1] + '</td><td>' + d[2] + '</td><td>' + d[3] + '</td><td>R$ ' + d[4] + '</td></tr>'; }).join("");
 
   var esc = function(t){ return String(t).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); };
@@ -446,8 +451,8 @@ footer{margin-top:0}
   $("kpis").innerHTML = [["Patrimônio","R$ 250.000,00",'<i class="pos">+2,1% no mês</i>'],["Total investido","R$ 208.000,00",'<i>aportes</i>'],["Proventos em 12 meses","R$ 14.380,00",'<i>R$ 1.198,33 por mês</i>'],["Rentabilidade em 12 meses","13,8%",'<i>CDI: 14,1%</i>']]
     .map(function(k){ return '<div class="mini"><small>' + k[0] + '</small><b>' + k[1] + '</b>' + k[2] + '</div>'; }).join("");
 
-  $("exterior").innerHTML = ranking("Ações americanas", RANK.ext[0][1]) + ranking("ETFs do exterior", [["VOO","Vanguard S&P 500","US$ 540"],["QQQ","Invesco Nasdaq 100","US$ 510"],["VT","Vanguard Total World","US$ 120"],["SCHD","Schwab Dividendos","US$ 28"],["BND","Vanguard Renda Fixa","US$ 72"]]) +
-    ranking("BDRs", [["AAPL34","Apple","R$ 66,20"],["MSFT34","Microsoft","R$ 98,40"],["NVDC34","Nvidia","R$ 18,70"],["AMZO34","Amazon","R$ 58,10"],["GOGL34","Alphabet","R$ 92,30"]]);
+  $("exterior").innerHTML = ranking("Ações americanas", RANK.ext[0][1]) + ranking("ETFs do exterior", HB.etfsFora || [["VOO","Vanguard S&P 500","US$ 540"],["QQQ","Invesco Nasdaq 100","US$ 510"],["VT","Vanguard Total World","US$ 120"],["SCHD","Schwab Dividendos","US$ 28"],["BND","Vanguard Renda Fixa","US$ 72"]]) +
+    ranking("BDRs", HB.bdrs || [["AAPL34","Apple","R$ 66,20"],["MSFT34","Microsoft","R$ 98,40"],["NVDC34","Nvidia","R$ 18,70"],["AMZO34","Amazon","R$ 58,10"],["GOGL34","Alphabet","R$ 92,30"]]);
 
   $("tesouro").innerHTML = "<tr><th>Título</th><th>Taxa ao ano</th><th>Preço</th><th>Vencimento</th></tr>" +
     [["Tesouro Selic","Selic + 0,08%","R$ 17.420,00","2031"],["Tesouro Prefixado","13,90%","R$ 512,00","2032"],["Tesouro IPCA+","IPCA + 7,10%","R$ 2.310,00","2035"],["Tesouro IPCA+","IPCA + 6,90%","R$ 1.180,00","2045"],["Tesouro Renda+","IPCA + 6,95%","R$ 910,00","2040"]]
@@ -480,7 +485,7 @@ footer{margin-top:0}
 
   /* animacao da consolidacao */
   var V = "#2D5A4C", V2 = "#6FA68F", O = "#B08468", C = "#C9CDD5", K = "#15161A";
-  $("fxIn").innerHTML = [["Ações",V],["n","PETR4","DY 12m: 12,40%"],["FIIs",O],["Tesouro Direto",K],["n","Dividendo de VALE3","R$ 1,54 por ação"],["BDRs",C],["ETFs",V2],["n","HGLG11","P/VP: 0,95"],["Cripto",O],["CDB e LCI",K],["n","Selic","15,00% ao ano"],["Exterior",V2],["Opções",C]]
+  $("fxIn").innerHTML = [["Ações",V],["n","PETR4",(HB.chips||{}).petr || "DY 12m: 12,40%"],["FIIs",O],["Tesouro Direto",K],["n","Dividendo de VALE3",(HB.chips||{}).vale || "R$ 1,54 por ação"],["BDRs",C],["ETFs",V2],["n","HGLG11",(HB.chips||{}).hglg || "P/VP: 0,95"],["Cripto",O],["CDB e LCI",K],["n","Selic","15,00% ao ano"],["Exterior",V2],["Opções",C]]
     .map(function(c, i){
       var y = [10,66,34,84,50,18,74,6,58,40,90,26,70][i], x = [6,52,24,66,10,44,62,18,4,56,30,70,38][i];
       var pos = ' style="--d:' + i + ';--y:' + y + '%;--x:' + x + '%' + (c[0] === "n" ? "" : ";--c:" + c[1]) + '"';
@@ -496,9 +501,26 @@ footer{margin-top:0}
     [cartao("Rentabilidade em 12 meses", '<b>13,8%</b><em>CDI: 14,1%</em>' + curvaFx),
      cartao("Proventos em 12 meses", '<b>R$ 14.380,00</b>' + barrasFx)],
     [cartao("Por classe", par([["Ações","R$ 95.000,00"],["Renda fixa","R$ 65.000,00"],["FIIs","R$ 45.000,00"],["Exterior","R$ 45.000,00"]])),
-     cartao("Próximos pagamentos", par([["HGLG11","22/12"],["BBAS3","30/12"],["ITUB4","02/01"],["KNCR11","14/01"]]))]
+     cartao("Próximos pagamentos", par(HB.pagar || [["HGLG11","22/12"],["BBAS3","30/12"],["ITUB4","02/01"],["KNCR11","14/01"]]))]
   ].map(function(c){ return '<div class="fx-col">' + c.join("") + '</div>'; }).join("");
   $("fxOut").innerHTML = colunas + colunas + colunas + colunas;
+
+  if (HB.quando) {
+    var il = document.querySelector(".nota-ex"); if (il) il.textContent = "Ilustração: os valores de carteira são de demonstração.";
+    var diz = "Cotações da brapi.dev, coletadas em " + HB.quando + ". Conteúdo informativo, não é recomendação.";
+    [].forEach.call(document.querySelectorAll(".ex-aviso span"), function(s){ s.textContent = diz; });
+    var faixa = document.querySelector(".proto"); if (faixa) faixa.textContent = HB.aviso;
+    var te = document.querySelector(".tape-ex"); if (te) te.textContent = "brapi " + HB.quando.slice(0, 5);
+    [["ibov", "#mercado .grande"], ["ifix", "#comparar .grande"]].forEach(function(k){
+      var c = HB.cabeca(k[0]), el = document.querySelector(k[1]);
+      if (c && el) el.innerHTML = c[0] + ' <span class="' + F.cls(c[1]) + '" style="font-size:15px">' + F.pct(c[1]) + '</span>';
+    });
+    var cab = document.querySelector('#tela [data-v="posicoes"] .cab small'); if (cab) cab.textContent = "carteira de demonstração, preço real";
+    [].forEach.call(document.querySelectorAll("details p"), function(p){
+      if (p.textContent.indexOf("Os que aparecem hoje são exemplos") > -1)
+        p.textContent = "As cotações e os indicadores vêm da brapi.dev; Selic, dólar, inflação e Tesouro, de fontes oficiais. A carteira de demonstração é um exemplo.";
+    });
+  }
 
   var q = $("q"), res = $("res");
   q.oninput = function(){
