@@ -74,12 +74,36 @@ header.top .hamb{display:none}
   header.top .nav.aberto nav .drop{display:block;position:static;border:0;box-shadow:none;padding:0 0 6px 14px}
 }
 
-header.top .mega.pub{grid-template-columns:1.4fr 1fr;width:min(640px,calc(100vw - 32px))}
+
+/* menu Mercado (categorias à esquerda, blocos à direita) e Ferramentas */
+header.top .mega{max-height:calc(100vh - 130px);overflow:auto}
+header.top .mega.mm{grid-template-columns:232px minmax(0,1fr);gap:26px;padding:0;width:min(1120px,calc(100vw - 32px))}
+header.top .mm .lst{background:var(--soft);border-right:1px solid var(--line);padding:16px 12px}
+header.top .mm .lst a{padding:8px 12px}
+header.top .mm .lst a.on,header.top .mm .lst a:hover{background:#fff;color:var(--musgo)}
+header.top .mm .lst svg{width:18px;height:18px;flex:none}
+header.top .mm .pn{display:none;gap:22px 24px;align-content:start;padding:22px 24px 22px 0}
+header.top .mm .pn.on{display:grid}
+header.top .mm .pn.n1,header.top .mm .pn.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
+header.top .mm .pn.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+header.top .mm .pn.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+header.top .mm .pn[data-p=ideias]{grid-template-columns:repeat(2,minmax(0,1fr))}
+header.top .mega.fm{grid-template-columns:repeat(3,minmax(0,1fr));width:min(760px,calc(100vw - 32px))}
+header.top .mega .bl h5{margin:0 0 8px;font-size:15px}
+header.top .mega .bl a{display:block;padding:5px 0;font-size:13.5px;font-weight:500;color:var(--ink2)}
+header.top .mega .bl a:hover{color:var(--musgo);text-decoration:underline}
+@media(max-width:1080px){
+  header.top .nav.aberto nav .mg>.mega.mm>.pn{display:none}
+  header.top .nav.aberto nav .mg>.mega.mm>.lst{border:0;padding:0;background:none}
+  header.top .nav.aberto nav .mg>.mega.fm{display:block!important;overflow:visible}
+  header.top .nav.aberto nav .mg>.mega.fm>.bl{display:block;padding:0 10px 6px}
+  header.top .nav.aberto nav .mg>.mega .lst svg{display:none}
+}
 
 /* no celular, Ações, FIIs e ETFs também mostram as subpáginas, como os outros menus */
 @media(max-width:1080px){
-  header.top .nav.aberto nav .mg>.mega:not(.pub){display:block!important;position:static;width:auto;min-width:0;max-width:none;transform:none;border:0;border-radius:0;box-shadow:none;background:none;padding:0 0 6px 14px;margin:0}
-  header.top .nav.aberto nav .mg>.mega:not(.pub)>div:not(.lst){display:none}
-  header.top .nav.aberto nav .mg>.mega:not(.pub)>.lst{display:block;border:0;padding:0;background:none;width:auto}
-  header.top .nav.aberto nav .mg>.mega:not(.pub)>.lst a{display:block;padding:9px 10px;font-size:14px;font-weight:500;background:none;text-align:left}
+  header.top .nav.aberto nav .mg>.mega{display:block!important;position:static;width:auto;min-width:0;max-width:none;transform:none;border:0;border-radius:0;box-shadow:none;background:none;padding:0 0 6px 14px;margin:0}
+  header.top .nav.aberto nav .mg>.mega>div:not(.lst){display:none}
+  header.top .nav.aberto nav .mg>.mega>.lst{display:block;border:0;padding:0;background:none;width:auto}
+  header.top .nav.aberto nav .mg>.mega>.lst a{display:block;padding:9px 10px;font-size:14px;font-weight:500;background:none;text-align:left}
 }
