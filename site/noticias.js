@@ -1,7 +1,7 @@
-/* coletado pela brapi.dev em 2026-12-14T20:31-03:00 */
+/* coletado pela brapi.dev em 2026-12-14T20:40-03:00 */
 window.NOTICIAS = [
  {
-  "t": "CVM detalha governança e metas para aplicar verba extra de fiscalização até 2030",
+  "t": "CVM fixa regras para usar verba extra na fiscalização até 2030",
   "link": "https://timesbrasil.com.br/brasil/cvm-define-regras-para-reforcar-fiscalizacao-ate-2030/",
   "quando": "14/12 20:11",
   "fonte": "Times Brasil"
