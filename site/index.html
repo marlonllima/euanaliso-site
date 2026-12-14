@@ -28,6 +28,12 @@ section{padding:72px 0}
 .chips a{padding:4px 11px;border-radius:8px;border:1px solid var(--line);font-weight:700;color:var(--ink2);background:#fff}
 .chips a:hover{border-color:var(--musgo)}
 .arte{position:absolute;right:24px;top:24px;height:calc(100% - 52px);width:40%;pointer-events:none}
+.arte .pulso{stroke:var(--musgo2);stroke-width:2;opacity:0;transform-origin:430px 250px;animation:arte-pulso 4.2s ease-out infinite}
+.arte .pulso:nth-last-of-type(2){animation-delay:1.4s}
+.arte .pulso:nth-last-of-type(1){animation-delay:2.8s}
+@keyframes arte-pulso{0%{transform:scale(.12);opacity:0}8%{opacity:.85}100%{transform:scale(1);opacity:0}}
+@media(prefers-reduced-motion:reduce){.arte .pulso{animation:none;opacity:.3;transform:scale(.4)}.arte .pulso:nth-last-of-type(2){transform:scale(.62)}.arte .pulso:nth-last-of-type(1){transform:scale(.84)}}
+.hero-g h1 em{font-style:normal;color:var(--musgo)}
 /* janela do produto */
 .palco{background:radial-gradient(120% 90% at 20% 0%,#4B6A5E 0%,#1F2A27 45%,#121315 100%);border-radius:20px;padding:44px 48px}
 .janela{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.45)}
@@ -138,8 +144,8 @@ footer{margin-top:0}
 .fx-chip.nota small{display:block;color:var(--stone);font-weight:500;font-size:11.5px}
 @keyframes fxEntra{0%{left:-16%;top:var(--y);opacity:0;transform:scale(1)}12%{opacity:1}70%{opacity:1}100%{left:calc(100% - 30px);top:calc(50% - 10px);opacity:0;transform:scale(.4)}}
 .fx-nucleo{position:absolute;left:50%;top:50%;width:150px;height:150px;transform:translate(-50%,-50%);z-index:2}
-.fx-nucleo img{position:relative;display:block;width:100%;height:100%;z-index:1;filter:drop-shadow(0 18px 28px rgba(17,18,20,.32))}
-.fx-nucleo:before,.fx-nucleo:after{content:"";position:absolute;inset:0;border-radius:33px;border:2px solid var(--musgo2);animation:fxPulso 2.8s ease-out infinite}
+.fx-nucleo img{position:relative;display:block;width:100%;height:100%;z-index:1;border-radius:50%;filter:drop-shadow(0 18px 28px rgba(17,18,20,.32))}
+.fx-nucleo:before,.fx-nucleo:after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--musgo2);animation:fxPulso 2.8s ease-out infinite}
 .fx-nucleo:after{animation-delay:1.4s}
 @keyframes fxPulso{0%{transform:scale(1);opacity:.65}100%{transform:scale(1.6);opacity:0}}
 .fx-out{position:absolute;right:0;top:0;bottom:0;width:calc(50% - 100px);overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 16%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 16%,#000 90%,transparent)}
@@ -172,10 +178,10 @@ footer{margin-top:0}
 <div id="topo"></div>
 
 <div class="hero-g">
-  <svg class="arte" viewBox="0 0 600 500" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><circle cx="430" cy="250" r="90" fill="none" stroke="#2D5A4C" stroke-opacity="0.3" stroke-width="1.5"/><circle cx="430" cy="250" r="150" fill="none" stroke="#2D5A4C" stroke-opacity="0.22" stroke-width="1.5"/><circle cx="430" cy="250" r="210" fill="none" stroke="#2D5A4C" stroke-opacity="0.16" stroke-width="1.5"/><circle cx="430" cy="250" r="270" fill="none" stroke="#2D5A4C" stroke-opacity="0.11" stroke-width="1.5"/><circle cx="430" cy="250" r="330" fill="none" stroke="#2D5A4C" stroke-opacity="0.07" stroke-width="1.5"/><rect x="250" y="390" width="38" height="110" rx="8" fill="#DCE9E3"/><rect x="300" y="330" width="38" height="170" rx="8" fill="#B9D3C7"/><rect x="350" y="350" width="38" height="150" rx="8" fill="#8FB9A7"/><rect x="400" y="250" width="38" height="250" rx="8" fill="#6FA68F"/><rect x="450" y="170" width="38" height="330" rx="8" fill="#2D5A4C"/><rect x="500" y="100" width="38" height="400" rx="8" fill="#15161A"/><path d="M180 400 C 270 360 300 330 360 300 S 460 170 540 70" fill="none" stroke="#2D5A4C" stroke-width="3" stroke-linecap="round"/><circle cx="540" cy="70" r="8" fill="#2D5A4C"/></svg>
+  <svg class="arte" viewBox="0 0 600 500" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><circle class="pulso" cx="430" cy="250" r="330" fill="none" vector-effect="non-scaling-stroke"/><circle class="pulso" cx="430" cy="250" r="330" fill="none" vector-effect="non-scaling-stroke"/><circle class="pulso" cx="430" cy="250" r="330" fill="none" vector-effect="non-scaling-stroke"/></svg>
   <div class="w">
-    <h1>Clareza para decidir</h1>
-    <p>O mercado e a sua carteira no mesmo lugar, com a fonte e a data de cada número, para você entender antes de agir.</p>
+    <h1>A primeira opinião<br>é a <em>sua.</em></h1>
+    <p>Tudo o que você precisa para decidir melhor.</p>
     <div class="acoes-h">
       <div class="sb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" autocomplete="off" placeholder="Busque um ativo: PETR4, HGLG11, IVVB11…"><div class="res" id="res"></div></div>
       <a class="btn d" href="#mercado">Ver o mercado</a>
