@@ -3,19 +3,21 @@
   var C = window.EU_CFG || { home: "index.html", app: "app/index.html", aviso: window.EU_AVISO }; /* paginas sem valores de exemplo trocam a faixa */
   var B = C.base || "", APP = C.app, HOME = B + C.home;
   var E = window.EX, F = window.fmt;
-  function linhas(cl){
-    return E.ativos.filter(function(a){ return a.cl === cl; }).slice(0, 6).map(function(a){
-      var vai = APP === "" ? "#/" + cl + "/" + a.t.toLowerCase() : B + "acao.html?t=" + a.t;
-      return '<div class="row"><b><a href="' + vai + '">' + a.t + '</a></b><span>' + F.brl(a.p) + '</span><span class="pill ' + (a.c < 0 ? 'n' : '') + '">' + F.pct(a.c) + '</span></div>';
-    }).join("");
-  }
   function ir(r){ return APP === null ? "#" : APP + "#/" + r; }
   function a(href, texto, extra){ return '<a href="' + href + '"' + (extra || "") + '>' + texto + '</a>'; }
-  function mega(cl, lista, cats, ferr){
-    var mais = '<div><h5>Mais buscados</h5>' + linhas(cl) + '<a class="btn o" style="margin-top:14px;width:100%" href="' + ir(cl) + '">Ver todos</a></div>';
-    return '<div class="mega"><div class="lst">' + lista.map(function(x, i){ return a(ir(x[1]), x[0], i === 0 ? ' class="on"' : ""); }).join("") + '</div>' + mais +
-      '<div class="cat"><h5>Categorias</h5>' + cats.map(function(x){ return a(ir(x[1]), x[0]); }).join("") + '</div>' +
-      '<div class="ferr"><h5>Ferramentas</h5>' + ferr.map(function(x){ return a(ir(x[1]), x[0]); }).join("") + '</div></div>';
+  var TOP = {
+    acoes: [["PETR4",38.1,-0.24],["ITUB4",33.8,-0.6],["VALE3",61.4,1.15],["ABEV3",13.1,0.23],["BPAC11",38.6,0.82],["WEGE3",44.2,0.52],["BBAS3",24.9,-1.1],["ITSA4",11.45,-0.35],["AXIA3",46.7,0.64],["VIVT3",33.4,0.45]],
+    fiis: [["KNCR11",103.2,-0.1],["HGLG11",156.4,-0.45],["BTLG11",99.8,-0.2],["KNIP11",91.4,0.22],["XPML11",108.5,-0.8],["TRXF11",101.9,0.41],["XPLG11",97.3,0.52],["MXRF11",9.62,-0.31],["KNRI11",141.3,0.08],["VISC11",104.2,0.37]],
+    stocks: [["AAPL",241.3,-0.52],["MSFT",448.1,0.31],["GOOGL",196.4,1.12],["NVDA",142.7,-2.04],["AMZN",228.9,0.66],["TSM",201.6,-1.21],["META",612.5,-0.88],["TSLA",352.2,2.91],["JPM",246.8,0.18],["KO",63.2,0.41]],
+    etfs: [["IVVB11",469.7,-1.04],["GOLD11",22.34,1.73],["BOVA11",167.55,-0.69],["NASD11",21.4,-1.7],["WRLD11",134.1,-0.55],["DIVO11",121.35,-0.41],["HASH11",68.2,-2.35],["SPYI11",98.7,-0.3],["LFTB11",122.6,0.05],["SPXB11",17.42,-0.91]],
+    bdrs: [["AAPL34",72.4,-0.52],["MSFT34",107.1,0.31],["GOGL34",93.8,1.12],["NVDC34",17.03,-2.04],["AMZO34",65.2,0.66],["TSMC34",150.2,-1.21],["M1TA34",124.3,-0.88],["TSLA34",62.9,2.91],["JPMC34",141.6,0.18],["COCA34",60.4,0.41]],
+    criptomoedas: [["BTC",524300,-1.9],["USDT",5.72,0.02],["ETH",19240,-2.41],["USDC",5.71,0.01],["BNB",3890,0.84],["XRP",13.4,-0.73],["SOL",1215,3.12],["TRX",1.54,0.4],["ADA",4.62,-3.55],["DOGE",1.93,-2.8]]
+  };
+  function preco(cl, v){ return cl === "stocks" ? F.brl(v).replace("R$", "US$") : F.brl(v); }
+  function linhas(cl){
+    return TOP[cl].map(function(x){
+      return '<a class="row" href="' + ir(cl + "/" + x[0].toLowerCase()) + '"><b>' + (window.logo ? window.logo(x[0], "p") : "") + x[0] + '</b><span>' + preco(cl, x[1]) + '</span><span class="pill ' + (x[2] < 0 ? 'n' : '') + '">' + F.pct(x[2]) + '</span></a>';
+    }).join("");
   }
   /* menu "Mercado": categorias à esquerda, blocos à direita. Rota que começa com "/" é página do site. */
   var IC = {
@@ -27,13 +29,22 @@
     commodities: "M6 3h12v18H6zM6 8h12M6 16h12", "renda-fixa": "M4 7h16v12H4zM4 11h16M8 15h3",
     "tesouro-direto": "M4 10l8-6 8 6M6 10v8M10 10v8M14 10v8M18 10v8M3 20h18", mais: "M8 7h12M8 12h12M8 17h12M4 7h.01M4 12h.01M4 17h.01"
   };
-  function classeP(cl, cats, rank, ferr, bus){
-    var s = [];
-    if (cats.length) s.push(["Categorias", cats.map(function(x){ return [x[0], cl + "/" + x[1]]; })]);
-    s.push(["Rankings", rank.map(function(x){ return [x[0], cl + "/rankings/" + x[1]]; }).concat([["Todos os rankings", cl + "/rankings"]])]);
-    s.push(["Ferramentas", ferr]);
-    s.push(["Mais buscados", bus.map(function(x){ return [x, cl + "/" + x.toLowerCase()]; }).concat([["Ver todos", cl]])]);
-    return s;
+  var IF = {
+    carteira: "M3 7h18v12H3zM3 7l2-3h12l2 3M16 13h2", rankings: "M12 3l2.5 5 5.5.8-4 3.9 1 5.5-5-2.6-5 2.6 1-5.5-4-3.9 5.5-.8z",
+    "preco-alvo": "M12 3a9 9 0 1 0 9 9M12 8a4 4 0 1 0 4 4M12 12l8-8", rastreador: "M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4",
+    "agenda-dividendos": "M4 6h16v14H4zM4 10h16M8 3v5M16 3v5", "radar-dividendos": "M12 12l6-6M12 3a9 9 0 1 0 9 9M12 7a5 5 0 1 0 5 5",
+    "carteiras-recomendadas": "M6 3h12v18l-6-4-6 4z", comparador: "M7 7h13l-4-4M17 17H4l4 4",
+    "agenda-resultados": "M4 6h16v14H4zM4 10h16M9 15l2 2 4-4", "fatos-relevantes": "M6 3h9l4 4v14H6zM9 12h7M9 16h7",
+    "small-caps": "M4 20V10M10 20V6M16 20v-8M3 20h18", ipos: "M12 20V6M6 12l6-6 6 6M5 4h14",
+    calculadoras: "M6 3h12v18H6zM9 7h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01",
+    reits: "M4 21V5l8-2v18M12 9h8v12M7 9h2M7 13h2", conversor: "M4 8h13l-3-3M20 16H7l3 3"
+  };
+  function classeP(cl, nome, tit, cats, rank, extra){
+    var base = [["Gerenciador de carteira","carteira"],["Rankings", cl + "/rankings"],["Meu preço-alvo","preco-alvo"]];
+    return { cl: cl, nome: nome, tit: tit,
+      cats: cats.map(function(x){ return [x[0], cl + "/" + x[1]]; }),
+      rank: rank.map(function(x){ return [x[0], cl + "/rankings/" + x[1]]; }),
+      ferr: base.concat(extra) };
   }
   function lst(base, itens){ return itens.map(function(x){ return [x[0], base + x[1]]; }); }
   var PAINEIS = [
@@ -43,35 +54,29 @@
       ["Aprendizagem", [["Guia do iniciante","iniciante"],["Calculadora do 1º milhão","calculadoras/primeiro-milhao"],["Reserva de emergência","calculadoras/reserva-emergencia"],["Glossário","/glossario.html"],["Cursos","cursos"],["Artigos","artigos"]]],
       ["Ativos mais buscados", [["Ações mais buscadas","acoes"],["FIIs mais buscados","fiis/rankings/mais-buscados"],["BDRs mais buscados","bdrs"],["Stocks mais buscadas","stocks"],["ETFs mais buscados","etfs"],["Criptomoedas mais buscadas","criptomoedas"]]]
     ]],
-    ["acoes", "Ações", "acoes", classeP("acoes",
+    ["acoes", "Ações", "acoes", classeP("acoes", "Ações", "Setores",
       [["Financeiro","setores/financeiro"],["Energia elétrica","setores/energia-eletrica"],["Saúde","setores/saude"],["Materiais básicos","setores/materiais-basicos"]],
       [["Maiores dividendos","maiores-dividend-yield"],["Maior valor de mercado","maiores-valor-de-mercado"],["Maiores altas do dia","maiores-altas"],["Maiores lucros","maiores-lucros"],["Maiores receitas","maiores-receitas"],["Nunca tiveram prejuízo","nunca-tiveram-prejuizo"]],
-      [["Rastreador de ações","rastreador?c=acoes"],["Comparador de ações","comparador?c=acoes"],["Agenda de resultados","agenda-resultados"],["Fatos relevantes","fatos-relevantes?c=acoes"],["Small caps","small-caps"],["Próximos IPOs","ipos"],["Basileia dos bancos","acoes/indice-basileia"]],
-      ["PETR4","ITUB4","VALE3","ABEV3","WEGE3"])],
-    ["fiis", "Fundos imobiliários", "fiis", classeP("fiis",
+      [["Rastreador de ativos","rastreador?c=acoes"],["Agenda de dividendos","agenda-dividendos?c=acoes"],["Radar de dividendos","radar-dividendos?c=acoes"],["Carteiras recomendadas","carteiras-recomendadas"],["Comparador de ações","comparador?c=acoes"],["Agenda de resultados","agenda-resultados"],["Fatos relevantes","fatos-relevantes?c=acoes"],["Listas de small caps","small-caps"],["Próximos IPOs","ipos"],["Preço teto (Bazin)","calculadoras/preco-teto"],["Basileia dos bancos","acoes/indice-basileia"]])],
+    ["fiis", "Fundos imobiliários", "fiis", classeP("fiis", "FIIs", "Tipos e segmentos",
       [["Tijolo","tipos/tijolo"],["Papel","tipos/papel"],["Logístico","segmento/logistico"],["Híbrido","segmento/hibrido"],["Fiagros","tipos/fiagros"],["Fundos de fundos","tipos/fundos-de-fundos"]],
       [["Maiores dividendos","maior-dividend-yield"],["Mais buscados","mais-buscados"],["Maior valor patrimonial","maior-valor-patrimonial"],["Maior liquidez","maior-liquidez"]],
-      [["Rastreador de FIIs","rastreador?c=fiis"],["Comparador de FIIs","comparador?c=fiis"],["Agenda de rendimentos","agenda-dividendos?c=fiis"],["Fatos relevantes","fatos-relevantes?c=fiis"]],
-      ["KNCR11","HGLG11","BTLG11","KNIP11","XPML11"])],
-    ["stocks", "Stocks", "stocks", classeP("stocks",
+      [["Rastreador de FIIs","rastreador?c=fiis"],["Agenda de dividendos","agenda-dividendos?c=fiis"],["Carteiras recomendadas","carteiras-recomendadas"],["Comparador de FIIs","comparador?c=fiis"],["Fatos relevantes","fatos-relevantes?c=fiis"],["Calculadora de dividendos","calculadoras/dividendos"]])],
+    ["stocks", "Stocks", "stocks", classeP("stocks", "Stocks", "Setores",
       [["Financeiro","setores/financeiro"],["Energia","setores/energia"],["Tecnologia","setores/tecnologia"],["Saúde","setores/saude"]],
       [["Maiores dividendos","maiores-dividend-yield"],["Maior valor de mercado","maiores-valor-de-mercado"],["Maiores margens líquidas","maiores-margens-liquidas"]],
-      [["Rastreador de stocks","rastreador?c=stocks"],["Comparador de stocks","comparador?c=stocks"],["Agenda de dividendos","agenda-dividendos?c=stocks"],["REITs","reits"]],
-      ["AAPL","MSFT","GOOGL","NVDA","AMZN"])],
-    ["etfs", "ETFs", "etfs", classeP("etfs",
+      [["Rastreador de stocks","rastreador?c=stocks"],["Agenda de dividendos","agenda-dividendos?c=stocks"],["Radar de dividendos","radar-dividendos?c=stocks"],["Comparador de stocks","comparador?c=stocks"],["REITs","reits"]])],
+    ["etfs", "ETFs", "etfs", classeP("etfs", "ETFs", "Categorias",
       [["ETFs nacionais","categoria/nacionais"],["ETFs americanos","categoria/americanos"],["ETFs irlandeses","categoria/irlandeses"],["ETFs de renda fixa","categoria/renda-fixa"]],
       [["Maior capitalização","maior-capitalizacao"],["Maiores altas em 24 meses","maiores-altas-24-meses"],["Maiores altas em 30 dias","maiores-altas-30-dias"]],
-      [["Comparador de ETFs","comparador?c=etfs"],["Agenda de dividendos","agenda-dividendos?c=etfs"],["Radar de dividendos","radar-dividendos?c=etfs"]],
-      ["IVVB11","BOVA11","GOLD11","NASD11","DIVO11"])],
-    ["bdrs", "BDRs", "bdrs", classeP("bdrs",
+      [["Agenda de dividendos","agenda-dividendos?c=etfs"],["Radar de dividendos","radar-dividendos?c=etfs"],["Comparador de ETFs","comparador?c=etfs"]])],
+    ["bdrs", "BDRs", "bdrs", classeP("bdrs", "BDRs", "Setores",
       [["Financeiro","setores/financeiro"],["Energia","setores/energia"],["Tecnologia","setores/tecnologia"],["Saúde","setores/saude"]],
       [["Maiores dividendos","maiores-dividend-yield"],["Maior valor de mercado","maiores-valor-de-mercado"],["Margem líquida","maiores-margens-liquidas"]],
-      [["Rastreador de BDRs","rastreador?c=bdrs"],["Comparador de BDRs","comparador?c=bdrs"],["Agenda de dividendos","agenda-dividendos?c=bdrs"]],
-      ["AAPL34","MSFT34","GOGL34","NVDC34","AMZO34"])],
-    ["criptomoedas", "Criptomoedas", "criptomoedas", classeP("criptomoedas", [],
+      [["Rastreador de BDRs","rastreador?c=bdrs"],["Agenda de dividendos","agenda-dividendos?c=bdrs"],["Comparador de BDRs","comparador?c=bdrs"]])],
+    ["criptomoedas", "Criptomoedas", "criptomoedas", classeP("criptomoedas", "Criptomoedas", "",  [],
       [["Maior capitalização","maior-capitalizacao"],["Maiores altas em 24 horas","maiores-altas-24h"],["Maiores altas em 30 dias","maiores-altas-30d"],["Maiores altas em 12 meses","maiores-altas-12m"],["Mais negociadas hoje","mais-negociadas-24h"]],
-      [["Conversor de criptomoedas","criptomoedas/conversor"],["Meu preço-alvo","preco-alvo"]],
-      ["BTC","ETH","BNB","XRP","SOL"])],
+      [["Conversor de criptomoedas","criptomoedas/conversor"]])],
     ["indices", "Índices", "indices", [
       ["Bolsa", lst("indices/", [["Ibovespa","ibov"],["IFIX","ifix"],["SMLL","smll"],["IDIV","idiv"],["S&P 500","spx"],["Nasdaq 100","nasdaq-100"]])],
       ["Juros e inflação", lst("indices/", [["Selic","selic"],["CDI","cdi"],["IPCA","ipca"]])],
@@ -101,18 +106,29 @@
   function vai(r){ return r.charAt(0) === "/" ? B + r.slice(1) : ir(r); }
   function bloco(s){ return '<div class="bl"><h5>' + s[0] + '</h5>' + s[1].map(function(i){ return a(vai(i[1]), i[0]); }).join("") + '</div>'; }
   function seta(p){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + p + '"/></svg>'; }
-  function grande(){
-    return '<div class="mg" data-g="mercado">' + a(B + "mercado-hoje.html", "Mercado") + '<div class="mega mm">' +
-      '<div class="lst">' + PAINEIS.map(function(p, i){ return a(p[2] ? ir(p[2]) : B + "mercado-hoje.html", seta(IC[p[0]]) + p[1], ' data-p="' + p[0] + '"' + (i ? "" : ' class="on"')); }).join("") + '</div>' +
-      PAINEIS.map(function(p, i){ return '<div class="pn n' + Math.min(p[3].length, 4) + (i ? "" : " on") + '" data-p="' + p[0] + '">' + p[3].map(bloco).join("") + '</div>'; }).join("") +
+  function vertodos(r){ return '<a class="btn o ver" href="' + ir(r) + '">Ver todos</a>'; }
+  function painelClasse(k){
+    var cats = k.cats.length ? '<h5>' + k.tit + '</h5>' + k.cats.map(function(i){ return a(ir(i[1]), i[0]); }).join("") + vertodos(k.cl) : "";
+    return '<div class="mb"><h5>Mais buscados</h5>' + linhas(k.cl) + vertodos(k.cl) + '</div>' +
+      '<div class="bl">' + cats + '<h5>Rankings de ' + k.nome + '</h5>' + k.rank.map(function(i){ return a(ir(i[1]), i[0]); }).join("") + vertodos(k.cl + "/rankings") + '</div>' +
+      '<div class="bl ic"><h5>Ferramentas</h5>' + k.ferr.map(function(i){
+        var chave = /conversor/.test(i[1]) ? "conversor" : /rankings$/.test(i[1]) ? "rankings" : /indice-basileia/.test(i[1]) ? "rankings" : i[1].split("?")[0].split("/")[0];
+        return a(ir(i[1]), seta(IF[chave] || IF.rankings) + i[0]);
+      }).join("") + '</div>';
+  }
+  function grande(ativo, nome){
+    var de = ativo || "ideias";
+    return '<div class="mg" data-g="' + (ativo || "mercado") + '">' + a(ativo ? ir(ativo) : B + "mercado-hoje.html", nome) + '<div class="mega mm' + (ativo ? " cl" : "") + '">' +
+      '<div class="lst">' + PAINEIS.map(function(p){ return a(p[2] ? ir(p[2]) : B + "mercado-hoje.html", seta(IC[p[0]]) + p[1], ' data-p="' + p[0] + '"' + (p[0] === de ? ' data-d="1" class="on"' : "")); }).join("") + '</div>' +
+      PAINEIS.map(function(p){
+        var on = p[0] === de ? " on" : "";
+        if (!Array.isArray(p[3])) return '<div class="pn cls' + on + '" data-p="' + p[0] + '">' + painelClasse(p[3]) + '</div>';
+        return '<div class="pn n' + Math.min(p[3].length, 4) + on + '" data-p="' + p[0] + '">' + p[3].map(bloco).join("") + '</div>';
+      }).join("") +
     '</div></div>';
   }
   function ferramentas(){ return '<div class="mg" data-g="ferr">' + a(ir("rastreador"), "Ferramentas") + '<div class="mega fm">' + FERR.map(bloco).join("") + '</div></div>'; }
   function carteira(){ return '<div class="mg s" data-g="cart">' + a(ir("carteira"), "Carteira") + '<div class="drop dir">' + CART.map(function(i){ return a(ir(i[0]), i[1]); }).join("") + '</div></div>'; }
-  function classe(cl, nome, itens, cats, ferr){
-    var href = APP === "" ? ir(cl) : HOME + "?aba=" + cl + "#comparar";
-    return '<div class="mg" data-g="' + cl + '">' + a(href, nome, APP === "" ? "" : ' data-aba="' + cl + '"') + mega(cl, itens, cats, ferr) + '</div>';
-  }
   var direita = APP === ""
     ? '<form class="bsc" id="bsc"><input id="q" placeholder="Código ou nome" autocomplete="off" aria-label="Pesquisar ativo"></form>' +
       '<div class="cta"><a class="btn p" href="' + B + 'entrar.html">Entrar</a></div>'
@@ -122,19 +138,7 @@
     '<header class="top"><div class="w nav">' +
       '<a class="logo" href="' + HOME + '"><img src="' + B + 'assets/logo-claro.svg" alt="euanaliso"></a>' +
       '<nav id="menu">' +
-        grande() +
-        classe("acoes", "Ações",
-          [["Todas as ações","acoes"],["Setores","acoes/setores/financeiro"],["Dividendos","acoes/rankings/maiores-dividend-yield"],["Small caps","small-caps"],["Rankings","acoes/rankings"]],
-          [["Maiores altas do dia","acoes/rankings/maiores-altas"],["Maiores pagadoras de dividendos","acoes/rankings/maiores-dividend-yield"],["Maiores valores de mercado","acoes/rankings/maiores-valor-de-mercado"]],
-          [["Comparador de ações","comparador?c=acoes"],["Rastreador de ações","rastreador?c=acoes"],["Preço teto (Bazin e Graham)","calculadoras/preco-teto"],["Calculadora de juros compostos","calculadoras/juros-compostos"]]) +
-        classe("fiis", "FIIs",
-          [["Todos os FIIs","fiis"],["Papel","fiis/tipos/papel"],["Tijolo","fiis/tipos/tijolo"],["Fundos de fundos","fiis/tipos/fundos-de-fundos"],["Rankings","fiis/rankings"]],
-          [["FIIs de papel","fiis/tipos/papel"],["FIIs de logística","fiis/segmento/logistico"],["Maiores dividend yields","fiis/rankings/maior-dividend-yield"]],
-          [["Comparador de FIIs","comparador?c=fiis"],["Rastreador de FIIs","rastreador?c=fiis"],["Agenda de rendimentos","agenda-dividendos?c=fiis"],["Simulador de renda mensal","calculadoras/dividendos"]]) +
-        classe("etfs", "ETFs",
-          [["Todos os ETFs","etfs"],["ETFs nacionais","etfs/categoria/nacionais"],["ETFs americanos","etfs/categoria/americanos"],["ETFs de renda fixa","etfs/categoria/renda-fixa"],["Rankings","etfs/rankings"]],
-          [["Maior patrimônio","etfs/rankings/maior-capitalizacao"],["Maiores altas em 30 dias","etfs/rankings/maiores-altas-30-dias"],["Maiores altas em 24 meses","etfs/rankings/maiores-altas-24-meses"]],
-          [["Comparador de ETFs","comparador?c=etfs"],["Agenda de dividendos","agenda-dividendos?c=etfs"],["Carteira com ETFs","carteira"]]) +
+        grande("", "Mercado") + grande("acoes", "Ações") + grande("fiis", "FIIs") + grande("etfs", "ETFs") +
         ferramentas() + a(ir("noticias"), "Notícias") + carteira() +
       '</nav>' + direita +
       '<button class="hamb" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>' +
@@ -183,6 +187,11 @@
       [].forEach.call(x.parentNode.parentNode.querySelectorAll("[data-p]"), function(e){ e.classList.toggle("on", e.getAttribute("data-p") === k); });
     }
     x.addEventListener("mouseenter", abrir); x.addEventListener("focus", abrir);
+  });
+
+  [].forEach.call(t ? t.querySelectorAll(".mm") : [], function(mm){
+    var d = mm.querySelector(".lst a[data-d]");
+    mm.parentNode.addEventListener("mouseenter", function(){ d.dispatchEvent(new MouseEvent("mouseenter")); });
   });
 
   /* menu do celular e abas da comparação */

@@ -100,6 +100,32 @@ header.top .mega .bl a:hover{color:var(--musgo);text-decoration:underline}
   header.top .nav.aberto nav .mg>.mega .lst svg{display:none}
 }
 
+/* painel de cada classe: mais buscados, setores e rankings, ferramentas */
+header.top .mm .pn.cls.on{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:0;padding:18px 0}
+header.top .pn.cls>div{padding:0 18px;border-left:1px solid var(--line)}
+header.top .pn.cls>div:first-child{border-left:0;padding-left:0}
+header.top .pn.cls h5{margin:0 0 10px;font-size:16px}
+header.top .pn.cls .bl h5:not(:first-child){margin-top:18px}
+header.top .mega .pn.cls .mb a.row{display:grid;grid-template-columns:minmax(0,1fr) auto 62px;gap:8px;align-items:center;padding:5px 0;font-size:13px;color:var(--ink)}
+header.top .mega .pn.cls .mb a.row:hover{background:var(--soft)}
+header.top .pn.cls .row .pill{text-align:center;padding:2px 4px;font-size:11.5px}
+header.top .pn.cls .row b{display:flex;align-items:center}
+header.top .bd{position:relative;overflow:hidden;flex:none;width:22px;height:22px;border-radius:6px;display:inline-grid;place-items:center;font-size:8.5px;font-weight:800;color:#fff;margin-right:8px}
+header.top .bd img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+header.top .bd.ok{background:#fff!important;color:transparent;box-shadow:inset 0 0 0 1px var(--line)}
+header.top .mega .pn.cls a.btn.o.ver{display:flex;width:100%;margin-top:8px;padding:8px;font-size:13px;color:var(--ink)}
+header.top .mega .pn.cls .ic a{display:flex;gap:9px;align-items:center;padding:6px 0}
+header.top .pn.cls .ic svg{width:16px;height:16px;flex:none;color:var(--stone)}
+@media(max-width:1080px){
+  header.top .nav.aberto nav .mg>.mega.mm.cl>.lst{display:none}
+  header.top .nav.aberto nav .mg>.mega.mm.cl>.pn.on{display:block;padding:0 10px}
+  header.top .nav.aberto nav .mg>.mega.mm.cl>.pn.on>div{border:0;padding:0 0 8px}
+  header.top .nav.aberto nav .mg>.mega.mm.cl>.pn.on>.mb{display:none}
+  header.top .nav.aberto nav .mg>.mega.mm{max-height:none;overflow:visible}
+  header.top .nav.aberto nav .mg>.mega.mm.cl>.pn.on>div{display:grid;grid-template-columns:1fr 1fr;column-gap:12px;align-content:start}
+  header.top .nav.aberto nav .mg>.mega.mm.cl>.pn.on>div>h5,header.top .nav.aberto nav .mg>.mega.mm.cl>.pn.on>div>.ver{grid-column:1/-1}
+}
+
 /* no celular, Ações, FIIs e ETFs também mostram as subpáginas, como os outros menus */
 @media(max-width:1080px){
   header.top .nav.aberto nav .mg>.mega{display:block!important;position:static;width:auto;min-width:0;max-width:none;transform:none;border:0;border-radius:0;box-shadow:none;background:none;padding:0 0 6px 14px;margin:0}
