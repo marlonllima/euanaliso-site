@@ -73,7 +73,11 @@
   var COMUNICADOS = [["04/12/26", "Rendimento anunciado"], ["14/11/26", "Informe mensal"], ["13/11/26", "Relatório gerencial"], ["22/10/26", "Fato relevante"]];
   var MESES = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"];
   function ln(l) { return l.map(function (i) { return '<div class="ln"><span class="mut">' + i[0] + '</span><b>' + i[1] + '</b></div>'; }).join(""); }
-  BLOCO_EXTRA.Comunicados = function (x) { return K.card("Comunicados recentes", '<div class="rola">' + K.tb(["Data", "Documento", ""], COMUNICADOS.map(function (d) { return [d[0], d[1] + " (exemplo)", '<span class="mut">Abrir na CVM</span>']; })) + '</div>', '<a class="mais" href="#/fatos-relevantes?c=fiis">Ver todos</a>'); };
+  var V = window.EU_CVM;
+  BLOCO_EXTRA.Comunicados = function (x) {
+    var f = V.fundo(x.t);
+    if (f) return K.card("Documentos à CVM", '<div class="rola">' + K.tb(["Entregue em", "Documento"], f.meses.slice(-4).reverse().map(function (m) { return [V.data(m.entregue), "Informe mensal de " + V.mes(m.ref)]; })) + '</div><p class="aviso">' + V.fonteFii() + ' Fatos relevantes e relatórios do fundo ficam no FNET, o sistema oficial da B3.</p>', V.fora(V.fnet(f.cnpj), "Abrir no FNET"));
+    return K.card("Comunicados recentes", '<div class="rola">' + K.tb(["Data", "Documento", ""], COMUNICADOS.map(function (d) { return [d[0], d[1] + " (exemplo)", '<span class="mut">Abrir na CVM</span>']; })) + '</div>', '<a class="mais" href="#/fatos-relevantes?c=fiis">Ver todos</a>'); };
   function mesames(chave) {
     var r = K.rnd(chave + "mm");
     return K.tb(["Ano"].concat(MESES).concat(["No ano"]), [2026, 2025, 2024].map(function (ano) {
@@ -99,7 +103,10 @@
     },
     "Informações": function (x) {
       var r = K.rnd(x.t + "i");
-      if (x.cl === "fiis") return K.card("Informações do fundo", K.kps([["Tipo", x.tipo], ["Segmento", x.s], ["Patrimônio", "R$ " + K.num(x.patr, 1) + " bi"], ["Liquidez diária", "R$ " + K.num(x.liq, 1) + " mi"], ["Valor da cota patrimonial", K.brl(x.p / x.pvp)], ["Cotistas", K.milhar(r(20, 480) * 1000)], ["Taxa de administração", K.num(r(0.6, 1.3)) + "% a.a."], ["Vacância", x.tipo === "Tijolo" ? K.num(r(1, 14), 1) + "%" : "Não se aplica"]]));
+      var u = x.cl === "fiis" && V.ultimo(x.t);
+      if (u) return K.card("Informe mensal à CVM · " + V.mes(u.ref), K.kps([["Patrimônio líquido", "R$ " + K.num(u.pl / 1e9, 2) + " bi"], ["Valor patrimonial da cota", K.brl(u.vpc)], ["Cotistas", u.cotistas ? K.milhar(u.cotistas) : "—"], ["Dividend yield do mês", u.dy == null ? "—" : K.num(u.dy, 2) + "%", u.dy == null ? "não informado" : "sobre a cota patrimonial"]]) + '<p class="aviso">' + V.fonteFii() + ' Entregue em ' + V.data(u.entregue) + '.</p>') +
+        K.card("Outras informações (exemplo)", K.kps([["Tipo", x.tipo], ["Segmento", x.s], ["Liquidez diária", "R$ " + K.num(x.liq, 1) + " mi"], ["Taxa de administração", K.num(r(0.6, 1.3)) + "% a.a."], ["Vacância", x.tipo === "Tijolo" ? K.num(r(1, 14), 1) + "%" : "Não se aplica"]]));
+      if (x.cl === "fiis") return K.card("Informações do fundo (exemplo)", K.kps([["Tipo", x.tipo], ["Segmento", x.s], ["Patrimônio", "R$ " + K.num(x.patr, 1) + " bi"], ["Liquidez diária", "R$ " + K.num(x.liq, 1) + " mi"], ["Valor da cota patrimonial", K.brl(x.p / x.pvp)], ["Cotistas", K.milhar(r(20, 480) * 1000)], ["Taxa de administração", K.num(r(0.6, 1.3)) + "% a.a."], ["Vacância", x.tipo === "Tijolo" ? K.num(r(1, 14), 1) + "%" : "Não se aplica"]]));
       return K.card("Informações da moeda", K.kps([["Capitalização", "R$ " + K.num(x.vm, 0) + " bi"], ["Volume em 24h", "R$ " + K.num(x.vm * r(0.01, 0.08), 1) + " bi"], ["Tipo", x.s], ["Máxima em 12 meses", K.brl(x.p * r(1.05, 1.6))], ["Mínima em 12 meses", K.brl(x.p * r(0.5, 0.9))]]));
     },
     "Indicadores": function (x) {
@@ -108,7 +115,9 @@
     },
     "Histórico": function (x) {
       var r = K.rnd(x.t + "h"), anos = [2026, 2025, 2024, 2023, 2022];
-      if (x.cl === "fiis") return K.card("Histórico de indicadores", K.tb(["Ano", "P/VP", "Dividend yield", "Valor patrimonial por cota", "Liquidez diária"], anos.map(function (y) { return [y, K.num(x.pvp * r(0.9, 1.12)), K.pc(x.dy * r(0.8, 1.15)), K.brl(x.p / x.pvp * r(0.92, 1.05)), "R$ " + K.num(x.liq * r(0.6, 1.2), 1) + " mi"]; })));
+      var f = x.cl === "fiis" && V.fundo(x.t);
+      if (f) return K.card("Histórico mês a mês", '<div class="rola">' + K.tb(["Mês", "Valor patrimonial da cota", "Patrimônio líquido", "Cotistas", "DY do mês"], f.meses.slice().reverse().map(function (m) { return [V.mes(m.ref), K.brl(m.vpc), "R$ " + K.num(m.pl / 1e9, 2) + " bi", m.cotistas ? K.milhar(m.cotistas) : "—", m.dy == null ? "—" : K.num(m.dy, 2) + "%"]; })) + '</div><p class="aviso">' + V.fonteFii() + ' “—” é campo que o fundo não informou.</p>');
+      if (x.cl === "fiis") return K.card("Histórico de indicadores (exemplo)", K.tb(["Ano", "P/VP", "Dividend yield", "Valor patrimonial por cota", "Liquidez diária"], anos.map(function (y) { return [y, K.num(x.pvp * r(0.9, 1.12)), K.pc(x.dy * r(0.8, 1.15)), K.brl(x.p / x.pvp * r(0.92, 1.05)), "R$ " + K.num(x.liq * r(0.6, 1.2), 1) + " mi"]; })));
       return K.card("Histórico de indicadores", K.tb(["Ano", "P/L", "P/VP", "Dividend yield", "ROE"], anos.map(function (y) { return [y, K.num(x.pl == null ? null : x.pl * r(0.75, 1.3), 1), K.num(x.pvp == null ? null : x.pvp * r(0.75, 1.3), 1), K.pc(x.dy * r(0.7, 1.2)), K.pc(x.roe == null ? null : x.roe * r(0.8, 1.15), 1)]; })));
     },
     "Índices": function (x) { return comparaIndice(x); },
@@ -157,7 +166,7 @@
     }
   };
   function topo(x) {
-    if (x.cl === "fiis") return [["Dividend yield", K.pc(x.dy), "12 meses"], ["P/VP", K.num(x.pvp), "preço ÷ patrimônio"], ["Último rendimento", K.brl(x.ult), "por cota"], ["Liquidez diária", "R$ " + K.num(x.liq, 1) + " mi"], ["Patrimônio", "R$ " + K.num(x.patr, 1) + " bi"], ["12 meses", K.pct(x.a), "variação do preço"]];
+    if (x.cl === "fiis") return [["Dividend yield", K.pc(x.dy), "12 meses"], ["P/VP", K.num(x.pvp), "preço ÷ patrimônio"], ["Último rendimento", K.brl(x.ult), "por cota"], ["Liquidez diária", "R$ " + K.num(x.liq, 1) + " mi"], ["Patrimônio", "R$ " + K.num(x.patr, 1) + " bi", V.ultimo(x.t) ? "CVM, " + V.mes(V.ultimo(x.t).ref) : "exemplo"], ["12 meses", K.pct(x.a), "variação do preço"]];
     if (x.cl === "stocks" || x.cl === "bdrs") return [["P/L", K.num(x.pl, 1)], ["P/VP", K.num(x.pvp, 1)], ["Dividend yield", K.pc(x.dy)], ["ROE", K.pc(x.roe, 1)], ["Valor de mercado", "US$ " + K.num(x.vm, 0) + " bi"], ["12 meses", K.pct(x.a)]];
     if (x.cl === "reits") return [["Dividend yield", K.pc(x.dy)], ["P/VP", K.num(x.pvp, 1)], ["Segmento", x.s], ["Valor de mercado", "US$ " + K.num(x.vm, 0) + " bi"], ["12 meses", K.pct(x.a)], ["Dia", K.pct(x.d)]];
     return [["Dia", K.pct(x.d)], ["12 meses", K.pct(x.a)], ["Categoria", x.s], [x.cl === "criptomoedas" ? "Capitalização" : "Patrimônio", (x.cur || "R$") + " " + K.num(x.vm, x.vm < 100 ? 1 : 0) + " bi"], ["Máxima em 12 meses", K.din(x, x.p * (1.04 + Math.max(0, -x.a) / 100))], ["Mínima em 12 meses", K.din(x, x.p * (0.96 - Math.max(0, x.a) / 200))]];

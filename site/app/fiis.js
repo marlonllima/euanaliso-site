@@ -50,7 +50,7 @@
   var achar = function (t) { return A.filter(function (a) { return a.t === t; })[0]; };
 
   /* ---------- tabela principal ---------- */
-  var COLS = [["t", "Fundo"], ["p", "Preço"], ["d", "Dia"], ["a", "12 meses"], ["pvp", "P/VP"], ["dy", "DY 12m"], ["dy5", "DY médio 5 anos"], ["ult", "Último rendimento"], ["liq", "Liquidez diária"], ["pl", "Patrimônio"], ["s", "Segmento"], ["", "Últimos 12 meses"]];
+  var COLS = [["t", "Fundo"], ["p", "Preço"], ["d", "Dia"], ["a", "12 meses"], ["pvp", "P/VP"], ["dy", "DY 12m"], ["dy5", "DY médio 5 anos"], ["ult", "Último rendimento"], ["liq", "Liquidez diária"], ["patr", "Patrimônio"], ["s", "Segmento"], ["", "Últimos 12 meses"]];
   var TIPOS = ["Todos", "Papel", "Tijolo", "Híbrido", "Fundo de fundos", "Fiagro"];
   var est = { tipo: "Todos", busca: "", ordem: "liq", sinal: -1, tudo: false };
   function filtrados() {
@@ -67,7 +67,7 @@
     }).join("");
     var tr = v.map(function (x) {
       return '<tr><td>' + nome(x) + '</td><td>' + F.brl(x.p) + '</td><td>' + pct(x.d) + '</td><td>' + pct(x.a) + '</td><td>' + F.num(x.pvp) + '</td><td>' + F.pct(x.dy, false) + '</td><td>' + F.pct(x.dy5, false) + '</td><td>' + F.brl(x.ult) +
-        '</td><td>R$ ' + um(x.liq) + ' mi</td><td>R$ ' + um(x.pl) + ' bi</td><td>' + x.s + '</td><td>' + mini(x.t, x.a, 90, 26) + '</td></tr>';
+        '</td><td>R$ ' + um(x.liq) + ' mi</td><td>R$ ' + um(x.patr) + ' bi</td><td>' + x.s + '</td><td>' + mini(x.t, x.a, 90, 26) + '</td></tr>';
     }).join("");
     var rodape = l.length > 12 ? '<button type="button" class="btn o sm" data-tudo>' + (est.tudo ? "Mostrar menos" : "Mostrar todos (" + l.length + ")") + '</button>' : '';
     return (l.length ? '<div class="tw"><table class="tb tb-a"><thead><tr>' + th + '</tr></thead><tbody>' + tr + '</tbody></table></div>' : '<p class="mut">Nenhum fundo com esse filtro.</p>') + '<div class="pe">' + rodape + '</div>';
@@ -95,7 +95,7 @@
     var prox = [["KNCR11", "01/12", "12/12"], ["HGLG11", "30/11", "12/12"], ["MXRF11", "01/12", "14/12"], ["XPML11", "10/12", "22/12"], ["BTLG11", "15/12", "24/12"], ["TRXF11", "15/12", "22/12"]];
     var ag = cartao("Próximos rendimentos", '<div class="tw"><table class="tb"><thead><tr><th>Fundo</th><th>Data com</th><th>Pagamento</th><th>Valor por cota</th></tr></thead><tbody>' +
       prox.map(function (p) { var x = achar(p[0]); return '<tr><td>' + nome(x) + '</td><td>' + p[1] + '</td><td>' + p[2] + '</td><td>' + F.brl(x.ult) + '</td></tr>'; }).join("") + '</tbody></table></div>', '<a class="mais" href="#/agenda-dividendos?c=fiis">Ver agenda</a>');
-    return '<div id="pfiis"><p class="sub ex">Atualizado em 05/12/2026 · números de exemplo, para ver o desenho da página</p>' + atalhos + tiles + '<div class="two-c">' + graf + dia + '</div>' + trio + sim + todos + ag + '</div>';
+    return '<div id="pfiis"><p class="sub ex">Atualizado em 05/12/2026 · números de exemplo, para ver o desenho da página</p>' + (window.EU_CVM.notaPatr(A) ? '<p class="sub">' + window.EU_CVM.notaPatr(A) + '</p>' : '') + '' + atalhos + tiles + '<div class="two-c">' + graf + dia + '</div>' + trio + sim + todos + ag + '</div>';
   }
 
   function desenhar(m) {

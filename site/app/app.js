@@ -34,7 +34,7 @@
 
   function cab(p, extra) {
     var mig = '<a href="#/">Início</a> › ' + (p.sec && p.sec !== p.t ? esc(p.sec) + ' › ' : "") + esc(p.t);
-    return '<div class="crumb">' + mig + '</div><div class="ph"><div><h1>' + esc(p.t) + '</h1>' + (p.desc ? '<p class="sub">' + esc(p.desc) + '</p>' : '') + '</div><div class="meta">' + chip(p.plano) + (p.fonte && p.fonte !== "-" ? '<span class="src">' + (p.r === "tesouro-direto" || p.r === "noticias" ? "Fonte: " + esc(p.fonte) : /brapi/i.test(p.fonte) ? "Fonte a definir" /* a brapi não pode ser exibida em site público */ : "Fonte prevista: " + esc(p.fonte)) + '</span>' : '') + '</div></div>' + (extra || "");
+    return '<div class="crumb">' + mig + '</div><div class="ph"><div><h1>' + esc(p.t) + '</h1>' + (p.desc ? '<p class="sub">' + esc(p.desc) + '</p>' : '') + '</div><div class="meta">' + chip(p.plano) + (p.fonte && p.fonte !== "-" ? '<span class="src">' + (p.r === "tesouro-direto" || p.r === "noticias" || (p.r === "fatos-relevantes" && window.CVM) ? "Fonte: " + esc(p.fonte) : /brapi/i.test(p.fonte) ? "Fonte a definir" /* a brapi não pode ser exibida em site público */ : "Fonte prevista: " + esc(p.fonte)) + '</span>' : '') + '</div></div>' + (extra || "");
   }
   function abas(p, c, base) {
     if (!p.abas) return "";

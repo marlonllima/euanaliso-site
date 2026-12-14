@@ -290,3 +290,6 @@ th.expl button{text-decoration:inherit;text-underline-offset:3px}
 
 /* diz o que é o número de cada lista dos rankings */
 .rot{font-size:12px;text-align:right;margin:-4px 0 4px}
+/* assunto de comunicado quebra a linha em vez de alargar a tabela */
+.tb .ass{display:block;white-space:normal;min-width:180px;max-width:460px}.tb .ass small{display:block;font-size:10.5px}
+.tb-s td:first-child:has(+ td .ass){min-width:0;width:1%}
