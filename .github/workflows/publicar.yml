@@ -19,7 +19,7 @@ jobs:
       BRAPI_KEY: ${{ secrets.BRAPI_KEY }}   # a brapi vem primeiro; sem o segredo, usa as fontes reservas
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: ${{ steps.deploy.outputs.page_url || steps.deploy2.outputs.page_url }}
     steps:
       - uses: actions/checkout@v5
       - name: Manchetes do dia
@@ -32,4 +32,12 @@ jobs:
         with:
           path: site
       - id: deploy
+        uses: actions/deploy-pages@v4
+        continue-on-error: true   # o servico do GitHub as vezes nao acha o pacote que acabou de receber
+      - name: Espera antes de tentar de novo
+        if: steps.deploy.outcome == 'failure'
+        run: sleep 90
+      - id: deploy2
+        name: Segunda tentativa
+        if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v4
