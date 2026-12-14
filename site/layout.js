@@ -19,14 +19,15 @@
     '<div class="proto">Site em construção · cotações e valores desta página são <b>exemplos</b></div>' +
     '<header class="top"><div class="w nav">' +
       '<a class="logo" href="index.html"><img src="assets/logo-claro.svg" alt="euanaliso"></a>' +
-      '<nav>' +
-        '<div class="mg"><a href="#">Ações</a>' + mega("Ações", "acoes", ["Todas as ações", "Setores", "Dividendos", "Small caps", "Rankings"], ["Maiores altas do mês", "Maiores pagadoras de dividendos", "Mais negociadas"], ["Comparador de ações", "Preço teto (Bazin e Graham)", "Calculadora de juros compostos"]) + '</div>' +
-        '<div class="mg"><a href="#">FIIs</a>' + mega("FIIs", "fiis", ["Todos os FIIs", "Papel", "Tijolo", "Fundos de fundos", "Rankings"], ["FIIs de papel", "FIIs de logística", "Maiores dividend yields"], ["Comparador de FIIs", "Agenda de rendimentos", "Simulador de renda mensal"]) + '</div>' +
-        '<div class="mg"><a href="#">ETFs</a>' + mega("ETFs", "etfs", ["Todos os ETFs", "ETFs nacionais", "ETFs americanos", "ETFs de renda fixa", "Rankings"], ["ETFs nacionais", "ETFs americanos", "Maiores altas em 12 meses"], ["Comparador de ETFs", "Taxas e liquidez", "Carteira com ETFs"]) + '</div>' +
+      '<nav id="menu">' +
+        '<div class="mg"><a href="index.html?aba=acoes#comparar" data-aba="acoes">Ações</a>' + mega("Ações", "acoes", ["Todas as ações", "Setores", "Dividendos", "Small caps", "Rankings"], ["Maiores altas do mês", "Maiores pagadoras de dividendos", "Mais negociadas"], ["Comparador de ações", "Preço teto (Bazin e Graham)", "Calculadora de juros compostos"]) + '</div>' +
+        '<div class="mg"><a href="index.html?aba=fiis#comparar" data-aba="fiis">FIIs</a>' + mega("FIIs", "fiis", ["Todos os FIIs", "Papel", "Tijolo", "Fundos de fundos", "Rankings"], ["FIIs de papel", "FIIs de logística", "Maiores dividend yields"], ["Comparador de FIIs", "Agenda de rendimentos", "Simulador de renda mensal"]) + '</div>' +
+        '<div class="mg"><a href="index.html?aba=etfs#comparar" data-aba="etfs">ETFs</a>' + mega("ETFs", "etfs", ["Todos os ETFs", "ETFs nacionais", "ETFs americanos", "ETFs de renda fixa", "Rankings"], ["ETFs nacionais", "ETFs americanos", "Maiores altas em 12 meses"], ["Comparador de ETFs", "Taxas e liquidez", "Carteira com ETFs"]) + '</div>' +
         '<div class="mg"><a href="index.html#ferramentas">Ferramentas</a></div>' +
-        '<a href="#">Notícias</a>' +
+        '<a href="index.html#noticias">Notícias</a>' +
       '</nav>' +
       '<div class="cta"><a class="btn p" href="entrar.html">Entrar</a></div>' +
+      '<button class="hamb" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>' +
     '</div></header>';
   var rodape =
     '<footer><div class="w"><div class="cols">' +
@@ -39,4 +40,20 @@
   var t = document.getElementById("topo"), r = document.getElementById("rodape");
   if (t) t.innerHTML = topo;
   if (r) r.innerHTML = rodape;
+
+  /* menu do celular e abas da comparação */
+  var nav = t && t.querySelector(".nav"), hb = t && t.querySelector(".hamb");
+  function fechar(){ if (!nav) return; nav.classList.remove("aberto"); hb.setAttribute("aria-expanded", "false"); hb.setAttribute("aria-label", "Abrir menu"); }
+  function aba(k){ var b = document.querySelector('.tabs[data-g="lista"] button[data-k="' + k + '"]'); if (b) b.click(); return !!b; }
+  if (hb) {
+    hb.onclick = function(){ var a = nav.classList.toggle("aberto"); hb.setAttribute("aria-expanded", a); hb.setAttribute("aria-label", a ? "Fechar menu" : "Abrir menu"); };
+    nav.querySelector("nav").addEventListener("click", function(e){
+      var a = e.target.closest("a"); if (!a) return;
+      var k = a.getAttribute("data-aba"), alvo = document.getElementById("comparar");
+      if (k && alvo && aba(k)) { e.preventDefault(); alvo.scrollIntoView(); a.blur(); }
+      fechar();
+    });
+    document.addEventListener("keydown", function(e){ if (e.key === "Escape") fechar(); });
+  }
+  window.addEventListener("load", function(){ var k = /[?&]aba=(acoes|fiis|etfs)/.exec(location.search); if (k) aba(k[1]); });
 })();

@@ -244,3 +244,17 @@ aside .up h3{font-size:19px}
 .bd.g{width:52px;height:52px;border-radius:14px;font-size:16px}
 .cel{display:flex;align-items:center;gap:10px}
 .bd.ok{background:#fff!important;color:transparent;box-shadow:inset 0 0 0 1px var(--line)}
+
+/* aviso de dados de exemplo, menu do celular */
+.ex-aviso{margin:12px 0 0}
+.ex-aviso span{display:inline-block;background:#FFF6DD;color:#6B5200;border:1px solid #F0E2B0;border-radius:8px;padding:5px 12px;font-size:12.5px;font-weight:600;line-height:1.4}
+.tape{position:relative}
+.tape .tape-ex{position:absolute;left:0;top:0;bottom:0;z-index:1;display:flex;align-items:center;padding:0 12px;background:#FFF6DD;color:#6B5200;font-size:12px;font-weight:700}
+.hamb{display:none}
+@media(max-width:980px){
+  .hamb{display:flex;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;flex:none;padding:0 11px;background:#fff;border:1px solid var(--line);border-radius:10px;cursor:pointer}
+  .hamb i{display:block;height:2px;border-radius:2px;background:var(--ink2)}
+  .nav.aberto nav{display:flex;flex-direction:column;gap:2px;position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);padding:8px 16px 14px;box-shadow:0 30px 40px -20px rgba(17,18,20,.28)}
+  .nav.aberto nav>a,.nav.aberto nav>.mg>a{padding:13px 10px;font-size:16px}
+  .nav.aberto nav .mg>a:after{display:none}
+}
