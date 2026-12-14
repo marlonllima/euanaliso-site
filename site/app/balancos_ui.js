@@ -166,7 +166,7 @@
   function noticias(a) {
     var sem = function (s) { return s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(); };
     var nome = sem(a.n).replace(/\s+(on|pn|pna|pnb|unit)$/, ""), l = (window.NOTICIAS || []).filter(function (n) { return new RegExp("(^|[^a-z0-9])" + nome.replace(/[^a-z0-9 ]/g, ".") + "($|[^a-z0-9])").test(sem(n.t)); }).slice(0, 5);
-    return window.EU_KIT.card("Notícias sobre " + a.n.replace(/\s+(ON|PN|PNA|PNB|Unit)$/, ""), l.length ? l.map(function (n) { return '<div class="lin"><a href="' + esc(n.link) + '" target="_blank" rel="noopener">' + esc(n.t) + '</a><span class="mut">' + esc(n.quando) + '</span></div>'; }).join("") + '<p class="aviso">Manchetes da Agência Brasil, com link para o texto original.</p>' : '<p class="mut">Nenhuma manchete recente com o nome da empresa.</p>', '<a class="mais" href="#/noticias">Ver todas</a>', "not");
+    return window.EU_KIT.card("Notícias sobre " + a.n.replace(/\s+(ON|PN|PNA|PNB|Unit)$/, ""), l.length ? l.map(function (n) { return '<div class="lin"><a href="' + esc(n.link) + '" target="_blank" rel="noopener">' + esc(n.t) + '</a><span class="mut">' + esc((n.fonte ? n.fonte + " · " : "") + n.quando) + '</span></div>'; }).join("") + '<p class="aviso">Manchetes reunidas pela brapi.dev, com link para o texto no veículo citado.</p>' : '<p class="mut">Nenhuma manchete recente com o nome da empresa.</p>', '<a class="mais" href="#/noticias">Ver todas</a>', "not");
   }
   function vizinhas(a) {
     var l = X.A.filter(function (x) { return x.s === a.s && x.t !== a.t; }).sort(function (x, y) { return y.vm - x.vm; }).slice(0, 8);

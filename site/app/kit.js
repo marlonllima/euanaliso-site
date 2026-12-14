@@ -129,7 +129,7 @@
     K.GV.selic = [PB.selic.v, 0, 0, "%"]; K.REAL.selic = { curto: "desde " + curta(PB.selic.desde), longo: "Meta definida pelo Copom, em vigor desde " + PB.selic.desde + ". Fonte: " + PB.selic.fonte + "." };
     K.GV.cdi = [PB.cdi.v, 0, 0, "%"]; K.REAL.cdi = { curto: "em " + curta(PB.cdi.data), longo: "Taxa ao ano em " + PB.cdi.data + ". Fonte: " + PB.cdi.fonte + "." };
     K.GV.ipca = [PB.ipca.doze, 0, 0, "%"]; K.REAL.ipca = { curto: "12 meses até " + PB.ipca.ref, longo: "Acumulado em 12 meses até " + PB.ipca.ref + "; no mês, " + PB.ipca.mes.toLocaleString("pt-BR", { minimumFractionDigits: 2 }) + "%. Fonte: " + PB.ipca.fonte + "." };
-    K.GV.dolar = [PB.dolar.v, PB.dolar["var"], K.GV.dolar[2], "R$"]; K.REAL.dolar = { curto: "PTAX de " + curta(PB.dolar.data), longo: "PTAX de venda de " + PB.dolar.data + ". Fonte: Banco Central." };
+    K.GV.dolar = [PB.dolar.v, PB.dolar["var"], K.GV.dolar[2], "R$"]; K.REAL.dolar = { curto: "em " + curta(PB.dolar.data), longo: "Dólar de venda em " + PB.dolar.data + ". Fonte: " + PB.dolar.fonte + "." };
   }
   K.gv = function (slug, v) { var g = K.GV[slug], u = g[3], x = v == null ? g[0] : v; return u === "%" ? K.num(x) + "%" : u === "x" ? K.num(x, 1) : u ? u + " " + K.num(x, x < 100 ? 2 : 0) : K.milhar(x); };
 

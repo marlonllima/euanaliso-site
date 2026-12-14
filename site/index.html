@@ -444,8 +444,8 @@ footer{margin-top:0}
     .map(function(d){ return '<tr><td>' + logo(d[0], "p") + '<b style="display:inline"><a href="' + link(d[0]) + '">' + d[0] + '</a></b></td><td>' + d[1] + '</td><td>' + d[2] + '</td><td>' + d[3] + '</td><td>R$ ' + d[4] + '</td></tr>'; }).join("");
 
   var esc = function(t){ return String(t).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); };
-  $("news").innerHTML = (window.NOTICIAS || []).map(function(n){
-    return '<a class="nt" href="' + esc(n.link) + '" target="_blank" rel="noopener"><span><small>Agência Brasil · ' + esc(n.quando) + '</small><b>' + esc(n.t) + '</b></span></a>'; }).join("") ||
+  $("news").innerHTML = (window.NOTICIAS || []).slice(0, 5).map(function(n){
+    return '<a class="nt" href="' + esc(n.link) + '" target="_blank" rel="noopener"><span><small>' + esc(n.fonte || "Agência Brasil") + ' · ' + esc(n.quando) + '</small><b>' + esc(n.t) + '</b></span></a>'; }).join("") ||
     '<p class="nota-ex">As manchetes voltam em instantes.</p>';
 
   $("kpis").innerHTML = [["Patrimônio","R$ 250.000,00",'<i class="pos">+2,1% no mês</i>'],["Total investido","R$ 208.000,00",'<i>aportes</i>'],["Proventos em 12 meses","R$ 14.380,00",'<i>R$ 1.198,33 por mês</i>'],["Rentabilidade em 12 meses","13,8%",'<i>CDI: 14,1%</i>']]
@@ -518,7 +518,7 @@ footer{margin-top:0}
     var cab = document.querySelector('#tela [data-v="posicoes"] .cab small'); if (cab) cab.textContent = "carteira de demonstração, preço real";
     [].forEach.call(document.querySelectorAll("details p"), function(p){
       if (p.textContent.indexOf("Os que aparecem hoje são exemplos") > -1)
-        p.textContent = "As cotações e os indicadores vêm da brapi.dev; Selic, dólar, inflação e Tesouro, de fontes oficiais. A carteira de demonstração é um exemplo.";
+        p.textContent = "Cotações, indicadores, Selic, dólar, inflação, Tesouro e notícias vêm da brapi.dev; comunicados de empresas, da CVM. A carteira de demonstração é um exemplo.";
     });
   }
 

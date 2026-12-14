@@ -5,7 +5,7 @@
   var por = function (l, f, s) { return l.filter(function (x) { return x[f] != null; }).sort(function (a, b) { return s * (a[f] - b[f]); }); };
   var noticias = function (n) {
     var l = (window.NOTICIAS || []).slice(0, n);
-    return l.length ? l.map(function (x) { return '<a class="noti" href="' + K.esc(x.link) + '" target="_blank" rel="noopener"><b>' + K.esc(x.t) + '</b><small>Agência Brasil · ' + K.esc(x.quando) + '</small></a>'; }).join("") : '<p class="mut">Sem notícias carregadas.</p>';
+    return l.length ? l.map(function (x) { return '<a class="noti" href="' + K.esc(x.link) + '" target="_blank" rel="noopener"><b>' + K.esc(x.t) + '</b><small>' + K.esc(x.fonte || "Agência Brasil") + ' · ' + K.esc(x.quando) + '</small></a>'; }).join("") : '<p class="mut">Sem notícias carregadas.</p>';
   };
 
   P.home = function (p, a, b, api) {
@@ -38,7 +38,7 @@
     var T = window.PUBLICOS.tesouro, curto = function (t) { return t.replace("Tesouro ", "").replace(" com Juros Semestrais", " com juros").replace(" Aposentadoria Extra", ""); };
     var iso = function (d) { return d.slice(6) + d.slice(3, 5) + d.slice(0, 2); };
     var pre = T.titulos.filter(function (x) { return x.tipo === "Tesouro Prefixado"; })[1];
-    return api.cab(p) + '<p class="sub ex">Taxas oficiais de ' + T.data + ', comparadas com ' + T.antes + '. Fonte: Tesouro Transparente. A lista traz títulos que podem não estar à venda hoje.</p>' +
+    return api.cab(p) + '<p class="sub ex">Taxas de ' + T.data + ', comparadas com ' + T.antes + '. Fonte: ' + T.fonte + '. A lista traz títulos que podem não estar à venda hoje.</p>' +
       K.card("Títulos públicos (" + T.titulos.length + ")", K.grade({ itens: function () { return T.titulos; }, cols: [
         ["Título", function (x) { return x.tipo + iso(x.venc); }, function (x) { return '<b>' + curto(x.tipo) + " " + x.venc.slice(6) + '</b>'; }],
         ["Vencimento", function (x) { return iso(x.venc); }, function (x) { return x.venc; }],
@@ -54,7 +54,7 @@
     sobre: ["Sobre o euanaliso", [
       ["O que é", "Um site de dados e ferramentas para quem investe por conta própria: cotações, indicadores, comparação, carteira e calculadoras."],
       ["O que não é", "Não é corretora, não é consultoria e não recomenda compra ou venda de nenhum ativo."],
-      ["De onde vêm os dados", "De fontes públicas, sempre com o nome da fonte e a data: Banco Central, IBGE, Tesouro Transparente, CVM, B3 e Agência Brasil."]]],
+      ["De onde vêm os dados", "Primeiro da brapi.dev. O que ela não entrega vem de fontes públicas, como a CVM, sempre com o nome da fonte e a data."]]],
     termos: ["Termos de uso", [
       ["Uso do site", "O conteúdo é informativo. As decisões de investimento são de quem usa o site."],
       ["Sem recomendação", "Nada aqui é oferta, recomendação ou aconselhamento de investimento. Rentabilidade passada não garante resultado futuro."],
@@ -87,7 +87,7 @@
   var CURSOS = [["Primeiros passos", "6 aulas", "Grátis"], ["Como ler um balanço", "10 aulas", "Pro"], ["Fundos imobiliários", "8 aulas", "Pro"], ["Renda fixa sem segredo", "7 aulas", "Grátis"], ["Imposto de renda do investidor", "5 aulas", "Pro"], ["Investir no exterior", "6 aulas", "Pro"]];
   var ARTIGOS = [["O que é P/L e quando ele engana", "Indicadores"], ["P/VP: o que o número diz sobre um fundo", "Fundos imobiliários"], ["Dividend yield alto nem sempre é bom sinal", "Dividendos"], ["CDB, LCI ou Tesouro: como comparar", "Renda fixa"], ["O que é um ETF e quanto custa", "ETFs"], ["Como funciona o imposto na venda de ações", "Impostos"]];
   P.educ = function (p, a, b, api) {
-    if (p.r === "noticias") return api.cab(p) + K.card("Economia e mercado", noticias(30)) + '<p class="aviso">Manchetes da Agência Brasil, com link para o texto original.</p>';
+    if (p.r === "noticias") return api.cab(p) + K.card("Economia e mercado", noticias(30)) + '<p class="aviso">Manchetes reunidas pela brapi.dev, com link para o texto no veículo citado.</p>';
     if (p.r === "iniciante") return api.cab(p) + '<ol class="passos grandes">' + PASSOS.map(function (x) { return '<li><b>' + x[0] + '</b><span>' + x[1] + '</span></li>'; }).join("") + '</ol>' + K.card("Ferramentas para começar", '<div class="gridl">' + [["calculadoras/reserva-emergencia", "Calcular minha reserva"], ["calculadoras/juros-compostos", "Juros compostos"], ["carteira/lancamentos", "Criar minha carteira"], ["tesouro-direto", "Ver o Tesouro Direto"]].map(function (x) { return '<a class="tl" href="#/' + x[0] + '">' + x[1] + '</a>'; }).join("") + '</div>') + api.AVISO;
     var l = p.r === "cursos" ? CURSOS.map(function (c) { return '<div class="tc"><b>' + c[0] + '</b><span>' + c[1] + ' · ' + c[2] + ' · em breve</span></div>'; }) : ARTIGOS.map(function (c) { return '<div class="tc"><b>' + c[0] + '</b><span>' + c[1] + ' · em breve</span></div>'; });
     return api.cab(p) + '<div class="gridc">' + l.join("") + '</div>' + api.AVISO;

@@ -153,7 +153,7 @@
       '<div><h6>Mercado</h6>' + col([["Ações", classeF("acoes")], ["FIIs", classeF("fiis")], ["ETFs", classeF("etfs")], APP === null ? ["Mercado hoje", B + "mercado-hoje.html"] : ["BDRs", ir("bdrs")]]) + '</div>' +
       '<div><h6>Ferramentas</h6>' + col(APP === null ? [["Calculadoras", B + "calculadoras.html"], ["Glossário", B + "glossario.html"], ["Comparar", HOME + "#comparar"], ["Ferramentas", HOME + "#ferramentas"], ["Notícias", HOME + "#noticias"]] : [["Comparador", ir("comparador")], ["Calculadoras", ir("calculadoras")], ["Agenda de dividendos", ir("agenda-dividendos")], ["Carteira", ir("carteira")]]) + '</div>' +
       '</div><div class="legal">O euanaliso é um site de dados e ferramentas. Todo o conteúdo é informativo e não constitui recomendação, oferta ou aconselhamento de investimento. ' +
-    'Rentabilidade passada não garante resultados futuros. As cotações e os indicadores vêm da brapi.dev, com a data da coleta; Selic, dólar, inflação e Tesouro, de fontes oficiais; as notícias são da Agência Brasil. ' +
+    'Rentabilidade passada não garante resultados futuros. As cotações e os indicadores vêm da brapi.dev, com a data da coleta; Selic, dólar, inflação, Tesouro e notícias também vêm da brapi.dev; comunicados, da CVM. ' +
     'Cada investidor é responsável pelas suas decisões.</div></div></footer>';
   var t = document.getElementById("topo"), r = document.getElementById("rodape");
   if (t) t.innerHTML = topo;

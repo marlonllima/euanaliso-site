@@ -84,7 +84,7 @@ function pg(r, t, sec, tipo, plano, fonte, extra) { var o = { r: r, t: t, sec: s
   pg("fundos", "Fundos de investimento", "Mercado", "ranking", "depois", "CVM", { cl: "fundos" });
   Object.keys(GRUPOS).forEach(function (g) { pg(g, GRUPOS[g].n, "Mercado", "grupo", "free", g === "moedas" ? "BCB" : "Brapi, B3, BCB", { g: g }); });
   pg("renda-fixa", "Renda fixa", "Mercado", "rendafixa", "depois", "Anbima, emissores");
-  pg("tesouro-direto", "Tesouro Direto", "Mercado", "tesouro", "free", "Tesouro Transparente");
+  pg("tesouro-direto", "Tesouro Direto", "Mercado", "tesouro", "free", "brapi.dev");
   pg("rastreador", "Rastreador de ativos", "Ferramentas", "rastreador", "pro", "Brapi", { abas: ["acoes", "fiis", "stocks", "bdrs"] });
   pg("comparador", "Comparador de ativos", "Ferramentas", "comparador", "free", "Brapi", { abas: ["acoes", "fiis", "stocks", "bdrs"] });
   pg("agenda-dividendos", "Agenda de dividendos", "Ferramentas", "agenda", "free", "Brapi, B3", { abas: ["acoes", "fiis", "bdrs", "etfs", "stocks"] });
@@ -101,7 +101,7 @@ function pg(r, t, sec, tipo, plano, fonte, extra) { var o = { r: r, t: t, sec: s
   [["rentabilidade", "Rentabilidade", "free", "Lançamentos + Brapi + BCB (CDI, IPCA)"], ["patrimonio", "Patrimônio", "free", "Lançamentos + Brapi"], ["lancamentos", "Lançamentos", "free", "Entrada manual, planilha e nota de corretagem"], ["proventos", "Proventos", "free", "Lançamentos + Brapi"], ["rebalanceamento", "Rebalanceamento", "pro", "Metas do usuário + Brapi"], ["metas", "Metas", "pro", "Dados do usuário"], ["imposto-de-renda", "Imposto de renda", "depois", "Lançamentos completos"], ["integracao-b3", "Integração B3", "depois", "B3 (credenciamento)"], ["favoritos", "Favoritos", "free", "Dados do usuário"]].forEach(function (x) { pg("carteira/" + x[0], x[1], "Minha carteira", "carteiraSub", x[2], x[3]); });
   pg("iniciante", "Guia do iniciante", "Aprender", "educ", "free", "Conteúdo próprio");
   pg("cursos", "Cursos", "Aprender", "educ", "depois", "Conteúdo próprio");
-  pg("noticias", "Notícias", "Aprender", "educ", "free", "Agência Brasil");
+  pg("noticias", "Notícias", "Aprender", "educ", "free", "brapi.dev");
   pg("artigos", "Artigos", "Aprender", "educ", "free", "Conteúdo próprio");
   pg("mapa", "Mapa do site", "Conta", "mapa", "free", "-");
 })();

@@ -1,4 +1,4 @@
-/* Troca, na página inicial, os exemplos de Selic, dólar, inflação e Tesouro pelos dados oficiais de publicos.js.
+/* Troca, na página inicial, os exemplos de Selic, dólar, inflação e Tesouro pelos dados de publicos.js (brapi.dev primeiro).
    O que não vier de fonte oficial continua como exemplo, e os avisos dizem isso. */
 (function(){
   var P = window.PUBLICOS;
@@ -18,7 +18,7 @@
 
   /* quadros de moedas e de juros */
   var m = document.querySelector("#moedas .ln");
-  if (m) m.innerHTML = "<span>Dólar <small>PTAX " + P.dolar.data.slice(0, 5) + "</small></span><span>" + dolar + " &nbsp;" + var_(P.dolar.var) + "</span>";
+  if (m) m.innerHTML = "<span>Dólar <small>" + P.dolar.data.slice(0, 5) + "</small></span><span>" + dolar + " &nbsp;" + var_(P.dolar.var) + "</span>";
   var j = [["Selic", selic + " a.a."]];
   if (P.cdi) j.push(["CDI", n(P.cdi.v, 2) + "% a.a."]);
   j.push(["IPCA de " + P.ipca.ref, n(P.ipca.mes, 2) + "%"], ["IPCA em 12 meses", n(P.ipca.doze, 2) + "%"]);
@@ -45,13 +45,13 @@
   /* avisos: dizer o que é real (com a brapi carregada, quem avisa é a própria página) */
   if (window.BRAPI) return;
   function aviso(id, texto){ var el = $(id); el = el && el.closest("section").querySelector(".ex-aviso span"); if (el) el.textContent = texto; }
-  aviso("juros", "Selic, dólar e inflação são oficiais, com data. O restante é exemplo, não cotação real.");
-  aviso("tesouro", "O Tesouro Direto é oficial, com data. O restante é exemplo, não cotação real.");
+  aviso("juros", "Selic, dólar e inflação têm fonte e data. O restante é exemplo, não cotação real.");
+  aviso("tesouro", "O Tesouro Direto tem fonte e data. O restante é exemplo, não cotação real.");
   var av = document.querySelector(".proto");
-  if (av) av.innerHTML = "Site em construção · Selic, dólar, inflação e Tesouro são oficiais; o restante é <b>exemplo</b>";
+  if (av) av.innerHTML = "Site em construção · Selic, dólar, inflação e Tesouro são reais; o restante é <b>exemplo</b>";
   var rd = $("rodape");
-  if (rd) rd.innerHTML = rd.innerHTML.replace("as cotações e os valores são exemplos", "Selic, dólar, inflação e Tesouro vêm de fontes oficiais, o restante é exemplo");
+  if (rd) rd.innerHTML = rd.innerHTML.replace("as cotações e os valores são exemplos", "Selic, dólar, inflação e Tesouro vêm da brapi.dev ou de fontes oficiais, o restante é exemplo");
   [].forEach.call(document.querySelectorAll("details p"), function(p){
-    p.textContent = p.textContent.replace("Os que aparecem hoje são exemplos.", "Hoje, Selic, dólar, inflação e Tesouro já são oficiais; o restante é exemplo.");
+    p.textContent = p.textContent.replace("Os que aparecem hoje são exemplos.", "Hoje, Selic, dólar, inflação e Tesouro já são reais; o restante é exemplo.");
   });
 })();
