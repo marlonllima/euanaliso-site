@@ -113,7 +113,7 @@
     [0, Math.floor((P.length - 1) / 2), P.length - 1].forEach(function (k, j) { g += '<text x="' + X(k) + '" y="' + (H - 6) + '" text-anchor="' + ["start", "middle", "end"][j] + '">' + data(P[k].d) + '</text>'; });
     var d = P.map(function (p, k) { return (k ? "L" : "M") + X(k).toFixed(1) + " " + Y(p.v).toFixed(1); }).join("");
     var var_ = (P[P.length - 1].v / P[0].v - 1) * 100;
-    box.innerHTML = '<div class="ic"><b>' + milhar(IBOV) + '</b><span>' + pct(var_) + ' <span class="mut">no período</span></span></div>' +
+    box.innerHTML = '<div class="vlg"><b>' + milhar(IBOV) + '</b><span>' + pct(var_) + ' <span class="mut">no período</span></span></div>' +
       '<div class="pl" tabindex="0" role="img" aria-label="Ibovespa de ' + data(P[0].d) + ' a ' + data(P[P.length - 1].d) + ', variação de ' + F.pct(var_) + ' (exemplo)">' +
       '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + " " + H + '"><g class="gd">' + g + '</g><path class="area" d="' + d + "L" + X(P.length - 1) + " " + (H - b) + "L" + e + " " + (H - b) + 'Z"/><path class="ln1" d="' + d + '"/>' +
       '<line class="cur" y1="8" y2="' + (H - b) + '" x1="-9" x2="-9"/><circle class="pt" r="4" cx="-9" cy="-9"/></svg><div class="dica" hidden></div></div>' +

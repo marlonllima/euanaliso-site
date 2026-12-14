@@ -17,7 +17,8 @@
     ["KNRI11", "Kinea Renda Imobiliária", "Híbrido", "Lajes e logística", 141.30, 0.08, 1.9, 0.90, 8.5, 6.0, 4.0], ["MXRF11", "Maxi Renda", "Híbrido", "Híbrido", 9.62, -0.31, 2.2, 0.99, 12.6, 16.5, 3.0],
     ["TGAR11", "TG Ativo Real", "Híbrido", "Desenvolvimento", 92.40, -2.14, -14.8, 0.81, 14.2, 5.2, 2.7], ["HFOF11", "Hedge Top FOFII", "Fundo de fundos", "Cotas de FIIs", 68.20, 1.36, 8.1, 0.85, 10.8, 1.8, 1.9],
     ["KFOF11", "Kinea FoF", "Fundo de fundos", "Cotas de FIIs", 82.50, 0.77, 6.2, 0.88, 10.5, 0.9, 0.6], ["RURA11", "Itaú Asset Rural", "Fiagro", "Agronegócio", 8.91, 1.02, -2.9, 0.93, 13.4, 2.8, 1.5],
-    ["SNAG11", "Suno Agro", "Fiagro", "Agronegócio", 9.78, 0.20, 5.6, 1.02, 12.9, 1.6, 0.6], ["XPCA11", "XP Crédito Agro", "Fiagro", "Agronegócio", 7.95, -0.75, -8.7, 0.86, 14.0, 1.1, 0.4]
+    ["SNAG11", "Suno Agro", "Fiagro", "Agronegócio", 9.78, 0.20, 5.6, 1.02, 12.9, 1.6, 0.6], ["XPCA11", "XP Crédito Agro", "Fiagro", "Agronegócio", 7.95, -0.75, -8.7, 0.86, 14.0, 1.1, 0.4],
+    ["VGIA11", "Valora Agro", "Fiagro", "Agronegócio", null, null, null, null, null, null, null]
   ];
   var A = BASE.map(function (x) { return { t: x[0], n: x[1], tipo: x[2], s: x[3], p: x[4], d: x[5], a: x[6], pvp: x[7], dy: x[8], liq: x[9], pl: x[10] }; });
   A.forEach(function (x) {
@@ -88,7 +89,7 @@
     var g = ifix(), tiles = '<div class="tiles t4"><div class="tile dest"><small>IFIX</small><span class="cab"><b>' + milhar(g ? g.v : IFIX) + '</b></span><span class="vv">' + pct(g ? g.d : 0.31) + '</span>' + mini(g ? "ifix" : "IFIX", g ? g.a : 7.7, 110, 22) + '</div>' +
       bloco("Maior alta do dia", alta, pct(alta.d), F.brl(alta.p)) + bloco("Maior baixa do dia", baixa, pct(baixa.d), F.brl(baixa.p)) + bloco("Maior dividend yield", dy, F.pct(dy.dy, false), "em 12 meses") + '</div>';
     var atalhos = '<div class="filt">' + [["fiis/rankings", "Rankings"], ["rastreador?c=fiis", "Rastreador"], ["comparador?c=fiis", "Comparador"], ["agenda-dividendos?c=fiis", "Agenda de dividendos"], ["fatos-relevantes?c=fiis", "Fatos relevantes"]].map(function (x) { return '<a class="chip f" href="#/' + x[0] + '">' + x[1] + '</a>'; }).join("") + '</div>';
-    var graf = cartao("IFIX", '<div class="ic" id="fvar"></div><div id="gf"></div>', botoes("pf", Object.keys(PER), per));
+    var graf = cartao("IFIX", '<div class="vlg" id="fvar"></div><div id="gf"></div>', botoes("pf", Object.keys(PER), per));
     var dia = cartao("Altas e baixas do dia", '<div id="fdia">' + diaLista("Altas") + '</div>', botoes("pfd", ["Altas", "Baixas"], "Altas"));
     var rk = function (titulo, lista, valor, rota) { return cartao(titulo, lista.slice(0, 5).map(function (x) { return linha(x, '<span class="vl"><b>' + valor(x) + '</b></span>'); }).join(""), '<a class="mais" href="#/' + rota + '">Ver ranking</a>'); };
     var trio = '<div class="three">' + rk("Maiores dividend yield", por("dy", -1), function (x) { return F.pct(x.dy, false); }, "fiis/rankings/maior-dividend-yield") +

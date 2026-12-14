@@ -128,7 +128,7 @@
     var topo = kps([["P/L", n1(a.pl), "preço ÷ lucro"], ["P/VP", n1(a.pvp), "preço ÷ patrimônio"], ["Dividend yield", F.pct(a.dy, false), "12 meses"], ["ROE", pc1(a.roe), "retorno sobre o patrimônio"], ["Valor de mercado", "R$ " + String(a.vm).replace(".", ",") + " bi", br ? "todas as classes de ação" : "preço × ações"], ["12 meses", pct(a.a), "variação do preço"]]);
     var nav = '<nav class="fnav fixa" aria-label="Seções">' + SEC.map(function (s) { return '<a data-go="' + s[0] + '">' + s[1] + '</a>'; }).join("") + '</nav>';
 
-    var cot = card("Cotação", '<div class="ic" id="cvar"></div><div id="gc"></div>', botoes("pc-per", Object.keys(PER), "1A"), "cot");
+    var cot = card("Cotação", '<div class="vlg" id="cvar"></div><div id="gc"></div>', botoes("pc-per", Object.keys(PER), "1A"), "cot");
 
     var ren = card("Rentabilidade nominal e real", tb(["Período", "Nominal", "Real (descontado o IPCA)"], [["1 mês", "1M", (window.PUBLICOS ? window.PUBLICOS.ipca.mes : 0.4)], ["6 meses", "6M", 2.2], ["1 ano", "1A", (window.PUBLICOS ? window.PUBLICOS.ipca.doze : 4.5)], ["5 anos", "5A", 31]].map(function (p) {
       var BR = window.EU_BR, ip = br && BR ? BR.ipca({ "1M": 1, "6M": 6, "1A": 12, "5A": 60 }[p[1]]) : null, infl = ip == null ? p[2] : ip;
@@ -166,7 +166,7 @@
     }
     var div = '<div id="div">' + (paga ? '<div class="two-c">' + card("Dividendos por ação, por ano", barras(porAno, F.brl)) + card("Payout (parte do lucro distribuída)", payout.length ? barras(payout, function (v) { return v + "%"; }) : '<p class="mut">Sem lucro nos anos disponíveis.</p>') + '</div>' +
       card("Últimos pagamentos", tb(["Tipo", "Data com", "Pagamento", "Valor por ação"], pag)) +
-      card("Meses em que costuma pagar", '<div class="mm">' + MES.map(function (m, i) { var on = meses.indexOf(i) >= 0; return '<div class="' + (on ? "on" : "") + '"><b>' + m + '</b><small>' + (on ? "paga" : "—") + '</small></div>'; }).join("") + '</div><p class="aviso">' + (br ? "Fonte: brapi. Meses com pagamento nos últimos três anos." : "Histórico de exemplo.") + ' Pagamento passado não garante o próximo.</p>') :
+      card("Meses em que costuma pagar", '<div class="meses">' + MES.map(function (m, i) { var on = meses.indexOf(i) >= 0; return '<div class="' + (on ? "on" : "") + '"><b>' + m + '</b><small>' + (on ? "paga" : "—") + '</small></div>'; }).join("") + '</div><p class="aviso">' + (br ? "Fonte: brapi. Meses com pagamento nos últimos três anos." : "Histórico de exemplo.") + ' Pagamento passado não garante o próximo.</p>') :
       card("Dividendos", '<p class="mut">Sem dividendos nos últimos 12 meses' + (br ? "" : " (exemplo)") + '.</p>')) + '</div>';
 
     var con = card("Contas de Graham e Bazin", '<div class="form"><label>Retorno em dividendos que você quer (Bazin), % ao ano<input class="inp" id="bz" inputmode="decimal" value="6,0"></label></div><div id="cr" aria-live="polite"></div><p class="aviso">São fórmulas públicas aplicadas aos números da empresa, com o parâmetro que você escolher. Não são preço-alvo nem recomendação.</p>', "", "con");

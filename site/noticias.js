@@ -1,5 +1,17 @@
-/* coletado pela brapi.dev em 2026-12-14T19:38-03:00 */
+/* coletado pela brapi.dev em 2026-12-14T20:06-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "Gastos públicos e inflação lideram reprovação ao governo Lula, aponta Ipsos-Ipec",
+  "link": "https://www.infomoney.com.br/politica/economia-e-seguranca-sao-areas-mais-mal-avaliadas-do-governo-lula-diz-pesquisa/",
+  "quando": "14/12 20:00",
+  "fonte": "InfoMoney"
+ },
+ {
+  "t": "Tarcísio afasta déficit em SP em 2026 e prepara reformas para manter investimentos",
+  "link": "https://timesbrasil.com.br/brasil/tarcisio-descarta-deficit-orcamentario-em-sp/",
+  "quando": "14/12 19:30",
+  "fonte": "Times Brasil"
+ },
  {
   "t": "Votação na quinta define se regras do crédito imobiliário valem em 2027 ou 2028",
   "link": "https://valor.globo.com/financas/noticia/2026/12/14/exclusivo-cmn-pode-votar-nesta-semana-adiamento-de-novas-regras-de-financiamento-imobiliario-dizem-fontes.ghtml",
@@ -59,17 +71,5 @@ window.NOTICIAS = [
   "link": "https://timesbrasil.com.br/mundo/brasil-menor-inflacao-mensal-entre-economias-na-america-latina/",
   "quando": "14/12 15:15",
   "fonte": "Times Brasil"
- },
- {
-  "t": "Focus vê dólar a R$ 5,60 no fim de 2026, ante R$ 5,40 há um mês",
-  "link": "https://timesbrasil.com.br/brasil/economia-brasileira/focus-mantem-previsao-de-dolar-a-r-560-para-2026/",
-  "quando": "14/12 15:00",
-  "fonte": "Times Brasil"
- },
- {
-  "t": "Jornada de 42 horas aparece em 1% das contratações de outubro, diz Firjan",
-  "link": "https://www.estadao.com.br/economia/contratacoes-outubro-regime-42-horas-semanais-firjan/",
-  "quando": "14/12 14:58",
-  "fonte": "Estadão"
  }
 ];

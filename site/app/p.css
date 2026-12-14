@@ -157,7 +157,7 @@ a.tile.dest:hover{border-color:var(--ac)}
 .spk{display:block}.spk path{fill:none;stroke:var(--ac2);stroke-width:1.6;stroke-linejoin:round}
 .per button{font:500 11px var(--mono);padding:4px 10px;border:0;border-radius:6px;background:none;color:var(--mut);cursor:pointer}
 .per button.on{background:var(--acbg);color:var(--ac)}
-.ic{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}.ic b{font-size:22px;font-weight:800;letter-spacing:-.02em}
+.vlg{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}.vlg b{font-size:22px;font-weight:800;letter-spacing:-.02em}
 .pl{position:relative;outline-offset:2px;touch-action:pan-y}
 .pl svg{display:block;max-width:100%}
 .pl .gd line{stroke:var(--ln)}.pl .gd text{fill:var(--mut);font:500 10px var(--mono)}
@@ -198,10 +198,10 @@ a.tile.dest:hover{border-color:var(--ac)}
 .bars span{height:110px;width:100%;display:flex;align-items:flex-end;justify-content:center;border-bottom:1px solid var(--ln)}
 .bars i{display:block;width:min(34px,70%);background:var(--ac);border-radius:4px 4px 0 0}
 .bars>div:hover i{background:var(--ac2)}
-.mm{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px}
-.mm div{border:1px solid var(--ln);border-radius:8px;text-align:center;padding:8px 2px;color:var(--mut)}
-.mm b{display:block;font-size:12px}.mm small{font-size:10px}
-.mm div.on{background:var(--acbg);border-color:var(--ac2);color:var(--ac)}
+.meses{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px}
+.meses div{border:1px solid var(--ln);border-radius:8px;text-align:center;padding:8px 2px;color:var(--mut)}
+.meses b{display:block;font-size:12px}.meses small{font-size:10px}
+.meses div.on{background:var(--acbg);border-color:var(--ac2);color:var(--ac)}
 .dupla{display:grid;grid-template-columns:1fr;gap:14px}
 .fx{display:grid;grid-template-columns:110px 1fr 36px;gap:10px;align-items:center;font-size:12px;padding:3px 0}
 .fx .tr{height:8px;background:#EFF0F3;border-radius:4px;overflow:hidden}.fx .tr i{display:block;height:100%;background:var(--ac);border-radius:0 4px 4px 0}
@@ -211,7 +211,7 @@ a.tile.dest:hover{border-color:var(--ac)}
 .dica{width:auto;min-width:84px;white-space:nowrap}.dica i{margin-right:5px}
 #ficha .two-c .card{height:calc(100% - 12px)}
 @media(max-width:1080px){.fnav.fixa{top:74px}#ficha>.kps{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:860px){#ficha>.kps{grid-template-columns:repeat(2,minmax(0,1fr))}.mm{grid-template-columns:repeat(4,minmax(0,1fr))}.fh .px{margin-left:0;text-align:left}.bars b{font-size:10px}}
+@media(max-width:860px){#ficha>.kps{grid-template-columns:repeat(2,minmax(0,1fr))}.meses{grid-template-columns:repeat(4,minmax(0,1fr))}.fh .px{margin-left:0;text-align:left}.bars b{font-size:10px}}
 .two-c>*,.three>*,.cols3>*,#ficha>*{min-width:0}
 @media(max-width:1100px){.two-c,.three{grid-template-columns:minmax(0,1fr)}}
 

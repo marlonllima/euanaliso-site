@@ -65,7 +65,7 @@
       var bts = m.querySelector("#" + id + "p");
       if (bts) bts.onclick = function (e) { var b = e.target.closest("button"); if (!b) return; per = b.getAttribute("data-v"); K.marcar(bts, b); d(); };
     });
-    return K.card(titulo, (o.legenda ? '<div class="leg2">' + o.legenda + '</div>' : '') + '<div class="ic" id="' + id + 'c"></div><div id="' + id + '"></div>' + (o.nota ? '<p class="aviso">' + o.nota + '</p>' : ''), pers ? K.botoes(id + "p", pers, atual) : "", o.id);
+    return K.card(titulo, (o.legenda ? '<div class="leg2">' + o.legenda + '</div>' : '') + '<div class="vlg" id="' + id + 'c"></div><div id="' + id + '"></div>' + (o.nota ? '<p class="aviso">' + o.nota + '</p>' : ''), pers ? K.botoes(id + "p", pers, atual) : "", o.id);
   };
   K.legenda = function (s) { return s.map(function (x) { return '<span><i style="background:' + x[1] + '"></i>' + x[0] + '</span>'; }).join(""); };
 

@@ -6,17 +6,20 @@
   function ir(r){ return APP === null ? "#" : APP + "#/" + r; }
   function a(href, texto, extra){ return '<a href="' + href + '"' + (extra || "") + '>' + texto + '</a>'; }
   var TOP = {
-    acoes: [["PETR4",38.1,-0.24],["ITUB4",33.8,-0.6],["VALE3",61.4,1.15],["ABEV3",13.1,0.23],["BPAC11",38.6,0.82],["WEGE3",44.2,0.52],["BBAS3",24.9,-1.1],["ITSA4",11.45,-0.35],["AXIA3",46.7,0.64],["VIVT3",33.4,0.45]],
-    fiis: [["KNCR11",103.2,-0.1],["HGLG11",156.4,-0.45],["BTLG11",99.8,-0.2],["KNIP11",91.4,0.22],["XPML11",108.5,-0.8],["TRXF11",101.9,0.41],["XPLG11",97.3,0.52],["MXRF11",9.62,-0.31],["KNRI11",141.3,0.08],["VISC11",104.2,0.37]],
-    stocks: [["AAPL",241.3,-0.52],["MSFT",448.1,0.31],["GOOGL",196.4,1.12],["NVDA",142.7,-2.04],["AMZN",228.9,0.66],["TSM",201.6,-1.21],["META",612.5,-0.88],["TSLA",352.2,2.91],["JPM",246.8,0.18],["KO",63.2,0.41]],
-    etfs: [["IVVB11",469.7,-1.04],["GOLD11",22.34,1.73],["BOVA11",167.55,-0.69],["NASD11",21.4,-1.7],["WRLD11",134.1,-0.55],["DIVO11",121.35,-0.41],["HASH11",68.2,-2.35],["SPYI11",98.7,-0.3],["LFTB11",122.6,0.05],["SPXB11",17.42,-0.91]],
-    bdrs: [["AAPL34",72.4,-0.52],["MSFT34",107.1,0.31],["GOGL34",93.8,1.12],["NVDC34",17.03,-2.04],["AMZO34",65.2,0.66],["TSMC34",150.2,-1.21],["M1TA34",124.3,-0.88],["TSLA34",62.9,2.91],["JPMC34",141.6,0.18],["COCA34",60.4,0.41]],
-    criptomoedas: [["BTC",524300,-1.9],["USDT",5.72,0.02],["ETH",19240,-2.41],["USDC",5.71,0.01],["BNB",3890,0.84],["XRP",13.4,-0.73],["SOL",1215,3.12],["TRX",1.54,0.4],["ADA",4.62,-3.55],["DOGE",1.93,-2.8]]
+    acoes: ["PETR4","ITUB4","VALE3","ABEV3","BPAC11","WEGE3","BBAS3","ITSA4","AXIA3","VIVT3"],
+    fiis: ["KNCR11","HGLG11","BTLG11","KNIP11","XPML11","TRXF11","XPLG11","MXRF11","KNRI11","VISC11"],
+    stocks: ["AAPL","MSFT","GOOGL","NVDA","AMZN","TSM","META","TSLA","JPM","KO"],
+    etfs: ["IVVB11","GOLD11","BOVA11","NASD11","WRLD11","DIVO11","HASH11","SPYI11","LFTB11","SPXB11"],
+    bdrs: ["AAPL34","MSFT34","GOGL34","NVDC34","AMZO34","TSMC34","M1TA34","TSLA34","JPMC34","COCA34"],
+    criptomoedas: ["BTC","USDT","ETH","USDC","BNB","XRP","SOL","TRX","ADA","DOGE"]
   };
   function preco(cl, v){ return cl === "stocks" ? F.brl(v).replace("R$", "US$") : F.brl(v); }
   function linhas(cl){
-    return TOP[cl].map(function(x){
-      return '<a class="row" href="' + ir(cl + "/" + x[0].toLowerCase()) + '"><b>' + (window.logo ? window.logo(x[0], "p") : "") + x[0] + '</b><span>' + preco(cl, x[1]) + '</span><span class="pill ' + (x[2] < 0 ? 'n' : '') + '">' + F.pct(x[2]) + '</span></a>';
+    var dados = (window.BRAPI || {})[cl === "acoes" ? "ativos" : cl] || {};
+    return TOP[cl].map(function(t){
+      var o = dados[t] || {};
+      return '<a class="row" href="' + ir(cl + "/" + t.toLowerCase()) + '"><b>' + (window.logo ? window.logo(t, "p") : "") + t + '</b><span>' + (o.p > 0 ? preco(cl, o.p) : "—") + '</span>' +
+        (o.d == null ? '<span></span>' : '<span class="pill ' + (o.d < 0 ? 'n' : '') + '">' + F.pct(o.d) + '</span>') + '</a>';
     }).join("");
   }
   /* menu "Mercado": categorias à esquerda, blocos à direita. Rota que começa com "/" é página do site. */

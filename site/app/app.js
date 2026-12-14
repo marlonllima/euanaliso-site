@@ -247,7 +247,13 @@
       e.preventDefault(); var t = $("#q").value.trim().toLowerCase(); if (!t) return;
       var cl = "acoes"; Object.keys(CL).forEach(function (c) { if (CL[c].bus.map(function (x) { return x.toLowerCase(); }).indexOf(t) >= 0) cl = c; });
       if (cl === "acoes" && /11$/.test(t)) cl = "fiis"; if (/3[3-5]$/.test(t)) cl = "bdrs";
-      var achado = window.EU_KIT && EU_KIT.qualquer(t); if (achado) cl = achado.cl;
+      var K = window.EU_KIT, achado = K && (K.qualquer(t) || K.qualquer(t + "11") || K.qualquer(t + "3") || K.qualquer(t + "4")); if (achado) cl = achado.cl;
+      if (!achado) {
+        var limpo = function (s) { return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim(); }, q = limpo(t);
+        var pag = [].filter.call(document.querySelectorAll('#menu a.row, #menu .bl a, #menu .lst a, #menu .drop a, #menu > a'), function (a) { return !a.classList.contains("row") && limpo(a.textContent) === q; })[0]
+          || [].filter.call(document.querySelectorAll('#menu .bl a, #menu .lst a, #menu .drop a, #menu > a'), function (a) { return q.length > 3 && limpo(a.textContent).indexOf(q) >= 0; })[0];
+        if (pag) { location.href = pag.getAttribute("href"); $("#q").value = ""; return; }
+      }
       location.hash = "#/" + cl + "/" + encodeURIComponent(achado ? achado.t.toLowerCase() : t); $("#q").value = "";
     };
   }
@@ -257,6 +263,8 @@
     if (p) html = R[p.tipo](p, q);
     else {
       var s = path.split("/");
+      var certo = s.length === 2 && CL[s[0]] && window.EU_KIT && !EU_KIT.achar(s[0], s[1]) && EU_KIT.qualquer(s[1]);
+      if (certo && certo.cl !== s[0] && certo.t.toLowerCase() === s[1].toLowerCase()) return location.replace("#/" + certo.cl + "/" + certo.t.toLowerCase());
       if (s.length === 2 && (CL[s[0]] || GRUPOS[s[0]] || s[0] === "reits" || s[0] === "fundos")) { html = R.ficha(null, s[0], s[1]); ativo = s[0];
           var K = window.EU_KIT, ativoAqui = CL[s[0]] && K && K.achar(s[0], s[1]);
           if (ativoAqui) html += K.card("Alerta de provento e de preço", '<p>Receba no e-mail ou no Telegram quando ' + K.esc(ativoAqui.t) + ' anunciar proventos ou chegar no preço que você definiu.</p><p class="aviso">Em breve.</p>'); }

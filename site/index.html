@@ -357,9 +357,11 @@ footer{margin-top:0}
   var HB = window.HB || {}; /* quadros com dado da brapi; sem ele ficam os de exemplo */
   /* só vira link o que tem página; no site publicado, o resto é só texto */
   function link(t){
+    var B = window.BRAPI || {}, onde = { ativos: "acoes", fiis: "fiis", bdrs: "bdrs", etfs: "etfs", stocks: "stocks", criptomoedas: "criptomoedas" };
+    if (window.EU_APP) for (var k in onde) if (B[k] && B[k][t]) return window.EU_APP + "#/" + onde[k] + "/" + t.toLowerCase();
     if (E.ativos.some(function(a){ return a.t === t; })) return "acao.html?t=" + t;
     if (!window.EU_APP) return null;
-    var cl = /34$/.test(t) ? "bdrs" : /^(BTC|ETH|USDT|BNB|SOL)$/.test(t) ? "criptomoedas" : /^(VOO|QQQ|VT|SCHD|BND)$/.test(t) ? "etfs" : "stocks";
+    var cl = /11$/.test(t) ? "fiis" : /[3-6]$/.test(t) && !/34$/.test(t) ? "acoes" : /34$/.test(t) ? "bdrs" : /^(BTC|ETH|USDT|BNB|SOL)$/.test(t) ? "criptomoedas" : /^(VOO|QQQ|VT|SCHD|BND)$/.test(t) ? "etfs" : "stocks";
     return window.EU_APP + "#/" + cl + "/" + t.toLowerCase();
   }
   function pc(v){ return '<span class="chg ' + F.cls(v) + '">' + F.pct(v) + '</span>'; }
