@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadoras de investimento - euanaliso</title>
+<meta name="description" content="Juros compostos, CDB contra LCI e LCA, viver de renda, primeiro milhão e reserva de emergência.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="icon" type="image/svg+xml" href="assets/icone-app-escuro.svg">
+<link rel="apple-touch-icon" href="assets/favicon.png">
+<link rel="stylesheet" href="site.css">
+<style>
+.mc{padding-top:40px;padding-bottom:64px;max-width:860px}
+.mc h1{margin:0 0 8px;font-size:clamp(30px,4vw,46px);letter-spacing:-.03em;line-height:1.1}
+.mc .lead{margin:0 0 24px;color:var(--stone);font-size:16px}
+.pil{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.pil a{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;font-weight:700;font-size:13.5px;color:var(--ink)}
+.pil a[aria-current="page"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.mc h2{margin:0 0 4px;font-size:21px;letter-spacing:-.02em}
+.mc .sub{margin:0 0 18px;color:var(--stone);font-size:14px}
+.campos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.campos label{display:block;font-size:13px;font-weight:700}
+.campos input{display:block;width:100%;margin-top:6px;height:46px;border:1px solid var(--line);border-radius:12px;padding:0 14px;font:600 16px var(--f);color:var(--ink);background:#fff}
+.campos input:focus{border-color:var(--musgo2)}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:16px}
+.res .card b{display:block;margin:6px 0 2px;font-size:clamp(20px,2.6vw,27px);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.res .card span{display:block;font-size:13px;font-weight:700}
+.res .card small{display:block;color:var(--stone);font-size:12.5px}
+.bars{display:flex;align-items:flex-end;gap:6px;height:190px;margin-top:16px;overflow-x:auto}
+.bars>div{flex:1 0 34px;display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end}
+.bars b{font-size:11px;white-space:nowrap;margin-bottom:4px}
+.bars span{display:flex;align-items:flex-end;width:70%;max-width:38px;height:70%}
+.bars i{display:block;width:100%;background:var(--musgo);border-radius:4px 4px 0 0}
+.bars small{margin-top:5px;color:var(--stone);font-size:11px}
+.fx{display:grid;grid-template-columns:90px 1fr 46px;gap:10px;align-items:center;margin-top:16px;font-size:13px}
+.fx .tr{display:block;height:10px;border-radius:999px;background:var(--line)}
+.fx i{display:block;height:100%;border-radius:999px;background:var(--musgo)}
+.fx b{text-align:right}
+.nota{margin:14px 0 0;color:var(--stone);font-size:13px;line-height:1.6}
+@media (max-width:560px){.campos{grid-template-columns:1fr}.res{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="topo"></div>
+<main class="w mc">
+  <h1>Calculadoras</h1>
+  <p class="lead">Faça a conta com os seus números. Nada do que você digita é enviado.</p>
+  <nav class="pil" id="pil" aria-label="Escolha a calculadora"></nav>
+  <div class="card">
+    <h2 id="tit"></h2>
+    <p class="sub" id="sub"></p>
+    <div class="campos" id="campos"></div>
+  </div>
+  <div id="saida" aria-live="polite"></div>
+  <p class="nota">Conteúdo informativo. Não é recomendação de investimento.</p>
+</main>
+<div id="rodape"></div>
+<script src="dados.js"></script>
+<script>window.EU_AVISO = "Site em construção";</script>
+<script src="layout.js"></script>
+<script src="publicos.js"></script>
+<script src="calc.js"></script>
+<script>
+(function () {
+  var $ = function (i) { return document.getElementById(i); };
+  var num = function (v, c) { return v == null || !isFinite(v) ? "—" : v.toLocaleString("pt-BR", { minimumFractionDigits: c == null ? 2 : c, maximumFractionDigits: c == null ? 2 : c }); };
+  var H = {
+    num: num,
+    brl: function (v) { return v == null || !isFinite(v) ? "—" : (v < 0 ? "−R$ " : "R$ ") + num(Math.abs(v)); },
+    pc: function (v, c) { return v == null || !isFinite(v) ? "—" : num(v, c == null ? 2 : c) + "%"; },
+    barras: function (itens, fmt) {
+      var mx = Math.max.apply(null, itens.map(function (i) { return Math.abs(i[1]); })) || 1;
+      return '<div class="bars">' + itens.map(function (i) { return '<div title="Ano ' + i[0] + ": " + fmt(i[1]) + '"><b>' + fmt(i[1]) + '</b><span><i style="height:' + Math.max(2, Math.round(Math.abs(i[1]) / mx * 100)) + '%"></i></span><small>' + i[0] + '</small></div>'; }).join("") + '</div>';
+    },
+    faixas: function (itens) { return itens.map(function (i) { return '<div class="fx"><span>' + i[0] + '</span><span class="tr"><i style="width:' + Math.min(100, i[1]) + '%"></i></span><b>' + num(i[1], 0) + '%</b></div>'; }).join(""); }
+  };
+  var lerNum = function (s) { var v = parseFloat(String(s).replace(/[^\d,.-]/g, "").replace(/\./g, "").replace(",", ".")); return isFinite(v) ? v : null; };
+  /* só as contas que não dependem de regra a confirmar nem lembram preço-alvo */
+  var PUB = [
+    ["juros-compostos", "Juros compostos", "Quanto o dinheiro vira com aporte mensal."],
+    ["cdb-lci", "CDB ou LCI e LCA", "Qual termina com mais dinheiro, já descontado o imposto."],
+    ["viver-de-renda", "Viver de renda", "Quanto juntar para receber um valor por mês."],
+    ["primeiro-milhao", "Primeiro milhão", "Quanto tempo até chegar a R$ 1 milhão."],
+    ["reserva-emergencia", "Reserva de emergência", "Quanto guardar para os meses difíceis."]
+  ];
+  var CALC = window.EU_CALC(H);
+  $("pil").innerHTML = PUB.map(function (p) { return '<a href="#' + p[0] + '">' + p[1] + '</a>'; }).join("");
+
+  function mostra() {
+    var slug = location.hash.slice(1), p = PUB.filter(function (x) { return x[0] === slug; })[0] || PUB[0], c = CALC[p[0]];
+    [].forEach.call($("pil").children, function (a) { if (a.getAttribute("href") === "#" + p[0]) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+    $("tit").textContent = p[1]; $("sub").textContent = p[2];
+    $("campos").innerHTML = c.c.map(function (x) { return '<label>' + x[1] + '<input inputmode="decimal" data-f="' + x[0] + '" value="' + x[2] + '"></label>'; }).join("");
+    var conta = function () {
+      var v = {}; c.c.forEach(function (x) { v[x[0]] = lerNum($("campos").querySelector("[data-f=" + x[0] + "]").value) || 0; });
+      var r = c.f(v);
+      $("saida").innerHTML = '<div class="res">' + r.k.map(function (k) { return '<div class="card"><span>' + k[0] + '</span><b>' + k[1] + '</b>' + (k[2] ? '<small>' + k[2] + '</small>' : '') + '</div>'; }).join("") + '</div>' +
+        (r.extra ? '<div class="card" style="margin-top:14px">' + r.extra + '</div>' : '') + (r.nota ? '<p class="nota">' + r.nota + '</p>' : '');
+    };
+    $("campos").oninput = conta; conta();
+  }
+  window.addEventListener("hashchange", mostra);
+  mostra();
+})();
+</script>
+</body>
+</html>

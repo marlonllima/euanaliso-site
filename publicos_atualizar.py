@@ -51,6 +51,22 @@ def dolar():
 
 
 def ipca():
+    try:
+        return ipca_ibge()
+    except Exception:
+        return ipca_bcb()   # mesma serie do IBGE, publicada pelo Banco Central
+
+
+def ipca_bcb():
+    serie = lambda n: pega(f"https://api.bcb.gov.br/dados/serie/bcdata.sgs.{n}/dados/ultimos/1?formato=json")[0]
+    mes, doze = serie(433), serie(13522)
+    if mes["data"] != doze["data"]:
+        raise ValueError("meses diferentes")
+    return {"mes": float(mes["valor"]), "doze": float(doze["valor"]),
+            "ref": f"{MESES[int(mes['data'][3:5]) - 1]}/{mes['data'][6:]}", "fonte": "IBGE, via Banco Central"}
+
+
+def ipca_ibge():
     r = pega("https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/-12/variaveis/63%7C2265"
              "?localidades=N1%5Ball%5D")
     series = {v["id"]: v["resultados"][0]["series"][0]["serie"] for v in r}
@@ -99,7 +115,7 @@ def main():
         try:
             novo[nome] = fonte()
         except Exception as e:
-            falhas.append(f"{nome}: {type(e).__name__}")
+            falhas.append(f"{nome}: {type(e).__name__} {str(e)[:90]}")
             if nome in antigo:
                 novo[nome] = antigo[nome]
     if not novo:

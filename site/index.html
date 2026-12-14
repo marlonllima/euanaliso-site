@@ -101,8 +101,8 @@ section{padding:72px 0}
 .graf{width:100%;height:190px;display:block;margin-top:10px}
 .per button{padding:5px 9px;font-size:12px}
 .ln{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:13px;font-variant-numeric:tabular-nums}
-.ln span:first-child{color:var(--ink2);font-weight:600}
-.escuro .ln{border-color:var(--dkline)}.escuro .ln span:first-child{color:#C9CDD5}
+.ln span:first-child:not(.bd){color:var(--ink2);font-weight:600}
+.escuro .ln{border-color:var(--dkline)}.escuro .ln span:first-child:not(.bd){color:#C9CDD5}
 .tile{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;gap:12px;align-items:center;font-weight:700;font-size:13.5px}
 .tile small{display:block;font-weight:500;color:var(--stone);font-size:12px}
 .tile .ico{margin:0;width:38px;height:38px;flex:none}
@@ -325,6 +325,7 @@ footer{margin-top:0}
   <div class="w">
     <div class="tit"><h2>As ferramentas</h2><p>Em construção, uma de cada vez.</p></div>
     <div class="g4" id="ferr"></div>
+    <p style="margin:16px 0 0;text-align:center"><a class="btn p" href="calculadoras.html">Abrir as calculadoras</a></p>
     <div class="faixa" style="margin-top:16px"><div><h3>Imposto de renda sem planilha</h3><p>Apuração mês a mês, DARF e o que declarar, a partir da sua carteira.</p></div><span class="btn g">Em breve</span></div>
   </div>
 </section>
@@ -348,11 +349,18 @@ footer{margin-top:0}
   /* todos os números abaixo são de exemplo */
   var E = EX, F = fmt, $ = function(i){ return document.getElementById(i); };
   var badge = logo;
-  function link(t){ return E.ativos.some(function(a){ return a.t === t; }) ? "acao.html?t=" + t : "#"; }
+  /* só vira link o que tem página; no site publicado, o resto é só texto */
+  function link(t){
+    if (E.ativos.some(function(a){ return a.t === t; })) return "acao.html?t=" + t;
+    if (!window.EU_APP) return null;
+    var cl = /34$/.test(t) ? "bdrs" : /^(BTC|ETH|USDT|BNB|SOL)$/.test(t) ? "criptomoedas" : /^(VOO|QQQ|VT|SCHD|BND)$/.test(t) ? "etfs" : "stocks";
+    return window.EU_APP + "#/" + cl + "/" + t.toLowerCase();
+  }
   function pc(v){ return '<span class="chg ' + F.cls(v) + '">' + F.pct(v) + '</span>'; }
   function ranking(titulo, lista){
     return '<div class="bx"><h3>' + titulo + '</h3>' + lista.map(function(x, i){
-      return '<a class="rk" href="' + link(x[0]) + '"><i>' + (i + 1) + '</i>' + badge(x[0]) + '<span style="min-width:0"><b>' + x[0] + '</b><small>' + x[1] + '</small></span><strong>' + x[2] + '</strong></a>'; }).join("") + '</div>';
+      var vai = link(x[0]), tag = vai ? "a" : "div";
+      return '<' + tag + ' class="rk"' + (vai ? ' href="' + vai + '"' : '') + '><i>' + (i + 1) + '</i>' + badge(x[0]) + '<span style="min-width:0"><b>' + x[0] + '</b><small>' + x[1] + '</small></span><strong>' + x[2] + '</strong></' + tag + '>'; }).join("") + '</div>';
   }
   var RANK = {
     acoes: [["Maior valor de mercado", [["PETR4","Petrobras","R$ 498 bi"],["ITUB4","Itaú Unibanco","R$ 340 bi"],["VALE3","Vale","R$ 280 bi"],["WEGE3","WEG","R$ 185 bi"],["BBAS3","Banco do Brasil","R$ 142 bi"]]],
@@ -420,7 +428,9 @@ footer{margin-top:0}
 
   var FE = [["Carteira","contra CDI e Ibovespa","M4 19V5M4 19h16M8 15l4-5 3 3 5-7"],["Rankings de ações","por qualquer indicador","M6 20V10M12 20V4M18 20v-7"],["Rankings de FIIs","papel, tijolo e fundos","M4 21V7l8-4 8 4v14M9 21v-6h6v6"],["Rastreador","filtre os papéis","M4 6h16M7 12h10M10 18h4"],
             ["Comparador","ativos lado a lado","M8 4v16M16 4v16M3 9h10M11 15h10"],["Agenda de dividendos","quem paga e quando","M3 7h18v13H3zM3 11h18M8 4v5M16 4v5"],["Opções e estruturas","cenários e risco","M3 17l5-6 4 4 4-8 5 6"],["DARF e imposto","apuração mensal","M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"]];
-  $("ferr").innerHTML = FE.map(function(f){ return '<a class="tile" href="#"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="' + f[2] + '"/></svg></span><span>' + f[0] + '<small>' + f[1] + '</small></span></a>'; }).join("");
+  /* cada atalho abre a ferramenta; onde a área interna não existe (site publicado), fica "em breve" */
+  var ROTA = ["carteira","acoes/rankings","fiis/rankings","rastreador","comparador","agenda-dividendos",null,"carteira/imposto-de-renda"];
+  $("ferr").innerHTML = FE.map(function(f, i){ var vai = window.EU_APP && ROTA[i] ? window.EU_APP + "#/" + ROTA[i] : null; return (vai ? '<a class="tile" href="' + vai + '">' : '<div class="tile">') + '<span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="' + f[2] + '"/></svg></span><span>' + f[0] + '<small>' + (vai ? f[1] : "em breve") + '</small></span>' + (vai ? '</a>' : '</div>'); }).join("");
 
   $("agenda").innerHTML = "<tr><th>Ativo</th><th>Tipo</th><th>Data com</th><th>Pagamento</th><th>Valor por ação ou cota</th></tr>" +
     [["PETR4","Dividendo","11/12","20/01","0,62"],["ITUB4","JCP","14/12","02/01","0,28"],["HGLG11","Rendimento","15/12","22/12","1,10"],["VALE3","Dividendo","16/12","12/03","1,54"],["KNCR11","Rendimento","30/12","14/01","1,05"],["BBAS3","JCP","18/12","30/12","0,33"],["MXRF11","Rendimento","30/12","14/01","0,10"]]

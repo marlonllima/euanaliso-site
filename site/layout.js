@@ -1,6 +1,6 @@
 /* cabeçalho e rodapé: o mesmo nas páginas do site e na área interna (no site de verdade vira componente do framework) */
 (function(){
-  var C = { home: "index.html", app: null };
+  var C = { home: "index.html", app: null, aviso: window.EU_AVISO }; /* paginas sem valores de exemplo trocam a faixa */
   var B = C.base || "", APP = C.app, HOME = B + C.home;
   var E = window.EX, F = window.fmt;
   function linhas(cl){
@@ -12,17 +12,12 @@
   function ir(r){ return APP === null ? "#" : APP + "#/" + r; }
   function a(href, texto, extra){ return '<a href="' + href + '"' + (extra || "") + '>' + texto + '</a>'; }
   function mega(cl, lista, cats, ferr){
-    function alvo(x){
-      if (/Comparador/.test(x)) return ir("comparador");
-      if (/Agenda/.test(x)) return ir("agenda-dividendos");
-      if (/teto/i.test(x)) return ir("calculadoras/preco-teto");
-      if (/Simulador/.test(x)) return ir("calculadoras/dividendos");
-      return ir("rastreador");
-    }
-    return '<div class="mega"><div class="lst">' + lista.map(function(x, i){ return a(ir(cl + (x === "Rankings" ? "/rankings" : "")), x, i === 0 ? ' class="on"' : ""); }).join("") + '</div>' +
-      '<div><h5>Mais buscados</h5>' + linhas(cl) + '<a class="btn o" style="margin-top:14px;width:100%" href="' + ir(cl) + '">Ver todos</a></div>' +
-      '<div class="cat"><h5>Categorias</h5>' + cats.map(function(c){ return a(ir(cl + "/rankings"), c); }).join("") + '</div>' +
-      '<div class="ferr"><h5>Ferramentas</h5>' + ferr.map(function(c){ return a(alvo(c), c); }).join("") + '</div></div>';
+    var mais = '<div><h5>Mais buscados</h5>' + linhas(cl) + '<a class="btn o" style="margin-top:14px;width:100%" href="' + (APP === null ? HOME + "?aba=" + cl + "#comparar" : ir(cl)) + '">Ver todos</a></div>';
+    /* no site publicado a área interna não existe: só mostra o que abre de verdade */
+    if (APP === null) return '<div class="mega pub">' + mais + '<div class="ferr"><h5>No site</h5>' + a(HOME + "?aba=" + cl + "#comparar", "Comparar lado a lado") + a(B + "calculadoras.html", "Calculadoras") + a(HOME + "#ferramentas", "Ferramentas") + a(HOME + "#noticias", "Notícias") + '</div></div>';
+    return '<div class="mega"><div class="lst">' + lista.map(function(x, i){ return a(ir(x[1]), x[0], i === 0 ? ' class="on"' : ""); }).join("") + '</div>' + mais +
+      '<div class="cat"><h5>Categorias</h5>' + cats.map(function(x){ return a(ir(x[1]), x[0]); }).join("") + '</div>' +
+      '<div class="ferr"><h5>Ferramentas</h5>' + ferr.map(function(x){ return a(ir(x[1]), x[0]); }).join("") + '</div></div>';
   }
   var MENU = {
     mais: ["Mais", [["stocks","Stocks"],["bdrs","BDRs"],["criptomoedas","Criptomoedas"],["indices","Índices"],["commodities","Commodities"],["moedas","Moedas"],["renda-fixa","Renda fixa"],["tesouro-direto","Tesouro Direto"],["fundos","Fundos de investimento"],["reits","REITs"]]],
@@ -39,7 +34,7 @@
     return '<div class="mg" data-g="' + cl + '">' + a(href, nome, APP === "" ? "" : ' data-aba="' + cl + '"') + mega(cl, itens, cats, ferr) + '</div>';
   }
   var direita = APP === ""
-    ? '<form class="bsc" id="bsc"><input id="q" placeholder="Pesquisar ativo" autocomplete="off" aria-label="Pesquisar ativo"></form>' +
+    ? '<form class="bsc" id="bsc"><input id="q" placeholder="Código ou nome" autocomplete="off" aria-label="Pesquisar ativo"></form>' +
       '<div class="cta"><div class="mg s conta"><a class="avt" href="#/planos" aria-label="Minha conta">ML</a><div class="drop dir">' + a("#/planos", "Planos") + a("#/mapa", "Mapa do site") + a(HOME, "Sair") + '</div></div></div>'
     : '<div class="cta"><a class="btn p" href="' + (APP === null ? B + "entrar.html" : APP) + '">Entrar</a></div>';
   var topo =
@@ -47,21 +42,34 @@
     '<header class="top"><div class="w nav">' +
       '<a class="logo" href="' + HOME + '"><img src="' + B + 'assets/logo-claro.svg" alt="euanaliso"></a>' +
       '<nav id="menu">' +
-        classe("acoes", "Ações", ["Todas as ações", "Setores", "Dividendos", "Small caps", "Rankings"], ["Maiores altas do mês", "Maiores pagadoras de dividendos", "Mais negociadas"], ["Comparador de ações", "Preço teto (Bazin e Graham)", "Calculadora de juros compostos"]) +
-        classe("fiis", "FIIs", ["Todos os FIIs", "Papel", "Tijolo", "Fundos de fundos", "Rankings"], ["FIIs de papel", "FIIs de logística", "Maiores dividend yields"], ["Comparador de FIIs", "Agenda de rendimentos", "Simulador de renda mensal"]) +
-        classe("etfs", "ETFs", ["Todos os ETFs", "ETFs nacionais", "ETFs americanos", "ETFs de renda fixa", "Rankings"], ["ETFs nacionais", "ETFs americanos", "Maiores altas em 12 meses"], ["Comparador de ETFs", "Taxas e liquidez", "Carteira com ETFs"]) +
+        classe("acoes", "Ações",
+          [["Todas as ações","acoes"],["Setores","acoes/setores/financeiro"],["Dividendos","acoes/rankings/maiores-dividend-yield"],["Small caps","small-caps"],["Rankings","acoes/rankings"]],
+          [["Maiores altas do dia","acoes/rankings/maiores-altas"],["Maiores pagadoras de dividendos","acoes/rankings/maiores-dividend-yield"],["Maiores valores de mercado","acoes/rankings/maiores-valor-de-mercado"]],
+          [["Comparador de ações","comparador?c=acoes"],["Rastreador de ações","rastreador?c=acoes"],["Preço teto (Bazin e Graham)","calculadoras/preco-teto"],["Calculadora de juros compostos","calculadoras/juros-compostos"]]) +
+        classe("fiis", "FIIs",
+          [["Todos os FIIs","fiis"],["Papel","fiis/tipos/papel"],["Tijolo","fiis/tipos/tijolo"],["Fundos de fundos","fiis/tipos/fundos-de-fundos"],["Rankings","fiis/rankings"]],
+          [["FIIs de papel","fiis/tipos/papel"],["FIIs de logística","fiis/segmento/logistico"],["Maiores dividend yields","fiis/rankings/maior-dividend-yield"]],
+          [["Comparador de FIIs","comparador?c=fiis"],["Rastreador de FIIs","rastreador?c=fiis"],["Agenda de rendimentos","agenda-dividendos?c=fiis"],["Simulador de renda mensal","calculadoras/dividendos"]]) +
+        classe("etfs", "ETFs",
+          [["Todos os ETFs","etfs"],["ETFs nacionais","etfs/categoria/nacionais"],["ETFs americanos","etfs/categoria/americanos"],["ETFs de renda fixa","etfs/categoria/renda-fixa"],["Rankings","etfs/rankings"]],
+          [["Maior patrimônio","etfs/rankings/maior-capitalizacao"],["Maiores altas em 30 dias","etfs/rankings/maiores-altas-30-dias"],["Maiores altas em 24 meses","etfs/rankings/maiores-altas-24-meses"]],
+          [["Comparador de ETFs","comparador?c=etfs"],["Agenda de dividendos","agenda-dividendos?c=etfs"],["Carteira com ETFs","carteira"]]) +
         a(B + "mercado-hoje.html", "Mercado") +
         (APP === null
-          ? a(HOME + "#ferramentas", "Ferramentas") + a(B + "entrar.html", "Carteira") + a(HOME + "#noticias", "Notícias")
+          ? a(B + "calculadoras.html", "Calculadoras") + a(B + "entrar.html", "Carteira") + a(HOME + "#noticias", "Notícias")
           : lista("mais") + lista("ferr") + lista("cart") + lista("apr")) +
       '</nav>' + direita +
       '<button class="hamb" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>' +
     '</div></header>';
+  window.EU_APP = APP;
+  /* rodapé: no site publicado só entra o que abre de verdade */
+  function col(l){ return l.map(function(x){ return a(x[1], x[0]); }).join(""); }
+  function classeF(cl){ return APP === null ? HOME + "?aba=" + cl + "#comparar" : ir(cl); }
   var rodape =
     '<footer><div class="w"><div class="cols">' +
       '<div><img src="' + B + 'assets/logo-escuro.svg" alt="euanaliso"><p style="max-width:300px;margin:0">Dados de mercado e ferramentas para quem investe por conta própria. O que importa para decidir.</p></div>' +
-      '<div><h6>Mercado</h6><a href="#">Ações</a><a href="#">FIIs</a><a href="#">ETFs</a><a href="#">BDRs</a></div>' +
-      '<div><h6>Ferramentas</h6><a href="#">Comparador</a><a href="#">Calculadoras</a><a href="#">Agenda de dividendos</a><a href="#">Carteira</a></div>' +
+      '<div><h6>Mercado</h6>' + col([["Ações", classeF("acoes")], ["FIIs", classeF("fiis")], ["ETFs", classeF("etfs")], APP === null ? ["Mercado hoje", B + "mercado-hoje.html"] : ["BDRs", ir("bdrs")]]) + '</div>' +
+      '<div><h6>Ferramentas</h6>' + col(APP === null ? [["Calculadoras", B + "calculadoras.html"], ["Glossário", B + "glossario.html"], ["Comparar", HOME + "#comparar"], ["Ferramentas", HOME + "#ferramentas"], ["Notícias", HOME + "#noticias"]] : [["Comparador", ir("comparador")], ["Calculadoras", ir("calculadoras")], ["Agenda de dividendos", ir("agenda-dividendos")], ["Carteira", ir("carteira")]]) + '</div>' +
       '</div><div class="legal">O euanaliso é um site de dados e ferramentas. Todo o conteúdo é informativo e não constitui recomendação, oferta ou aconselhamento de investimento. ' +
     'Rentabilidade passada não garante resultados futuros. Nesta versão em construção, as cotações e os valores são exemplos; as notícias são da Agência Brasil. ' +
     'Cada investidor é responsável pelas suas decisões.</div></div></footer>';
@@ -77,6 +85,17 @@
     else Object.keys(MENU).forEach(function(k){ if (MENU[k][1].some(function(i){ return i[0].split("/")[0] === s; })) g = k; });
     [].forEach.call(document.querySelectorAll(".nav nav .mg"), function(m){ m.classList.toggle("aqui", m.getAttribute("data-g") === g); });
   };
+
+  /* menus do computador: não fecham se o mouse escorregar por um instante, e fecham ao escolher um item */
+  var mgs = t ? [].slice.call(t.querySelectorAll(".nav .mg")) : [], espera;
+  function soltar(){ mgs.forEach(function(x){ x.classList.remove("ab"); }); }
+  mgs.forEach(function(m){
+    m.addEventListener("mouseenter", function(){ clearTimeout(espera); soltar(); m.classList.add("ab"); });
+    m.addEventListener("mouseleave", function(){ m.classList.remove("fechado"); clearTimeout(espera); espera = setTimeout(soltar, 250); });
+    m.addEventListener("click", function(e){ if (!e.target.closest("a") || window.innerWidth <= 1080) return; soltar(); m.classList.add("fechado"); if (document.activeElement) document.activeElement.blur(); });
+    m.addEventListener("focusin", function(){ m.classList.remove("fechado"); });
+  });
+  document.addEventListener("keydown", function(e){ if (e.key !== "Escape") return; soltar(); if (document.activeElement) document.activeElement.blur(); });
 
   /* menu do celular e abas da comparação */
   var nav = t && t.querySelector(".nav"), hb = t && t.querySelector(".hamb");

@@ -21,7 +21,14 @@
 (function(){
   var E = EX, F = fmt, $ = function(i){ return document.getElementById(i); };
   var t = (new URLSearchParams(location.search).get("t") || "PETR4").toUpperCase();
-  var a = E.ativos.filter(function(x){ return x.t === t; })[0] || E.ativos[0];
+  var a = E.ativos.filter(function(x){ return x.t === t; })[0];
+  if (!a) {
+    var limpo = t.replace(/[^A-Z0-9]/g, "").slice(0, 12);
+    document.title = "Ativo não encontrado - Euanaliso";
+    $("ficha").innerHTML = '<div class="crumb"><a href="index.html">Início</a> › Não encontrado</div><h1>Ainda não temos ' + (limpo || "esse ativo") + '</h1><p class="sub">Confira o código ou veja um destes.</p>' +
+      '<p>' + E.ativos.slice(0, 6).map(function(x){ return '<a class="btn o" style="margin:0 8px 8px 0" href="acao.html?t=' + x.t + '">' + x.t + '</a>'; }).join("") + '</p>';
+    return;
+  }
   var cl = a.cl, nomeCl = cl === "acoes" ? "Ações" : cl === "fiis" ? "FIIs" : "ETFs";
   document.title = a.t + " - " + a.n + " - Euanaliso";
   var HOJE = "04/12/2026";
@@ -53,10 +60,10 @@
   var prov = [["30/11/2026", "Dividendo", 0.62], ["29/08/2026", "JCP", 0.48], ["30/05/2026", "Dividendo", 0.55], ["28/02/2026", "Dividendo", 0.51], ["29/11/2025", "JCP", 0.44]];
   var vizinhos = E.ativos.filter(function(x){ return x.cl === cl && x.t !== a.t; }).slice(0, 4);
   $("ficha").innerHTML =
-    '<div class="crumb"><a href="index.html">Início</a> › <a href="#">' + nomeCl + '</a> › ' + a.t + '</div>' +
+    '<div class="crumb"><a href="index.html">Início</a> › <a href="index.html?aba=' + cl + '#comparar">' + nomeCl + '</a> › ' + a.t + '</div>' +
     '<div class="fh"><div><h1>' + logo(a.t, "g") + a.n + ' <span class="tk">' + a.t + '</span></h1><div class="sub">' + a.s + ' · ' + nomeCl + ' · B3</div></div>' +
     '<div class="cot"><b>' + F.brl(a.p) + '</b><span class="chg ' + F.cls(a.c) + '">' + F.pct(a.c) + ' hoje</span><br><small>Atualizado em ' + HOJE + ' (exemplo)</small></div></div>' +
-    '<div class="fnav"><a class="on" href="#">Visão geral</a><a href="#graf">Gráfico</a><a href="#prov">Dividendos</a><a href="#setor">Comparação</a><a href="#">Notícias</a></div>' +
+    '<div class="fnav"><a class="on" href="#">Visão geral</a><a href="#graf">Gráfico</a><a href="#prov">Dividendos</a><a href="#setor">Comparação</a><a href="index.html#noticias">Notícias</a></div>' +
     '<div class="flay"><div>' +
       '<div class="ind">' + ind.map(function(i){ return '<div><small>' + i[0] + '</small><b>' + i[1] + '</b><i>' + i[2] + '</i></div>'; }).join("") + '</div>' +
       '<h2 class="sec" id="graf">Cotação</h2>' +
@@ -70,7 +77,7 @@
         '<div class="lock"><b>Compare ' + a.t + ' com o setor e com até 4 papéis</b><span>Filtro, comparador e 10 anos de histórico estão a caminho.</span><span class="btn p">Em breve</span></div></div>' +
     '</div><aside>' +
       '<div class="card up"><h3>Alerta de provento e de preço</h3><p>Receba no e-mail ou no Telegram quando ' + a.t + ' anunciar proventos ou chegar no preço que você definiu.</p><span class="btn g" style="margin-top:14px;width:100%">Em breve</span></div>' +
-      '<div class="card"><h3>Calculadora de preço teto</h3><p>Veja quanto ' + (cl === "acoes" ? "esta ação" : "este ativo") + ' pagaria pela fórmula de Bazin, com os seus parâmetros.</p><a class="btn o" style="margin-top:12px;width:100%" href="#">Abrir calculadora</a></div>' +
+      '<div class="card"><h3>Calculadora de preço teto</h3><p>Veja quanto ' + (cl === "acoes" ? "esta ação" : "este ativo") + ' pagaria pela fórmula de Bazin, com os seus parâmetros.</p>' + (window.EU_APP ? '<a class="btn o" style="margin-top:12px;width:100%" href="' + window.EU_APP + '#/calculadoras/preco-teto">Abrir calculadora</a>' : '<span class="btn o" style="margin-top:12px;width:100%">Em breve</span>') + '</div>' +
       '<div class="card"><h3>Compare com</h3><div class="cmp" style="margin-top:12px">' + vizinhos.map(function(v){ return '<a href="acao.html?t=' + v.t + '"><span>' + v.t + '</span><span class="' + F.cls(v.c) + '">' + F.pct(v.c) + '</span></a>'; }).join("") + '</div></div>' +
       '<div class="card"><h3>Sobre este ativo</h3><div class="ctx" style="margin-top:12px"><div><span>Código</span><b>' + a.t + '</b></div><div><span>Setor</span><b>' + a.s + '</b></div><div><span>Classe</span><b>' + nomeCl + '</b></div><div><span>Bolsa</span><b>B3</b></div></div></div>' +
     '</aside></div>' +

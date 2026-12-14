@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Glossário do investidor - euanaliso</title>
+<meta name="description" content="O que quer dizer P/L, P/VP, dividend yield, ROE, CDI e outros números, em uma frase cada.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="icon" type="image/svg+xml" href="assets/icone-app-escuro.svg">
+<link rel="apple-touch-icon" href="assets/favicon.png">
+<link rel="stylesheet" href="site.css">
+<style>
+.gl{padding-top:40px;padding-bottom:64px;max-width:860px}
+.gl h1{margin:0 0 8px;font-size:clamp(30px,4vw,46px);letter-spacing:-.03em;line-height:1.1}
+.gl .lead{margin:0 0 24px;color:var(--stone);font-size:16px}
+.gl input{width:100%;height:48px;border:1px solid var(--line);border-radius:12px;padding:0 16px;font:600 15px var(--f);color:var(--ink);background:#fff}
+.gl input:focus{border-color:var(--musgo2)}
+.gl h2{margin:32px 0 10px;font-size:20px;letter-spacing:-.02em}
+.gl dl{margin:0;border-top:1px solid var(--line)}
+.gl dl>div{display:grid;grid-template-columns:230px 1fr;gap:18px;padding:14px 0;border-bottom:1px solid var(--line)}
+.gl dt{font-weight:800;font-size:14.5px}
+.gl dd{margin:0;color:var(--stone);font-size:14.5px;line-height:1.55}
+.gl .nada{margin:28px 0;color:var(--stone)}
+.gl .nota{margin:28px 0 0;color:var(--stone);font-size:13px}
+@media (max-width:560px){.gl dl>div{grid-template-columns:1fr;gap:4px}}
+</style>
+</head>
+<body>
+<div id="topo"></div>
+<main class="w gl">
+  <h1>Glossário</h1>
+  <p class="lead">O que cada número quer dizer, em uma frase.</p>
+  <input type="search" id="busca" placeholder="Procurar: P/L, dividend yield, CDI" aria-label="Procurar no glossário">
+  <div id="lista" aria-live="polite"></div>
+  <p class="nota">Conteúdo informativo. Não é recomendação de investimento.</p>
+</main>
+<div id="rodape"></div>
+<script src="dados.js"></script>
+<script>window.EU_AVISO = "Site em construção";</script>
+<script src="layout.js"></script>
+<script src="glossario.js"></script>
+<script>
+(function () {
+  var G = window.EU_GLOSSARIO;
+  /* [título do grupo, [[nome na tela, chave no glossário], ...]] */
+  var GRUPOS = [
+    ["Preço e valor", [["P/L", "p/l"], ["P/VP", "p/vp"], ["EV/EBITDA", "ev/ebitda"], ["P/Receita", "p/receita"], ["LPA", "lpa"], ["VPA", "vpa"], ["Valor de mercado", "valor de mercado"]]],
+    ["Resultado da empresa", [["ROE", "roe"], ["ROA", "roa"], ["ROIC", "roic"], ["Margem bruta", "margem bruta"], ["Margem EBITDA", "margem ebitda"], ["Margem líquida", "margem liquida"], ["Giro dos ativos", "giro dos ativos"], ["Crescimento da receita em 5 anos", "receita, 5 anos"], ["Crescimento do lucro em 5 anos", "lucro, 5 anos"]]],
+    ["Dívida", [["Dívida líquida / EBITDA", "divida liquida/ebitda"], ["Dívida líquida / patrimônio", "divida liquida/patrimonio"], ["Liquidez corrente", "liquidez corrente"]]],
+    ["Proventos", [["Dividend yield (DY)", "dividend yield"], ["DY médio em 5 anos", "dy medio 5 anos"], ["Payout", "payout"], ["JCP", "jcp"], ["Data com", "data com"], ["Crescimento dos dividendos em 5 anos", "dividendos, 5 anos"]]],
+    ["Fundos imobiliários", [["FII", "fii"], ["Vacância", "vacancia"], ["Patrimônio", "patrimonio"], ["Valor patrimonial por cota", "valor patrimonial por cota"], ["Último rendimento", "ultimo rendimento"], ["Taxa de administração", "taxa de administracao"]]],
+    ["Bolsa e renda fixa", [["Ibovespa", "ibovespa"], ["IFIX", "ifix"], ["Small caps", "small caps"], ["ETF", "etf"], ["BDR", "bdr"], ["Liquidez diária", "liquidez diaria"], ["CDB", "cdb"], ["LCI e LCA", "lci e lca"], ["FGC", "fgc"]]],
+    ["Economia", [["Selic", "selic"], ["CDI", "cdi"], ["IPCA", "ipca"]]]
+  ];
+  var limpa = function (s) { return String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(); };
+  var lista = document.getElementById("lista"), busca = document.getElementById("busca");
+  function mostra() {
+    var q = limpa(busca.value.trim());
+    var h = GRUPOS.map(function (g) {
+      var itens = g[1].filter(function (i) { return G[i[1]] && (!q || limpa(i[0] + " " + i[1] + " " + G[i[1]]).indexOf(q) >= 0); });
+      return itens.length ? '<h2>' + g[0] + '</h2><dl>' + itens.map(function (i) { return '<div><dt>' + i[0] + '</dt><dd>' + G[i[1]] + '</dd></div>'; }).join("") + '</dl>' : "";
+    }).join("");
+    lista.innerHTML = h || '<p class="nada">Não encontramos esse termo.</p>';
+  }
+  busca.oninput = mostra;
+  mostra();
+})();
+</script>
+</body>
+</html>
