@@ -1,10 +1,22 @@
-/* coletado pela brapi.dev em 2026-12-14T20:06-03:00 */
+/* coletado pela brapi.dev em 2026-12-14T20:31-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "CVM detalha governança e metas para aplicar verba extra de fiscalização até 2030",
+  "link": "https://timesbrasil.com.br/brasil/cvm-define-regras-para-reforcar-fiscalizacao-ate-2030/",
+  "quando": "14/12 20:11",
+  "fonte": "Times Brasil"
+ },
  {
   "t": "Gastos públicos e inflação lideram reprovação ao governo Lula, aponta Ipsos-Ipec",
   "link": "https://www.infomoney.com.br/politica/economia-e-seguranca-sao-areas-mais-mal-avaliadas-do-governo-lula-diz-pesquisa/",
   "quando": "14/12 20:00",
   "fonte": "InfoMoney"
+ },
+ {
+  "t": "Coluna destaca legado fiscal de Renan Calheiros e avaliação de políticas no Senado",
+  "link": "https://www.estadao.com.br/economia/pedro-fernando-nery/o-heroi-improvavel-do-fiscal/",
+  "quando": "14/12 20:00",
+  "fonte": "Estadão"
  },
  {
   "t": "Tarcísio afasta déficit em SP em 2026 e prepara reformas para manter investimentos",
@@ -59,17 +71,5 @@ window.NOTICIAS = [
   "link": "https://valor.globo.com/financas/noticia/2026/12/14/ouro-tem-forte-queda-pressionado-pelo-avanco-do-dolar-e-bcs-globais-mais-restritivos.ghtml",
   "quando": "14/12 16:09",
   "fonte": "Valor Econômico"
- },
- {
-  "t": "Agro soma R$ 3,2 tri, 25% do PIB, e setor reage a ajuste fiscal e reforma tributária",
-  "link": "https://www.estadao.com.br/economia/tirso-meirelles/o-agronegocio-nao-pode-ser-o-vilao-da-conta-que-o-brasil-nao-consegue-fechar/",
-  "quando": "14/12 15:28",
-  "fonte": "Estadão"
- },
- {
-  "t": "IPCA sobe 0,36% em novembro e fica abaixo de Peru, México e Colômbia",
-  "link": "https://timesbrasil.com.br/mundo/brasil-menor-inflacao-mensal-entre-economias-na-america-latina/",
-  "quando": "14/12 15:15",
-  "fonte": "Times Brasil"
  }
 ];

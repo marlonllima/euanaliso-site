@@ -63,7 +63,7 @@
   P.ranking = function (p, q, b, api) {
     var cl = p.cl || "acoes", slug = p.r.split("/").pop(), r = REGRA[slug];
     if (p.r === "reits" || p.r === "fundos") return api.cab(p) + K.hub(p.r) + api.AVISO;
-    if (p.r === "small-caps") return api.cab(p) + sub + K.card("Small caps (valor de mercado até R$ 50 bilhões)", K.grade({ itens: function () { return U.acoes.filter(function (x) { return x.vm <= 50; }); }, cols: base().concat(colsDe("acoes")), ordem: 8, texto: function (x) { return x.t + " " + x.n; }, grupo: function (x) { return x.s; }, max: 15 })) + api.AVISO;
+    if (p.r === "small-caps") return api.cab(p) + nota(U.acoes) + K.card("Small caps (valor de mercado até R$ 50 bilhões)", K.grade({ itens: function () { return U.acoes.filter(function (x) { return x.vm <= 50; }); }, cols: base().concat(colsDe("acoes")), ordem: 8, texto: function (x) { return x.t + " " + x.n; }, grupo: function (x) { return x.s; }, max: 15 })) + api.AVISO;
     if (p.r === "acoes/indice-basileia") return api.cab(p) + sub + K.card("Bancos", K.grade({ itens: function () { return U.acoes.filter(function (x) { return x.s === "Bancos"; }); }, cols: [base()[0], ["Índice de Basileia (exemplo)", function (x) { return rz(x, "bas", 12, 19); }, function (x) { return K.pc(rz(x, "bas", 12, 19), 1); }], COL.vm, COL.pl, COL.pvp, COL.dy], ordem: 1 })) + K.card("O que é", '<p>Mede quanto capital próprio o banco tem para cada real emprestado, ponderado pelo risco. Quanto maior, mais folga. O Banco Central exige um mínimo.</p>') + api.AVISO;
     if (!U[cl]) return null;
     var cols = [["#", null, null]], lista = itensDe(cl, slug);
@@ -73,6 +73,9 @@
     cols.unshift(["#", null, function (x) { return ordenada.indexOf(x) + 1; }]);
     var irm = CL[cl] ? CL[cl].rank.map(function (x) { return [x[1], x[0], cl + "/rankings/" + x[1]]; }) : [];
     if (SETOR[slug] && CL[cl]) irm = CL[cl].lst.map(function (x) { return [x[1].split("/").pop(), x[0], cl + "/" + x[1]]; });
+    /* a brapi manda zero no valor de mercado das criptos: explicar em vez de mostrar lista vazia */
+    if (cl === "criptomoedas" && r && r[1] === tam && !lista.some(function (x) { return x.vm; }))
+      return api.cab(p) + subDe(cl) + K.abas(irm, slug) + K.card(p.t, '<p>A brapi não informa o valor de mercado das criptomoedas, então esta lista ainda não pode ser montada.</p><p><a class="mais" href="#/criptomoedas/rankings/mais-negociadas-24h">Ver as mais negociadas em 24 horas</a></p>') + api.AVISO;
     /* ETFs de fora têm lista própria: a nota fala deles, não dos nacionais */
     var aviso = cl === "etfs" && (slug === "americanos" || slug === "irlandeses") ? nota(lista) : subDe(cl);
     return api.cab(p) + aviso + ((r || SETOR[slug]) && irm.length ? K.abas(irm, slug) : "") + K.card(p.t, K.grade({ itens: function () { return ordenada; }, cols: cols, texto: function (x) { return x.t + " " + x.n; }, max: 15 }), '<span class="mut">clique no título para ordenar</span>') +
@@ -210,7 +213,7 @@
       };
       l.onclick = function (e) { var bt = e.target.closest("[data-x]"); if (bt) { alvos.splice(+bt.getAttribute("data-x"), 1); guardar("eu_alvos", alvos); l.innerHTML = lista(); } };
     });
-    return api.cab(p) + sub + K.card("Novo alerta", form) + K.card("Meus alertas", '<div id="' + id + 'l">' + lista() + '</div><p class="aviso">No site pronto o aviso chega por e-mail ou Telegram. Aqui o alerta fica só neste navegador.</p>') + api.AVISO;
+    return api.cab(p) + nota(U.acoes) + K.card("Novo alerta", form) + K.card("Meus alertas", '<div id="' + id + 'l">' + lista() + '</div><p class="aviso">No site pronto o aviso chega por e-mail ou Telegram. Aqui o alerta fica só neste navegador.</p>') + api.AVISO;
   };
 
   /* ---------- calculadoras ---------- */

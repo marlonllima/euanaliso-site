@@ -87,7 +87,7 @@
   porClasse("reits", K.U.reits, "reits", function (x, o) { x.pvp = nulo(o.pvp); x.dy = nulo(o.dy); x.vm = nulo(o.vm); x.pl = null; x.roe = null; });
   porClasse("etfs", K.U.etfs, "etfs", function (x, o) { x.vm = nulo(o.patr); x.dy = o.prov && o.prov.length ? o.prov.filter(function (p) { return p[1] > new Date(Date.now() - 365 * 864e5).toISOString().slice(0, 10); }).reduce(function (s, p) { return s + p[3]; }, 0) / o.p * 100 : 0; x.pl = null; x.pvp = null; x.liq = o.liq; });
   porClasse("etfs", K.FORA, "etfs", function (x, o) { x.vm = null; x.dy = null; x.pl = null; x.pvp = null; x.liq = null; });
-  porClasse("criptomoedas", K.U.criptomoedas, "criptomoedas", function (x, o) { x.vm = o.vm || null; x.dy = 0; });
+  porClasse("criptomoedas", K.U.criptomoedas, "criptomoedas", function (x, o) { x.vm = o.vm || null; x.vol = o.vol || null; x.dy = 0; });
   porClasse("fiis", K.U.fiis, "fiis", function (x, o) {
     x.pvp = nulo(o.pvp); x.dy = nulo(o.dy); x.liq = nulo(o.liq); x.ult = nulo(o.ult);
     if (o.patr) x.vm = x.patr = o.patr;

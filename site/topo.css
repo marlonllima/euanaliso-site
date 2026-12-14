@@ -88,7 +88,7 @@ header.top .mm .pn.n1,header.top .mm .pn.n2{grid-template-columns:repeat(2,minma
 header.top .mm .pn.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
 header.top .mm .pn.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
 header.top .mm .pn[data-p=ideias]{grid-template-columns:repeat(2,minmax(0,1fr))}
-header.top .mega.fm{grid-template-columns:repeat(3,minmax(0,1fr));width:min(760px,calc(100vw - 32px))}
+header.top .mega.fm{grid-template-columns:repeat(4,minmax(0,1fr));width:min(1120px,calc(100vw - 32px));gap:0;align-content:start;padding:18px 8px 16px}
 header.top .mega .bl h5{margin:0 0 8px;font-size:15px}
 header.top .mega .bl a{display:block;padding:5px 0;font-size:13.5px;font-weight:500;color:var(--ink2)}
 header.top .mega .bl a:hover{color:var(--musgo);text-decoration:underline}
@@ -132,4 +132,27 @@ header.top .pn.cls .ic svg{width:16px;height:16px;flex:none;color:var(--stone)}
   header.top .nav.aberto nav .mg>.mega>div:not(.lst){display:none}
   header.top .nav.aberto nav .mg>.mega>.lst{display:block;border:0;padding:0;background:none;width:auto}
   header.top .nav.aberto nav .mg>.mega>.lst a{display:block;padding:9px 10px;font-size:14px;font-weight:500;background:none;text-align:left}
+}
+
+/* Ferramentas: seis atalhos com icone em cima, listas em quatro colunas embaixo */
+header.top .mega.fm .dq{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;padding:0 10px 18px;margin-bottom:16px;border-bottom:1px solid var(--line)}
+header.top .mega.fm .dq a{flex-direction:column;justify-content:flex-start;gap:5px;padding:13px 6px 12px;text-align:center;line-height:1.25;font-size:13.5px;font-weight:700;color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 24px -18px rgba(17,18,20,.4)}
+header.top .mega.fm .dq a:hover{border-color:var(--musgo2);background:var(--musgo-bg);color:var(--ink)}
+header.top .mega.fm .dq i{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:var(--musgo-bg);color:var(--musgo)}
+header.top .mega.fm .dq a:hover i{background:var(--musgo);color:#fff}
+header.top .mega.fm .dq svg{width:20px;height:20px}
+header.top .mega.fm .dq small{font-size:11.5px;font-weight:500;color:var(--stone)}
+header.top .mega.fm .col{padding:0 10px;border-left:1px solid var(--line);min-width:0}
+header.top .mega.fm .dq+.col{border-left:0}
+header.top .mega.fm .col h5{margin:0 0 6px;padding:0 8px;font-size:15px}
+header.top .mega.fm .col .bl+.bl h5{margin-top:16px}
+header.top .mega.fm .col .bl a{display:flex;align-items:center;gap:9px;padding:6px 8px;border-radius:9px;line-height:1.3}
+header.top .mega.fm .col .bl a:hover{background:var(--musgo-bg);color:var(--musgo);text-decoration:none}
+header.top .mega.fm .col svg{width:16px;height:16px;flex:none;color:var(--stone)}
+header.top .mega.fm .col a:hover svg{color:var(--musgo)}
+header.top .mega.fm em{margin-left:auto;font-style:normal;font-size:10.5px;font-weight:700;white-space:nowrap;padding:1px 7px;border-radius:99px;background:var(--soft);color:var(--stone)}
+@media(max-width:1080px){
+  header.top .nav.aberto nav .mg>.mega.fm>.dq{display:block;border:0;padding:0;margin:0}
+  header.top .nav.aberto nav .mg>.mega.fm>.dq a{border:0;box-shadow:none;align-items:flex-start;text-align:left}
+  header.top .nav.aberto nav .mg>.mega.fm>.dq i,header.top .nav.aberto nav .mg>.mega.fm>.dq small{display:none}
 }

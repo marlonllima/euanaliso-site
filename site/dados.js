@@ -29,7 +29,7 @@ window.EX = {
 window.fmt = {
   pct: function(v, sinal){ if (v == null) return "—"; var s = Math.abs(v).toFixed(2).replace(".", ",") + "%"; return (v > 0 && sinal !== false ? "+" : v < 0 ? "−" : "") + s; },
   num: function(v, d){ return v == null ? "—" : v.toFixed(d == null ? 2 : d).replace(".", ","); },
-  brl: function(v){ return "R$ " + v.toFixed(2).replace(".", ",").replace(/\B(?=(\d{3})+(?!\d))/g, "."); },
+  brl: function(v){ return "R$ " + v.toFixed(v && Math.abs(v) < 0.01 ? 4 : 2).replace(".", ",").replace(/\B(?=(\d{3})+(?!\d))/g, "."); },
   cls: function(v){ return v > 0 ? "pos" : v < 0 ? "neg" : ""; }
 };
 

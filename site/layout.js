@@ -100,10 +100,39 @@
       ["Outros mercados", [["Mercado hoje","/mercado-hoje.html"],["Fundos de investimento","fundos"],["REITs","reits"],["Próximos IPOs","ipos"],["Notícias","noticias"]]]
     ]]
   ];
+  /* menu "Ferramentas": seis atalhos em cima e quatro colunas de listas embaixo */
+  var IM = {
+    moeda: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15 9.5C14.5 8.6 13.4 8 12 8c-1.7 0-2.8.8-2.8 2s1.1 1.6 2.8 2 2.9.8 2.9 2.1S13.7 16 12 16c-1.4 0-2.6-.6-3-1.6M12 6v2M12 16v2",
+    ouro: "M2 19l2-6h6l2 6zM12 19l2-6h6l2 6zM7 11l2-6h6l2 6z",
+    pct: "M19 5L5 19M7.5 5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM16.5 14a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z",
+    trofeu: "M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4M8 21h8",
+    balanca: "M12 4v16M7 20h10M4 7h16M6 7l-3 6a3 3 0 0 0 6 0zM18 7l-3 6a3 3 0 0 0 6 0z",
+    pilha: "M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3",
+    barras: "M4 20h16M6 20v-6M11 20V9M16 20V4",
+    curva: "M4 19c8 0 13-4 15-13M14 6h5v5",
+    bandeira: "M5 21V4h12l-2 4 2 4H5",
+    escudo: "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z",
+    casa: "M4 11l8-7 8 7M6 10v10h12V10M10 20v-6h4v6",
+    teto: "M4 4h16M12 21V9M7 14l5-5 5 5",
+    recibo: "M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6",
+    grade: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",
+    altas: "M3 17l6-6 4 4 8-8M15 7h6v6"
+  };
+  var DEST = [
+    ["rastreador", "Rastreador de ativos", "Filtre por preço, DY e mais", IF.rastreador],
+    ["comparador", "Comparador", "Ativos lado a lado", IF.comparador],
+    ["agenda-dividendos", "Agenda de dividendos", "Datas e pagamentos", IF["agenda-dividendos"]],
+    ["acoes/rankings", "Rankings", "Listas de ações prontas", IF.rankings],
+    ["calculadoras", "Calculadoras", "Juros, renda e reserva", IF.calculadoras],
+    ["carteira", "Minha carteira", "Resultado e proventos", IF.carteira]
+  ];
+  var BREVE = "<em>Em breve</em>";
   var FERR = [
-    ["Análise", [["Rastreador de ativos","rastreador"],["Comparador","comparador"],["Rankings","acoes/rankings"],["Meu preço-alvo","preco-alvo"],["Carteiras recomendadas","carteiras-recomendadas"]]],
-    ["Proventos e datas", [["Agenda de dividendos","agenda-dividendos"],["Radar de dividendos","radar-dividendos"],["Agenda de resultados","agenda-resultados"],["Fatos relevantes","fatos-relevantes"],["Small caps","small-caps"],["Próximos IPOs","ipos"]]],
-    ["Calculadoras", [["Juros compostos","calculadoras/juros-compostos"],["Primeiro milhão","calculadoras/primeiro-milhao"],["Reserva de emergência","calculadoras/reserva-emergencia"],["Viver de renda","calculadoras/viver-de-renda"],["CDB ou LCI e LCA","calculadoras/cdb-lci"],["Preço teto","calculadoras/preco-teto"],["Imposto de renda","calculadoras/imposto-de-renda"],["Todas as calculadoras","calculadoras"]]]
+    [["Dividendos", [["Agenda de dividendos","agenda-dividendos",IF["agenda-dividendos"]],["Radar de dividendos","radar-dividendos",IF["radar-dividendos"]],["Ações que mais pagam","acoes/rankings/maiores-dividend-yield",IM.pct],["FIIs que mais pagam","fiis/rankings/maior-dividend-yield",IF.reits],["Calculadora de dividendos","calculadoras/dividendos",IM.pilha]]],
+     ["Acompanhar", [["Meu preço-alvo","preco-alvo",IF["preco-alvo"]],["Fatos relevantes","fatos-relevantes",IF["fatos-relevantes"]],["Agenda de resultados","agenda-resultados",IF["agenda-resultados"]],["Carteiras recomendadas","carteiras-recomendadas",IF["carteiras-recomendadas"],BREVE],["Próximos IPOs","ipos",IF.ipos,BREVE]]]],
+    [["Listas prontas", [["Nunca tiveram prejuízo","acoes/rankings/nunca-tiveram-prejuizo",IM.trofeu],["Conta de Graham","acoes/rankings/mais-baratas-graham",IM.balanca],["Conta de Bazin","acoes/rankings/mais-baratas-bazin",IM.teto],["ROE alto com dividendos","acoes/rankings/buy-and-hold",IM.escudo],["Maior valor de mercado","acoes/rankings/maiores-valor-de-mercado",IM.barras],["Maiores lucros","acoes/rankings/maiores-lucros",IM.pilha],["Maiores receitas","acoes/rankings/maiores-receitas",IM.curva],["Small caps","small-caps",IF["small-caps"]],["Rankings de FIIs","fiis/rankings",IC.fiis]]]],
+    [["Calculadoras", [["Juros compostos","calculadoras/juros-compostos",IM.curva],["Primeiro milhão","calculadoras/primeiro-milhao",IM.bandeira],["Reserva de emergência","calculadoras/reserva-emergencia",IM.escudo],["Viver de renda","calculadoras/viver-de-renda",IM.casa],["CDB ou LCI e LCA","calculadoras/cdb-lci",IF.conversor],["Preço teto","calculadoras/preco-teto",IM.teto],["Imposto de renda","calculadoras/imposto-de-renda",IM.recibo],["Todas as calculadoras","calculadoras",IM.grade]]]],
+    [["Mercado hoje", [["Resumo do dia","/mercado-hoje.html",IM.grade],["Ibovespa","indices/ibov",IC.indices],["Dólar","moedas/dolar",IM.moeda],["Ouro","commodities/ouro",IM.ouro],["Selic","indices/selic",IM.pct],["CDI","indices/cdi",IM.barras],["IPCA","indices/ipca",IM.curva],["Maiores altas do dia","acoes/rankings/maiores-altas",IM.altas],["Tesouro Direto","tesouro-direto",IC["tesouro-direto"]]]]]
   ];
   var CART = [["carteira","Resumo"],["carteira/rentabilidade","Rentabilidade"],["carteira/patrimonio","Patrimônio"],["carteira/lancamentos","Lançamentos"],["carteira/proventos","Proventos"],["carteira/rebalanceamento","Rebalanceamento"],["carteira/metas","Metas"],["carteira/imposto-de-renda","Imposto de renda"],["carteira/integracao-b3","Integração B3"],["carteira/favoritos","Favoritos"]];
   function vai(r){ return r.charAt(0) === "/" ? B + r.slice(1) : ir(r); }
@@ -130,7 +159,15 @@
       }).join("") +
     '</div></div>';
   }
-  function ferramentas(){ return '<div class="mg" data-g="ferr">' + a(ir("rastreador"), "Ferramentas") + '<div class="mega fm">' + FERR.map(bloco).join("") + '</div></div>'; }
+  function ferramentas(){
+    var cima = '<div class="lst dq">' + DEST.map(function(d){ return a(ir(d[0]), '<i>' + seta(d[3]) + '</i>' + d[1] + '<small>' + d[2] + '</small>'); }).join("") + '</div>';
+    var listas = FERR.map(function(col){
+      return '<div class="col">' + col.map(function(s){
+        return '<div class="bl"><h5>' + s[0] + '</h5>' + s[1].map(function(i){ return a(vai(i[1]), seta(i[2]) + i[0] + (i[3] || "")); }).join("") + '</div>';
+      }).join("") + '</div>';
+    }).join("");
+    return '<div class="mg" data-g="ferr">' + a(ir("rastreador"), "Ferramentas") + '<div class="mega fm">' + cima + listas + '</div></div>';
+  }
   function carteira(){ return '<div class="mg s" data-g="cart">' + a(ir("carteira"), "Carteira") + '<div class="drop dir">' + CART.map(function(i){ return a(ir(i[0]), i[1]); }).join("") + '</div></div>'; }
   var direita = APP === ""
     ? '<form class="bsc" id="bsc"><input id="q" placeholder="Código ou nome" autocomplete="off" aria-label="Pesquisar ativo"></form>' +

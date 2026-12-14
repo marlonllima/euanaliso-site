@@ -50,7 +50,10 @@
   }
   function semente(t) { var s = 7, i; for (i = 0; i < t.length; i++) s = (s * 31 + t.charCodeAt(i)) % 2147483647; return s || 1; }
   var IBOV = 128450, PER = { "1M": [22, 126900, 1], "6M": [60, 119400, 6], "1A": [52, 117800, 12], "5A": [60, 104200, 60] };
+  /* o Ibovespa de verdade, quando a brapi entregou */
+  var ibov = function () { var g = window.EU_BR && window.EU_BR.H.ibov && window.EU_BR.dados.gv.ibov; return g || null; };
   function pontos(per) {
+    if (ibov()) return window.EU_BR.serie(window.EU_BR.H.ibov, per);
     var c = PER[per], v = serie(semente(per + "ibov"), c[0], c[1], IBOV, per === "1M" ? 0.006 : 0.012), dias = c[2] * 30.4;
     return v.map(function (y, i) { var d = new Date(HOJE.getTime() - Math.round(dias * (1 - i / (c[0] - 1))) * 864e5); return { d: d, v: i === c[0] - 1 ? IBOV : y }; });
   }
@@ -64,6 +67,7 @@
   var link = function (t) { return "#/acoes/" + t.toLowerCase(); };
   function mini(t, var12, w, h) {
     var v = serie(semente(t), 26, 100, 100 * (1 + var12 / 100), 0.045);
+    if (t === "IBOV" && ibov()) return window.EU_KIT.mini("ibov", var12, w, h);
     if (BR[t]) { var hs = BR[t].hist.filter(function (p) { return p[0] >= new Date(Date.now() - 365 * 864e5).toISOString().slice(0, 10); }); v = hs.filter(function (p, i) { return i % Math.ceil(hs.length / 26) === 0 || i === hs.length - 1; }).map(function (p) { return p[1]; }); }
     var mn = Math.min.apply(null, v), mx = Math.max.apply(null, v);
     var d = v.map(function (y, i) { return (i ? "L" : "M") + (1 + i * (w - 2) / (v.length - 1 || 1)).toFixed(1) + " " + (h - 2 - (y - mn) / (mx - mn || 1) * (h - 4)).toFixed(1); }).join("");
@@ -113,8 +117,8 @@
     [0, Math.floor((P.length - 1) / 2), P.length - 1].forEach(function (k, j) { g += '<text x="' + X(k) + '" y="' + (H - 6) + '" text-anchor="' + ["start", "middle", "end"][j] + '">' + data(P[k].d) + '</text>'; });
     var d = P.map(function (p, k) { return (k ? "L" : "M") + X(k).toFixed(1) + " " + Y(p.v).toFixed(1); }).join("");
     var var_ = (P[P.length - 1].v / P[0].v - 1) * 100;
-    box.innerHTML = '<div class="vlg"><b>' + milhar(IBOV) + '</b><span>' + pct(var_) + ' <span class="mut">no período</span></span></div>' +
-      '<div class="pl" tabindex="0" role="img" aria-label="Ibovespa de ' + data(P[0].d) + ' a ' + data(P[P.length - 1].d) + ', variação de ' + F.pct(var_) + ' (exemplo)">' +
+    box.innerHTML = '<div class="vlg"><b>' + milhar(ibov() ? ibov().v : IBOV) + '</b><span>' + pct(var_) + ' <span class="mut">no período</span></span></div>' +
+      '<div class="pl" tabindex="0" role="img" aria-label="Ibovespa de ' + data(P[0].d) + ' a ' + data(P[P.length - 1].d) + ', variação de ' + F.pct(var_) + (ibov() ? "" : " (exemplo)") + '">' +
       '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + " " + H + '"><g class="gd">' + g + '</g><path class="area" d="' + d + "L" + X(P.length - 1) + " " + (H - b) + "L" + e + " " + (H - b) + 'Z"/><path class="ln1" d="' + d + '"/>' +
       '<line class="cur" y1="8" y2="' + (H - b) + '" x1="-9" x2="-9"/><circle class="pt" r="4" cx="-9" cy="-9"/></svg><div class="dica" hidden></div></div>' +
       '<details class="num"><summary>Ver os números</summary><table class="tb"><thead><tr><th>Data</th><th>Pontos</th></tr></thead><tbody>' +
@@ -137,7 +141,7 @@
   function html() {
     var alta = por("d", -1)[0], baixa = por("d", 1)[0], dy = por("dy", -1)[0];
     var bloco = function (rot, x, valor, extra) { return '<a class="tile dest" href="' + link(x.t) + '"><small>' + rot + '</small><span class="cab">' + window.logo(x.t) + '<b>' + x.t + '</b></span><span class="vv">' + valor + '</span><small>' + extra + '</small></a>'; };
-    var tiles = '<div class="tiles t4"><div class="tile dest"><small>Ibovespa</small><span class="cab"><b>' + milhar(IBOV) + '</b></span><span class="vv">' + pct(-0.42) + '</span>' + mini("IBOV", 9.0, 110, 22) + '</div>' +
+    var tiles = '<div class="tiles t4"><div class="tile dest"><small>Ibovespa</small><span class="cab"><b>' + milhar(ibov() ? ibov().v : IBOV) + '</b></span><span class="vv">' + pct(ibov() ? ibov().d : -0.42) + '</span>' + mini("IBOV", ibov() ? ibov().a : 9.0, 110, 22) + '</div>' +
       bloco("Maior alta do dia", alta, pct(alta.d), F.brl(alta.p)) + bloco("Maior baixa do dia", baixa, pct(baixa.d), F.brl(baixa.p)) + bloco("Maior dividend yield", dy, F.pct(dy.dy, false), "em 12 meses") + '</div>';
     var atalhos = '<div class="filt">' + [["acoes/rankings", "Rankings"], ["rastreador?c=acoes", "Rastreador"], ["comparador?c=acoes", "Comparador"], ["agenda-dividendos?c=acoes", "Agenda de dividendos"], ["radar-dividendos?c=acoes", "Radar de dividendos"], ["agenda-resultados", "Agenda de resultados"]].map(function (x) { return '<a class="chip f" href="#/' + x[0] + '">' + x[1] + '</a>'; }).join("") + '</div>';
     var graf = cartao("Ibovespa", '<div id="gi"></div>', botoes("pg", ["1M", "6M", "1A", "5A"], perAtual));
@@ -153,8 +157,9 @@
     var ag = cartao("Próximos dividendos", '<div class="tw"><table class="tb"><thead><tr><th>Empresa</th><th>Tipo</th><th>Data com</th><th>Pagamento</th><th>Valor por ação</th></tr></thead><tbody>' +
       PROV.map(function (p) { var x = A.filter(function (a) { return a.t === p[0]; })[0]; return '<tr><td>' + nome(x) + '</td><td>' + p[1] + '</td><td>' + p[2] + '</td><td>' + p[3] + '</td><td>' + F.brl(p[4]) + '</td></tr>'; }).join("") + '</tbody></table></div>',
       '<a class="mais" href="#/agenda-dividendos">Ver agenda</a>');
-    var reais = Object.keys(BR), aviso = reais.length ? reais.join(", ") + " com dados da brapi; as outras ações e o Ibovespa são exemplo" : "Atualizado em 05/12/2026 · números de exemplo, para ver o desenho da página";
-    return '<p class="sub ex">' + aviso + '</p>' + atalhos + tiles + '<div class="two-c">' + graf + dia + '</div>' + trio + todas + ag;
+    var exemplo = '<p class="sub ex">Atualizado em 05/12/2026 · números de exemplo, para ver o desenho da página</p>';
+    var aviso = window.EU_BR ? window.EU_BR.nota(A, exemplo) : exemplo;
+    return aviso + atalhos + tiles + '<div class="two-c">' + graf + dia + '</div>' + trio + todas + ag;
   }
 
   function marcar(grupo, botao) { [].forEach.call(grupo.children, function (x) { x.classList.toggle("on", x === botao); x.setAttribute("aria-pressed", x === botao); }); }

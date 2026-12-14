@@ -10,9 +10,13 @@
   K.data = function (d) { return dois(d.getDate()) + "/" + dois(d.getMonth() + 1) + "/" + String(d.getFullYear()).slice(2); };
   K.milhar = function (v) { return Math.round(v).toLocaleString("pt-BR"); };
   K.num = function (v, c) { return v == null || !isFinite(v) ? "—" : v.toLocaleString("pt-BR", { minimumFractionDigits: c == null ? 2 : c, maximumFractionDigits: c == null ? 2 : c }); };
-  K.brl = function (v) { return v == null || !isFinite(v) ? "—" : (v < 0 ? "−R$ " : "R$ ") + K.num(Math.abs(v)); };
+  K.brl = function (v) { return v == null || !isFinite(v) ? "—" : (v < 0 ? "−R$ " : "R$ ") + K.num(Math.abs(v), v && Math.abs(v) < 0.01 ? 4 : 2); };
   K.usd = function (v) { return v == null ? "—" : "US$ " + K.num(v); };
-  K.din = function (x, v) { return x.cur === "US$" ? K.usd(v == null ? x.p : v) : K.brl(v == null ? x.p : v); };
+  K.din = function (x, v) {
+    var n = v == null ? x.p : v;
+    if (x.cl === "criptomoedas" && n != null && Math.abs(n) < 10) return "R$ " + K.num(n, 4);
+    return x.cur === "US$" ? K.usd(n) : K.brl(n);
+  };
   K.pct = function (v) { return v == null ? "—" : '<span class="pc ' + F.cls(v) + '">' + F.pct(v) + '</span>'; };
   K.pc = function (v, c) { return v == null ? "—" : K.num(v, c == null ? 2 : c) + "%"; };
   K.lerNum = function (s) { var v = parseFloat(String(s).replace(/[^\d,.-]/g, "").replace(/\./g, "").replace(",", ".")); return isFinite(v) ? v : null; };
