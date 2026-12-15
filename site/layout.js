@@ -97,7 +97,7 @@
     ]],
     ["mais", "Mais", "moedas", [
       ["Moedas", lst("moedas/", [["Dólar","dolar"],["Euro","euro"],["Libra esterlina","libra"],["Yuan chinês","yuan"],["Franco suíço","franco-suico"]]).concat([["Todas as moedas","moedas"]])],
-      ["Outros mercados", [["Mercado hoje","/mercado-hoje.html"],["Fundos de investimento","fundos"],["REITs","reits"],["Próximos IPOs","ipos"],["Notícias","noticias"]]]
+      ["Outros mercados", [["Mercado","/mercado-hoje.html"],["Fundos de investimento","fundos"],["REITs","reits"],["Próximos IPOs","ipos"],["Notícias","noticias"]]]
     ]]
   ];
   /* menu "Ferramentas": seis atalhos em cima e quatro colunas de listas embaixo */
@@ -132,7 +132,7 @@
      ["Acompanhar", [["Meu preço-alvo","preco-alvo",IF["preco-alvo"]],["Fatos relevantes","fatos-relevantes",IF["fatos-relevantes"]],["Agenda de resultados","agenda-resultados",IF["agenda-resultados"]],["Carteiras recomendadas","carteiras-recomendadas",IF["carteiras-recomendadas"],BREVE],["Próximos IPOs","ipos",IF.ipos,BREVE]]]],
     [["Listas prontas", [["Nunca tiveram prejuízo","acoes/rankings/nunca-tiveram-prejuizo",IM.trofeu],["Conta de Graham","acoes/rankings/mais-baratas-graham",IM.balanca],["Conta de Bazin","acoes/rankings/mais-baratas-bazin",IM.teto],["ROE alto com dividendos","acoes/rankings/buy-and-hold",IM.escudo],["Maior valor de mercado","acoes/rankings/maiores-valor-de-mercado",IM.barras],["Maiores lucros","acoes/rankings/maiores-lucros",IM.pilha],["Maiores receitas","acoes/rankings/maiores-receitas",IM.curva],["Small caps","small-caps",IF["small-caps"]],["Rankings de FIIs","fiis/rankings",IC.fiis]]]],
     [["Calculadoras", [["Juros compostos","calculadoras/juros-compostos",IM.curva],["Primeiro milhão","calculadoras/primeiro-milhao",IM.bandeira],["Reserva de emergência","calculadoras/reserva-emergencia",IM.escudo],["Viver de renda","calculadoras/viver-de-renda",IM.casa],["CDB ou LCI e LCA","calculadoras/cdb-lci",IF.conversor],["Preço teto","calculadoras/preco-teto",IM.teto],["Imposto de renda","calculadoras/imposto-de-renda",IM.recibo],["Todas as calculadoras","calculadoras",IM.grade]]]],
-    [["Mercado hoje", [["Resumo do dia","/mercado-hoje.html",IM.grade],["Ibovespa","indices/ibov",IC.indices],["Dólar","moedas/dolar",IM.moeda],["Ouro","commodities/ouro",IM.ouro],["Selic","indices/selic",IM.pct],["CDI","indices/cdi",IM.barras],["IPCA","indices/ipca",IM.curva],["Maiores altas do dia","acoes/rankings/maiores-altas",IM.altas],["Tesouro Direto","tesouro-direto",IC["tesouro-direto"]]]]]
+    [["Mercado", [["Resumo do dia","/mercado-hoje.html",IM.grade],["Ibovespa","indices/ibov",IC.indices],["Dólar","moedas/dolar",IM.moeda],["Ouro","commodities/ouro",IM.ouro],["Selic","indices/selic",IM.pct],["CDI","indices/cdi",IM.barras],["IPCA","indices/ipca",IM.curva],["Maiores altas do dia","acoes/rankings/maiores-altas",IM.altas],["Tesouro Direto","tesouro-direto",IC["tesouro-direto"]]]]]
   ];
   var CART = [["carteira","Resumo"],["carteira/rentabilidade","Rentabilidade"],["carteira/patrimonio","Patrimônio"],["carteira/lancamentos","Lançamentos"],["carteira/proventos","Proventos"],["carteira/rebalanceamento","Rebalanceamento"],["carteira/metas","Metas"],["carteira/imposto-de-renda","Imposto de renda"],["carteira/integracao-b3","Integração B3"],["carteira/favoritos","Favoritos"]];
   function vai(r){ return r.charAt(0) === "/" ? B + r.slice(1) : ir(r); }
@@ -189,7 +189,7 @@
   var rodape =
     '<footer><div class="w"><div class="cols">' +
       '<div><img src="' + B + 'assets/logo-escuro.svg" alt="euanaliso"><p style="max-width:300px;margin:0">Dados de mercado e ferramentas para quem investe por conta própria. O que importa para decidir.</p></div>' +
-      '<div><h6>Mercado</h6>' + col([["Ações", classeF("acoes")], ["FIIs", classeF("fiis")], ["ETFs", classeF("etfs")], APP === null ? ["Mercado hoje", B + "mercado-hoje.html"] : ["BDRs", ir("bdrs")]]) + '</div>' +
+      '<div><h6>Mercado</h6>' + col([["Ações", classeF("acoes")], ["FIIs", classeF("fiis")], ["ETFs", classeF("etfs")], APP === null ? ["Resumo do mercado", B + "mercado-hoje.html"] : ["BDRs", ir("bdrs")]]) + '</div>' +
       '<div><h6>Ferramentas</h6>' + col(APP === null ? [["Calculadoras", B + "calculadoras.html"], ["Glossário", B + "glossario.html"], ["Comparar", HOME + "#comparar"], ["Ferramentas", HOME + "#ferramentas"], ["Notícias", HOME + "#noticias"]] : [["Comparador", ir("comparador")], ["Calculadoras", ir("calculadoras")], ["Agenda de dividendos", ir("agenda-dividendos")], ["Carteira", ir("carteira")]]) + '</div>' +
       '</div><div class="legal">O euanaliso é um site de dados e ferramentas. Todo o conteúdo é informativo e não constitui recomendação, oferta ou aconselhamento de investimento. ' +
     'Rentabilidade passada não garante resultados futuros. ' +
