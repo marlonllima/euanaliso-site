@@ -1,4 +1,4 @@
-/* coletado pela brapi.dev em 2026-12-15T16:09-03:00 */
+/* coletado pela brapi.dev em 2026-12-15T17:09-03:00 */
 window.NOTICIAS = [
  {
   "t": "Selic recua de 15% para 13,75% em 2026 e recuperações judiciais se multiplicam",
@@ -13,13 +13,13 @@ window.NOTICIAS = [
   "fonte": "Valor Econômico"
  },
  {
-  "t": "B3 perde R$ 179 bi em valor de mercado em 2026 puxada por bancos",
+  "t": "B3 perde R$ 179 bi em valor de mercado em 2026; bancos puxam as quedas",
   "link": "https://www.infomoney.com.br/mercados/empresas-da-b3-perdem-r-179-bi-em-valor-de-mercado-em-2026-veja-quem-mais-perdeu/",
   "quando": "15/12 15:24",
   "fonte": "InfoMoney"
  },
  {
-  "t": "União poderá gastar até R$ 15 bi para comprar carteiras de dívidas com deságio de 90%",
+  "t": "R$ 15 bi para renegociar dívidas: texto do Desenrola 3.0 avança para o plenário da Câmara",
   "link": "https://valor.globo.com/financas/noticia/2026/12/15/comissao-mista-do-congresso-aprova-mp-do-desenrola-30.ghtml",
   "quando": "15/12 15:20",
   "fonte": "Valor Econômico"
@@ -28,12 +28,6 @@ window.NOTICIAS = [
   "t": "Meirelles vê risco fiscal e diz que Trabuco deve usar diálogo com Lula",
   "link": "https://www.infomoney.com.br/politica/trabuco-deve-usar-bom-relacionamento-com-lula-para-resolver-problemas-diz-meirelles/",
   "quando": "15/12 15:09",
-  "fonte": "InfoMoney"
- },
- {
-  "t": "Ações brasileiras a 7,4x lucro: BBI mantém overweight e vê alta de 20% na região",
-  "link": "https://www.infomoney.com.br/mercados/brasil-e-o-mercado-mais-barato-da-regiao-mas-estrangeiro-olha-para-o-fiscal-diz-bbi/",
-  "quando": "15/12 13:50",
   "fonte": "InfoMoney"
  },
  {
@@ -55,21 +49,27 @@ window.NOTICIAS = [
   "fonte": "Times Brasil"
  },
  {
-  "t": "Economistas veem ajuste fiscal como base para retomada; PIB caiu 5,2%",
-  "link": "https://valor.globo.com/brasil/noticia/2026/12/15/caminhos-do-brasil-ajuste-fiscal-e-condicao-basica-para-retomar-crescimento-apontam-especialistas.ghtml",
-  "quando": "15/12 12:06",
+  "t": "IPC argentino sobe 1,5% em novembro e fica abaixo da projeção de 1,8%",
+  "link": "https://valor.globo.com/mundo/noticia/2026/12/15/inflao-na-argentina-desacelera-para-15-pontos-percentuais-e-iguala-menor-nvel-do-governo-milei.ghtml",
+  "quando": "15/12 16:55",
   "fonte": "Valor Econômico"
  },
  {
-  "t": "BNDES e Conab liberam R$ 96,6 milhões do Fundo Amazônia para 40 projetos",
-  "link": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/fundo-amazonia-destina-r-96-milhoes-para-projetos-sustentaveis",
-  "quando": "15/12 15:53",
-  "fonte": "Agência Brasil"
+  "t": "Consumo mundial de eletricidade deve subir quase 40% na próxima década, diz Costa no G20",
+  "link": "https://timesbrasil.com.br/mundo/g20-antonio-costa-ve-uso-da-energia-como-instrumento-de-pressao-como-ameaca-global/",
+  "quando": "15/12 16:41",
+  "fonte": "Times Brasil"
  },
  {
-  "t": "Lavrov critica sanções da UE e defende matriz energética com petróleo e nuclear",
-  "link": "https://timesbrasil.com.br/mundo/lavrov-defende-petroleo-gas-energia-nuclear-e-renovaveis-durante-cupula-do-g20/",
-  "quando": "15/12 15:48",
+  "t": "Lula critica foco em petróleo no G20 e cita gasto de US$ 15 bi com guerra",
+  "link": "https://timesbrasil.com.br/mundo/lula-cobra-compromisso-climatico-de-paises-do-g20-e-defende-reducao-gradual-dos-combustiveis-fosseis/",
+  "quando": "15/12 16:30",
   "fonte": "Times Brasil"
+ },
+ {
+  "t": "Habitação tem R$ 200 bilhões em 2026 e responde por 60% dos lançamentos",
+  "link": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/minha-casa-minha-vida-soma-29-milhoes-de-moradias-contratadas",
+  "quando": "15/12 16:20",
+  "fonte": "Agência Brasil"
  }
 ];
