@@ -1,6 +1,8 @@
 /* cabeçalho e rodapé: o mesmo nas páginas do site e na área interna (no site de verdade vira componente do framework) */
 (function(){
   var C = window.EU_CFG || { home: "index.html", app: "app/index.html", aviso: window.EU_AVISO }; /* paginas sem valores de exemplo trocam a faixa */
+  /* a tela do visitante nao mostra fornecedor de dados nem hora de coleta */
+  if (C.aviso && /brapi|coletad/i.test(C.aviso)) C.aviso = "Site em construção · alguns números ainda são <b>exemplo</b>";
   var B = C.base || "", APP = C.app, HOME = B + C.home;
   var E = window.EX, F = window.fmt;
   function ir(r){ return APP === null ? "#" : APP + "#/" + r; }
@@ -194,7 +196,7 @@
       '<div><h6>Ferramentas</h6>' + col(APP === null ? [["Calculadoras", B + "calculadoras.html"], ["Glossário", B + "glossario.html"], ["Comparar", HOME + "#comparar"], ["Ferramentas", HOME + "#ferramentas"], ["Notícias", HOME + "#noticias"]] : [["Comparador", ir("comparador")], ["Calculadoras", ir("calculadoras")], ["Agenda de dividendos", ir("agenda-dividendos")], ["Carteira", ir("carteira")]]) + '</div>' +
       '</div><div class="legal">O euanaliso é um site de dados e ferramentas. Todo o conteúdo é informativo e não constitui recomendação, oferta ou aconselhamento de investimento. ' +
     'Rentabilidade passada não garante resultados futuros. ' +
-    'Fontes, quando indicadas nos blocos: brapi, CVM, Banco Central, Tesouro Nacional e veículos de notícias; confira a data de cada número e os selos de exemplo. ' +
+    'Dados de provedores de mercado e de fontes públicas, como CVM, Banco Central e Tesouro Nacional; confira a data de cada número e os selos de exemplo. ' +
     'Cada investidor é responsável pelas suas decisões.</div></div></footer>';
   var t = document.getElementById("topo"), r = document.getElementById("rodape");
   if (t) t.innerHTML = topo;
