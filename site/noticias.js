@@ -1,5 +1,35 @@
-/* coletado pela brapi.dev em 2026-12-15T09:09-03:00 */
+/* coletado pela brapi.dev em 2026-12-15T09:48-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "Dólar recua 0,03% a R$ 5,7718 com inflação dos EUA no radar",
+  "link": "https://valor.globo.com/financas/noticia/2026/12/15/dolar-a-vista-inicia-sessao-estavel-com-investidor-a-espera-de-ppi.ghtml",
+  "quando": "15/12 09:37",
+  "fonte": "Valor Econômico"
+ },
+ {
+  "t": "Ministro iraniano afirma que exportações de petróleo seguem apesar de bloqueio dos EUA",
+  "link": "https://www.infomoney.com.br/mundo/ira-diz-que-pais-continua-vendendo-petroleo-apesar-do-bloqueio-dos-eua/",
+  "quando": "15/12 09:25",
+  "fonte": "InfoMoney"
+ },
+ {
+  "t": "Dólar sobe 0,02% a R$ 5,775 com ata do Copom no radar",
+  "link": "https://www.infomoney.com.br/mercados/dolar-hoje-abertura-fechamento-comercial-turismo-15122026/",
+  "quando": "15/12 09:25",
+  "fonte": "InfoMoney"
+ },
+ {
+  "t": "Ibovespa futuro abre em leve baixa de 0,10% com ata do Copom e incerteza sobre IA",
+  "link": "https://www.infomoney.com.br/mercados/ibovespa-futuro-recua-apos-ata-do-copom-e-duvidas-sobre-ia-no-exterior/",
+  "quando": "15/12 09:14",
+  "fonte": "InfoMoney"
+ },
+ {
+  "t": "Dólar cai 0,06% com ata do Copom e emprego dos EUA no radar",
+  "link": "https://g1.globo.com/economia/noticia/2026/12/15/dolar-ibovespa.ghtml",
+  "quando": "15/12 09:00",
+  "fonte": "g1"
+ },
  {
   "t": "PF atribui a Moraes aval a serviços de advogada ao Banco Master",
   "link": "https://timesbrasil.com.br/brasil/moraes-aval-atuacao-viviane-barci-master-mensagens-vorcaro/",
@@ -41,35 +71,5 @@ window.NOTICIAS = [
   "link": "https://www.moneytimes.com.br/bolsas-da-asia-fecham-em-baixa-pressionadas-por-acoes-de-ia-e-juros-nos-eua-fets/",
   "quando": "15/12 06:04",
   "fonte": "Money Times"
- },
- {
-  "t": "Copom exige juro restritivo por mais tempo e projeta inflação de 5,5% em 2026",
-  "link": "https://www.infomoney.com.br/mercados/ata-copom-inflacao-eua-agenda-15122026/",
-  "quando": "15/12 06:04",
-  "fonte": "InfoMoney"
- },
- {
-  "t": "Brasil entra em queixa na OMC e vê US$ 15 bilhões em exportações sob risco",
-  "link": "https://valor.globo.com/opiniao/assis-moreira/coluna/ue-resiste-a-pressao-para-rever-plano-sobre-agrotoxicos.ghtml",
-  "quando": "15/12 06:00",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "Artigo alerta para risco de retrocesso na regulação dos mercados no Brasil",
-  "link": "https://valor.globo.com/financas/coluna/para-frente-ou-para-tras.ghtml",
-  "quando": "15/12 05:00",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "Tarifa dos EUA corta 40% das exportações brasileiras de barcos no ano",
-  "link": "https://valor.globo.com/empresas/noticia/2026/12/15/tarifaco-derruba-em-40-as-exportacoes-brasileiras-de-barcos.ghtml",
-  "quando": "15/12 05:00",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "Dólar sobe 0,41% com juros dos EUA e Ibovespa recua 0,98% pressionado por Vale",
-  "link": "https://valor.globo.com/financas/noticia/2026/12/15/dolar-ganha-forca-no-exterior-e-vale-pesa-sobre-a-bolsa-local.ghtml",
-  "quando": "15/12 05:00",
-  "fonte": "Valor Econômico"
  }
 ];
