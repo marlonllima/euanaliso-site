@@ -1,16 +1,46 @@
-/* coletado pela brapi.dev em 2026-12-15T11:09-03:00 */
+/* coletado pela brapi.dev em 2026-12-15T12:47-03:00 */
 window.NOTICIAS = [
  {
-  "t": "Salto entra na equipe de transição da Fazenda; definição sobre Tesouro fica para depois",
+  "t": "Tesouro cobre R$ 972,3 milhões em dívidas estaduais garantidas em novembro",
+  "link": "https://valor.globo.com/brasil/noticia/2026/12/15/tesouro-honra-em-novembro-r-9723-milhes-em-dvidas-garantidas-pela-unio.ghtml",
+  "quando": "15/12 12:28",
+  "fonte": "Valor Econômico"
+ },
+ {
+  "t": "Economistas veem ajuste fiscal como base para retomada; PIB caiu 5,2%",
+  "link": "https://valor.globo.com/brasil/noticia/2026/12/15/caminhos-do-brasil-ajuste-fiscal-e-condicao-basica-para-retomar-crescimento-apontam-especialistas.ghtml",
+  "quando": "15/12 12:06",
+  "fonte": "Valor Econômico"
+ },
+ {
+  "t": "Economistas preveem recessão no Brasil em 2027 com juros altos e endividamento",
+  "link": "https://valor.globo.com/brasil/noticia/2026/12/15/caminhos-do-brasil-sabemos-que-havera-uma-crise-no-brasil-em-2027-dizem-especialistas.ghtml",
+  "quando": "15/12 11:53",
+  "fonte": "Valor Econômico"
+ },
+ {
+  "t": "Teto de R$ 46,3 mil: Fachin cobra equilíbrio fiscal dos três Poderes",
+  "link": "https://timesbrasil.com.br/brasil/fachin-defende-dialogo-entre-poderes-apos-anuncio-de-lula-sobre-supersalarios/",
+  "quando": "15/12 11:15",
+  "fonte": "Times Brasil"
+ },
+ {
+  "t": "Fazenda vai formalizar Salto como assessor, e Tesouro segue sem definição",
   "link": "https://www.moneytimes.com.br/felipe-salto-sera-formalizado-assessor-da-fazenda-na-transicao-cargo-no-tesouro-segue-indefinido-dizem-fontes-mlem/",
   "quando": "15/12 10:52",
   "fonte": "Money Times"
  },
  {
-  "t": "Ibovespa apaga ganhos desde anúncio de Trabuco na Fazenda e cai mais de 8% desde novembro",
+  "t": "Ibovespa apaga ganhos do efeito Trabuco e cai mais de 8% desde novembro",
   "link": "https://valor.globo.com/financas/intraday/post/2026/12/efeito-trabuco-chega-ao-fim-na-bolsa-brasileira.ghtml",
   "quando": "15/12 10:50",
   "fonte": "Valor Econômico"
+ },
+ {
+  "t": "CNI prevê PIB de 0,5% em 2027, o menor crescimento em sete anos",
+  "link": "https://g1.globo.com/economia/noticia/2026/12/15/cni-estima-queda-de-17percent-na-industria-de-transformacao-em-2027-o-segundo-tombo-seguido.ghtml",
+  "quando": "15/12 10:42",
+  "fonte": "g1"
  },
  {
   "t": "Citi projeta 182 mil pontos para o Ibovespa em 2027, mas mantém neutro",
@@ -23,12 +53,6 @@ window.NOTICIAS = [
   "link": "https://timesbrasil.com.br/brasil/taxas-de-juros-rondam-ajustes-apos-ata-do-copom-com-vies-de-alta/",
   "quando": "15/12 10:21",
   "fonte": "Times Brasil"
- },
- {
-  "t": "RendA+ 2065 sobe a 7,22% e puxa leve alta das taxas do Tesouro Direto",
-  "link": "https://investnews.com.br/investimentos/tesouro-direto-taxas-rendimento-hoje-alta-leve-renda-15122026/",
-  "quando": "15/12 10:03",
-  "fonte": "InvestNews"
  },
  {
   "t": "Dívida bruta chega a 104,3% do PIB em 2036 mesmo com pacote fiscal, aponta Conof",
@@ -47,29 +71,5 @@ window.NOTICIAS = [
   "link": "https://valor.globo.com/financas/noticia/2026/12/15/dolar-a-vista-inicia-sessao-estavel-com-investidor-a-espera-de-ppi.ghtml",
   "quando": "15/12 09:37",
   "fonte": "Valor Econômico"
- },
- {
-  "t": "Ministro iraniano afirma que exportações de petróleo seguem apesar de bloqueio dos EUA",
-  "link": "https://www.infomoney.com.br/mundo/ira-diz-que-pais-continua-vendendo-petroleo-apesar-do-bloqueio-dos-eua/",
-  "quando": "15/12 09:25",
-  "fonte": "InfoMoney"
- },
- {
-  "t": "Dólar opera quase estável a R$ 5,775 com ata do Copom no foco",
-  "link": "https://www.infomoney.com.br/mercados/dolar-hoje-abertura-fechamento-comercial-turismo-15122026/",
-  "quando": "15/12 09:25",
-  "fonte": "InfoMoney"
- },
- {
-  "t": "Ibovespa recua 0,03% após ata do Copom defender juro alto por mais tempo",
-  "link": "https://www.infomoney.com.br/mercados/ibovespa-futuro-recua-apos-ata-do-copom-e-duvidas-sobre-ia-no-exterior/",
-  "quando": "15/12 09:14",
-  "fonte": "InfoMoney"
- },
- {
-  "t": "Dólar cai 0,06% com ata do Copom e emprego dos EUA no radar",
-  "link": "https://g1.globo.com/economia/noticia/2026/12/15/dolar-ibovespa.ghtml",
-  "quando": "15/12 09:00",
-  "fonte": "g1"
  }
 ];

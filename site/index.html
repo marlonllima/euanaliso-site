@@ -285,7 +285,7 @@ footer{margin-top:0}
 
 <section class="cinza" id="mercado">
   <div class="w">
-    <div class="tit"><h2>Mercado hoje</h2></div>
+    <div class="tit"><h2>Mercado</h2><p id="mercdata" hidden></p></div>
     <div class="g23">
       <div class="col">
         <div class="bx">
@@ -517,6 +517,13 @@ footer{margin-top:0}
       if (c && el) el.innerHTML = c[0] + ' <span class="' + F.cls(c[1]) + '" style="font-size:15px">' + F.pct(c[1]) + '</span>';
     });
   }
+
+  /* data do dado do Ibovespa: "Fechamento de 14/12" (ou "Cotações de 15/12" se o último ponto é de hoje) */
+  (function(){
+    var h = window.BRAPI && BRAPI.gv && BRAPI.gv.ibov && BRAPI.gv.ibov.hist, el = $("mercdata"); if (!h || !h.length || !el) return;
+    var d = String(h[h.length - 1][0]), hoje = new Date(), iso = hoje.getFullYear() + "-" + ("0" + (hoje.getMonth() + 1)).slice(-2) + "-" + ("0" + hoje.getDate()).slice(-2);
+    el.textContent = (d === iso ? "Cotações de " : "Fechamento de ") + d.slice(8, 10) + "/" + d.slice(5, 7); el.hidden = false;
+  })();
 
   var q = $("q"), res = $("res");
   q.oninput = function(){
