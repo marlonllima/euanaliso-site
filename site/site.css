@@ -18,7 +18,7 @@ button{font-family:inherit;cursor:pointer}
 .pos{color:var(--pos)} .neg{color:var(--neg)}
 
 /* faixa de protótipo */
-.proto{background:#FFF6DD;color:#6B5200;font-size:12px;text-align:center;padding:6px 12px;border-bottom:1px solid #F0E2B0}
+.proto{background:#E8F1EC;color:#2D5A4C;font-size:12px;text-align:center;padding:6px 12px;border-bottom:1px solid #CBE0D4}
 
 /* cabeçalho */
 .pill{display:inline-block;padding:3px 8px;border-radius:99px;font-size:12px;font-weight:700;background:var(--musgo-bg);color:var(--pos)}
@@ -226,7 +226,10 @@ aside .up h3{font-size:19px}
 
 /* aviso de dados de exemplo */
 .ex-aviso{margin:12px 0 0}
-.ex-aviso span{display:inline-block;background:#FFF6DD;color:#6B5200;border:1px solid #F0E2B0;border-radius:8px;padding:5px 12px;font-size:12.5px;font-weight:600;line-height:1.4}
+.ex-aviso span{display:inline-block;background:#E8F1EC;color:#2D5A4C;border:1px solid #F0E2B0;border-radius:8px;padding:5px 12px;font-size:12.5px;font-weight:600;line-height:1.4}
 .tape{position:relative}
-.tape .tape-ex{position:absolute;left:0;top:0;bottom:0;z-index:1;display:flex;align-items:center;padding:0 12px;background:#FFF6DD;color:#6B5200;font-size:12px;font-weight:700}
+.tape .tape-ex{position:absolute;left:0;top:0;bottom:0;z-index:1;display:flex;align-items:center;padding:0 12px;background:#E8F1EC;color:#2D5A4C;font-size:12px;font-weight:700}
 section[id]{scroll-margin-top:96px}
+
+/* foco visivel */
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--musgo);outline-offset:2px}

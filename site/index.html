@@ -4,9 +4,19 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Euanaliso / Dados e ferramentas para investir</title>
+<title>euanaliso / Dados e ferramentas para investir</title>
 <meta name="description" content="Rankings, ações, FIIs, ETFs, exterior, dividendos, carteira e calculadoras num lugar só.">
+<meta name="theme-color" content="#111111">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="euanaliso">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="euanaliso / Dados e ferramentas para investir">
+<meta property="og:description" content="Rankings, ações, FIIs, ETFs, exterior, dividendos, carteira e calculadoras num lugar só.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="euanaliso / Dados e ferramentas para investir">
+<meta name="twitter:description" content="Rankings, ações, FIIs, ETFs, exterior, dividendos, carteira e calculadoras num lugar só.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap">
 <link rel="icon" type="image/svg+xml" href="assets/icone-app-escuro.svg">
 <link rel="apple-touch-icon" href="assets/favicon.png">
@@ -91,6 +101,15 @@ section{padding:72px 0}
 #rankings .tit{margin-bottom:18px}
 #rankings .tit p{display:none}
 #carteira .palco{padding:26px 28px}
+.carteira-foto{position:relative;overflow:hidden}
+.carteira-foto img{display:block;width:100%;height:auto;border-radius:14px}
+.carteira-entrar{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px}
+.carteira-cartao{display:flex;flex-direction:column;align-items:center;gap:10px;background:rgba(255,255,255,.94);border:1px solid #DCE6E0;border-radius:18px;padding:28px 36px;box-shadow:0 18px 44px rgba(17,18,20,.16);max-width:520px}
+.carteira-entrar .cadeado{width:46px;height:46px;border-radius:50%;background:#2D5A4C;color:#fff;display:grid;place-items:center}
+.carteira-entrar .cadeado svg{width:22px;height:22px}
+.carteira-entrar h3{margin:0;font-size:26px;color:#111214}
+.carteira-entrar p{margin:0;color:#3A3D45;font-size:16px}
+.carteira-entrar small{color:#6B7280}
 #carteira .quadros{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr)}
 #carteira .aloc{flex-direction:column;gap:8px}
 #carteira .aloc #dist{width:100%}
@@ -320,60 +339,16 @@ footer{margin-top:0}
     <div class="tit"><h2>Gerenciador de Carteira</h2></div>
   </div>
 <div class="w">
-  <div class="palco">
-    <div class="janela">
-      <div class="barra"><span>euanaliso · demonstração</span><span><i></i><i></i><i></i></span></div>
-      <div class="miolo">
-        <div class="lado" id="lado">
-          <h6>Sua carteira</h6>
-          <button class="on" data-v="geral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16M8 15l4-5 3 3 5-7"/></svg>Visão Geral</button>
-          <button data-v="posicoes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Posições</button>
-          <button data-v="proventos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20V10M12 20V4M18 20v-7"/></svg>Proventos</button>
-          <h6 style="margin-top:16px">Contas</h6>
-          <button data-v="juros"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-6 4 4 4-8 5 6"/></svg>Juros Compostos</button>
-          <button data-v="teto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M7 8h8a2.5 2.5 0 010 5H9a2.5 2.5 0 000 5h8"/></svg>Preço Teto</button>
-        </div>
-        <div class="tela" id="tela">
-          <div class="on" data-v="geral">
-            <div class="cab"><b>Visão Geral</b><small>12 meses · carteira de demonstração</small></div>
-            <div class="g4" id="kpis"></div>
-            <div class="quadros">
-              <div class="col">
-                <div class="bx"><h3>Rentabilidade</h3><div class="dg" id="rent"></div></div>
-                <div class="bx"><h3>Resumo da Carteira</h3><div class="rola"><table class="tbd" id="resu"></table></div></div>
-              </div>
-              <div class="col">
-                <div class="bx"><h3>Alocação Patrimonial</h3><div class="aloc"><div class="rosca"></div><div id="dist"></div></div></div>
-                <div class="bx"><h3>Evolução Patrimonial (R$)</h3><div class="dg" id="patr"></div></div>
-              </div>
-            </div>
-          </div>
-          <div data-v="posicoes"><div class="cab"><b>Maiores Posições</b><small>carteira de demonstração</small></div><div class="rola"><table class="tb" id="posi"></table></div></div>
-          <div data-v="proventos"><div class="cab"><b>Proventos Recebidos por mês</b><small>R$ 14.380,00 em 12 meses</small></div><div class="barras" id="prov"></div></div>
-          <div data-v="juros">
-            <div class="cab"><b>Juros Compostos</b><small>já funciona com os seus números</small></div>
-            <div style="max-width:520px">
-              <div class="calc">
-                <label>Valor inicial (R$)<input id="jc0" type="number" min="0" value="10000"></label>
-                <label>Aporte por mês (R$)<input id="jcm" type="number" min="0" value="1000"></label>
-                <label>Juros ao ano (%)<input id="jcj" type="number" min="0" step="0.1" value="10"></label>
-                <label>Prazo (anos)<input id="jcn" type="number" min="1" max="60" value="10"></label>
-              </div>
-              <div class="res-c" id="jcr"></div>
-            </div>
-          </div>
-          <div data-v="teto">
-            <div class="cab"><b>Preço Teto pelo método de Bazin</b><small>já funciona com os seus números</small></div>
-            <div style="max-width:520px">
-              <div class="calc">
-                <label>Dividendos por ação em 12 meses (R$)<input id="bzd" type="number" min="0" step="0.01" value="2.40"></label>
-                <label>Retorno que você exige ao ano (%)<input id="bzr" type="number" min="1" step="0.5" value="6"></label>
-              </div>
-              <div class="res-c" id="bzres"></div>
-            </div>
-          </div>
-        </div>
-      </div>
+  <div class="palco carteira-foto">
+    <img src="assets/carteira-previa.svg" alt="Prévia do gerenciador de carteira do euanaliso" width="1120" height="520" loading="lazy">
+    <div class="carteira-entrar">
+     <div class="carteira-cartao">
+      <span class="cadeado" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+      <h3>Sua carteira, do seu jeito</h3>
+      <p>Faça login para montar, editar e acompanhar a sua carteira.</p>
+      <a class="btn p lg" href="entrar.html">Entrar</a>
+      <small>O acesso abre em breve.</small>
+     </div>
     </div>
   </div>
 </div>
@@ -398,6 +373,7 @@ footer{margin-top:0}
 <script src="materias.js"></script>
 <script src="fotos.js"></script>
 <script src="materias_ui.js"></script>
+<script>window.EU_AVISO = "Site em construção · alguns números ainda são <b>exemplo</b>";</script>
 <script src="layout.js"></script>
 <script>
 (function(){
@@ -489,7 +465,6 @@ footer{margin-top:0}
   linhas("criptos", HB.criptos || [["Bitcoin","US$ 91.200",-1.9],["Ethereum","US$ 3.150",.4],["Solana","US$ 178",3.2]]);
   linhas("fiagros", HB.fiagros || [["KNCA11","13,8%"],["RURA11","14,2%"],["VGIA11","15,1%"],["SNAG11","12,9%"]]);
   linhas("commod", HB.commod || [["Petróleo Brent","US$ 74,10",-6.2],["Minério de ferro","US$ 103,40",-3.8],["Ouro","US$ 2.640",18.5],["Cobre","US$ 9.150",7.1],["Soja","US$ 10,05",-9.3],["Milho","US$ 4,38",-4.4],["Café","US$ 3,12",42.0]]);
-  linhas("dist", [['<span class="pt" style="background:#2D5A4C"></span>Ações',"38%"],['<span class="pt" style="background:#6FA68F"></span>Renda fixa',"26%"],['<span class="pt" style="background:#B08468"></span>FIIs',"18%"],['<span class="pt" style="background:#C9CDD5"></span>Exterior',"18%"]]);
 
   var FE = [["Carteira","contra CDI e Ibovespa","M4 19V5M4 19h16M8 15l4-5 3 3 5-7"],["Rankings de Ações","por qualquer indicador","M6 20V10M12 20V4M18 20v-7"],["Rankings de FIIs","papel, tijolo e fundos","M4 21V7l8-4 8 4v14M9 21v-6h6v6"],["Rastreador","filtre os papéis","M4 6h16M7 12h10M10 18h4"],
             ["Comparador","ativos lado a lado","M8 4v16M16 4v16M3 9h10M11 15h10"],["Agenda de Dividendos","quem paga e quando","M3 7h18v13H3zM3 11h18M8 4v5M16 4v5"],["Opções e Estruturas","cenários e risco","M3 17l5-6 4 4 4-8 5 6"],["DARF e Imposto","apuração mensal","M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"]];
@@ -507,96 +482,12 @@ footer{margin-top:0}
     $("maisnot").href = base;
   })();
 
-  $("kpis").innerHTML = [["Patrimônio","R$ 250.000,00",'<i class="pos">+2,1% no mês</i>'],["Total Investido","R$ 208.000,00",'<i>aportes</i>'],["Proventos em 12 meses","R$ 14.380,00",'<i>R$ 1.198,33 por mês</i>'],["Rentabilidade em 12 meses","16,8%",'<i>CDI: 14,1%</i>']]
-    .map(function(k){ return '<div class="mini"><small>' + k[0] + '</small><b>' + k[1] + '</b>' + k[2] + '</div>'; }).join("");
-
-  /* janela de demonstração: 12 meses de exemplo, do mesmo jeito nos gráficos, nos cartões e na tabela */
-  var MESES = ["dez/25","jan/26","fev/26","mar/26","abr/26","mai/26","jun/26","jul/26","ago/26","set/26","out/26","nov/26","dez/26"];
-  function diaria(fim, amp, semente){ /* passa exatamente pelos fins de mês */
-    var s = semente, r = [];
-    for (var m = 0; m < fim.length - 1; m++){
-      var andar = 0, passos = [];
-      for (var i = 0; i < 10; i++){ s = (s * 9301 + 49297) % 233280; andar += (s / 233280 - 0.5) * amp; passos.push(andar); }
-      for (var j = 0; j < 10; j++){ var f = j / 10; r.push(fim[m] + (fim[m + 1] - fim[m]) * f + (j ? passos[j - 1] - andar * f : 0)); }
-    }
-    r.push(fim[fim.length - 1]);
-    return r;
-  }
-  var cdiMes = MESES.map(function(x, i){ return (Math.pow(1.141, i / 12) - 1) * 100; });
-  var invMes = MESES.map(function(x, i){ return 172000 + 3000 * i; });
-  var CART = { n:"Carteira", c:"#2D5A4C", v:diaria([0,1.9,3.4,2.6,4.8,6.1,5.4,7.2,9,8.6,11.3,14.4,16.8], .9, 17) };
-  var QUADROS = [
-    { id:"rent", s:[CART, { n:"CDI", c:"#B08468", tr:true, v:diaria(cdiMes, 0, 1) }], eixo:[0,5,10,15],
-      y:function(v){ return v + "%"; }, dica:function(v){ return v.toFixed(2).replace(".", ",") + "%"; } },
-    { id:"patr", s:[{ n:"Carteira", c:"#2D5A4C", area:true, v:diaria([192000,198000,204000,204500,212000,218000,218000,225000,231000,231000,238000,244860,250000], 2200, 93) },
-                    { n:"Valor investido", c:"#B08468", degrau:true, v:invMes.reduce(function(a, v){ for (var k = 0; k < 10; k++) a.push(v); return a; }, []).slice(0, 121) }],
-      eixo:[160000,190000,220000,250000], y:function(v){ return (v / 1000) + " mil"; }, dica:function(v){ return "R$ " + Math.round(v).toLocaleString("pt-BR") + ",00"; } }
-  ];
-  function desenha(q){
-    var box = $(q.id), W = box.clientWidth; if (!W) return;
-    var H = 176, E0 = 44, T = 8, B = H - 20, n = q.s[0].v.length;
-    var todos = q.eixo.concat.apply(q.eixo, q.s.map(function(s){ return s.v; }));
-    var mn = Math.min.apply(0, todos), mx = Math.max.apply(0, todos);
-    var x = function(i){ return E0 + i * (W - E0 - 2) / (n - 1); }, y = function(v){ return B - (v - mn) / (mx - mn) * (B - T); };
-    var g = q.eixo.map(function(v){ return '<path d="M' + E0 + ' ' + y(v) + 'H' + W + '" stroke="#ECEDEF"/><text x="' + (E0 - 6) + '" y="' + (y(v) + 3) + '" text-anchor="end">' + q.y(v) + '</text>'; }).join("");
-    g += [0, 60, 120].map(function(i, k){ return '<text x="' + x(i) + '" y="' + (H - 4) + '" text-anchor="' + ["start","middle","end"][k] + '">' + MESES[i / 10] + '</text>'; }).join("");
-    g += q.s.map(function(s){
-      var d = s.v.map(function(v, i){ return !i ? "M" + x(0) + " " + y(v) : s.degrau ? "H" + x(i) + "V" + y(v) : "L" + x(i).toFixed(1) + " " + y(v).toFixed(1); }).join("");
-      return (s.area ? '<path d="' + d + 'L' + x(n - 1) + ' ' + B + 'L' + E0 + ' ' + B + 'Z" fill="' + s.c + '" fill-opacity=".09"/>' : "") +
-        '<path d="' + d + '" fill="none" stroke="' + s.c + '" stroke-width="2"' + (s.tr ? ' stroke-dasharray="5 4"' : "") + '/>';
-    }).join("");
-    box.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" height="' + H + '" role="img" aria-label="' + q.s.map(function(s){ return s.n; }).join(" e ") + ' em 12 meses">' + g +
-      '<path class="mira" stroke="#9A9EA8" d="" /></svg><div class="dleg">' +
-      q.s.map(function(s){ return '<span><i style="border-color:' + s.c + (s.tr ? ';border-top-style:dashed' : '') + '"></i>' + s.n + '</span>'; }).join("") + '</div><div class="dica" hidden></div>';
-    var svg = box.querySelector("svg"), mira = box.querySelector(".mira"), dica = box.querySelector(".dica");
-    svg.onpointermove = function(e){
-      var r = svg.getBoundingClientRect(), i = Math.max(0, Math.min(n - 1, Math.round(((e.clientX - r.left) * W / r.width - E0) / (W - E0 - 2) * (n - 1))));
-      mira.setAttribute("d", "M" + x(i) + " " + T + "V" + B);
-      dica.hidden = false;
-      dica.innerHTML = MESES[Math.round(i / 10)] + q.s.map(function(s){ return "<br>" + s.n + ": <b>" + q.dica(s.v[i]) + "</b>"; }).join("");
-      dica.style.left = Math.max(0, x(i) + 10 + dica.offsetWidth > W ? x(i) - dica.offsetWidth - 10 : x(i) + 10) + "px";
-    };
-    svg.onpointerleave = function(){ dica.hidden = true; mira.setAttribute("d", ""); };
-  }
-  function quadros(){ QUADROS.forEach(desenha); }
-  $("resu").innerHTML = '<tr><th></th><th>Mês</th><th>Ano</th><th>12 meses</th><th>24 meses</th><th>Início</th></tr>' +
-    [["Rentabilidade","2,10%","15,90%","16,80%","31,40%","38,60%"],["Retorno (R$)","5.140,00","34.600,00","36.380,00","55.200,00","61.900,00"],["CDI","1,08%","13,00%","14,10%","29,50%","36,40%"],
-     ["% do CDI","194%","122%","119%","106%","106%"],["Volatilidade","—","8,40%","8,60%","9,10%","9,30%"],["Sharpe","—","0,35","0,31","0,09","0,08"]]
-    .map(function(l){ return '<tr>' + l.map(function(c){ return '<td>' + c + '</td>'; }).join("") + '</tr>'; }).join("");
-  quadros();
-  window.addEventListener("resize", quadros);
-
   $("exterior").innerHTML = ranking("Ações Americanas", RANK.ext[0][1]) + ranking("ETFs do Exterior", HB.etfsFora || [["VOO","Vanguard S&P 500","US$ 540"],["QQQ","Invesco Nasdaq 100","US$ 510"],["VT","Vanguard Total World","US$ 120"],["SCHD","Schwab Dividendos","US$ 28"],["BND","Vanguard Renda Fixa","US$ 72"]]) +
     ranking("BDRs", HB.bdrs || [["AAPL34","Apple","R$ 66,20"],["MSFT34","Microsoft","R$ 98,40"],["NVDC34","Nvidia","R$ 18,70"],["AMZO34","Amazon","R$ 58,10"],["GOGL34","Alphabet","R$ 92,30"]]);
 
   $("tesouro").innerHTML = "<tr><th>Título</th><th>Taxa ao ano</th><th>Preço</th><th>Vencimento</th></tr>" +
     [["Tesouro Selic","Selic + 0,08%","R$ 17.420,00","2031"],["Tesouro Prefixado","13,90%","R$ 512,00","2032"],["Tesouro IPCA+","IPCA + 7,10%","R$ 2.310,00","2035"],["Tesouro IPCA+","IPCA + 6,90%","R$ 1.180,00","2045"],["Tesouro Renda+","IPCA + 6,95%","R$ 910,00","2040"]]
     .map(function(t){ return '<tr><td><b>' + t[0] + ' ' + t[3] + '</b></td><td>' + t[1] + '</td><td>' + t[2] + '</td><td>' + t[3] + '</td></tr>'; }).join("");
-
-  /* calculadoras: contas reais com o que o visitante digitar */
-  var brl = function(v){ return v.toLocaleString("pt-BR", {style:"currency", currency:"BRL"}); };
-  function juros(){
-    var v0 = +$("jc0").value || 0, m = +$("jcm").value || 0, aa = (+$("jcj").value || 0) / 100, n = Math.min(Math.max(+$("jcn").value || 0, 0), 60) * 12;
-    var i = Math.pow(1 + aa, 1 / 12) - 1, f = Math.pow(1 + i, n), tot = v0 * f + (i ? m * (f - 1) / i : m * n), inv = v0 + m * n;
-    $("jcr").innerHTML = 'No fim do prazo<b>' + brl(tot) + '</b>Você aplicou ' + brl(inv) + ' e os juros somam ' + brl(tot - inv) + ', antes de impostos.';
-  }
-  function bazin(){
-    var d = +$("bzd").value || 0, r = (+$("bzr").value || 0) / 100;
-    $("bzres").innerHTML = r ? 'Preço teto pela fórmula<b>' + brl(d / r) + '</b>Dividendos de ' + brl(d) + ' divididos por ' + (r * 100).toLocaleString("pt-BR") + '%.' : 'Informe o retorno exigido.';
-  }
-  ["jc0","jcm","jcj","jcn"].forEach(function(i){ $(i).oninput = juros; });
-  ["bzd","bzr"].forEach(function(i){ $(i).oninput = bazin; });
-  juros(); bazin();
-
-  $("posi").innerHTML = "<tr><th>Ativo</th><th>Quantidade</th><th>Preço</th><th>Valor</th><th>Peso</th></tr>" +
-    [["PETR4",800],["VALE3",400],["ITUB4",600],["WEGE3",445],["HGLG11",150],["KNCR11",200],["IVVB11",60]].map(function(p){
-      var a = E.ativos.filter(function(x){ return x.t === p[0]; })[0]; if (!a) return ""; var v = a.p * p[1];
-      return '<tr><td><div class="cel">' + logo(a.t) + '<span><b><a href="acao.html?t=' + a.t + '">' + a.t + '</a></b><small>' + a.n + '</small></span></div></td><td>' + p[1] + '</td><td>' + F.brl(a.p) + '</td><td>' + v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"}) + '</td><td>' + F.pct(v / 2500, false) + '</td></tr>'; }).join("");
-  $("prov").innerHTML = [["jan",980],["fev",1050],["mar",1320],["abr",890],["mai",1180],["jun",1450],["jul",1010],["ago",1240],["set",1390],["out",1120],["nov",1260],["dez",1490]]
-    .map(function(m){ return '<div title="R$ ' + m[1].toLocaleString("pt-BR") + ',00"><i style="height:' + (m[1] / 1490 * 85).toFixed(0) + '%"></i>' + m[0] + '</div>'; }).join("");
-  $("lado").onclick = function(e){ var b = e.target.closest("button"); if (!b) return;
-    [].forEach.call($("lado").querySelectorAll("button"), function(x){ x.classList.toggle("on", x === b); });
-    [].forEach.call($("tela").children, function(x){ x.classList.toggle("on", x.dataset.v === b.dataset.v); }); quadros(); };
 
   /* animacao da consolidacao */
   var V = "#2D5A4C", V2 = "#6FA68F", O = "#B08468", C = "#C9CDD5", K = "#15161A";
@@ -625,7 +516,6 @@ footer{margin-top:0}
       var c = HB.cabeca(k[0]), el = document.querySelector(k[1]);
       if (c && el) el.innerHTML = c[0] + ' <span class="' + F.cls(c[1]) + '" style="font-size:15px">' + F.pct(c[1]) + '</span>';
     });
-    var cab = document.querySelector('#tela [data-v="posicoes"] .cab small'); if (cab) cab.textContent = "carteira de demonstração";
   }
 
   /* data do dado do Ibovespa: "Fechamento de 14/12" (ou "Cotações de 15/12" se o último ponto é de hoje) */
