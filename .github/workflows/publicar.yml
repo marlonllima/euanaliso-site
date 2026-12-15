@@ -24,6 +24,12 @@ jobs:
       - uses: actions/checkout@v5
       - name: Manchetes do dia
         run: python3 noticias_atualizar.py site/noticias.js || echo "::warning::sem manchetes novas, mantidas as do repositorio"
+      - name: Lista da pagina Noticias
+        timeout-minutes: 8
+        run: python3 noticias_arquivo.py site/noticias_arquivo.js || echo "::warning::lista de noticias mantida como no repositorio"
+      - name: Materias com foto
+        timeout-minutes: 5
+        run: python3 materias_atualizar.py site/materias.js || echo "::warning::materias mantidas como no repositorio"
       - name: Selic, dolar, inflacao e Tesouro
         timeout-minutes: 8
         run: python3 publicos_atualizar.py site/publicos.js || echo "::warning::sem dados oficiais novos, mantidos os do repositorio"
