@@ -204,14 +204,11 @@ footer{margin-top:0}
 .fx-meio .rosca{width:86px;height:86px;margin:2px 0;flex:none}
 .fx-meio .rosca:after{inset:20px;background:var(--soft)}
 .fx-meio span{display:block;font-size:11.5px;font-weight:600;color:var(--ink2);line-height:1.8}
+/* no celular fica só a frase: a animação não faz sentido com a rolagem de cima para baixo (15/12) */
 @media(max-width:820px){
-  .fx-palco{height:600px}
-  .fx-in{width:100%;height:190px;bottom:auto}
-  .fx-chip{animation-name:fxCai;left:var(--x);font-size:12px}
-  .fx-chip:nth-child(even){display:none}
-  @keyframes fxCai{0%{left:var(--x);top:-40px;opacity:0;transform:scale(1)}14%{opacity:1}68%{opacity:1}100%{left:calc(50% - 40px);top:190px;opacity:0;transform:scale(.4)}}
-  .fx-nucleo{top:228px;width:92px;height:92px}
-  .fx-out{left:0;width:100%;top:286px}
+  .fx-palco{display:none}
+  section.fx{padding:8px 0 0}
+  .fx .tit{margin-bottom:0}
 }
 @media(prefers-reduced-motion:reduce){.fx *,.fx *:before,.fx *:after{animation-play-state:paused!important}}
 </style>
@@ -567,8 +564,6 @@ footer{margin-top:0}
     .map(function(l){ return '<tr>' + l.map(function(c){ return '<td>' + c + '</td>'; }).join("") + '</tr>'; }).join("");
   quadros();
   window.addEventListener("resize", quadros);
-  /* no celular a informação vem antes da animação */
-  if (matchMedia("(max-width:820px)").matches){ var fx = document.querySelector("section.fx"), rk = document.getElementById("rankings"); if (fx && rk) rk.after(fx); }
 
   $("exterior").innerHTML = ranking("Ações Americanas", RANK.ext[0][1]) + ranking("ETFs do Exterior", HB.etfsFora || [["VOO","Vanguard S&P 500","US$ 540"],["QQQ","Invesco Nasdaq 100","US$ 510"],["VT","Vanguard Total World","US$ 120"],["SCHD","Schwab Dividendos","US$ 28"],["BND","Vanguard Renda Fixa","US$ 72"]]) +
     ranking("BDRs", HB.bdrs || [["AAPL34","Apple","R$ 66,20"],["MSFT34","Microsoft","R$ 98,40"],["NVDC34","Nvidia","R$ 18,70"],["AMZO34","Amazon","R$ 58,10"],["GOGL34","Alphabet","R$ 92,30"]]);
