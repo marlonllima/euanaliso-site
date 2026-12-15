@@ -1,7 +1,25 @@
-/* coletado pela brapi.dev em 2026-12-15T10:09-03:00 */
+/* coletado pela brapi.dev em 2026-12-15T10:35-03:00 */
 window.NOTICIAS = [
  {
-  "t": "DI futuro avança com exterior ruim e dúvida fiscal; liquidez é baixa",
+  "t": "Ibovespa pode chegar a 182 mil pontos em 2027, estima Citi, mas recomendação segue neutra",
+  "link": "https://www.infomoney.com.br/mercados/citi-ve-ibovespa-a-182-mil-pontos-em-2027-e-aponta-que-acoes-estao-baratas-com-razao/",
+  "quando": "15/12 10:25",
+  "fonte": "InfoMoney"
+ },
+ {
+  "t": "RendA+ 2065 sobe a 7,22% e puxa leve alta das taxas do Tesouro Direto",
+  "link": "https://investnews.com.br/investimentos/tesouro-direto-taxas-rendimento-hoje-alta-leve-renda-15122026/",
+  "quando": "15/12 10:03",
+  "fonte": "InvestNews"
+ },
+ {
+  "t": "Dívida bruta chega a 104,3% do PIB em 2036 mesmo com pacote fiscal, aponta Conof",
+  "link": "https://www.estadao.com.br/economia/pacote-fiscal-nao-freia-divida-que-passara-de-100-do-pib-diz-estudo-de-consultoria-da-camara/",
+  "quando": "15/12 10:00",
+  "fonte": "Estadão"
+ },
+ {
+  "t": "Juros futuros sobem na abertura e DI para 2029 chega a 13,675%",
   "link": "https://valor.globo.com/financas/noticia/2026/12/15/juros-futuros-iniciam-sessao-em-alta-com-baixa-liquidez-e-exterior-mais-adverso.ghtml",
   "quando": "15/12 09:48",
   "fonte": "Valor Econômico"
@@ -19,13 +37,13 @@ window.NOTICIAS = [
   "fonte": "InfoMoney"
  },
  {
-  "t": "Dólar sobe 0,02% a R$ 5,775 com ata do Copom no radar",
+  "t": "Dólar opera quase estável a R$ 5,775 com ata do Copom no foco",
   "link": "https://www.infomoney.com.br/mercados/dolar-hoje-abertura-fechamento-comercial-turismo-15122026/",
   "quando": "15/12 09:25",
   "fonte": "InfoMoney"
  },
  {
-  "t": "Ibovespa futuro abre em leve baixa de 0,10% com ata do Copom e incerteza sobre IA",
+  "t": "Selic a 13,75% por mais tempo derruba Ibovespa a 163.496 pontos",
   "link": "https://www.infomoney.com.br/mercados/ibovespa-futuro-recua-apos-ata-do-copom-e-duvidas-sobre-ia-no-exterior/",
   "quando": "15/12 09:14",
   "fonte": "InfoMoney"
@@ -53,23 +71,5 @@ window.NOTICIAS = [
   "link": "https://www.infomoney.com.br/mercados/minidolar-hoje-futuro-do-dolar-wdof27-15122026/",
   "quando": "15/12 07:08",
   "fonte": "InfoMoney"
- },
- {
-  "t": "Curva de juros dos EUA se achata com temores sobre crescimento e ação do Fed",
-  "link": "https://valor.globo.com/financas/intraday/post/2026/12/custo-da-luta-do-fed-contra-a-inflacao-comeca-a-assustar-os-mercados.ghtml",
-  "quando": "15/12 07:02",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "FipeZAP: aluguel residencial sobe 0,25% em novembro, abaixo do IPCA de 0,36%",
-  "link": "https://www.moneytimes.com.br/aluguel-sobe-menos-em-novembro-mas-capitais-nordestinas-lideram-altas-veja-ranking/",
-  "quando": "15/12 07:00",
-  "fonte": "Money Times"
- },
- {
-  "t": "Ajuste fiscal eleva primário de 2027 em R$ 51 bi, estima BTG",
-  "link": "https://www.seudinheiro.com/2026/colunistas/o-pacote-fiscal-passou-mas-divida-publica-continua-crescendo-julw/",
-  "quando": "15/12 06:45",
-  "fonte": "Seu Dinheiro"
  }
 ];
