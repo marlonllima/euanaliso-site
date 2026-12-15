@@ -29,6 +29,7 @@
   /* ---------- montagem depois que a página entra na tela ---------- */
   K.depois = function (fn) { fila.push(fn); };
   K.id = function (p) { return (p || "k") + (++seq); };
+  K.aoRedimensionar = function (fn) { redes.push(fn); };
   K.rodar = function (m) { redes = []; var f = fila; fila = []; f.forEach(function (fn) { fn(m); }); };
   K.limpar = function () { fila = []; };
   var espera;
@@ -130,10 +131,10 @@
   var PB = window.PUBLICOS; K.REAL = {};
   var curta = function (d) { return d.slice(0, 6) + d.slice(8); };
   if (PB) {
-    K.GV.selic = [PB.selic.v, 0, 0, "%"]; K.REAL.selic = { curto: "desde " + curta(PB.selic.desde), longo: "Meta definida pelo Copom, em vigor desde " + PB.selic.desde + ". Fonte: " + PB.selic.fonte + "." };
-    K.GV.cdi = [PB.cdi.v, 0, 0, "%"]; K.REAL.cdi = { curto: "em " + curta(PB.cdi.data), longo: "Taxa ao ano em " + PB.cdi.data + ". Fonte: " + PB.cdi.fonte + "." };
-    K.GV.ipca = [PB.ipca.doze, 0, 0, "%"]; K.REAL.ipca = { curto: "12 meses até " + PB.ipca.ref, longo: "Acumulado em 12 meses até " + PB.ipca.ref + "; no mês, " + PB.ipca.mes.toLocaleString("pt-BR", { minimumFractionDigits: 2 }) + "%. Fonte: " + PB.ipca.fonte + "." };
-    K.GV.dolar = [PB.dolar.v, PB.dolar["var"], K.GV.dolar[2], "R$"]; K.REAL.dolar = { curto: "em " + curta(PB.dolar.data), longo: "Dólar de venda em " + PB.dolar.data + ". Fonte: " + PB.dolar.fonte + "." };
+    K.GV.selic = [PB.selic.v, 0, 0, "%"]; K.REAL.selic = { curto: "desde " + curta(PB.selic.desde), longo: "Meta definida pelo Copom, em vigor desde " + PB.selic.desde + "." };
+    K.GV.cdi = [PB.cdi.v, 0, 0, "%"]; K.REAL.cdi = { curto: "ao ano", longo: "Taxa ao ano." };
+    K.GV.ipca = [PB.ipca.doze, 0, 0, "%"]; K.REAL.ipca = { curto: "12 meses até " + PB.ipca.ref, longo: "Acumulado em 12 meses até " + PB.ipca.ref + "; no mês, " + PB.ipca.mes.toLocaleString("pt-BR", { minimumFractionDigits: 2 }) + "%." };
+    K.GV.dolar = [PB.dolar.v, PB.dolar["var"], K.GV.dolar[2], "R$"]; K.REAL.dolar = { curto: "venda", longo: "Dólar de venda." };
   }
   K.gv = function (slug, v) { var g = K.GV[slug], u = g[3], x = v == null ? g[0] : v; return u === "%" ? K.num(x) + "%" : u === "x" ? K.num(x, 1) : u ? u + " " + K.num(x, x < 100 ? 2 : 0) : K.milhar(x); };
 

@@ -1,7 +1,7 @@
 /* Início da área, Tesouro Direto, renda fixa, aprender, planos e assistente. */
 (function () {
   var K = window.EU_KIT, P = window.EU_PAGES, U = K.U;
-  var sub = '<p class="sub ex">Números de exemplo, para ver o desenho da página</p>';
+  var sub = "";
   var por = function (l, f, s) { return l.filter(function (x) { return x[f] != null; }).sort(function (a, b) { return s * (a[f] - b[f]); }); };
   var noticias = function (n) {
     var l = (window.NOTICIAS || []).slice(0, n);
@@ -18,7 +18,7 @@
     });
     var ag = K.card("Próximos dividendos", K.tb(["Empresa", "Data com", "Pagamento", "Valor"], window.EU_ACOES.PROV.map(function (x) { return [K.nome(K.achar("acoes", x[0])), x[2], x[3], K.brl(x[4])]; })), '<a class="mais" href="#/agenda-dividendos">Ver agenda</a>');
     var fer = K.card("Ferramentas", '<div class="gridl">' + [["carteira", "Minha carteira"], ["rastreador", "Rastreador de ativos"], ["comparador", "Comparador"], ["radar-dividendos", "Radar de dividendos"], ["preco-alvo", "Meu preço-alvo"], ["calculadoras", "Calculadoras"]].map(function (x) { return '<a class="tl" href="#/' + x[0] + '">' + x[1] + '</a>'; }).join("") + '</div>');
-    var nt = K.card("Notícias", noticias(5), '<a class="mais" href="#/noticias">Ver todas</a>');
+    var nt = K.card("Notícias", window.EU_NEWS ? EU_NEWS.todas().slice(0, 5).map(function (n) { return '<a class="noti" href="#/noticias/' + encodeURIComponent(n.id) + '"><b>' + K.esc(n.t) + '</b><small>' + K.esc(n.cat) + ', ' + EU_NEWS.quando(n.iso) + '</small></a>'; }).join("") : noticias(5), '<a class="mais" href="#/noticias">Ver todas</a>');
     return '<div class="ph"><div><h1>Visão geral do mercado</h1></div></div>' + (window.EU_BR ? window.EU_BR.nota([].concat(U.acoes, U.fiis, U.stocks, U.criptomoedas), sub) : sub) + tiles + '<div class="two-c"><div>' + rk + ag + '</div><div>' + fer + nt + '</div></div>' + api.AVISO;
   };
 
@@ -38,7 +38,7 @@
     var T = window.PUBLICOS.tesouro, curto = function (t) { return t.replace("Tesouro ", "").replace(" com Juros Semestrais", " com juros").replace(" Aposentadoria Extra", ""); };
     var iso = function (d) { return d.slice(6) + d.slice(3, 5) + d.slice(0, 2); };
     var pre = T.titulos.filter(function (x) { return x.tipo === "Tesouro Prefixado"; })[1];
-    return api.cab(p) + '<p class="sub ex">Taxas de ' + T.data + ', comparadas com ' + T.antes + '. Fonte: ' + T.fonte + '. A lista traz títulos que podem não estar à venda hoje.</p>' +
+    return api.cab(p) +
       K.card("Títulos públicos (" + T.titulos.length + ")", K.grade({ itens: function () { return T.titulos; }, cols: [
         ["Título", function (x) { return x.tipo + iso(x.venc); }, function (x) { return '<b>' + curto(x.tipo) + " " + x.venc.slice(6) + '</b>'; }],
         ["Vencimento", function (x) { return iso(x.venc); }, function (x) { return x.venc; }],
@@ -54,11 +54,11 @@
     sobre: ["Sobre o euanaliso", [
       ["O que é", "Um site de dados e ferramentas para quem investe por conta própria: cotações, indicadores, comparação, carteira e calculadoras."],
       ["O que não é", "Não é corretora, não é consultoria e não recomenda compra ou venda de nenhum ativo."],
-      ["De onde vêm os dados", "Primeiro da brapi.dev. O que ela não entrega vem de fontes públicas, como a CVM, sempre com o nome da fonte e a data."]]],
+      ["De onde vêm os dados", "De provedores de dados de mercado e de fontes públicas, como a CVM, o Banco Central e o Tesouro Nacional."]]],
     termos: ["Termos de uso", [
       ["Uso do site", "O conteúdo é informativo. As decisões de investimento são de quem usa o site."],
       ["Sem recomendação", "Nada aqui é oferta, recomendação ou aconselhamento de investimento. Rentabilidade passada não garante resultado futuro."],
-      ["Dados", "Os dados podem chegar com atraso e conter erros. Confira na fonte antes de decidir."],
+      ["Dados", "Os dados podem chegar com atraso e conter erros. A decisão é sempre de quem investe."],
       ["Contas e planos", "Ainda não há cadastro nem cobrança. Quando houver, estes termos serão atualizados antes."]]],
     privacidade: ["Privacidade (LGPD)", [
       ["O que fica no seu aparelho", "Lançamentos, favoritos, metas e preços-alvo são gravados no próprio navegador. Eles não são enviados para nós e somem se você limpar os dados do navegador."],
@@ -79,7 +79,7 @@
   };
   var RFL = (function () { var r = K.rnd("rf"), l = []; ["CDB", "LCI", "LCA", "CRI", "CRA", "Debênture", "LF", "Debênture incentivada"].forEach(function (t, i) { [0, 1].forEach(function (j) { var idx = ["CDI", "IPCA+", "CDI+"][(i + j) % 3]; l.push({ t: t, e: "Emissor exemplo " + ((i * 2 + j) % 7 + 1), idx: idx, tx: idx === "CDI" ? K.num(r(88, 118), 0) + "% do CDI" : idx === "CDI+" ? "CDI + " + K.num(r(0.6, 2.4)) + "%" : "IPCA + " + K.num(r(6, 9)) + "%", n: Math.round(r(6, 72)), min: [1000, 5000, 1000][j + (i % 2)], isento: /LCI|LCA|CRI|CRA|incentivada/.test(t) }); }); }); return l; })();
   P.rendafixa = function (p, a, b, api) {
-    return api.cab(p) + sub + K.card("Ofertas", K.grade({ itens: function () { return RFL; }, cols: [["Tipo", function (x) { return x.t; }, function (x) { return '<b>' + x.t + '</b>'; }], ["Emissor", function (x) { return x.e; }, function (x) { return x.e; }], ["Taxa", null, function (x) { return x.tx; }], ["Prazo (meses)", function (x) { return x.n; }, function (x) { return x.n; }], ["Mínimo", function (x) { return x.min; }, function (x) { return K.brl(x.min); }], ["Imposto de renda", function (x) { return x.isento ? 1 : 0; }, function (x) { return x.isento ? '<span class="chip free">Isento</span>' : "Tabela regressiva"; }]], ordem: 3, sinal: 1, grupo: function (x) { return x.t; }, max: 16 })) + simulaRF(K.num(K.GV.cdi[0])) +
+    return api.cab(p) + K.card("Ofertas de renda fixa", '<div class="breve"><b>Em breve</b><p>Vai listar CDB, LCI, LCA, CRI, CRA e debêntures com taxa, prazo e valor mínimo.</p></div>') +
       K.card("O que olhar antes", '<p>Quem emite, o prazo, se dá para resgatar antes e se há cobertura do FGC. CDB, LCI e LCA têm FGC até o limite; CRI, CRA e debêntures não têm.</p>') + api.AVISO;
   };
 
@@ -87,7 +87,8 @@
   var CURSOS = [["Primeiros passos", "6 aulas", "Grátis"], ["Como ler um balanço", "10 aulas", "Pro"], ["Fundos imobiliários", "8 aulas", "Pro"], ["Renda fixa sem segredo", "7 aulas", "Grátis"], ["Imposto de renda do investidor", "5 aulas", "Pro"], ["Investir no exterior", "6 aulas", "Pro"]];
   var ARTIGOS = [["O que é P/L e quando ele engana", "Indicadores"], ["P/VP: o que o número diz sobre um fundo", "Fundos imobiliários"], ["Dividend yield alto nem sempre é bom sinal", "Dividendos"], ["CDB, LCI ou Tesouro: como comparar", "Renda fixa"], ["O que é um ETF e quanto custa", "ETFs"], ["Como funciona o imposto na venda de ações", "Impostos"]];
   P.educ = function (p, a, b, api) {
-    if (p.r === "noticias") return api.cab(p) + K.card("Economia e mercado", noticias(30)) + '<p class="aviso">Manchetes reunidas pela brapi.dev, com link para o texto no veículo citado.</p>';
+    if (p.r === "noticias" && window.EU_NEWS) return '<div class="ph"><div><h1>Notícias em destaque</h1></div></div>' + EU_NEWS.destaque("#/noticias/") +
+      (EU_NEWS.todas().length > 9 ? '<div class="card"><header><h3>Mais notícias</h3></header><div class="cb">' + EU_NEWS.grade("#/noticias/", 9) + '</div></div>' : "") + K.card("Em outros veículos", noticias(12)) + api.AVISO;
     if (p.r === "iniciante") return api.cab(p) + '<ol class="passos grandes">' + PASSOS.map(function (x) { return '<li><b>' + x[0] + '</b><span>' + x[1] + '</span></li>'; }).join("") + '</ol>' + K.card("Ferramentas para começar", '<div class="gridl">' + [["calculadoras/reserva-emergencia", "Calcular minha reserva"], ["calculadoras/juros-compostos", "Juros compostos"], ["carteira/lancamentos", "Criar minha carteira"], ["tesouro-direto", "Ver o Tesouro Direto"]].map(function (x) { return '<a class="tl" href="#/' + x[0] + '">' + x[1] + '</a>'; }).join("") + '</div>') + api.AVISO;
     var l = p.r === "cursos" ? CURSOS.map(function (c) { return '<div class="tc"><b>' + c[0] + '</b><span>' + c[1] + ' · ' + c[2] + ' · em breve</span></div>'; }) : ARTIGOS.map(function (c) { return '<div class="tc"><b>' + c[0] + '</b><span>' + c[1] + ' · em breve</span></div>'; });
     return api.cab(p) + '<div class="gridc">' + l.join("") + '</div>' + api.AVISO;

@@ -16,16 +16,10 @@ window.EU_CVM = (function () {
     ultimo: function (t) { var f = F[t]; return f ? f.meses[f.meses.length - 1] : null; },
     /* página do fundo no Fundos.NET, onde ficam os fatos relevantes e relatórios */
     fnet: function (cnpj) { return "https://fnet.bmfbovespa.com.br/fnet/publico/abrirGerenciadorDocumentosCVM?cnpjFundo=" + cnpj.replace(/\D/g, ""); },
-    fonteIpe: function () { return "Fonte: CVM, dados abertos. Arquivo com entregas até " + data(D.ipe.ate) + "; o texto do assunto é o que a empresa escreveu."; },
-    fonteFii: function () { return "Fonte: CVM, informe mensal dos FIIs. Arquivo com entregas até " + data(D.fii.ate) + "."; },
+    fonteIpe: function () { return ""; },
+    fonteFii: function () { return ""; },
     /* frase para as telas em que só o patrimônio dos FIIs é oficial */
-    notaPatr: function (lista) {
-      var refs = [], sem = [];
-      lista.forEach(function (x) { var u = C.ultimo(x.t); if (!u) sem.push(x.t); else if (refs.indexOf(u.ref) < 0) refs.push(u.ref); });
-      if (!refs.length) return "";
-      refs.sort();
-      return "Patrimônio dos FIIs: CVM, informe mensal mais recente de cada fundo (" + (refs.length > 1 ? mes(refs[0]) + " a " + mes(refs[refs.length - 1]) : mes(refs[0])) + ")." + (sem.length ? " " + sem.join(", ") + ": exemplo." : "") + " Os demais números são exemplos.";
-    }
+    notaPatr: function () { return ""; }
   };
   return C;
 })();

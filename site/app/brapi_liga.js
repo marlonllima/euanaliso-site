@@ -95,6 +95,14 @@
     x.dy5 = anos.length ? anos.reduce(function (s, a) { return s + a[1]; }, 0) / anos.length : null;
   });
 
+  /* sem cotação de verdade, o ativo não aparece em lugar nenhum (nada de número inventado) */
+  [K.U.acoes, K.U.fiis, K.U.stocks, K.U.bdrs, K.U.reits, K.U.etfs, K.FORA, K.U.criptomoedas].forEach(function (l) {
+    if (!l.some(function (x) { return x.real; })) return;
+    for (var i = l.length - 1; i >= 0; i--) if (!l[i].real || l[i].parado) l.splice(i, 1);
+  });
+  K.U.fundos.length = 0; /* fundos: ainda sem fonte de verdade, a página mostra Em breve */
+  K.semDado = function (slug) { return !(B.gv || {})[slug] && !K.REAL[slug]; };
+
   /* índices, commodities e moedas */
   var UN = { "petroleo-brent": "US$", "petroleo-wti": "US$", ouro: "US$", prata: "US$", "minerio-de-ferro": "US$", milho: "US$", cafe: "US$", acucar: "US$", cobre: "US$", aluminio: "US$" };
   Object.keys(B.gv || {}).forEach(function (s) {
@@ -115,14 +123,8 @@
     return '<svg class="spk" width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + " " + h + '" aria-hidden="true"><path d="' + v.map(function (y, i) { return (i ? "L" : "M") + (1 + i * (w - 2) / (v.length - 1 || 1)).toFixed(1) + " " + (h - 2 - (y - mn) / (mx - mn || 1) * (h - 4)).toFixed(1); }).join("") + '"/></svg>';
   };
 
-  /* linha de fonte no alto da página: diz o que é de verdade e o que continua de exemplo */
-  R.nota = function (lista, exemplo) {
-    var sem = (lista || []).filter(function (x) { return !x.real; });
-    if (lista && lista.length && sem.length === lista.length) return exemplo;
-    return '<p class="sub ex">Cotações da brapi.dev, coletadas em ' + R.coletado +
-      (sem.length ? ". Sem dado, seguem de exemplo: " + sem.map(function (x) { return x.t; }).join(", ") : "") +
-      (lista || []).filter(function (x) { return x.parado; }).map(function (x) { return ". " + x.t + " sem negociação desde " + curta(x.parado) + ": o preço é o último negócio"; }).join("") + '</p>';
-  };
+  /* o site nao mostra fonte nem hora da coleta: quem nao tem dado real sai das listas (abaixo) */
+  R.nota = function () { return ""; };
   /* acumulado do IPCA nos últimos n meses, pela série do IBGE */
   R.ipca = function (n) {
     var l = ((B.macro || {}).ipca || []).slice(-n);

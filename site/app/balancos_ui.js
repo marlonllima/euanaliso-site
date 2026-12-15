@@ -63,7 +63,7 @@
   }
 
   function fonte(b) {
-    return '<p class="aviso">' + (b.brapi ? "Fonte: brapi (demonstrações consolidadas entregues à CVM). Trimestre mais recente: " + dataBr(b.ltm.fim) + "." : b.real ? "Fonte: CVM, dados abertos (demonstrações consolidadas, DFP e ITR). Informação mais recente: " + dataBr(b.ltm.fim) + "." : "Números de exemplo. No site pronto saem das demonstrações entregues à CVM, com a data.") + '</p>';
+    return "";
   }
 
   /* ---------- tabelas anual e trimestral ---------- */
@@ -99,6 +99,7 @@
     return '<div class="tw"><table class="tb tb-s tb-fin"><thead><tr><th>Conta</th>' + cols.map(function (c) { return '<th>' + c[0] + '</th>'; }).join("") + '</tr></thead><tbody>' + linhas + '</tbody></table></div>';
   }
   function cartao(titulo, b, tipo, id, dir) {
+    if (!b.real) return "";
     var K = window.EU_KIT;
     var idb = K.id("tb"), idc = K.id("tc");
     K.aoClicar(idb, function (modo, m) { m.querySelector("#" + idc).innerHTML = tabela(b, tipo, modo); });
@@ -139,26 +140,27 @@
   function acionistas(b) {
     var a = b.acionistas; if (!a || !a.lista.length) return "";
     var oficial = b.acionistasReais || (b.real && !b.brapi) || b.acionistasBrapi;
+    if (!oficial) return "";
     return window.EU_KIT.card("Quem são os acionistas", a.lista.map(function (i) {
       return '<div class="acs"><span>' + esc(i[0]) + '</span><span class="tr"><i style="width:' + Math.min(100, i[1]) + '%"></i></span><b>' + num(i[1], 2) + '%</b></div>';
-    }).join("") + '<p class="aviso">' + (oficial ? "Fonte: " + (b.acionistasBrapi ? "brapi, formulário de referência entregue à CVM" : "CVM, formulário de referência") + (a.ref ? " de " + dataBr(a.ref) : "") + ". Participação no total de ações." : "Nomes e percentuais de exemplo. No site pronto saem do formulário de referência entregue à CVM.") + '</p>', "", "aci");
+    }).join(""), "", "aci");
   }
   function cadastro(a, b) {
     var c = b.cad; if (!c) return null;
     if (b.brapi) {
       var pg = c.site ? (/^https?:\/\//i.test(c.site) ? c.site : "https://" + c.site) : "";
       var seg = [["Setor", esc(c.setor || "")], ["Ramo", esc(c.ramo || "")], ["CNPJ", esc(c.cnpj || "")], ["Fundação", dataBr(c.fundacao)], ["Funcionários", c.funcionarios ? num(c.funcionarios, 0) : ""], ["Site", pg ? '<a class="mais" href="' + esc(pg) + '" target="_blank" rel="noopener nofollow">' + esc(pg.replace(/^https?:\/\//i, "").replace(/\/$/, "")) + '</a>' : ""]];
-      return (c.resumo ? '<p>' + esc(c.resumo) + '</p>' : '') + seg.filter(function (i) { return i[1]; }).map(function (i) { return '<div class="ln"><span class="mut">' + i[0] + '</span><b>' + i[1] + '</b></div>'; }).join("") + '<p class="aviso">Fonte: brapi.</p>';
+      return (c.resumo ? '<p>' + esc(c.resumo) + '</p>' : '') + seg.filter(function (i) { return i[1]; }).map(function (i) { return '<div class="ln"><span class="mut">' + i[0] + '</span><b>' + i[1] + '</b></div>'; }).join("");
     }
     var site = c.site ? (/^https?:\/\//i.test(c.site) ? c.site : "https://" + c.site) : "";
     var itens = [["Razão social", esc(c.nome)], ["CNPJ", esc(D[a.t].cnpj)], ["Setor na CVM", esc(c.setor)], ["Fundação", dataBr(c.fundacao)], ["Registro na CVM", dataBr(c.registro)], ["Site", site ? '<a class="mais" href="' + esc(site) + '" target="_blank" rel="noopener nofollow">' + esc(site.replace(/^https?:\/\//i, "").replace(/\/$/, "")) + '</a>' : ""]];
-    return (c.atividade ? '<p>' + esc(c.atividade) + '</p>' : '') + itens.filter(function (i) { return i[1]; }).map(function (i) { return '<div class="ln"><span class="mut">' + i[0] + '</span><b>' + i[1] + '</b></div>'; }).join("") + '<p class="aviso">Fonte: CVM, formulário cadastral.</p>';
+    return (c.atividade ? '<p>' + esc(c.atividade) + '</p>' : '') + itens.filter(function (i) { return i[1]; }).map(function (i) { return '<div class="ln"><span class="mut">' + i[0] + '</span><b>' + i[1] + '</b></div>'; }).join("");
   }
   function duvidas(a, b) {
-    var ex = a.br ? " Fonte: brapi." : " Valor de exemplo.", ano = Object.keys(b.anos).sort().pop();
+    var ex = "", ano = Object.keys(b.anos).sort().pop();
     var q = [["Qual é a cotação de " + a.t + "?", a.t + " está em " + F.brl(a.p) + ", com variação de " + F.pct(a.a) + " em 12 meses." + ex],
       ["Quanto " + a.t + " pagou em dividendos?", a.dy ? "Nos últimos 12 meses os pagamentos somam " + F.brl(a.p * a.dy / 100) + " por ação, o equivalente a " + F.pct(a.dy, false) + " do preço. Pagamento passado não garante o próximo." + ex : "Não há pagamento nos últimos 12 meses." + ex],
-      ["Quanto a empresa lucrou em " + ano + "?", "O lucro líquido de " + ano + " foi de " + din(b.anos[ano].lucro) + (b.real ? ", segundo a demonstração entregue à CVM." : "." + " Valor de exemplo.")],
+      ["Quanto a empresa lucrou em " + ano + "?", "O lucro líquido de " + ano + " foi de " + din(b.anos[ano].lucro) + (b.real ? ", segundo a demonstração entregue à CVM." : ".")],
       ["Como se calcula o P/L?", "É o preço da ação dividido pelo lucro por ação dos últimos 12 meses. Mostra quantos anos de lucro o preço representa, se o lucro ficar igual."],
       ["Qual a diferença entre ON, PN e unit?", "ON (final 3) dá voto nas assembleias. PN (finais 4, 5 e 6) tem preferência no recebimento de proventos e em geral não vota. Unit (final 11) é um pacote com mais de um tipo de ação."]];
     return window.EU_KIT.card("Dúvidas comuns sobre " + a.t, q.map(function (i) { return '<details class="faq"><summary>' + i[0] + '</summary><p>' + i[1] + '</p></details>'; }).join(""), "", "duv");
@@ -166,7 +168,7 @@
   function noticias(a) {
     var sem = function (s) { return s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(); };
     var nome = sem(a.n).replace(/\s+(on|pn|pna|pnb|unit)$/, ""), l = (window.NOTICIAS || []).filter(function (n) { return new RegExp("(^|[^a-z0-9])" + nome.replace(/[^a-z0-9 ]/g, ".") + "($|[^a-z0-9])").test(sem(n.t)); }).slice(0, 5);
-    return window.EU_KIT.card("Notícias sobre " + a.n.replace(/\s+(ON|PN|PNA|PNB|Unit)$/, ""), l.length ? l.map(function (n) { return '<div class="lin"><a href="' + esc(n.link) + '" target="_blank" rel="noopener">' + esc(n.t) + '</a><span class="mut">' + esc((n.fonte ? n.fonte + " · " : "") + n.quando) + '</span></div>'; }).join("") + '<p class="aviso">Manchetes reunidas pela brapi.dev, com link para o texto no veículo citado.</p>' : '<p class="mut">Nenhuma manchete recente com o nome da empresa.</p>', '<a class="mais" href="#/noticias">Ver todas</a>', "not");
+    return window.EU_KIT.card("Notícias sobre " + a.n.replace(/\s+(ON|PN|PNA|PNB|Unit)$/, ""), l.length ? l.map(function (n) { return '<div class="lin"><a href="' + esc(n.link) + '" target="_blank" rel="noopener">' + esc(n.t) + '</a><span class="mut">' + esc((n.fonte ? n.fonte + " · " : "") + n.quando) + '</span></div>'; }).join("") : '<p class="mut">Nenhuma manchete recente com o nome da empresa.</p>', '<a class="mais" href="#/noticias">Ver todas</a>', "not");
   }
   function vizinhas(a) {
     var l = X.A.filter(function (x) { return x.s === a.s && x.t !== a.t; }).sort(function (x, y) { return y.vm - x.vm; }).slice(0, 8);

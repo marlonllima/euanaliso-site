@@ -34,21 +34,21 @@
 
   function cab(p, extra) {
     var mig = '<a href="#/">Início</a> › ' + (p.sec && p.sec !== p.t ? esc(p.sec) + ' › ' : "") + esc(p.t);
-    return '<div class="crumb">' + mig + '</div><div class="ph"><div><h1>' + esc(p.t) + '</h1>' + (p.desc ? '<p class="sub">' + esc(p.desc) + '</p>' : '') + '</div><div class="meta">' + chip(p.plano) + (p.fonte && p.fonte !== "-" ? '<span class="src">' + (p.r === "tesouro-direto" || p.r === "noticias" || (p.r === "fatos-relevantes" && window.CVM) ? "Fonte: " + esc(p.fonte) : /brapi/i.test(p.fonte) ? "Fonte: brapi.dev" : "Fonte prevista: " + esc(p.fonte)) + '</span>' : '') + '</div></div>' + (extra || "");
+    return '<div class="crumb">' + mig + '</div><div class="ph"><div><h1>' + esc(p.t) + '</h1>' + (p.desc ? '<p class="sub">' + esc(p.desc) + '</p>' : '') + '</div><div class="meta">' + chip(p.plano)  + '</div></div>' + (extra || "");
   }
   function abas(p, c, base) {
     if (!p.abas) return "";
     return '<div class="tabs">' + p.abas.map(function (a) { return '<a class="' + (a === c ? "on" : "") + '" href="#/' + p.r + '?c=' + a + '">' + NOME_CL[a] + '</a>'; }).join("") + '</div>';
   }
   var FAQ = card("Dúvidas comuns", ["O que este ranking mostra?", "De onde vêm os dados e com que atraso?", "Isto é recomendação de investimento?"].map(function (q) { return '<div class="faq"><b>' + q + '</b>' + sh(80) + sh(55) + '</div>'; }).join(""));
-  var AVISO = '<p class="aviso">Conteúdo informativo, sem recomendação de investimento. Cada tabela mostra a fonte e a data da atualização.</p>';
+  var AVISO = '<p class="aviso">Conteúdo informativo, sem recomendação de investimento.</p>';
 
   /* ---------- tipos de página ---------- */
   var R = {};
   R.home = function (p) {
     var ind = [["Ibovespa", "ibov"], ["IFIX", "ifix"], ["Dólar", "dolar"], ["Euro", "euro"], ["Selic", "selic"], ["CDI", "cdi"], ["IPCA", "ipca"], ["Bitcoin", "bitcoin"], ["S&P 500", "spx"]];
     var tiles = '<div class="tiles">' + ind.map(function (x) { return '<div class="tile"><small>' + x[0] + '</small><b>' + sh(60) + '</b>' + sh(30) + '</div>'; }).join("") + '</div>';
-    var rk = card("Rankings", '<div class="tabs sm">' + ["Ações", "FIIs", "Stocks", "Cripto"].map(function (x, i) { return '<a class="' + (i ? "" : "on") + '">' + x + '</a>'; }).join("") + '</div><div class="cols3">' + ["Maiores valor de mercado", "Maiores dividend yield", "Maiores receitas"].map(function (t) { return '<div><h4>' + t + '</h4>' + lista(5) + '</div>'; }).join("") + '</div>', lk("acoes/rankings", "Ver rankings", "mais"));
+    var rk = card("Rankings", '<div class="tabs sm">' + ["Ações", "FIIs", "Stocks", "Cripto"].map(function (x, i) { return '<a class="' + (i ? "" : "on") + '">' + x + '</a>'; }).join("") + '</div><div class="cols3">' + ["Maior valor de mercado", "Maiores dividend yield", "Maiores receitas"].map(function (t) { return '<div><h4>' + t + '</h4>' + lista(5) + '</div>'; }).join("") + '</div>', lk("acoes/rankings", "Ver rankings", "mais"));
     var ag = card("Agenda de dividendos", tabela(["Empresa", "Data com", "Pagamento", "Valor"], 5), lk("agenda-dividendos", "Ver agenda", "mais"));
     var fe = card("Ferramentas em destaque", '<div class="gridl">' + [["carteira", "Minha carteira"], ["rastreador", "Rastreador de ativos"], ["comparador", "Comparador"], ["radar-dividendos", "Radar de dividendos"], ["preco-alvo", "Meu preço-alvo"], ["calculadoras", "Calculadoras"]].map(function (x) { return lk(x[0], x[1], "tl"); }).join("") + '</div>');
     var nt = card("Notícias", lista(5), lk("noticias", "Ver notícias", "mais"));
@@ -161,7 +161,7 @@
     var c = atual(), x;
     if (!c) x = '<div class="cx"><span class="mut">consolidado de ' + CARTS.length + ' carteiras</span></div><div class="alert">A visão consolidada soma todas as carteiras. Se o mesmo ativo está em duas delas (por exemplo, na carteira sincronizada com a B3 e também lançado à mão), a posição aparece somada e marcada com ⚠ para você conferir a duplicidade. O imposto de renda é sempre apurado por CPF, portanto consolidado.</div>';
     else x = '<div class="cx">' + (c.o === "B3" ? '<span class="chip free">B3 · somente leitura</span><span class="mut">Posição pode ter até 4 dias úteis de atraso. Renda fixa bancária, CRI/CRA, debêntures, termo, aluguel e cripto não vêm da B3.</span>' : '<span class="chip dep">Manual</span><span class="mut">Você lança, importa planilha ou nota de corretagem.</span>') + '</div>';
-    return '<div class="ws top-ws" id="ws"></div>' + x + '<div class="tabs">' + CABAS.map(function (t) { return '<a class="' + (t[0] === r ? "on" : "") + '" href="#/' + t[0] + '">' + t[1] + '</a>'; }).join("") + '</div>';
+    return '<div class="ws top-ws" id="ws"></div><p class="demo"><span class="chip dep">Carteira de demonstração</span></p>' + x + '<div class="tabs">' + CABAS.map(function (t) { return '<a class="' + (t[0] === r ? "on" : "") + '" href="#/' + t[0] + '">' + t[1] + '</a>'; }).join("") + '</div>';
   }
   function barras() {
     var s = ""; [60, 72, 68, 80, 76, 90, 84, 96, 92, 100, 104, 110].forEach(function (h, i) { s += '<rect x="' + (14 + i * 48) + '" y="' + (190 - h) + '" width="32" height="' + h * 0.62 + '" fill="#E3E5EA"/><rect x="' + (14 + i * 48) + '" y="' + (190 - h * 0.38) + '" width="32" height="' + h * 0.38 + '" fill="#F0F1F4"/>'; });
@@ -181,7 +181,7 @@
     return card("Meus ativos", '<div class="tw"><table class="tb"><thead><tr>' + th + '</tr></thead><tbody>' + tr + '</tbody></table></div>', '<a class="btn o sm" href="#/carteira/lancamentos">Lançamentos</a> <a class="btn o sm dis">Gráficos</a> <a class="btn o sm dis">Editar colunas</a>') + (todas ? '<p class="aviso">⚠ Marca ativos que aparecem em mais de uma carteira. Clique na linha da classe (quando houver dado) para abrir os ativos e ver em quais carteiras estão.</p>' : "");
   }
   R.carteira = function (p) {
-    var c = atual(), topo = '<div class="crumb"><a href="#/">Início</a> › Minha carteira</div><div class="ph"><div><h1>Resumo</h1></div><div class="meta">' + chip("free") + '<span class="src">Fonte: lançamentos do usuário + Brapi</span></div></div>' + cartTop("carteira");
+    var c = atual(), topo = '<div class="crumb"><a href="#/">Início</a> › Minha carteira</div><div class="ph"><div><h1>Resumo</h1></div><div class="meta">' + chip("free") + '</div></div>' + cartTop("carteira");
     if (c && c.vazia) return topo + '<div class="empty"><b>Esta carteira está vazia</b><span>Comece pelo caminho mais simples.</span><div><a class="btn p" href="#/carteira/lancamentos">Adicionar lançamento</a><a class="btn o" href="#/carteira/lancamentos">Importar planilha</a><a class="btn o dis">Conectar à B3 (em breve)</a></div></div>' + AVISO;
     var k4 = '<div class="kps k4">' + [["Patrimônio total", "variação sobre o valor investido"], ["Lucro total", "ganho de capital + dividendos"], ["Proventos recebidos", "últimos 12 meses"], ["Rentabilidade", "12 meses e total"]].map(function (x) { return '<div class="kp"><small>' + x[0] + '</small><b>' + sh(55) + '</b>' + sh(32) + '<small class="mut">' + x[1] + '</small></div>'; }).join("") + '</div>';
     var duas = '<div class="two-c">' + evolucao() + card("Ativos na carteira", rosca(), seg(["Todos os tipos", "Ações", "FIIs"])) + '</div>';
@@ -261,6 +261,10 @@
     var h = location.hash.replace(/^#\/?/, ""), i = h.indexOf("?"), path = (i < 0 ? h : h.slice(0, i)).replace(/\/$/, ""), q = new URLSearchParams(i < 0 ? "" : h.slice(i + 1));
     var p = PAGES.filter(function (x) { return x.r === path; })[0], html, ativo = path;
     if (p) html = R[p.tipo](p, q);
+    else if (path.indexOf("noticias/") === 0 && window.EU_NEWS) {
+      var materia = EU_NEWS.artigo(decodeURIComponent(path.slice(9)), "#/noticias/");
+      html = materia ? '<div class="crumb"><a href="#/">Início</a> › <a href="#/noticias">Notícias</a></div>' + materia + AVISO : naoAchei(); ativo = "noticias";
+    }
     else {
       var s = path.split("/");
       var certo = s.length === 2 && CL[s[0]] && window.EU_KIT && !EU_KIT.achar(s[0], s[1]) && EU_KIT.qualquer(s[1]);

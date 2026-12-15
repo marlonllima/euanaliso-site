@@ -37,24 +37,32 @@
   var negociado = function (o) { return o.vol > 0 ? o.vol / 1e9 : null; };
 
   var H = window.HB = { quando: quando };
-  H.aviso = "Cotações da brapi.dev coletadas em " + quando + " · conteúdo informativo, não é recomendação";
   H.rank = {
-    acoes: [["Maior valor de mercado", topo(A, function (o) { return o.vm; }, -1, function (v) { return grande(v, "R$"); })],
-            ["Maior dividend yield", topo(A, porDy, -1, dyTxt)],
-            ["Maiores receitas", topo(A, receita, -1, function (v) { return grande(v, "R$"); })]],
-    fiis: [["Maior patrimônio", topo(FI, function (o) { return o.patr; }, -1, function (v) { return grande(v, "R$"); })],
-           ["Maior dividend yield", topo(FI, porDy, -1, dyTxt)],
+    acoes: [["Maior Valor de Mercado", topo(A, function (o) { return o.vm; }, -1, function (v) { return grande(v, "R$"); })],
+            ["Maior Dividend Yield", topo(A, porDy, -1, dyTxt)],
+            ["Maiores Receitas", topo(A, receita, -1, function (v) { return grande(v, "R$"); })]],
+    fiis: [["Maior Patrimônio", topo(FI, function (o) { return o.patr; }, -1, function (v) { return grande(v, "R$"); })],
+           ["Maior Dividend Yield", topo(FI, porDy, -1, dyTxt)],
            ["Menor P/VP", topo(FI, function (o) { return o.pvp > 0 ? o.pvp : null; }, 1, function (v) { return n(v, 2); })]],
-    ext: [["Maior valor de mercado", topo(S, function (o) { return o.vm; }, -1, function (v) { return grande(v, "US$"); })],
-          ["Maior alta em 12 meses", topo(S, function (o) { return o.a; }, -1, pctS)],
-          ["Maior dividend yield", topo(S, porDy, -1, dyTxt)]],
+    ext: [["Maior Valor de Mercado", topo(S, function (o) { return o.vm; }, -1, function (v) { return grande(v, "US$"); })],
+          ["Maior Alta em 12 meses", topo(S, function (o) { return o.a; }, -1, pctS)],
+          ["Maior Dividend Yield", topo(S, porDy, -1, dyTxt)]],
     /* a brapi não entrega o valor de mercado das criptomoedas: a primeira coluna é a variação em 12 meses */
-    cripto: [["Maior alta em 12 meses", topo(C, function (o) { return o.a; }, -1, pctS)],
-             ["Maior alta em 24 horas", topo(C, function (o) { return o.d; }, -1, pctS)],
-             ["Mais negociadas em 24 horas", topo(C, negociado, -1, function (v) { return grande(v, "R$"); })]]
+    cripto: [["Maior Alta em 12 meses", topo(C, function (o) { return o.a; }, -1, pctS)],
+             ["Maior Alta em 24 horas", topo(C, function (o) { return o.d; }, -1, pctS)],
+             ["Mais Negociadas em 24 horas", topo(C, negociado, -1, function (v) { return grande(v, "R$"); })]]
   };
 
   H.fiix = function (t) { var o = FI[t] || {}; return [o.liq ? n(o.liq, 1) + " mi" : "—", o.a == null ? null : o.a]; };
+
+  /* a tabela da página inicial mostra o mesmo número de linhas nas três abas: fundos a mais, só com cotação real */
+  var extra = function (grupo, cl, lista) {
+    return lista.filter(function (x) { return vivo(grupo[x[0]]); }).map(function (x) {
+      var o = grupo[x[0]]; return { t: x[0], n: x[1], cl: cl, s: x[2], p: o.p, c: o.d, dy: o.dy || 0, pvp: o.pvp };
+    });
+  };
+  H.mais = { fiis: extra(FI, "fiis", [["KNIP11", "Kinea Índices", "Papel (CRI)"], ["KNRI11", "Kinea Renda", "Híbrido"], ["VISC11", "Vinci Shoppings", "Shoppings"]]),
+             etfs: extra(E, "etfs", [["WRLD11", "Investo Global", "Exterior"], ["SMAL11", "iShares Small Cap", "Small caps"], ["HASH11", "Hashdex Cripto", "Cripto"]]) };
 
   var moeda = function (rot, k) { var g = G[k]; return g ? [rot, "R$ " + n(g.v, 2), g.d] : null; };
   H.moedas = [moeda("Dólar", "dolar"), moeda("Euro", "euro"), moeda("Libra", "libra"), moeda("Yuan", "yuan")].filter(Boolean);

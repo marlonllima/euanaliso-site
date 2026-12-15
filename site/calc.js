@@ -42,7 +42,7 @@ window.EU_CALC = function (H) {
         if (dias < 180) nota += " LCI e LCA têm prazo mínimo para resgate: confira o do título.";
         /* PL 6.155/2026: conferido em 14/12/2026. Atualizar esta frase quando sair a sanção ou o veto. */
         nota += " Mudança à vista: o Congresso aprovou em 11/12/2026 imposto de 5% sobre LCI e LCA emitidas a partir de 2027 (falta a sanção). As emitidas e pagas até 31/12/2026 seguem sem imposto. Para uma de 2027, digite 5,0 no campo do imposto.";
-        if (cdi) nota += " O CDI começa no número oficial de " + cdi.data + " (" + cdi.fonte + ") e você pode trocar.";
+        if (cdi) nota += " O CDI começa na taxa de hoje e você pode trocar.";
         return { k: [["CDB no fim", H.brl(v.v + gc), "já sem " + H.pc(ir, 1) + " de imposto"], ["LCI ou LCA no fim", H.brl(v.v + gl), v.irl > 0 ? "já sem " + H.pc(v.irl, 1) + " de imposto" : "sem imposto"], ["CDB que empata", H.pc(empata, 1) + " do CDI", "com essa LCI ou LCA e esse prazo"]], nota: nota };
       }
     },

@@ -174,7 +174,6 @@
       '<div class="cta"><a class="btn p" href="' + B + 'entrar.html">Entrar</a></div>'
     : '<div class="cta"><a class="btn p" href="' + (APP === null ? B + "entrar.html" : APP) + '">Entrar</a></div>';
   var topo =
-    '<div class="proto">' + (C.aviso || 'Site em construção · o que está marcado como <b>exemplo</b> não é cotação real') + '</div>' +
     '<header class="top"><div class="w nav">' +
       '<a class="logo" href="' + HOME + '"><img src="' + B + 'assets/logo-claro.svg" alt="euanaliso"></a>' +
       '<nav id="menu">' +
@@ -193,7 +192,7 @@
       '<div><h6>Mercado</h6>' + col([["Ações", classeF("acoes")], ["FIIs", classeF("fiis")], ["ETFs", classeF("etfs")], APP === null ? ["Mercado hoje", B + "mercado-hoje.html"] : ["BDRs", ir("bdrs")]]) + '</div>' +
       '<div><h6>Ferramentas</h6>' + col(APP === null ? [["Calculadoras", B + "calculadoras.html"], ["Glossário", B + "glossario.html"], ["Comparar", HOME + "#comparar"], ["Ferramentas", HOME + "#ferramentas"], ["Notícias", HOME + "#noticias"]] : [["Comparador", ir("comparador")], ["Calculadoras", ir("calculadoras")], ["Agenda de dividendos", ir("agenda-dividendos")], ["Carteira", ir("carteira")]]) + '</div>' +
       '</div><div class="legal">O euanaliso é um site de dados e ferramentas. Todo o conteúdo é informativo e não constitui recomendação, oferta ou aconselhamento de investimento. ' +
-    'Rentabilidade passada não garante resultados futuros. As cotações e os indicadores vêm da brapi.dev, com a data da coleta; Selic, dólar, inflação, Tesouro e notícias também vêm da brapi.dev; comunicados, da CVM. ' +
+    'Rentabilidade passada não garante resultados futuros. ' +
     'Cada investidor é responsável pelas suas decisões.</div></div></footer>';
   var t = document.getElementById("topo"), r = document.getElementById("rodape");
   if (t) t.innerHTML = topo;
@@ -249,4 +248,48 @@
     document.addEventListener("keydown", function(e){ if (e.key === "Escape") fechar(); });
   }
   window.addEventListener("load", function(){ var k = /[?&]aba=(acoes|fiis|etfs)/.exec(location.search); if (k) aba(k[1]); });
+})();
+
+/* Maiúsculas nos títulos: frase se escreve normal; o nome da coisa (indicador, tela, ferramenta) ganha destaque.
+   Só muda a exibição, nunca os dados. */
+(function () {
+  var FRASE = /[?!]|\.$|\bque\b|^(como|o|a|ao|quem|quanto|quando|qual|se|onde|de|do|da|em|no|na|por|há|para|sem|com|você|nunca|ainda|não|nesta|neste|está|esta|aparecem|depende|ver|mostrar|entenda|conheça|comece|organize|monte|escolha|crie|filtre|filtrar|encontre|busque|pesquisar|criar|adicionar|importar|salvar|conectar|abrir|fechar|assinar|usar|avisar|calcular|investir|acompanhar|trazer|exportar|ir|todos|todas|outros|outras)(\s|$)/i;
+  var COMO_NA_HOME = /^(notícias em destaque|mercado hoje|perguntas frequentes|mais buscad|mais notícias|dúvidas comuns|ferramentas em destaque|sua carteira$|em breve|site em construção|por onde)/i;
+  var MINUSCULA = /^(de|da|do|das|dos|e|em|a|o|as|os|na|no|nas|nos|por|para|pelo|pela|com|ao|aos|à|às|um|uma|ou|sem|sobre|contra|entre|até|que|se|mais|menos|neste|nesta|mês|meses|dia|dias|ano|anos|hoje|hora|horas|euanaliso|e-mail|x)$/;
+  var SELETOR = "#topo a, #topo h5, #topo h6, #rodape a, #rodape h6";
+  var CORPO = ", #main h1, #main h2, #main h3, #main h4, #main h5, #main h6, main h1, main h2, main h3, .tile small, .kv dt, .kv span:first-child, #main .kp small:not(.mut), #main .fnav a, #main .ln > span.mut";
+  var NOTICIA = ".dst,.ngr,.mat,.leia,.noti,#destaque";
+
+  function nome(s) {
+    var t = s.trim();
+    if (t.length < 4 || t.length > 60 || /^([a-zà-ú0-9]|R\$)/.test(t) || FRASE.test(t) || COMO_NA_HOME.test(t)) return s;
+    var p = s.split(" "), primeira = true, fundo = 0;
+    return p.map(function (w) {
+      if (!w) return w;
+      var dentro = fundo > 0 || w.indexOf("(") > -1;
+      fundo += w.split("(").length - w.split(")").length;
+      if (primeira) { primeira = false; return w; }
+      if (dentro) return w;
+      if (MINUSCULA.test(w.replace(/[),:;]+$/, "")) || !/^[a-záàâãéêíóôõúç][a-záàâãéêíóôõúç\-]*[),:;]?$/.test(w) || /^(jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez)$/.test(w)) return w;
+      return w.charAt(0).toUpperCase() + w.slice(1);
+    }).join(" ");
+  }
+
+  function passa() {
+    var onde = SELETOR + (document.querySelector("section.fx") ? "" : CORPO);
+    [].forEach.call(document.querySelectorAll(onde), function (el) {
+      if (el.closest(NOTICIA)) return;
+      for (var n = el.firstChild; n; n = n.nextSibling) {
+        if (n.nodeType !== 3 || !n.nodeValue.trim()) continue;
+        var novo = nome(n.nodeValue);
+        if (novo !== n.nodeValue) n.nodeValue = novo;
+      }
+    });
+  }
+
+  var marcado = false;
+  function agenda() { if (marcado) return; marcado = true; setTimeout(function () { marcado = false; passa(); }, 30); }
+  function liga() { passa(); new MutationObserver(agenda).observe(document.body, { childList: true, subtree: true }); }
+  if (document.readyState === "loading") addEventListener("DOMContentLoaded", liga); else liga();
+  window.EU_TITULO = nome;
 })();

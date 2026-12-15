@@ -109,7 +109,7 @@
     }
     var ag = cartao("Próximos rendimentos", '<div class="tw"><table class="tb"><thead><tr><th>Fundo</th><th>Data com</th><th>Pagamento</th><th>Valor por cota</th></tr></thead><tbody>' +
       prox.map(function (p) { var x = achar(p[0]); return '<tr><td>' + nome(x) + '</td><td>' + p[1] + '</td><td>' + p[2] + '</td><td>' + F.brl(p[3] == null ? x.ult : p[3]) + '</td></tr>'; }).join("") + '</tbody></table></div>', '<a class="mais" href="#/agenda-dividendos?c=fiis">Ver agenda</a>');
-    var ex = '<p class="sub ex">Atualizado em 05/12/2026 · números de exemplo, para ver o desenho da página</p>';
+    var ex = "";
     return '<div id="pfiis">' + (window.EU_BR ? window.EU_BR.nota(A, ex) : ex) + (window.EU_CVM.notaPatr(A) ? '<p class="sub">' + window.EU_CVM.notaPatr(A) + '</p>' : '') + '' + atalhos + tiles + '<div class="two-c">' + graf + dia + '</div>' + trio + sim + todos + ag + '</div>';
   }
 

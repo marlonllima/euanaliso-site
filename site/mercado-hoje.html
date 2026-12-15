@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Euanaliso - Mercado hoje</title>
-<meta name="description" content="Selic, inflação, dólar e Tesouro Direto, com fonte e data.">
+<meta name="description" content="Selic, inflação, dólar, CDI e Tesouro Direto em uma tela.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap">
 <link rel="icon" type="image/svg+xml" href="assets/icone-app-escuro.svg">
@@ -37,7 +37,7 @@ details summary{cursor:pointer;font-weight:700;font-size:13.5px;margin-top:10px}
 <div id="topo"></div>
 <main class="w mh">
   <h1>Mercado hoje</h1>
-  <p class="lead" id="lead">Números com fonte e data.</p>
+  <p class="lead">Selic, inflação, dólar, CDI e os títulos do Tesouro.</p>
   <div class="num" id="num"></div>
 
   <h2 class="sec">Taxa Selic</h2>
@@ -57,23 +57,17 @@ details summary{cursor:pointer;font-weight:700;font-size:13.5px;margin-top:10px}
 <script>
 (function(){
   var P = window.PUBLICOS || {}, $ = function(i){ return document.getElementById(i); };
-  /* esta página tem números reais: troca o aviso geral de "exemplos" */
-  var av = document.querySelector(".proto");
-  if (av) av.innerHTML = "Os números desta página são <b>reais</b>, com fonte e data. Os preços nos menus ainda são exemplos.";
-  var rd = $("rodape");
-  if (rd) rd.innerHTML = rd.innerHTML.replace("as cotações e os valores são exemplos", "fora desta página, cotações e valores são exemplos");
 
   function n(v, c){ return v.toLocaleString("pt-BR", { minimumFractionDigits: c, maximumFractionDigits: c }); }
   function cartao(titulo, valor, detalhe){ return '<div class="card"><span>' + titulo + '</span><b>' + valor + '</b><small>' + detalhe + '</small></div>'; }
 
   var c = [];
-  if (P.selic) c.push(cartao("Selic", n(P.selic.v, 2) + "%", "ao ano, desde " + P.selic.desde + "<br>" + P.selic.fonte));
-  if (P.ipca) c.push(cartao("Inflação (IPCA)", n(P.ipca.doze, 2) + "%", "em 12 meses até " + P.ipca.ref + "; no mês " + n(P.ipca.mes, 2) + "%<br>" + P.ipca.fonte));
-  if (P.selic && P.ipca) c.push(cartao("Selic acima da inflação", n(((1 + P.selic.v / 100) / (1 + P.ipca.doze / 100) - 1) * 100, 2) + "%", "ao ano; Selic descontado o IPCA de 12 meses<br>conta nossa"));
-  if (P.dolar) c.push(cartao("Dólar", "R$ " + n(P.dolar.v, 4), "venda em " + P.dolar.data + " (" + (P.dolar.var >= 0 ? "+" : "") + n(P.dolar.var, 2) + "% no dia)<br>" + P.dolar.fonte));
-  if (P.cdi) c.push(cartao("CDI", n(P.cdi.v, 2) + "%", "ao ano em " + P.cdi.data + "<br>" + P.cdi.fonte));
+  if (P.selic) c.push(cartao("Selic", n(P.selic.v, 2) + "%", "ao ano, desde " + P.selic.desde));
+  if (P.ipca) c.push(cartao("Inflação (IPCA)", n(P.ipca.doze, 2) + "%", "em 12 meses até " + P.ipca.ref + "; no mês " + n(P.ipca.mes, 2) + "%"));
+  if (P.selic && P.ipca) c.push(cartao("Selic acima da inflação", n(((1 + P.selic.v / 100) / (1 + P.ipca.doze / 100) - 1) * 100, 2) + "%", "ao ano; Selic descontado o IPCA de 12 meses"));
+  if (P.dolar) c.push(cartao("Dólar", "R$ " + n(P.dolar.v, 4), "venda, " + (P.dolar.var >= 0 ? "+" : "") + n(P.dolar.var, 2) + "% no dia"));
+  if (P.cdi) c.push(cartao("CDI", n(P.cdi.v, 2) + "%", "ao ano"));
   $("num").innerHTML = c.join("");
-  if (P.coletado) $("lead").textContent = "Números com fonte e data. Coletado em " + P.coletado + " (Brasília).";
 
   /* Selic: linha em degraus, uma série só */
   function dia(s){ var p = s.split(" ")[0].split("/"); return new Date(+p[2], +p[1] - 1, +p[0]).getTime(); }
@@ -144,8 +138,7 @@ details summary{cursor:pointer;font-weight:700;font-size:13.5px;margin-top:10px}
   $("filtros").innerHTML = grupos.map(function(g){ return '<button type="button">' + g + "</button>"; }).join("");
   $("filtros").addEventListener("click", function(e){ if (e.target.tagName === "BUTTON") tabela(e.target.textContent); });
   tabela("IPCA+" === grupos[2] ? "IPCA+" : grupos[0]);
-  $("notatd").textContent = "Taxas e preços de compra da manhã de " + T.data + ". Fonte: " + T.fonte +
-    ". \"Há 1 mês\" é a taxa de " + T.antes + ". Alguns títulos em circulação não estão mais à venda; confira no Tesouro Direto.";
+  $("notatd").textContent = "Taxas e preços de compra. \"Há 1 mês\" é a taxa de um mês atrás. Alguns títulos em circulação não estão mais à venda.";
 })();
 </script>
 </body>
