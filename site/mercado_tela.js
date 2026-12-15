@@ -13,7 +13,7 @@
     var at = Object.keys(A).filter(function (t) { return A[t].p != null && typeof A[t].d === "number"; })
       .map(function (t) { return { t: t, p: A[t].p, d: A[t].d }; }).sort(function (a, b) { return b.d - a.d; });
     var moeda = function (n, k) { return G[k] && G[k].v != null ? { n: n, p: G[k].v, d: G[k].d } : null; };
-    var cripto = function (n, k) { return C[k] && C[k].p != null ? { n: n, p: C[k].p, d: C[k].d } : null; };
+    var cripto = function (n, k) { return C[k] && C[k].p != null ? { n: n, t: k, p: C[k].p, d: C[k].d } : null; };
     var juros = [];
     if (P.selic) juros.push(["Selic", br(P.selic.v, 2) + "% a.a."]);
     if (P.cdi) juros.push(["CDI", br(P.cdi.v, 2) + "% a.a."]);
@@ -59,7 +59,9 @@
 .s{justify-content:space-between}
 .s span:last-child{font-weight:600}
 .up{color:var(--up)}.dn{color:var(--dn)}
-.lg{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:9.5px;font-weight:800;color:#fff;flex:none}
+.lg{position:relative;overflow:hidden;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:9.5px;font-weight:800;color:#fff;flex:none}
+.lg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lg.ok{background:#fff!important;color:transparent;box-shadow:inset 0 0 0 1px var(--line)}
 .mais{display:inline-block;margin-top:8px;color:var(--g);font-weight:700;font-size:13.5px;text-decoration:none}
 /* gráfico */
 .ch-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
@@ -176,7 +178,13 @@ a.t:hover{text-decoration:underline}
   function dmy(s){ return s.slice(8, 10) + "/" + s.slice(5, 7) + "/" + s.slice(0, 4); }
   var MES = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
   var CORES = ["#3B6FB6","#17805E","#C0762B","#7A4FB0","#B03A5B","#2A7F8E","#5B6B2D","#8A5A44"];
-  function logo(t){ var h = 0; for (var i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) % 997; return '<span class="lg" style="background:' + CORES[h % CORES.length] + '">' + t.slice(0, 2) + '</span>'; }
+  /* logo da empresa (brapi) ou da moeda digital; as iniciais ficam se a imagem faltar */
+  var CRIPTO = { BTC: 1, ETH: 1, SOL: 1, XRP: 1 };
+  function logo(t){
+    var h = 0; for (var i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) % 997;
+    var src = CRIPTO[t] ? "https://cdn.jsdelivr.net/npm/cryptocurrency-icons@0.18.1/svg/color/" + t.toLowerCase() + ".svg" : "https://icons.brapi.dev/icons/" + t + ".svg";
+    return '<span class="lg" style="background:' + CORES[h % CORES.length] + '">' + t.slice(0, 2) + '<img src="' + src + '" alt="" loading="lazy" onerror="this.remove()" onload="this.parentNode.classList.add(\'ok\')"></span>';
+  }
   function tk(t){ return '<a class="t" href="' + (window.EU_APP || "app/index.html") + '#/acoes/' + t.toLowerCase() + '">' + t + '</a>'; }
   function marca(id, v){ Array.prototype.forEach.call($(id).children, function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-v") === v); }); }
 
@@ -185,7 +193,7 @@ a.t:hover{text-decoration:underline}
   $("altas").innerHTML = lis(D.altas, function(x){ return '<div class="lin">' + logo(x.t) + '<b>' + tk(x.t) + '</b><div class="r"><small>' + brl(x.p) + '</small><span class="' + cls(x.d) + '">' + pct(x.d) + '</span></div></div>'; });
   $("baixas").innerHTML = lis(D.baixas, function(x){ return '<div class="lin">' + logo(x.t) + '<b>' + tk(x.t) + '</b><div class="r"><small>' + brl(x.p) + '</small><span class="' + cls(x.d) + '">' + pct(x.d) + '</span></div></div>'; });
   $("moedas").innerHTML = lis(D.moedas, function(x){ return '<div class="lin"><b>' + x.n + '</b><div class="r"><small>' + brl(x.p) + '</small><span class="' + cls(x.d) + '">' + pct(x.d) + '</span></div></div>'; });
-  $("cripto").innerHTML = lis(D.cripto, function(x){ return '<div class="lin"><b>' + x.n + '</b><div class="r"><small>' + brl(x.p, x.p > 1000 ? 0 : 2) + '</small><span class="' + cls(x.d) + '">' + pct(x.d) + '</span></div></div>'; });
+  $("cripto").innerHTML = lis(D.cripto, function(x){ return '<div class="lin">' + logo(x.t) + '<b>' + x.n + '</b><div class="r"><small>' + brl(x.p, x.p > 1000 ? 0 : 2) + '</small><span class="' + cls(x.d) + '">' + pct(x.d) + '</span></div></div>'; });
   $("juros").innerHTML = lis(D.juros, function(x){ return '<div class="s"><span>' + x[0] + '</span><span>' + x[1] + '</span></div>'; });
   $("setores").innerHTML = lis(D.setores, function(x){ return '<div class="lin"><b>' + x.n + '</b><small>' + x.c + '</small><div class="r"><small>' + num(x.v, 0) + '</small><span class="' + cls(x.d) + '">' + pct(x.d) + '</span></div></div>'; });
 

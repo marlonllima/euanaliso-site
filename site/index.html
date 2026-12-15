@@ -39,8 +39,10 @@ section{padding:72px 0}
 .btn.d{background:var(--ink);color:#fff;height:50px;padding:0 22px;border-radius:10px;display:inline-flex;align-items:center}
 .btn.v{background:var(--musgo);color:#fff;height:50px;padding:0 22px;border-radius:10px;display:inline-flex;align-items:center}
 .chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px;font-size:12.5px;color:var(--stone)}
-.chips a{padding:4px 11px;border-radius:8px;border:1px solid var(--line);font-weight:700;color:var(--ink2);background:#fff}
+.chips a{display:inline-flex;align-items:center;padding:4px 11px;border-radius:8px;border:1px solid var(--line);font-weight:700;color:var(--ink2);background:#fff}
 .chips a:hover{border-color:var(--musgo)}
+.chips .bd.p,.tape .bd.p{width:18px;height:18px;font-size:7px;border-radius:5px;margin-right:6px}
+.tape .bd.p{vertical-align:-4px}
 .arte{position:absolute;left:0;top:16px;width:100%;height:calc(100% - 32px);opacity:.4;pointer-events:none}
 .arte .pulso{stroke:var(--musgo2);stroke-width:2;opacity:0;transform-origin:300px 250px;animation:arte-pulso 4.2s ease-out infinite}
 .arte .pulso:nth-last-of-type(2){animation-delay:1.4s}
@@ -412,10 +414,11 @@ footer{margin-top:0}
       (g.dataset.g === "rank" ? rank : lista)(b.dataset.k); };
   });
   rank("acoes"); lista("fiis");
+  [].forEach.call(document.querySelectorAll(".chips a"), function(a){ a.insertAdjacentHTML("afterbegin", logo(a.textContent.trim(), "p")); });
 
   var tp = E.idx.concat(E.ativos.slice(0, 8)).map(function(x){
     var nome = x.n && x.v ? x.n : x.t, val = x.v || F.brl(x.p);
-    return '<span><b>' + nome + '</b>' + val + ' <span class="' + F.cls(x.c) + '">' + (x.c == null ? "" : F.pct(x.c)) + '</span></span>'; }).join("");
+    return '<span>' + (x.v ? "" : logo(x.t, "p")) + '<b>' + nome + '</b>' + val + ' <span class="' + F.cls(x.c) + '">' + (x.c == null ? "" : F.pct(x.c)) + '</span></span>'; }).join("");
   $("tape").innerHTML = tp + tp;
 
   /* gráficos de exemplo */
@@ -438,7 +441,7 @@ footer{margin-top:0}
   /* em "altas" só entra quem subiu, em "baixas" só quem caiu */
   var subiu = ac.filter(function(a){ return a.c > 0; }), caiu = ac.filter(function(a){ return a.c < 0; });
   function linhas(id, l){ $(id).innerHTML = l.map(function(x){ return '<div class="ln"><span>' + x[0] + '</span><span>' + x[1] + (x[2] == null ? "" : " &nbsp;" + pc(x[2])) + '</span></div>'; }).join(""); }
-  linhas("fiagros", HB.fiagros || [["KNCA11","13,8%"],["RURA11","14,2%"],["VGIA11","15,1%"],["SNAG11","12,9%"]]);
+  $("fiagros").innerHTML = (HB.fiagros || [["KNCA11","13,8%"],["RURA11","14,2%"],["VGIA11","15,1%"],["SNAG11","12,9%"]]).map(function(x){ var h = link(x[0]); return '<div class="ln"><span>' + logo(x[0], "p") + (h ? '<a href="' + h + '">' + x[0] + '</a>' : x[0]) + '</span><span>' + x[1] + '</span></div>'; }).join("");
   linhas("commod", HB.commod || [["Petróleo Brent","US$ 74,10",-6.2],["Minério de ferro","US$ 103,40",-3.8],["Ouro","US$ 2.640",18.5],["Cobre","US$ 9.150",7.1],["Soja","US$ 10,05",-9.3],["Milho","US$ 4,38",-4.4],["Café","US$ 3,12",42.0]]);
 
   var FE = [["Carteira","contra CDI e Ibovespa","M4 19V5M4 19h16M8 15l4-5 3 3 5-7"],["Rankings de Ações","por qualquer indicador","M6 20V10M12 20V4M18 20v-7"],["Rankings de FIIs","papel, tijolo e fundos","M4 21V7l8-4 8 4v14M9 21v-6h6v6"],["Rastreador","filtre os papéis","M4 6h16M7 12h10M10 18h4"],
@@ -473,6 +476,7 @@ footer{margin-top:0}
       return c[0] === "n" ? '<span class="fx-chip nota"' + pos + '><span>' + c[1] + '<small>' + c[2] + '</small></span></span>' : '<span class="fx-chip"' + pos + '><i></i>' + c[0] + '</span>';
     }).join("");
   function cartao(titulo, corpo){ return '<div class="fx-card"><small>' + titulo + '</small>' + corpo + '</div>'; }
+  function parL(l){ return l.map(function(x){ return '<div class="ln"><span>' + logo(x[0], "p") + x[0] + '</span><span>' + x[1] + '</span></div>'; }).join(""); }
   function par(l){ return l.map(function(x){ return '<div class="ln"><span>' + x[0] + '</span><span>' + x[1] + '</span></div>'; }).join(""); }
   var curvaFx = '<svg viewBox="0 0 190 78" preserveAspectRatio="none"><path d="M0 66 L22 58 L44 61 L66 46 L88 50 L110 34 L132 38 L154 22 L190 10" fill="none" stroke="#2D5A4C" stroke-width="2.4"/><path d="M0 68 L190 24" fill="none" stroke="#C9CDD5" stroke-width="2" stroke-dasharray="4 4"/></svg>';
   var barrasFx = '<svg viewBox="0 0 190 78" preserveAspectRatio="none">' + [34,40,52,30,46,60,38,48,56,42,50,66].map(function(h, i){ return '<rect x="' + (i * 16) + '" y="' + (72 - h) + '" width="10" height="' + h + '" rx="2" fill="' + (i % 2 ? "#6FA68F" : "#2D5A4C") + '"/>'; }).join("") + '</svg>';
@@ -482,7 +486,7 @@ footer{margin-top:0}
     [cartao("Rentabilidade em 12 meses", '<b>16,8%</b><em>CDI: 14,1%</em>' + curvaFx),
      cartao("Proventos em 12 meses", '<b>R$ 14.380,00</b>' + barrasFx)],
     [cartao("Por classe", par([["Ações","R$ 95.000,00"],["Renda fixa","R$ 65.000,00"],["FIIs","R$ 45.000,00"],["Exterior","R$ 45.000,00"]])),
-     cartao("Próximos Pagamentos", par(HB.pagar || [["HGLG11","22/12"],["BBAS3","30/12"],["ITUB4","02/01"],["KNCR11","14/01"]]))]
+     cartao("Próximos Pagamentos", parL(HB.pagar || [["HGLG11","22/12"],["BBAS3","30/12"],["ITUB4","02/01"],["KNCR11","14/01"]]))]
   ].map(function(c){ return '<div class="fx-col">' + c.join("") + '</div>'; }).join("");
   $("fxOut").innerHTML = colunas + colunas + colunas + colunas;
 
