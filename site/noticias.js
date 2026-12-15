@@ -1,11 +1,5 @@
-/* coletado pela brapi.dev em 2026-12-15T12:47-03:00 */
+/* coletado pela brapi.dev em 2026-12-15T13:09-03:00 */
 window.NOTICIAS = [
- {
-  "t": "Tesouro cobre R$ 972,3 milhões em dívidas estaduais garantidas em novembro",
-  "link": "https://valor.globo.com/brasil/noticia/2026/12/15/tesouro-honra-em-novembro-r-9723-milhes-em-dvidas-garantidas-pela-unio.ghtml",
-  "quando": "15/12 12:28",
-  "fonte": "Valor Econômico"
- },
  {
   "t": "Economistas veem ajuste fiscal como base para retomada; PIB caiu 5,2%",
   "link": "https://valor.globo.com/brasil/noticia/2026/12/15/caminhos-do-brasil-ajuste-fiscal-e-condicao-basica-para-retomar-crescimento-apontam-especialistas.ghtml",
@@ -37,9 +31,9 @@ window.NOTICIAS = [
   "fonte": "Valor Econômico"
  },
  {
-  "t": "CNI prevê PIB de 0,5% em 2027, o menor crescimento em sete anos",
-  "link": "https://g1.globo.com/economia/noticia/2026/12/15/cni-estima-queda-de-17percent-na-industria-de-transformacao-em-2027-o-segundo-tombo-seguido.ghtml",
-  "quando": "15/12 10:42",
+  "t": "Memorando com Canadá e México abre caminho para acordo comercial e negócios com a Petrobras",
+  "link": "https://g1.globo.com/economia/noticia/2026/12/15/brasil-mexico-canada-grupo.ghtml",
+  "quando": "15/12 10:33",
   "fonte": "g1"
  },
  {
@@ -71,5 +65,11 @@ window.NOTICIAS = [
   "link": "https://valor.globo.com/financas/noticia/2026/12/15/dolar-a-vista-inicia-sessao-estavel-com-investidor-a-espera-de-ppi.ghtml",
   "quando": "15/12 09:37",
   "fonte": "Valor Econômico"
+ },
+ {
+  "t": "Ministro iraniano afirma que exportações de petróleo seguem apesar de bloqueio dos EUA",
+  "link": "https://www.infomoney.com.br/mundo/ira-diz-que-pais-continua-vendendo-petroleo-apesar-do-bloqueio-dos-eua/",
+  "quando": "15/12 09:25",
+  "fonte": "InfoMoney"
  }
 ];
