@@ -1,5 +1,23 @@
-/* coletado pela brapi.dev em 2026-12-15T13:09-03:00 */
+/* coletado pela brapi.dev em 2026-12-15T14:09-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "Bradesco BBI recomenda overweight no Brasil e vê estrangeiro exigindo avanço fiscal",
+  "link": "https://www.infomoney.com.br/mercados/brasil-e-o-mercado-mais-barato-da-regiao-mas-estrangeiro-olha-para-o-fiscal-diz-bbi/",
+  "quando": "15/12 13:50",
+  "fonte": "InfoMoney"
+ },
+ {
+  "t": "Austrália vende 36 toneladas de ouro para reforçar liquidez em dólares",
+  "link": "https://neofeed.com.br/economia/australia-da-vale-ouro-a-liquidez-e-se-desfaz-de-36-toneladas-de-suas-reservas/",
+  "quando": "15/12 13:25",
+  "fonte": "NeoFeed"
+ },
+ {
+  "t": "Clientes do Mercado Bitcoin compram 6 para cada vendedor na queda de dezembro",
+  "link": "https://timesbrasil.com.br/cripto-brasil/bitcoin-brasileiros-contramao-compram-mais-queda/",
+  "quando": "15/12 13:00",
+  "fonte": "Times Brasil"
+ },
  {
   "t": "Economistas veem ajuste fiscal como base para retomada; PIB caiu 5,2%",
   "link": "https://valor.globo.com/brasil/noticia/2026/12/15/caminhos-do-brasil-ajuste-fiscal-e-condicao-basica-para-retomar-crescimento-apontam-especialistas.ghtml",
@@ -19,7 +37,7 @@ window.NOTICIAS = [
   "fonte": "Times Brasil"
  },
  {
-  "t": "Fazenda vai formalizar Salto como assessor, e Tesouro segue sem definição",
+  "t": "Felipe Salto vira assessor especial da Fazenda; cargo no Tesouro segue aberto",
   "link": "https://www.moneytimes.com.br/felipe-salto-sera-formalizado-assessor-da-fazenda-na-transicao-cargo-no-tesouro-segue-indefinido-dizem-fontes-mlem/",
   "quando": "15/12 10:52",
   "fonte": "Money Times"
@@ -29,12 +47,6 @@ window.NOTICIAS = [
   "link": "https://valor.globo.com/financas/intraday/post/2026/12/efeito-trabuco-chega-ao-fim-na-bolsa-brasileira.ghtml",
   "quando": "15/12 10:50",
   "fonte": "Valor Econômico"
- },
- {
-  "t": "Memorando com Canadá e México abre caminho para acordo comercial e negócios com a Petrobras",
-  "link": "https://g1.globo.com/economia/noticia/2026/12/15/brasil-mexico-canada-grupo.ghtml",
-  "quando": "15/12 10:33",
-  "fonte": "g1"
  },
  {
   "t": "Citi projeta 182 mil pontos para o Ibovespa em 2027, mas mantém neutro",
@@ -49,27 +61,15 @@ window.NOTICIAS = [
   "fonte": "Times Brasil"
  },
  {
-  "t": "Dívida bruta chega a 104,3% do PIB em 2036 mesmo com pacote fiscal, aponta Conof",
-  "link": "https://www.estadao.com.br/economia/pacote-fiscal-nao-freia-divida-que-passara-de-100-do-pib-diz-estudo-de-consultoria-da-camara/",
-  "quando": "15/12 10:00",
-  "fonte": "Estadão"
+  "t": "Anac defende veto a voos de táxis elétricos no Brasil antes de concluir regulação",
+  "link": "https://www.moneytimes.com.br/presidente-da-anac-nao-quer-operacao-de-taxis-voadores-ate-que-setor-seja-regulamentado-mlem/",
+  "quando": "15/12 13:45",
+  "fonte": "Money Times"
  },
  {
-  "t": "Juros futuros sobem na abertura e DI para 2029 chega a 13,675%",
-  "link": "https://valor.globo.com/financas/noticia/2026/12/15/juros-futuros-iniciam-sessao-em-alta-com-baixa-liquidez-e-exterior-mais-adverso.ghtml",
-  "quando": "15/12 09:48",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "Dólar abre quase estável a R$ 5,77 à espera do PPI dos EUA",
-  "link": "https://valor.globo.com/financas/noticia/2026/12/15/dolar-a-vista-inicia-sessao-estavel-com-investidor-a-espera-de-ppi.ghtml",
-  "quando": "15/12 09:37",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "Ministro iraniano afirma que exportações de petróleo seguem apesar de bloqueio dos EUA",
-  "link": "https://www.infomoney.com.br/mundo/ira-diz-que-pais-continua-vendendo-petroleo-apesar-do-bloqueio-dos-eua/",
-  "quando": "15/12 09:25",
-  "fonte": "InfoMoney"
+  "t": "Angra 1 volta ao SIN após 90 dias de parada e troca de combustível",
+  "link": "https://timesbrasil.com.br/colunas/sergio-leverdi/angra-1-de-volta-ao-sin-energia-nuclear-limpa-exige-regras-a-altura/",
+  "quando": "15/12 13:45",
+  "fonte": "Times Brasil"
  }
 ];
