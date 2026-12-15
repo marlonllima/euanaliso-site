@@ -1,10 +1,40 @@
-/* coletado pela brapi.dev em 2026-12-15T15:09-03:00 */
+/* coletado pela brapi.dev em 2026-12-15T16:09-03:00 */
 window.NOTICIAS = [
  {
-  "t": "Ruas promete teto de gastos no Rio em 2027 e espera R$ 2 bi com Refis da Petrobras",
-  "link": "https://valor.globo.com/politica/noticia/2026/12/15/ruas-afirma-que-vai-implementar-teto-de-gastos-no-rio-a-partir-de-2027.ghtml",
-  "quando": "15/12 14:56",
+  "t": "Selic recua de 15% para 13,75% em 2026 e recuperações judiciais se multiplicam",
+  "link": "https://valor.globo.com/inovacao/noticia/2026/12/15/ciberataques-ia-gta-6-e-fim-da-6x1-os-assuntos-mais-discutidos-no-linkedin-em-2026.ghtml",
+  "quando": "15/12 15:49",
   "fonte": "Valor Econômico"
+ },
+ {
+  "t": "Exportações de petróleo do Iraque já sofrem com Ormuz após drone atingir navio em Basra",
+  "link": "https://valor.globo.com/mundo/noticia/2026/12/15/drone-atinge-navio-tanque-perto-de-porto-petrolfero-de-basra-no-iraque.ghtml",
+  "quando": "15/12 15:41",
+  "fonte": "Valor Econômico"
+ },
+ {
+  "t": "B3 perde R$ 179 bi em valor de mercado em 2026 puxada por bancos",
+  "link": "https://www.infomoney.com.br/mercados/empresas-da-b3-perdem-r-179-bi-em-valor-de-mercado-em-2026-veja-quem-mais-perdeu/",
+  "quando": "15/12 15:24",
+  "fonte": "InfoMoney"
+ },
+ {
+  "t": "União poderá gastar até R$ 15 bi para comprar carteiras de dívidas com deságio de 90%",
+  "link": "https://valor.globo.com/financas/noticia/2026/12/15/comissao-mista-do-congresso-aprova-mp-do-desenrola-30.ghtml",
+  "quando": "15/12 15:20",
+  "fonte": "Valor Econômico"
+ },
+ {
+  "t": "Meirelles vê risco fiscal e diz que Trabuco deve usar diálogo com Lula",
+  "link": "https://www.infomoney.com.br/politica/trabuco-deve-usar-bom-relacionamento-com-lula-para-resolver-problemas-diz-meirelles/",
+  "quando": "15/12 15:09",
+  "fonte": "InfoMoney"
+ },
+ {
+  "t": "Ações brasileiras a 7,4x lucro: BBI mantém overweight e vê alta de 20% na região",
+  "link": "https://www.infomoney.com.br/mercados/brasil-e-o-mercado-mais-barato-da-regiao-mas-estrangeiro-olha-para-o-fiscal-diz-bbi/",
+  "quando": "15/12 13:50",
+  "fonte": "InfoMoney"
  },
  {
   "t": "Austrália vende 36 toneladas de ouro para reforçar liquidez em dólares",
@@ -31,45 +61,15 @@ window.NOTICIAS = [
   "fonte": "Valor Econômico"
  },
  {
-  "t": "Economistas preveem recessão no Brasil em 2027 com juros altos e endividamento",
-  "link": "https://valor.globo.com/brasil/noticia/2026/12/15/caminhos-do-brasil-sabemos-que-havera-uma-crise-no-brasil-em-2027-dizem-especialistas.ghtml",
-  "quando": "15/12 11:53",
-  "fonte": "Valor Econômico"
+  "t": "BNDES e Conab liberam R$ 96,6 milhões do Fundo Amazônia para 40 projetos",
+  "link": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/fundo-amazonia-destina-r-96-milhoes-para-projetos-sustentaveis",
+  "quando": "15/12 15:53",
+  "fonte": "Agência Brasil"
  },
  {
-  "t": "Canadá negocia acordo comercial com Brasil e cita 70% das exportações aos EUA",
-  "link": "https://timesbrasil.com.br/brasil/primeiro-ministro-do-canada-mark-carney-afirma-que-vai-negociar-acordo-de-livre-comercio-com-o-brasil/",
-  "quando": "15/12 11:45",
+  "t": "Lavrov critica sanções da UE e defende matriz energética com petróleo e nuclear",
+  "link": "https://timesbrasil.com.br/mundo/lavrov-defende-petroleo-gas-energia-nuclear-e-renovaveis-durante-cupula-do-g20/",
+  "quando": "15/12 15:48",
   "fonte": "Times Brasil"
- },
- {
-  "t": "Spreads de crédito de risco nos EUA atingem nível de crise, dizem gestores",
-  "link": "https://valor.globo.com/financas/noticia/2026/12/15/fundos-de-credito-problematico-veem-oportunidade-historica.ghtml",
-  "quando": "15/12 15:01",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "IGP-M em 6,26% em 12 meses pressiona reajustes de aluguel em 2027",
-  "link": "https://forbes.com.br/forbes-money/2026/12/o-aluguel-vai-subir-saiba-quanto-pode-custar-viver-de-aluguel-em-2027/",
-  "quando": "15/12 14:54",
-  "fonte": "Forbes Brasil"
- },
- {
-  "t": "BDMG libera R$ 5 bilhões em crédito em 2026, alta de 13,6% ante 2025",
-  "link": "https://valor.globo.com/noticia/2026/12/15/bdmg-atinge-valor-recorde-de-r-5-bilhes-em-financiamentos-em-2026.ghtml",
-  "quando": "15/12 14:41",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "Alcolumbre busca votos no PL para reeleição no Senado, afirma Marinho",
-  "link": "https://valor.globo.com/politica/noticia/2026/12/15/e-papel-dele-buscar-votos-diz-marinho-sobre-investida-de-alcolumbre-sobre-pl.ghtml",
-  "quando": "15/12 14:40",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "FGTS e Fundo Social já garantem R$ 184 bi do Minha Casa, Minha Vida em 2027",
-  "link": "https://valor.globo.com/brasil/noticia/2026/12/15/orcamento-do-mcmv-deve-ficar-entre-r-194-bi-e-r-195-bi-em-2027-diz-ministro-das-cidades.ghtml",
-  "quando": "15/12 14:26",
-  "fonte": "Valor Econômico"
  }
 ];
