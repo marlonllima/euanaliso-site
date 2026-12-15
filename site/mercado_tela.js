@@ -117,7 +117,6 @@ a.t:hover{text-decoration:underline}
         <div class="ch-top">
           <h2>Ibovespa</h2>
           <div class="ctl">
-            <div class="seg" id="modo"><button type="button" data-v="linha" aria-pressed="true">Linha</button><button type="button" data-v="candle" aria-pressed="false">Candle</button></div>
             <div class="seg" id="per"><button type="button" data-v="1M" aria-pressed="false">1M</button><button type="button" data-v="6M" aria-pressed="false">6M</button><button type="button" data-v="1A" aria-pressed="true">1A</button><button type="button" data-v="5A" id="p5a" aria-pressed="false">5A</button></div>
           </div>
         </div>
@@ -249,8 +248,6 @@ a.t:hover{text-decoration:underline}
     var cab = '<b>' + num(atual, 0) + '</b><span class="' + cls(dia) + '">' + pct(dia) + '</span><em>hoje</em><span class="' + cls(per) + '" style="margin-left:8px">' + pct(per, 1) + '</span><em>no período</em>';
     $("big").innerHTML = cab;
   }
-  function trava(){ var c = st.modo === "candle", b = $("p5a"); b.disabled = c; b.title = c ? "No candle, o máximo é 1 ano (1 candle = 1 dia)" : ""; if (c && st.per === "5A") { st.per = "1A"; marca("per", "1A"); } }
-  $("modo").addEventListener("click", function(e){ var v = e.target.getAttribute && e.target.getAttribute("data-v"); if (v) { st.modo = v; marca("modo", v); trava(); grafico(); } });
   $("per").addEventListener("click", function(e){ var v = e.target.getAttribute && e.target.getAttribute("data-v"); if (v) { st.per = v; marca("per", v); grafico(); } });
 
   /* ---------- termômetro ---------- */
