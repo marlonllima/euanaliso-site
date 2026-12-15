@@ -7,15 +7,6 @@
   var pct = function (v) { return (v > 0 ? "+" : v < 0 ? "−" : "") + num(Math.abs(v), 2) + "%"; };
   var quando = function (iso) { return iso.slice(8, 10) + "/" + iso.slice(5, 7) + (iso.length > 10 ? ", " + iso.slice(11, 16) : ""); };
 
-  /* desenho do Ibovespa no lugar da foto do resumo do mercado */
-  function arte(hist) {
-    var v = (hist || []).slice(-60).map(function (p) { return p[1]; });
-    if (v.length < 2) return "";
-    var mn = Math.min.apply(null, v), mx = Math.max.apply(null, v), W = 640, H = 400;
-    var pts = v.map(function (y, i) { return (i * W / (v.length - 1)).toFixed(1) + " " + (H - 40 - (y - mn) / (mx - mn || 1) * (H - 200)).toFixed(1); });
-    return '<svg viewBox="0 0 ' + W + " " + H + '" preserveAspectRatio="none" aria-hidden="true"><path class="area" d="M' + pts.join("L") + "L" + W + " " + H + "L0 " + H + 'Z"/><path class="linha" d="M' + pts.join("L") + '"/></svg>';
-  }
-
   /* resumo do mercado, escrito a partir dos numeros do proprio site */
   function daCasa() {
     var B = window.BRAPI, ib = B && B.gv && B.gv.ibov;
@@ -36,7 +27,8 @@
     if (altas.length) corpo += "<h3>Maiores altas</h3>" + itens(altas);
     if (baixas.length) corpo += "<h3>Maiores quedas</h3>" + itens(baixas);
     corpo += "<p>A lista considera as " + l.length + " ações acompanhadas pelo euanaliso.</p>";
-    return { id: "mercado-hoje", casa: true, cat: "Mercado hoje", t: titulo, resumo: frase.join(". ") + ".", iso: (B.coletado || "").slice(0, 10), corpo: corpo, art: arte(ib.hist) };
+    var dia = (B.coletado || "").slice(0, 10), foto = window.EU_FOTOS ? EU_FOTOS.de(dia, null, "ibov") : null;
+    return { id: "mercado-hoje", casa: true, cat: "Mercado hoje", t: titulo, resumo: frase.join(". ") + ".", iso: dia, corpo: corpo, img: foto ? foto.u : "", foto: foto ? EU_FOTOS.credito(foto) : "" };
   }
 
   function todas() {
@@ -63,8 +55,9 @@
   }
 
   function capa(n, cls) {
-    if (n.casa) return '<span class="capa casa ' + (cls || "") + '">' + n.art + "<b>" + esc(n.cat) + "</b></span>";
-    if (n.img) return '<span class="capa ' + (cls || "") + '"><img src="' + esc(n.img) + '" alt="" loading="lazy"></span>';
+    var f = !n.img && window.EU_FOTOS ? EU_FOTOS.de(n.t) : null, src = n.img || (f && f.u);
+    var cred = n.casa ? n.foto : f ? EU_FOTOS.credito(f) : "";
+    if (src) return '<span class="capa ' + (cls || "") + '"><img src="' + esc(src) + '" alt="" loading="lazy">' + (cred ? "<i>Foto: " + esc(cred) + "</i>" : "") + "</span>";
     return '<span class="capa sem ' + (cls || "") + '"><b>' + esc(n.cat) + "</b></span>";
   }
   var rotulo = function (n) { return '<span class="rot">' + esc(n.cat) + "</span>"; };
@@ -92,7 +85,7 @@
   function artigo(id, base) {
     var l = todas(), n = l.filter(function (x) { return x.id === id; })[0]; if (!n) return "";
     var outras = l.filter(function (x) { return x !== n; }).slice(0, 4);
-    var figura = n.casa ? "<figure>" + capa(n, "g") + "</figure>" : n.img ? "<figure>" + capa(n, "g") + "<figcaption>Foto: " + esc(n.foto) + "</figcaption></figure>" : "";
+    var figura = n.img ? "<figure>" + capa(n, "g") + (n.casa ? "" : "<figcaption>Foto: " + esc(n.foto) + "</figcaption>") + "</figure>" : "";
     return '<article class="mat">' + rotulo(n) + "<h1>" + esc(n.t) + "</h1>" + (n.resumo ? '<p class="olho">' + esc(n.resumo) + "</p>" : "") +
       '<div class="ass">' + (n.casa ? "Redação euanaliso" : "Agência Brasil") + " <time>" + quando(n.iso) + "</time></div>" + figura + '<div class="txt">' + n.corpo + "</div></article>" +
       '<div class="leia"><h4>Leia também</h4><div class="ngr">' + outras.map(function (x) { return '<a href="' + base + encodeURIComponent(x.id) + '">' + capa(x) + rotulo(x) + "<b>" + esc(x.t) + "</b></a>"; }).join("") + "</div></div>";

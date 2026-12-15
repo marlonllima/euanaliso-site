@@ -1,4 +1,4 @@
-/* coletado pela brapi.dev em 2026-12-14T23:08-03:00 */
+/* coletado pela brapi.dev em 2026-12-14T23:57-03:00 */
 window.NOTICIAS = [
  {
   "t": "PL 4.675/2025 permite ao Cade impor obrigações a big techs",
