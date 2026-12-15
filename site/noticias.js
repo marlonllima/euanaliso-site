@@ -1,10 +1,10 @@
-/* coletado pela brapi.dev em 2026-12-15T14:09-03:00 */
+/* coletado pela brapi.dev em 2026-12-15T15:09-03:00 */
 window.NOTICIAS = [
  {
-  "t": "Bradesco BBI recomenda overweight no Brasil e vê estrangeiro exigindo avanço fiscal",
-  "link": "https://www.infomoney.com.br/mercados/brasil-e-o-mercado-mais-barato-da-regiao-mas-estrangeiro-olha-para-o-fiscal-diz-bbi/",
-  "quando": "15/12 13:50",
-  "fonte": "InfoMoney"
+  "t": "Ruas promete teto de gastos no Rio em 2027 e espera R$ 2 bi com Refis da Petrobras",
+  "link": "https://valor.globo.com/politica/noticia/2026/12/15/ruas-afirma-que-vai-implementar-teto-de-gastos-no-rio-a-partir-de-2027.ghtml",
+  "quando": "15/12 14:56",
+  "fonte": "Valor Econômico"
  },
  {
   "t": "Austrália vende 36 toneladas de ouro para reforçar liquidez em dólares",
@@ -13,7 +13,13 @@ window.NOTICIAS = [
   "fonte": "NeoFeed"
  },
  {
-  "t": "Clientes do Mercado Bitcoin compram 6 para cada vendedor na queda de dezembro",
+  "t": "JPMorgan vê alta de impostos e caixa apertado em Mateus e Renner em 2027",
+  "link": "https://www.infomoney.com.br/mercados/reforma-tributaria-pode-elevar-custos-e-pressionar-caixa-do-varejo-aponta-jpmorgan/",
+  "quando": "15/12 13:11",
+  "fonte": "InfoMoney"
+ },
+ {
+  "t": "Clientes do Mercado Bitcoin compram seis para cada vendedor na queda de 30%",
   "link": "https://timesbrasil.com.br/cripto-brasil/bitcoin-brasileiros-contramao-compram-mais-queda/",
   "quando": "15/12 13:00",
   "fonte": "Times Brasil"
@@ -31,45 +37,39 @@ window.NOTICIAS = [
   "fonte": "Valor Econômico"
  },
  {
-  "t": "Teto de R$ 46,3 mil: Fachin cobra equilíbrio fiscal dos três Poderes",
-  "link": "https://timesbrasil.com.br/brasil/fachin-defende-dialogo-entre-poderes-apos-anuncio-de-lula-sobre-supersalarios/",
-  "quando": "15/12 11:15",
+  "t": "Canadá negocia acordo comercial com Brasil e cita 70% das exportações aos EUA",
+  "link": "https://timesbrasil.com.br/brasil/primeiro-ministro-do-canada-mark-carney-afirma-que-vai-negociar-acordo-de-livre-comercio-com-o-brasil/",
+  "quando": "15/12 11:45",
   "fonte": "Times Brasil"
  },
  {
-  "t": "Felipe Salto vira assessor especial da Fazenda; cargo no Tesouro segue aberto",
-  "link": "https://www.moneytimes.com.br/felipe-salto-sera-formalizado-assessor-da-fazenda-na-transicao-cargo-no-tesouro-segue-indefinido-dizem-fontes-mlem/",
-  "quando": "15/12 10:52",
-  "fonte": "Money Times"
- },
- {
-  "t": "Ibovespa apaga ganhos do efeito Trabuco e cai mais de 8% desde novembro",
-  "link": "https://valor.globo.com/financas/intraday/post/2026/12/efeito-trabuco-chega-ao-fim-na-bolsa-brasileira.ghtml",
-  "quando": "15/12 10:50",
+  "t": "Spreads de crédito de risco nos EUA atingem nível de crise, dizem gestores",
+  "link": "https://valor.globo.com/financas/noticia/2026/12/15/fundos-de-credito-problematico-veem-oportunidade-historica.ghtml",
+  "quando": "15/12 15:01",
   "fonte": "Valor Econômico"
  },
  {
-  "t": "Citi projeta 182 mil pontos para o Ibovespa em 2027, mas mantém neutro",
-  "link": "https://www.infomoney.com.br/mercados/citi-ve-ibovespa-a-182-mil-pontos-em-2027-e-aponta-que-acoes-estao-baratas-com-razao/",
-  "quando": "15/12 10:25",
-  "fonte": "InfoMoney"
+  "t": "IGP-M em 6,26% em 12 meses pressiona reajustes de aluguel em 2027",
+  "link": "https://forbes.com.br/forbes-money/2026/12/o-aluguel-vai-subir-saiba-quanto-pode-custar-viver-de-aluguel-em-2027/",
+  "quando": "15/12 14:54",
+  "fonte": "Forbes Brasil"
  },
  {
-  "t": "Juros futuros ficam estáveis após ata do Copom; DI 2031 sobe a 13,965%",
-  "link": "https://timesbrasil.com.br/brasil/taxas-de-juros-rondam-ajustes-apos-ata-do-copom-com-vies-de-alta/",
-  "quando": "15/12 10:21",
-  "fonte": "Times Brasil"
+  "t": "BDMG libera R$ 5 bilhões em crédito em 2026, alta de 13,6% ante 2025",
+  "link": "https://valor.globo.com/noticia/2026/12/15/bdmg-atinge-valor-recorde-de-r-5-bilhes-em-financiamentos-em-2026.ghtml",
+  "quando": "15/12 14:41",
+  "fonte": "Valor Econômico"
  },
  {
-  "t": "Anac defende veto a voos de táxis elétricos no Brasil antes de concluir regulação",
-  "link": "https://www.moneytimes.com.br/presidente-da-anac-nao-quer-operacao-de-taxis-voadores-ate-que-setor-seja-regulamentado-mlem/",
-  "quando": "15/12 13:45",
-  "fonte": "Money Times"
+  "t": "Alcolumbre busca votos no PL para reeleição no Senado, afirma Marinho",
+  "link": "https://valor.globo.com/politica/noticia/2026/12/15/e-papel-dele-buscar-votos-diz-marinho-sobre-investida-de-alcolumbre-sobre-pl.ghtml",
+  "quando": "15/12 14:40",
+  "fonte": "Valor Econômico"
  },
  {
-  "t": "Angra 1 volta ao SIN após 90 dias de parada e troca de combustível",
-  "link": "https://timesbrasil.com.br/colunas/sergio-leverdi/angra-1-de-volta-ao-sin-energia-nuclear-limpa-exige-regras-a-altura/",
-  "quando": "15/12 13:45",
-  "fonte": "Times Brasil"
+  "t": "FGTS e Fundo Social já garantem R$ 184 bi do Minha Casa, Minha Vida em 2027",
+  "link": "https://valor.globo.com/brasil/noticia/2026/12/15/orcamento-do-mcmv-deve-ficar-entre-r-194-bi-e-r-195-bi-em-2027-diz-ministro-das-cidades.ghtml",
+  "quando": "15/12 14:26",
+  "fonte": "Valor Econômico"
  }
 ];
