@@ -1,7 +1,13 @@
-/* coletado pela brapi.dev em 2026-12-15T09:48-03:00 */
+/* coletado pela brapi.dev em 2026-12-15T10:09-03:00 */
 window.NOTICIAS = [
  {
-  "t": "Dólar recua 0,03% a R$ 5,7718 com inflação dos EUA no radar",
+  "t": "DI futuro avança com exterior ruim e dúvida fiscal; liquidez é baixa",
+  "link": "https://valor.globo.com/financas/noticia/2026/12/15/juros-futuros-iniciam-sessao-em-alta-com-baixa-liquidez-e-exterior-mais-adverso.ghtml",
+  "quando": "15/12 09:48",
+  "fonte": "Valor Econômico"
+ },
+ {
+  "t": "Dólar abre quase estável a R$ 5,77 à espera do PPI dos EUA",
   "link": "https://valor.globo.com/financas/noticia/2026/12/15/dolar-a-vista-inicia-sessao-estavel-com-investidor-a-espera-de-ppi.ghtml",
   "quando": "15/12 09:37",
   "fonte": "Valor Econômico"
@@ -65,11 +71,5 @@ window.NOTICIAS = [
   "link": "https://www.seudinheiro.com/2026/colunistas/o-pacote-fiscal-passou-mas-divida-publica-continua-crescendo-julw/",
   "quando": "15/12 06:45",
   "fonte": "Seu Dinheiro"
- },
- {
-  "t": "Kospi recua 2,36% e arrasta Ásia com temor de juros e pressão sobre IA",
-  "link": "https://www.moneytimes.com.br/bolsas-da-asia-fecham-em-baixa-pressionadas-por-acoes-de-ia-e-juros-nos-eua-fets/",
-  "quando": "15/12 06:04",
-  "fonte": "Money Times"
  }
 ];
