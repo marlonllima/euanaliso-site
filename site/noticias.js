@@ -1,10 +1,28 @@
-/* coletado pela brapi.dev em 2026-12-15T10:35-03:00 */
+/* coletado pela brapi.dev em 2026-12-15T11:09-03:00 */
 window.NOTICIAS = [
  {
-  "t": "Ibovespa pode chegar a 182 mil pontos em 2027, estima Citi, mas recomendação segue neutra",
+  "t": "Salto entra na equipe de transição da Fazenda; definição sobre Tesouro fica para depois",
+  "link": "https://www.moneytimes.com.br/felipe-salto-sera-formalizado-assessor-da-fazenda-na-transicao-cargo-no-tesouro-segue-indefinido-dizem-fontes-mlem/",
+  "quando": "15/12 10:52",
+  "fonte": "Money Times"
+ },
+ {
+  "t": "Ibovespa apaga ganhos desde anúncio de Trabuco na Fazenda e cai mais de 8% desde novembro",
+  "link": "https://valor.globo.com/financas/intraday/post/2026/12/efeito-trabuco-chega-ao-fim-na-bolsa-brasileira.ghtml",
+  "quando": "15/12 10:50",
+  "fonte": "Valor Econômico"
+ },
+ {
+  "t": "Citi projeta 182 mil pontos para o Ibovespa em 2027, mas mantém neutro",
   "link": "https://www.infomoney.com.br/mercados/citi-ve-ibovespa-a-182-mil-pontos-em-2027-e-aponta-que-acoes-estao-baratas-com-razao/",
   "quando": "15/12 10:25",
   "fonte": "InfoMoney"
+ },
+ {
+  "t": "Juros futuros ficam estáveis após ata do Copom; DI 2031 sobe a 13,965%",
+  "link": "https://timesbrasil.com.br/brasil/taxas-de-juros-rondam-ajustes-apos-ata-do-copom-com-vies-de-alta/",
+  "quando": "15/12 10:21",
+  "fonte": "Times Brasil"
  },
  {
   "t": "RendA+ 2065 sobe a 7,22% e puxa leve alta das taxas do Tesouro Direto",
@@ -43,7 +61,7 @@ window.NOTICIAS = [
   "fonte": "InfoMoney"
  },
  {
-  "t": "Selic a 13,75% por mais tempo derruba Ibovespa a 163.496 pontos",
+  "t": "Ibovespa recua 0,03% após ata do Copom defender juro alto por mais tempo",
   "link": "https://www.infomoney.com.br/mercados/ibovespa-futuro-recua-apos-ata-do-copom-e-duvidas-sobre-ia-no-exterior/",
   "quando": "15/12 09:14",
   "fonte": "InfoMoney"
@@ -53,23 +71,5 @@ window.NOTICIAS = [
   "link": "https://g1.globo.com/economia/noticia/2026/12/15/dolar-ibovespa.ghtml",
   "quando": "15/12 09:00",
   "fonte": "g1"
- },
- {
-  "t": "PF atribui a Moraes aval a serviços de advogada ao Banco Master",
-  "link": "https://timesbrasil.com.br/brasil/moraes-aval-atuacao-viviane-barci-master-mensagens-vorcaro/",
-  "quando": "15/12 07:43",
-  "fonte": "Times Brasil"
- },
- {
-  "t": "Bolsas europeias caem com tecnologia e bancos antes de dados e decisões de juros",
-  "link": "https://timesbrasil.com.br/mundo/bolsas-europeias-recuam-com-perdas-em-tecnologia-e-bancos-a-espera-de-dados-economicos/",
-  "quando": "15/12 07:34",
-  "fonte": "Times Brasil"
- },
- {
-  "t": "Minidólar sobe 0,42%, mas perde médias móveis e sinaliza correção de curto prazo",
-  "link": "https://www.infomoney.com.br/mercados/minidolar-hoje-futuro-do-dolar-wdof27-15122026/",
-  "quando": "15/12 07:08",
-  "fonte": "InfoMoney"
  }
 ];
