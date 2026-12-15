@@ -1,75 +1,75 @@
-/* coletado pela brapi.dev em 2026-12-14T23:57-03:00 */
+/* coletado pela brapi.dev em 2026-12-15T09:09-03:00 */
 window.NOTICIAS = [
  {
-  "t": "PL 4.675/2025 permite ao Cade impor obrigações a big techs",
-  "link": "https://www.estadao.com.br/economia/como-o-projeto-de-lei-das-big-techs-pode-rever-a-acao-morosa-do-cade-que-tanto-custa-ao-brasil/",
-  "quando": "14/12 22:00",
-  "fonte": "Estadão"
- },
- {
-  "t": "Governo propõe cortar R$ 17,9 bilhões do Orçamento de 2027 após PEC fiscal",
-  "link": "https://www.estadao.com.br/economia/orcamento-2027-governo-propoe-reduzir-verbas-de-pe-de-meia-farmacia-popular-e-custeio-apos-pec/",
-  "quando": "14/12 21:15",
-  "fonte": "Estadão"
- },
- {
-  "t": "CVM fixa regras para usar verba extra na fiscalização até 2030",
-  "link": "https://timesbrasil.com.br/brasil/cvm-define-regras-para-reforcar-fiscalizacao-ate-2030/",
-  "quando": "14/12 20:11",
+  "t": "PF atribui a Moraes aval a serviços de advogada ao Banco Master",
+  "link": "https://timesbrasil.com.br/brasil/moraes-aval-atuacao-viviane-barci-master-mensagens-vorcaro/",
+  "quando": "15/12 07:43",
   "fonte": "Times Brasil"
  },
  {
-  "t": "Gastos públicos e inflação lideram reprovação ao governo Lula, aponta Ipsos-Ipec",
-  "link": "https://www.infomoney.com.br/politica/economia-e-seguranca-sao-areas-mais-mal-avaliadas-do-governo-lula-diz-pesquisa/",
-  "quando": "14/12 20:00",
+  "t": "Bolsas europeias caem com tecnologia e bancos antes de dados e decisões de juros",
+  "link": "https://timesbrasil.com.br/mundo/bolsas-europeias-recuam-com-perdas-em-tecnologia-e-bancos-a-espera-de-dados-economicos/",
+  "quando": "15/12 07:34",
+  "fonte": "Times Brasil"
+ },
+ {
+  "t": "Minidólar sobe 0,42%, mas perde médias móveis e sinaliza correção de curto prazo",
+  "link": "https://www.infomoney.com.br/mercados/minidolar-hoje-futuro-do-dolar-wdof27-15122026/",
+  "quando": "15/12 07:08",
   "fonte": "InfoMoney"
  },
  {
-  "t": "Coluna destaca legado fiscal de Renan Calheiros e avaliação de políticas no Senado",
-  "link": "https://www.estadao.com.br/economia/pedro-fernando-nery/o-heroi-improvavel-do-fiscal/",
-  "quando": "14/12 20:00",
-  "fonte": "Estadão"
- },
- {
-  "t": "Tarcísio afasta déficit em SP em 2026 e prepara reformas para manter investimentos",
-  "link": "https://timesbrasil.com.br/brasil/tarcisio-descarta-deficit-orcamentario-em-sp/",
-  "quando": "14/12 19:30",
-  "fonte": "Times Brasil"
- },
- {
-  "t": "Votação na quinta define se regras do crédito imobiliário valem em 2027 ou 2028",
-  "link": "https://valor.globo.com/financas/noticia/2026/12/14/exclusivo-cmn-pode-votar-nesta-semana-adiamento-de-novas-regras-de-financiamento-imobiliario-dizem-fontes.ghtml",
-  "quando": "14/12 18:47",
+  "t": "Curva de juros dos EUA se achata com temores sobre crescimento e ação do Fed",
+  "link": "https://valor.globo.com/financas/intraday/post/2026/12/custo-da-luta-do-fed-contra-a-inflacao-comeca-a-assustar-os-mercados.ghtml",
+  "quando": "15/12 07:02",
   "fonte": "Valor Econômico"
  },
  {
-  "t": "Dólar projetado entre R$ 6,00 e R$ 6,50 para 2027 pela Mirabaud",
-  "link": "https://valor.globo.com/financas/noticia/2026/12/14/real-deve-enfraquecer-com-menor-crescimento-em-2027-e-dolar-rondar-r-600-e-r-650-diz-mirabaud.ghtml",
-  "quando": "14/12 18:15",
+  "t": "FipeZAP: aluguel residencial sobe 0,25% em novembro, abaixo do IPCA de 0,36%",
+  "link": "https://www.moneytimes.com.br/aluguel-sobe-menos-em-novembro-mas-capitais-nordestinas-lideram-altas-veja-ranking/",
+  "quando": "15/12 07:00",
+  "fonte": "Money Times"
+ },
+ {
+  "t": "Ajuste fiscal eleva primário de 2027 em R$ 51 bi, estima BTG",
+  "link": "https://www.seudinheiro.com/2026/colunistas/o-pacote-fiscal-passou-mas-divida-publica-continua-crescendo-julw/",
+  "quando": "15/12 06:45",
+  "fonte": "Seu Dinheiro"
+ },
+ {
+  "t": "Kospi recua 2,36% e arrasta Ásia com temor de juros e pressão sobre IA",
+  "link": "https://www.moneytimes.com.br/bolsas-da-asia-fecham-em-baixa-pressionadas-por-acoes-de-ia-e-juros-nos-eua-fets/",
+  "quando": "15/12 06:04",
+  "fonte": "Money Times"
+ },
+ {
+  "t": "Copom exige juro restritivo por mais tempo e projeta inflação de 5,5% em 2026",
+  "link": "https://www.infomoney.com.br/mercados/ata-copom-inflacao-eua-agenda-15122026/",
+  "quando": "15/12 06:04",
+  "fonte": "InfoMoney"
+ },
+ {
+  "t": "Brasil entra em queixa na OMC e vê US$ 15 bilhões em exportações sob risco",
+  "link": "https://valor.globo.com/opiniao/assis-moreira/coluna/ue-resiste-a-pressao-para-rever-plano-sobre-agrotoxicos.ghtml",
+  "quando": "15/12 06:00",
   "fonte": "Valor Econômico"
  },
  {
-  "t": "Ex-diretor do BC diz que Selic em 13,75% só cede com ajuste fiscal",
-  "link": "https://www.estadao.com.br/economia/entrevista-aldo-mendes-ex-diretor-bc-fiscal-pib-mediocre/",
-  "quando": "14/12 18:00",
-  "fonte": "Estadão"
- },
- {
-  "t": "Juros futuros caem com liquidez baixa e DI jan/2029 recua a 13,63%",
-  "link": "https://valor.globo.com/financas/noticia/2026/12/14/juros-futuros-tem-queda-firme-e-destoam-de-ativos-locais-em-dia-de-liquidez-baixa.ghtml",
-  "quando": "14/12 17:39",
+  "t": "Artigo alerta para risco de retrocesso na regulação dos mercados no Brasil",
+  "link": "https://valor.globo.com/financas/coluna/para-frente-ou-para-tras.ghtml",
+  "quando": "15/12 05:00",
   "fonte": "Valor Econômico"
  },
  {
-  "t": "Sem acordo no G20, confiança dos investidores globais fica em risco, avalia FGV",
-  "link": "https://timesbrasil.com.br/brasil/g20-sem-acordo-pode-abalar-confianca-dos-investidores-na-economia-global/",
-  "quando": "14/12 17:28",
-  "fonte": "Times Brasil"
+  "t": "Tarifa dos EUA corta 40% das exportações brasileiras de barcos no ano",
+  "link": "https://valor.globo.com/empresas/noticia/2026/12/15/tarifaco-derruba-em-40-as-exportacoes-brasileiras-de-barcos.ghtml",
+  "quando": "15/12 05:00",
+  "fonte": "Valor Econômico"
  },
  {
-  "t": "Ibovespa tem ganho esperado de 15% até 2027, sem prêmio sobre o CDI, diz Santander",
-  "link": "https://forbes.com.br/forbes-money/2026/12/investimentos-em-2027-santander/",
-  "quando": "14/12 17:25",
-  "fonte": "Forbes Brasil"
+  "t": "Dólar sobe 0,41% com juros dos EUA e Ibovespa recua 0,98% pressionado por Vale",
+  "link": "https://valor.globo.com/financas/noticia/2026/12/15/dolar-ganha-forca-no-exterior-e-vale-pesa-sobre-a-bolsa-local.ghtml",
+  "quando": "15/12 05:00",
+  "fonte": "Valor Econômico"
  }
 ];
