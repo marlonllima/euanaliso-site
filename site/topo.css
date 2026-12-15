@@ -156,3 +156,6 @@ header.top .mega.fm em{margin-left:auto;font-style:normal;font-size:10.5px;font-
   header.top .nav.aberto nav .mg>.mega.fm>.dq a{border:0;box-shadow:none;align-items:flex-start;text-align:left}
   header.top .nav.aberto nav .mg>.mega.fm>.dq i,header.top .nav.aberto nav .mg>.mega.fm>.dq small{display:none}
 }
+
+/* foco visivel no cabecalho */
+header.top a:focus-visible,header.top button:focus-visible,header.top input:focus-visible{outline:2px solid var(--musgo);outline-offset:2px}

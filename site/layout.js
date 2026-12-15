@@ -18,8 +18,8 @@
     var dados = (window.BRAPI || {})[cl === "acoes" ? "ativos" : cl] || {};
     return TOP[cl].map(function(t){
       var o = dados[t] || {};
-      return '<a class="row" href="' + ir(cl + "/" + t.toLowerCase()) + '"><b>' + (window.logo ? window.logo(t, "p") : "") + t + '</b><span>' + (o.p > 0 ? preco(cl, o.p) : "—") + '</span>' +
-        (o.d == null ? '<span></span>' : '<span class="pill ' + (o.d < 0 ? 'n' : '') + '">' + F.pct(o.d) + '</span>') + '</a>';
+      return '<a class="row" data-cl="' + cl + '" data-t="' + t + '" href="' + ir(cl + "/" + t.toLowerCase()) + '"><b>' + (window.logo ? window.logo(t, "p") : "") + t + '</b><span class="pr">' + (o.p > 0 ? preco(cl, o.p) : "—") + '</span>' +
+        (o.d == null ? '<span class="vr"></span>' : '<span class="vr pill ' + (o.d < 0 ? 'n' : '') + '">' + F.pct(o.d) + '</span>') + '</a>';
     }).join("");
   }
   /* menu "Mercado": categorias à esquerda, blocos à direita. Rota que começa com "/" é página do site. */
@@ -174,6 +174,7 @@
       '<div class="cta"><a class="btn p" href="' + B + 'entrar.html">Entrar</a></div>'
     : '<div class="cta"><a class="btn p" href="' + (APP === null ? B + "entrar.html" : APP) + '">Entrar</a></div>';
   var topo =
+    (C.aviso ? '<div class="proto" role="note">' + C.aviso + '</div>' : '') +
     '<header class="top"><div class="w nav">' +
       '<a class="logo" href="' + HOME + '"><img src="' + B + 'assets/logo-claro.svg" alt="euanaliso"></a>' +
       '<nav id="menu">' +
@@ -193,6 +194,7 @@
       '<div><h6>Ferramentas</h6>' + col(APP === null ? [["Calculadoras", B + "calculadoras.html"], ["Glossário", B + "glossario.html"], ["Comparar", HOME + "#comparar"], ["Ferramentas", HOME + "#ferramentas"], ["Notícias", HOME + "#noticias"]] : [["Comparador", ir("comparador")], ["Calculadoras", ir("calculadoras")], ["Agenda de dividendos", ir("agenda-dividendos")], ["Carteira", ir("carteira")]]) + '</div>' +
       '</div><div class="legal">O euanaliso é um site de dados e ferramentas. Todo o conteúdo é informativo e não constitui recomendação, oferta ou aconselhamento de investimento. ' +
     'Rentabilidade passada não garante resultados futuros. ' +
+    'Fontes, quando indicadas nos blocos: brapi, CVM, Banco Central, Tesouro Nacional e veículos de notícias; confira a data de cada número e os selos de exemplo. ' +
     'Cada investidor é responsável pelas suas decisões.</div></div></footer>';
   var t = document.getElementById("topo"), r = document.getElementById("rodape");
   if (t) t.innerHTML = topo;
@@ -218,6 +220,31 @@
     m.addEventListener("focusin", function(){ m.classList.remove("fechado"); });
   });
   document.addEventListener("keydown", function(e){ if (e.key !== "Escape") return; soltar(); if (document.activeElement) document.activeElement.blur(); });
+  /* páginas leves não carregam mercado.js (2,1 MB) de início: o menu busca o arquivo
+     na primeira abertura de um painel e preenche preços e variações no lugar */
+  var mercadoPedido = false;
+  function preencherMercado(){
+    var dados = window.BRAPI || {};
+    [].forEach.call(document.querySelectorAll(".mega .row[data-t]"), function(row){
+      var cl = row.getAttribute("data-cl"), o = (dados[cl === "acoes" ? "ativos" : cl] || {})[row.getAttribute("data-t")] || {};
+      var pr = row.querySelector(".pr"), vr = row.querySelector(".vr");
+      if (pr && o.p > 0) pr.textContent = preco(cl, o.p);
+      if (vr && o.d != null) { vr.textContent = F.pct(o.d); vr.className = "vr pill" + (o.d < 0 ? " n" : ""); }
+    });
+  }
+  function carregarMercado(){
+    if (window.BRAPI || mercadoPedido) return;
+    mercadoPedido = true;
+    var sc = document.createElement("script");
+    sc.src = B + "mercado.js";
+    sc.onload = preencherMercado;
+    sc.onerror = function(){ mercadoPedido = false; };
+    document.head.appendChild(sc);
+  }
+  mgs.forEach(function(m){
+    m.addEventListener("mouseenter", carregarMercado);
+    m.addEventListener("focusin", carregarMercado);
+  });
 
   /* menu Mercado: a categoria sob o mouse (ou com o foco) mostra o painel dela */
   [].forEach.call(t ? t.querySelectorAll(".mm .lst a") : [], function(x){

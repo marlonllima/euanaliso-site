@@ -230,3 +230,6 @@ aside .up h3{font-size:19px}
 .tape{position:relative}
 .tape .tape-ex{position:absolute;left:0;top:0;bottom:0;z-index:1;display:flex;align-items:center;padding:0 12px;background:#FFF6DD;color:#6B5200;font-size:12px;font-weight:700}
 section[id]{scroll-margin-top:96px}
+
+/* foco visivel */
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--musgo);outline-offset:2px}

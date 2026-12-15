@@ -286,7 +286,7 @@
     [].forEach.call(document.querySelectorAll("[data-tg]"), function (a) { a.onclick = function () { var e = document.getElementById(a.getAttribute("data-tg")); if (e) { e.classList.toggle("hid"); if (!e.classList.contains("hid")) e.scrollIntoView({ behavior: "smooth", block: "start" }); } }; });
     [].forEach.call(document.querySelectorAll(".seg b"), function (b) { b.onclick = function () { [].forEach.call(b.parentNode.children, function (x) { x.classList.remove("on"); }); b.classList.add("on"); }; });
     window.scrollTo(0, 0);
-    document.title = "Euanaliso / " + (p ? p.t : $("#main h1") && /^Não encontramos/.test($("#main h1").textContent) ? "Página não encontrada" : /^(acoes|fiis|etfs|stocks|bdrs|reits|criptomoedas)\/(?!conversor)/.test(path) ? decodeURIComponent(path.split("/")[1]).toUpperCase() : (($("#main h1") || {}).textContent || "Início").trim());
+    document.title = "euanaliso / " + (p ? p.t : $("#main h1") && /^Não encontramos/.test($("#main h1").textContent) ? "Página não encontrada" : /^(acoes|fiis|etfs|stocks|bdrs|reits|criptomoedas)\/(?!conversor)/.test(path) ? decodeURIComponent(path.split("/")[1]).toUpperCase() : (($("#main h1") || {}).textContent || "Início").trim());
   }
   /* páginas prontas (arquivos pg_*.js) entram no lugar do esqueleto; se devolverem null, fica o desenho antigo */
   var API = { cab: cab, AVISO: AVISO, chip: chip, atual: atual, cartTop: cartTop };
