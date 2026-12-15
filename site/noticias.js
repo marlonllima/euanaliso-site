@@ -1,5 +1,11 @@
-/* coletado pela brapi.dev em 2026-12-14T21:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-14T22:40-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "PL 4.675/2025 permite ao Cade impor obrigações a big techs",
+  "link": "https://www.estadao.com.br/economia/como-o-projeto-de-lei-das-big-techs-pode-rever-a-acao-morosa-do-cade-que-tanto-custa-ao-brasil/",
+  "quando": "14/12 22:00",
+  "fonte": "Estadão"
+ },
  {
   "t": "Governo propõe cortar R$ 17,9 bilhões do Orçamento de 2027 após PEC fiscal",
   "link": "https://www.estadao.com.br/economia/orcamento-2027-governo-propoe-reduzir-verbas-de-pe-de-meia-farmacia-popular-e-custeio-apos-pec/",
@@ -65,11 +71,5 @@ window.NOTICIAS = [
   "link": "https://forbes.com.br/forbes-money/2026/12/investimentos-em-2027-santander/",
   "quando": "14/12 17:25",
   "fonte": "Forbes Brasil"
- },
- {
-  "t": "ETFs na B3 passam de 1 milhão de investidores com R$ 159 bilhões aplicados",
-  "link": "https://www.suno.com.br/noticias/etfs-1-milhao-investidores-b3-159-bilhoes/",
-  "quando": "14/12 16:11",
-  "fonte": "Suno Notícias"
  }
 ];
