@@ -1,5 +1,11 @@
-/* coletado pela brapi.dev em 2026-12-14T20:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-14T21:40-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "Governo propõe cortar R$ 17,9 bilhões do Orçamento de 2027 após PEC fiscal",
+  "link": "https://www.estadao.com.br/economia/orcamento-2027-governo-propoe-reduzir-verbas-de-pe-de-meia-farmacia-popular-e-custeio-apos-pec/",
+  "quando": "14/12 21:15",
+  "fonte": "Estadão"
+ },
  {
   "t": "CVM fixa regras para usar verba extra na fiscalização até 2030",
   "link": "https://timesbrasil.com.br/brasil/cvm-define-regras-para-reforcar-fiscalizacao-ate-2030/",
@@ -65,11 +71,5 @@ window.NOTICIAS = [
   "link": "https://www.suno.com.br/noticias/etfs-1-milhao-investidores-b3-159-bilhoes/",
   "quando": "14/12 16:11",
   "fonte": "Suno Notícias"
- },
- {
-  "t": "Dólar em alta derruba ouro, que recua 1,45% com aposta de juros maiores do Fed",
-  "link": "https://valor.globo.com/financas/noticia/2026/12/14/ouro-tem-forte-queda-pressionado-pelo-avanco-do-dolar-e-bcs-globais-mais-restritivos.ghtml",
-  "quando": "14/12 16:09",
-  "fonte": "Valor Econômico"
  }
 ];
