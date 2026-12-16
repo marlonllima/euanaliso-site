@@ -1,4 +1,4 @@
-/* coletado pela brapi.dev em 2026-12-15T23:09-03:00 */
+/* coletado pela brapi.dev em 2026-12-16T00:09-03:00 */
 window.NOTICIAS = [
  {
   "t": "Copom mantém Selic em 13,75% e análise propõe reforma previdenciária",
