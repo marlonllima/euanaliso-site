@@ -1,10 +1,10 @@
 /* Ficha da ação (#/acoes/petr4). Os números vêm de mercado.js; ação sem dado não tem ficha. */
 (function () {
   var F = window.fmt, X = window.EU_ACOES, HOJE = new Date(2026, 11, 5);
-  var SEC = [["cot", "Cotação"], ["ren", "Rentabilidade"], ["sim", "Se tivesse investido"], ["ind", "Indicadores"], ["chk", "Critérios"], ["div", "Dividendos"], ["rl", "Receita e lucro"], ["res", "Resultados"], ["bp", "Balanço"], ["cx", "Caixa"], ["con", "Graham e Bazin"], ["cmp", "Comparação"], ["emp", "Empresa"], ["aci", "Acionistas"], ["dad", "Dados"], ["lc", "Lucro e cotação"], ["com", "Comunicados"], ["not", "Notícias"], ["duv", "Dúvidas"]];
+  var SEC = [["cot", "Cotação"], ["ren", "Rentabilidade"], ["sim", "Se tivesse investido"], ["ind", "Indicadores"], ["chk", "Critérios"], ["div", "Dividendos"], ["rl", "Receita e lucro"], ["res", "Resultados"], ["bp", "Balanço"], ["cx", "Caixa"], ["con", "Graham e Bazin"], ["op", "Opções"], ["cmp", "Comparação"], ["emp", "Empresa"], ["aci", "Acionistas"], ["dad", "Dados"], ["lc", "Lucro e cotação"], ["com", "Documentos"], ["not", "Notícias"], ["duv", "Dúvidas"]];
   var PER = { "1M": 1, "3M": 1, "6M": 1, "No ano": 1, "1A": 1, "5A": 1 };
   var MES = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"];
-  var est = null;
+  var est = null, LG = { longo: function (per) { return per === "10A" || per === "Máx"; } }; /* longo_ui.js carrega depois deste */
 
   function num(seed) { var s = X.semente(seed); return function (a, b) { s = (s * 16807) % 2147483647; return a + (s / 2147483647) * (b - a); }; }
   var dois = function (n) { return (n < 10 ? "0" : "") + n; };
@@ -31,6 +31,7 @@
     return l.map(function (p) { return { d: doIso(p[0]), v: p[1] }; });
   }
   function precos(a, per) {
+    if (LG.longo(per)) return window.EU_LONGO.serie(a, a.br.hist, per);
     var real = janela(a.br.hist, per); real[real.length - 1].v = a.p; return real;
   }
 
@@ -136,12 +137,11 @@
       '<div class="acts"><a class="btn o" href="#/preco-alvo?t=' + a.t + '">Meu preço-alvo</a><a class="btn o" href="#/comparador?c=acoes&t=' + a.t + '">Comparar</a><a class="btn p" href="#/carteira/lancamentos?t=' + a.t + '">Adicionar à carteira</a></div></div>';
     var topo = kps([["P/L", n1(a.pl), "preço ÷ lucro"], ["P/VP", n1(a.pvp), "preço ÷ patrimônio"], ["Dividend yield", F.pct(a.dy, false), "em 12 meses"], ["ROE", pc1(a.roe), "retorno sobre o patrimônio"], ["Valor de mercado", a.vm ? bi(a.vm) : "—", "todas as classes de ação"], ["12 meses", pct(a.a), "variação do preço"]]);
     var com_ = [];
-    var V = window.EU_CVM, cvm = V.empresa(a.t);
 
     /* faixa de 12 meses: onde o preço está entre a mínima e a máxima */
     var um = janela(br.hist, "1A").map(function (p) { return p.v; }).concat([a.p]), lo = Math.min.apply(null, um), hi = Math.max.apply(null, um), pos = hi > lo ? (a.p - lo) / (hi - lo) * 100 : 50;
     var faixa12 = '<div class="faixa12"><div><small>Mínima em 12 meses</small><b>' + F.brl(lo) + '</b></div><div class="tr" role="img" aria-label="Preço de hoje entre a mínima e a máxima de 12 meses"><i style="left:' + pos.toFixed(1) + '%"></i></div><div><small>Máxima em 12 meses</small><b>' + F.brl(hi) + '</b></div></div>';
-    var cot = card("Cotação de " + a.t, '<div class="vlg" id="cvar"></div><div id="gc"></div>' + faixa12, botoes("pc-per", Object.keys(PER), "1A"), "cot");
+    var cot = card("Cotação de " + a.t, '<div class="vlg" id="cvar"></div><div id="gc"></div>' + faixa12, botoes("pc-per", Object.keys(PER).concat(window.EU_LONGO.periodos(a)), "1A"), "cot");
 
     var BR = window.EU_BR;
     var ren = card("Rentabilidade", '<div class="rtb">' + [["1 mês", "1M", 1], ["6 meses", "6M", 6], ["1 ano", "1A", 12], ["5 anos", "5A", 60]].map(function (p) {
@@ -191,14 +191,14 @@
     var patr = I.patr / 1e6, bruta = I.bruta == null ? null : I.bruta / 1e6, caixa = I.caixa == null ? null : I.caixa / 1e6, liqd = I.liquida == null ? null : I.liquida / 1e6;
     var seg = { NM: "Novo Mercado", N1: "Nível 1", N2: "Nível 2" }[br.emp.segmento] || br.emp.segmento;
     var dad = card("Dados da empresa", kps([["Valor de mercado", bi(a.vm)], ["Valor de firma", liqd == null ? "—" : bi(a.vm + liqd)], ["Patrimônio líquido", tem ? bi(patr) : "—"], ["Ativos totais", tem ? bi(I.ativo / 1e6) : "—"], ["Dívida bruta", bruta == null ? "—" : bi(bruta)], ["Caixa e aplicações", caixa == null ? "—" : bi(caixa)], ["Dívida líquida", liqd == null ? "—" : bi(liqd)], ["Número de papéis", br.acoes ? F.num(br.acoes / 1e9, 2) + " bi" : "—"], ["Segmento de listagem", seg || "—"], ["Negociação por dia", "R$ " + F.num(liq, liq < 10 ? 1 : 0) + " mi"]].filter(function (i) { return i[1] !== "—"; })), "", "dad");
-    var com = cvm ? card("Comunicados à CVM", tb(["Data", "Comunicado", ""], cvm.docs.slice(0, 6).map(function (d) { return [V.data(d.d), '<span class="ass"><small class="mut">' + d.c + '</small>' + K.esc(V.curto(d.a)) + '</span>', V.fora(d.u, "Abrir")]; })), '<a class="mais" href="#/fatos-relevantes?c=acoes">Ver todos</a>', "com") : "";
+    var com = window.EU_DOCUMENTOS.cartao(a, "com");
 
-    var rl = tem ? B.receita(bal) : "";
+    var rl = tem ? B.receita(bal) : "", opc = window.EU_OPCOES_UI.cartao(a, "op");
     var res = !tem ? "" : B.cartao("Resultados (demonstração do resultado)", bal, "res", "res", '<a class="mais" href="#/agenda-resultados">Agenda de resultados</a>');
     var bp = !tem ? "" : B.cartao("Balanço patrimonial", bal, "bal", "bp") + B.patrimonio(bal);
     var cx = !tem ? "" : B.cartao("Fluxo de caixa", bal, "cx", "cx");
 
-    var corpo = cot + '<div class="two-c">' + ren + sim + '</div>' + ind + hist + '<div class="two-c">' + chk + con + '</div>' + div + rl + res + bp + cx + cmp + emp + B.acionistas(bal) + dad + lc + com + B.noticias(a) + (tem ? B.duvidas(a, bal) : "") + B.vizinhas(a);
+    var corpo = cot + '<div class="two-c">' + ren + sim + '</div>' + ind + hist + '<div class="two-c">' + chk + con + '</div>' + div + rl + res + bp + cx + opc + cmp + emp + B.acionistas(bal) + dad + lc + com + B.noticias(a) + (tem ? B.duvidas(a, bal) : "") + B.vizinhas(a);
     /* a barra de seções só lista o que de fato existe na página */
     var nav = '<nav class="fnav fixa" aria-label="Seções">' + SEC.filter(function (s) { return corpo.indexOf('id="' + s[0] + '"') >= 0; }).sort(function (x, y) { return corpo.indexOf('id="' + x[0] + '"') - corpo.indexOf('id="' + y[0] + '"'); }).map(function (s) { return '<a data-go="' + s[0] + '">' + s[1] + '</a>'; }).join("") + '</nav>';
     return '<div id="ficha">' + cab + topo + nav + corpo + '</div>';
@@ -232,7 +232,7 @@
   function ligar(m) {
     if (!est || !m.querySelector("#ficha")) return;
     desenhar(m); simular(m); contas(m);
-    m.querySelector(".pc-per").onclick = function (e) { var b = e.target.closest("button"); if (!b) return; est.per = b.getAttribute("data-v"); [].forEach.call(this.children, function (x) { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); }); desenhar(m); };
+    m.querySelector(".pc-per").onclick = function (e) { var b = e.target.closest("button"); if (!b) return; est.per = b.getAttribute("data-v"); [].forEach.call(this.children, function (x) { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); }); var a = est.a; if (LG.longo(est.per)) window.EU_LONGO.trazer(a.t, function () { if (est.a === a && m.querySelector("#gc")) desenhar(m); }); else desenhar(m); };
     m.querySelector("#sv").oninput = m.querySelector("#sp").onchange = function () { simular(m); };
     m.querySelector("#bz").oninput = function () { contas(m); };
   }

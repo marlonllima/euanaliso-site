@@ -1,0 +1,1 @@
+EU_DOCS("DOLX",[["2026-06-09","L","Regulamento","f1214889"],["2026-06-09","L","Regulamento","f1214878"],["2026-06-01","R","Demonstrações financeiras","f1208552"],["2026-02-10","L","Regulamento","f1106532"]]);

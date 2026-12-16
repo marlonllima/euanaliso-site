@@ -90,7 +90,7 @@ function pg(r, t, sec, tipo, plano, fonte, extra) { var o = { r: r, t: t, sec: s
   pg("agenda-dividendos", "Agenda de dividendos", "Ferramentas", "agenda", "free", "Brapi, B3", { abas: ["acoes", "fiis", "bdrs", "etfs", "stocks"] });
   pg("radar-dividendos", "Radar de dividendos inteligente", "Ferramentas", "radar", "pro", "Calculado do histórico de proventos", { abas: ["acoes", "stocks", "etfs"] });
   pg("agenda-resultados", "Agenda de resultados", "Ferramentas", "resultados", "free", "B3, CVM");
-  pg("fatos-relevantes", "Fatos relevantes e comunicados", "Ferramentas", "fatos", "free", "CVM", { abas: ["acoes", "fiis"] });
+  pg("fatos-relevantes", "Fatos relevantes e comunicados", "Ferramentas", "fatos", "free", "CVM", { abas: ["acoes", "fiis", "etfs"] });
   pg("small-caps", "Listas de small caps", "Ferramentas", "ranking", "free", "Brapi, B3", { cl: "acoes" });
   pg("ipos", "Próximos IPOs", "Ferramentas", "ipos", "depois", "B3, CVM");
   pg("preco-alvo", "Meu preço-alvo", "Ferramentas", "preco", "pro", "Brapi");

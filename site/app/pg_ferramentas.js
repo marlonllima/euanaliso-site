@@ -195,24 +195,10 @@
     var l = U.acoes.map(function (x) { return { x: x, dia: Math.floor(r(1, 28)), mes: [2, 2, 3][Math.floor(r(0, 3))], h: r(0, 1) < 0.5 ? "Antes da abertura" : "Após o fechamento" }; }).sort(function (a, b) { return a.mes - b.mes || a.dia - b.dia; });
     return api.cab(p) + sub + K.card("Resultados do 4º trimestre de 2026", K.grade({ itens: function () { return l; }, cols: [["Empresa", function (e) { return e.x.t; }, function (e) { return K.nome(e.x); }], ["Data", function (e) { return e.mes * 100 + e.dia; }, function (e) { return K.dois(e.dia) + "/" + K.dois(e.mes) + "/27"; }], ["Horário", null, function (e) { return e.h; }], ["Setor", function (e) { return e.x.s; }, function (e) { return e.x.s; }]], ordem: 1, sinal: 1, texto: function (e) { return e.x.t + " " + e.x.n; }, max: 15 })) + api.AVISO;
   };
-  /* comunicados oficiais; sem cvm.js, cai nas linhas de exemplo */
-  function oficiais(c) {
-    var V = window.EU_CVM, l = [];
-    if (c === "acoes") U.acoes.forEach(function (x) { var e = V.empresa(x.t); if (e) e.docs.forEach(function (d) { l.push({ x: x, d: d }); }); });
-    else U.fiis.forEach(function (x) { var f = V.fundo(x.t); if (f) l.push({ x: x, f: f, u: V.ultimo(x.t) }); });
-    if (!l.length) return null;
-    var ativo = [c === "acoes" ? "Ativo" : "Fundo", function (e) { return e.x.t; }, function (e) { return K.nome(e.x); }];
-    if (c === "acoes") return '<p class="sub">Documentos oficiais que as companhias entregaram à CVM</p>' + K.card("Comunicados das companhias", K.grade({ itens: function () { return l; }, cols: [ativo, ["Comunicado", null, function (e) { return '<span class="ass"><small class="mut">' + e.d.c + '</small>' + K.esc(V.curto(e.d.a)) + '</span>'; }], ["Data", function (e) { return e.d.d; }, function (e) { return V.data(e.d.d); }], ["", null, function (e) { return V.fora(e.d.u, "Abrir na CVM"); }]], ordem: 2, sinal: -1, texto: function (e) { return e.x.t + " " + e.x.n + " " + e.d.a; }, grupo: function (e) { return e.d.c; }, max: 20 }) + '<p class="aviso">' + V.fonteIpe() + ' Aparecem os 20 mais recentes de cada empresa.</p>');
-    var sem = U.fiis.filter(function (x) { return !V.fundo(x.t); }).map(function (x) { return x.t; });
-    return '<p class="sub">Último informe mensal de cada fundo e o atalho para os documentos dele</p>' + K.card("Documentos dos fundos", K.grade({ itens: function () { return l; }, cols: [ativo, ["Último informe", function (e) { return e.u.ref; }, function (e) { return "Informe mensal de " + V.mes(e.u.ref); }], ["Entregue em", function (e) { return e.u.entregue; }, function (e) { return V.data(e.u.entregue); }], ["", null, function (e) { return V.fora(V.fnet(e.f.cnpj), "Abrir no FNET"); }]], ordem: 2, sinal: -1, texto: function (e) { return e.x.t + " " + e.x.n; }, max: 30 }) + '<p class="aviso">' + V.fonteFii() + ' Fatos relevantes e relatórios ficam no FNET, o sistema oficial da B3, e não vêm no arquivo aberto da CVM.' + (sem.length ? " Sem informe neste arquivo: " + sem.join(", ") + "." : "") + '</p>');
-  }
   P.fatos = function (p, q, b, api) {
-    var c = q.get("c"); if (!U[c]) c = p.abas[0];
-    var real = oficiais(c);
-    if (real) return api.cab(p) + abas(p, c) + real + api.AVISO;
-    var tipos = c === "fiis" ? ["Relatório gerencial", "Aviso aos cotistas", "Fato relevante", "Informe mensal"] : ["Fato relevante", "Comunicado ao mercado", "Aviso aos acionistas", "Ata de reunião"], r = K.rnd(c + "fatos");
-    var l = U[c].slice(0, 16).map(function (x, i) { return { x: x, tipo: tipos[Math.floor(r(0, 4))], d: 5 - Math.floor(i / 4) }; });
-    return api.cab(p) + sub + abas(p, c) + K.card("Publicados recentemente", K.grade({ itens: function () { return l; }, cols: [["Ativo", function (e) { return e.x.t; }, function (e) { return K.nome(e.x); }], ["Documento", function (e) { return e.tipo; }, function (e) { return e.tipo + " (exemplo)"; }], ["Data", null, function (e) { return K.dois(e.d) + "/12/26"; }], ["", null, function () { return '<span class="mut">Abrir na CVM</span>'; }]], texto: function (e) { return e.x.t + " " + e.x.n; }, grupo: function (e) { return e.tipo; }, max: 16 })) + api.AVISO;
+    var c = q.get("c"); if (p.abas.indexOf(c) < 0) c = p.abas[0];
+    var l = window.EU_DOCUMENTOS.recentes(c);
+    return api.cab(p) + '<p class="sub">O que as empresas e os fundos acabaram de entregar à CVM e à B3</p>' + abas(p, c) + K.card("Documentos recentes", l || '<p class="mut">Não foi possível carregar os documentos agora.</p>') + api.AVISO;
   };
   P.ipos = function (p, q, b, api) {
     return api.cab(p) + breve("Ofertas em andamento", "Vai listar as ofertas de ações registradas na CVM, com prazo de reserva e estreia.") +

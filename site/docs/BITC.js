@@ -1,0 +1,1 @@
+EU_DOCS("BITC",[["2026-11-26","S","Assembleia","f1393435"],["2026-11-19","S","Assembleia","f1389454"],["2026-06-17","S","Assembleia","f1223733"],["2026-06-05","R","Demonstrações financeiras","f1212260"],["2026-05-12","L","Regulamento","f1187116"]]);

@@ -1,0 +1,1 @@
+EU_DOCS("QQQQ",[["2026-12-15","R","Demonstrações financeiras","f1413209"],["2026-11-18","S","Assembleia","f1388759"],["2026-10-28","S","Assembleia","f1359901"],["2026-10-21","R","Demonstrações financeiras","f1355529"]]);

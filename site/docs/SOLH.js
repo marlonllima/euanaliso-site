@@ -1,0 +1,1 @@
+EU_DOCS("SOLH",[["2026-11-10","S","Assembleia","f1375098"],["2026-11-04","S","Assembleia","f1369108"],["2026-11-04","S","Assembleia","f1369104"],["2026-06-01","R","Demonstrações financeiras","f1208602"],["2026-05-13","L","Regulamento","f1189608"]]);

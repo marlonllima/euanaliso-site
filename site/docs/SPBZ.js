@@ -1,0 +1,1 @@
+EU_DOCS("SPBZ",[["2026-11-19","L","Regulamento","f1389415"],["2026-11-19","S","Assembleia","f1389414"],["2026-11-19","L","Regulamento","f1388857"],["2026-06-19","S","Assembleia","f1224634"],["2026-06-01","R","Demonstrações financeiras","f1208591"],["2026-05-12","L","Regulamento","f1187380"]]);

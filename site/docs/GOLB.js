@@ -1,0 +1,1 @@
+EU_DOCS("GOLB",[["2026-06-18","S","Assembleia","f1224397"],["2026-06-01","R","Demonstrações financeiras","f1208595"],["2026-06-01","R","Demonstrações financeiras","f1208573"],["2026-05-12","C","","f1187146"],["2026-05-12","L","Regulamento","f1187142"]]);

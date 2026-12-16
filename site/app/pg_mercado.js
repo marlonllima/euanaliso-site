@@ -77,22 +77,19 @@
   /* ---------- fichas ---------- */
   var BLOCO_EXTRA = {};
   var SECOES = {
-    fiis: ["Cotação", "Rentabilidade", "Informações", "Histórico", "Índices", "Comparação", "Critérios", "Carteira", "Dividendos", "Dividend yield", "Renda", "Sobre", "Comunicados"],
+    fiis: ["Cotação", "Rentabilidade", "Informações", "Histórico", "Índices", "Comparação", "Critérios", "Carteira", "Dividendos", "Dividend yield", "Renda", "Sobre", "Documentos"],
     stocks: ["Cotação", "Rentabilidade", "Indicadores", "Histórico", "Critérios", "Dividendos", "Comparação", "Índices", "Sobre"],
     bdrs: ["Cotação", "Rentabilidade", "Indicadores", "Histórico", "Critérios", "Dividendos", "Comparação", "Índices", "Sobre"],
     reits: ["Cotação", "Rentabilidade", "Indicadores", "Dividendos", "Comparação", "Sobre"],
-    etfs: ["Cotação", "Rentabilidade", "Índices", "Comparação", "P/L do índice", "Composição", "Estrutura", "Mês a mês", "Sobre"],
+    etfs: ["Cotação", "Rentabilidade", "Índices", "Comparação", "P/L do índice", "Composição", "Estrutura", "Opções", "Mês a mês", "Sobre", "Documentos"],
     criptomoedas: ["Cotação", "Rentabilidade", "Informações", "Conversor", "Comparação", "Índices", "Sobre"],
     fundos: ["Cotação", "Rentabilidade", "Estrutura", "Mês a mês", "Sobre"]
   };
-  var COMUNICADOS = [["04/12/26", "Rendimento anunciado"], ["14/11/26", "Informe mensal"], ["13/11/26", "Relatório gerencial"], ["22/10/26", "Fato relevante"]];
   var MESES = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"];
   function ln(l) { return l.map(function (i) { return '<div class="ln"><span class="mut">' + i[0] + '</span><b>' + i[1] + '</b></div>'; }).join(""); }
   var V = window.EU_CVM;
-  BLOCO_EXTRA.Comunicados = function (x) {
-    var f = V.fundo(x.t);
-    if (f) return K.card("Documentos à CVM", '<div class="rola">' + K.tb(["Entregue em", "Documento"], f.meses.slice(-4).reverse().map(function (m) { return [V.data(m.entregue), "Informe mensal de " + V.mes(m.ref)]; })) + '</div><p class="aviso">' + V.fonteFii() + ' Fatos relevantes e relatórios do fundo ficam no FNET, o sistema oficial da B3.</p>', V.fora(V.fnet(f.cnpj), "Abrir no FNET"));
-    return ""; };
+  BLOCO_EXTRA["Opções"] = function (x) { return window.EU_OPCOES_UI.cartao(x); };
+  BLOCO_EXTRA.Documentos = function (x) { return x.fora ? "" : window.EU_DOCUMENTOS.cartao(x); };
   function mesames(chave) {
     if (BR && BR.H[chave]) {
       var fins = {}, h = BR.H[chave], y = new Date().getFullYear();
@@ -117,7 +114,7 @@
   }
   var BLOCO = {
     "Cotação": function (x) {
-      return K.grafico("Cotação", { id: "s0", periodos: ["1M", "6M", "1A", "5A"], fmt: function (v) { return K.din(x, v); }, series: function (per) { return [{ n: x.t, c: "#2D5A4C", p: K.precos(x, per) }]; }, cab: function (s) { var d = s[0].p; return '<b>' + K.din(x) + '</b><span>' + K.pct((d[d.length - 1].v / d[0].v - 1) * 100) + ' <span class="mut">no período</span></span>'; } });
+      return K.grafico("Cotação", { id: "s0", periodos: ["1M", "6M", "1A", "5A"].concat(window.EU_LONGO.periodos(x)), espera: function (per, fim) { if (window.EU_LONGO.longo(per)) window.EU_LONGO.trazer(x.t, fim); else fim(); }, fmt: function (v) { return K.din(x, v); }, series: function (per) { return [{ n: x.t, c: "#2D5A4C", p: K.precos(x, per) }]; }, cab: function (s) { var d = s[0].p; return '<b>' + K.din(x) + '</b><span>' + K.pct((d[d.length - 1].v / d[0].v - 1) * 100) + ' <span class="mut">no período</span></span>'; } });
     },
     "Rentabilidade": function (x) {
       var idv = K.id("sv"), ids = K.id("sr");
@@ -226,7 +223,7 @@
     }
   };
   function topo(x) {
-    if (x.cl === "fiis") return [["Dividend yield", K.pc(x.dy), "12 meses"], ["P/VP", K.num(x.pvp), "preço ÷ patrimônio"], ["Último rendimento", K.brl(x.ult), "por cota"], ["Liquidez diária", x.liq == null ? "—" : "R$ " + K.num(x.liq, 1) + " mi"], ["Patrimônio", x.patr == null ? "—" : "R$ " + K.num(x.patr, 1) + " bi", V.ultimo(x.t) ? "em " + V.mes(V.ultimo(x.t).ref) : ""], ["12 meses", K.pct(x.a), "variação do preço"]];
+    if (x.cl === "fiis") return [["Dividend yield", K.pc(x.dy), "12 meses"], ["P/VP", K.num(x.pvp), "preço ÷ patrimônio"], ["Último rendimento", K.brl(x.ult), "por cota"], ["Liquidez diária", x.liq == null ? "—" : "R$ " + K.num(x.liq, 1) + " mi"], ["Patrimônio", x.patr == null ? "—" : "R$ " + K.num(x.patr, 1) + " bi", ""], ["12 meses", K.pct(x.a), "variação do preço"]];
     if (x.cl === "stocks" || x.cl === "bdrs") return [["P/L", K.num(x.pl, 1)], ["P/VP", K.num(x.pvp, 1)], ["Dividend yield", K.pc(x.dy)], ["ROE", K.pc(x.roe, 1)], ["Valor de mercado", bi0(x)], ["12 meses", K.pct(x.a)]];
     if (x.cl === "reits") return [["Dividend yield", K.pc(x.dy)], ["P/VP", K.num(x.pvp, 1)], ["Segmento", x.s], ["Valor de mercado", bi0(x)], ["12 meses", K.pct(x.a)], ["Dia", K.pct(x.d)]];
     var ano = x.real ? BR.serie(x.hist, "1A").map(function (p) { return p.v; }) : null;

@@ -1,0 +1,1 @@
+EU_DOCS("EBIT",[["2026-11-26","S","Assembleia","f1393443"],["2026-11-19","S","Assembleia","f1389473"],["2026-06-18","S","Assembleia","f1224291"],["2026-06-05","R","Demonstrações financeiras","f1212263"],["2026-05-12","L","Regulamento","f1187198"],["2026-02-13","L","Regulamento","f1116134"],["2026-01-07","S","Assembleia","f1076252"]]);

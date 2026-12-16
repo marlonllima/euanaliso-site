@@ -68,7 +68,7 @@
       function d() { var s = o.series(per); if (o.cab) m.querySelector("#" + id + "c").innerHTML = o.cab(s); window.EU_FICHA.linhas(box, s, o.fmt, titulo); }
       d(); redes.push(d);
       var bts = m.querySelector("#" + id + "p");
-      if (bts) bts.onclick = function (e) { var b = e.target.closest("button"); if (!b) return; per = b.getAttribute("data-v"); K.marcar(bts, b); d(); };
+      if (bts) bts.onclick = function (e) { var b = e.target.closest("button"); if (!b) return; per = b.getAttribute("data-v"); K.marcar(bts, b); if (o.espera) o.espera(per, function () { if (document.body.contains(box)) d(); }); else d(); };
     });
     return K.card(titulo, (o.legenda ? '<div class="leg2">' + o.legenda + '</div>' : '') + '<div class="vlg" id="' + id + 'c"></div><div id="' + id + '"></div>' + (o.nota ? '<p class="aviso">' + o.nota + '</p>' : ''), pers ? K.botoes(id + "p", pers, atual) : "", o.id);
   };

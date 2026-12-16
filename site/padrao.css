@@ -240,3 +240,14 @@ main .dst-u small,main .ngr small{font-size:12px}
 .main .filt,.main .slots{margin-bottom:var(--p-vao)}
 .main .vl .pc{min-width:74px}
 button,input,select,textarea{font-family:var(--p-f)}
+
+/* ---------- opções: call à esquerda, put à direita, strike no meio (16/12/2026) ---------- */
+.main .tb.op :is(th,td){text-align:center}
+.main .tb.op tbody th{color:var(--p-ink);font-weight:600;font-size:14px;background:#F4F6F5;padding:6px 16px;border-bottom-color:var(--p-linha)}
+.main .tb.op :is(th,td):first-child{min-width:0}
+.main .tb.op tr>:is(th,td):first-child{padding-left:12px}.main .tb.op tr>:is(th,td):last-child{padding-right:12px}
+.main .tb.op td.op-d{background:#EAF3EE}.main .tb.op .op-c{color:var(--p-cinza);font-size:13px}
+.main .tb.op .op-p td{height:30px;padding:4px 12px}.main .tb.op .op-p span{display:inline-block;background:#14211D;color:#fff;border-radius:999px;padding:3px 12px;font-size:12px;font-weight:600}
+@media(max-width:760px){.main .tb.op :is(th,td):is(:nth-child(1),:nth-child(7)):not([colspan]){display:none}.main .tb.op tr>:is(th,td){padding-left:4px!important;padding-right:4px!important}.main .tb.op tbody th{padding:6px 8px}}
+.main .docs .tb :is(th,td):first-child{min-width:0;width:110px}
+@media(max-width:760px){.main .docs .tb :is(th,td):first-child{width:72px}.main .docs .tb .ass{min-width:0}.main .card>header .per button{padding-left:6px;padding-right:6px}}
