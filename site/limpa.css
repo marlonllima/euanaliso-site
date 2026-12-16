@@ -30,8 +30,10 @@ main .bd.p.ok{background:#fff!important;color:transparent;box-shadow:inset 0 0 0
 /* animação: sinais entram, o centro pulsa, cartões saem pela direita e as ondas atravessam a página */
 main{overflow-x:clip}
 section.fx{position:relative}
-.abre>div:first-child{position:relative;z-index:3}
-.cena{position:absolute;left:calc(50% - 70px);right:0;top:0;height:360px;z-index:1;pointer-events:none}
+/* em tela larga o bloco de abertura fica centralizado: sai para a esquerda o mesmo tanto que a animação passa à direita da coluna */
+.fx{--meia:max(min(628px,50vw - 120px),min(535px,50vw - 24px));--sai:max(0px,var(--meia) - 535px)}
+.abre>div:first-child{position:relative;z-index:3;left:calc(-1*var(--sai))}
+.cena{position:absolute;left:calc(50% - 70px - var(--sai));right:calc(50% - var(--meia));top:0;height:360px;z-index:1;pointer-events:none}
 .cena .ondas{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
 /* a onda some atrás do cabeçalho e atravessa o resto */
 .cena .ondas{clip-path:inset(0 -2000px -2000px -2000px)}
@@ -187,7 +189,7 @@ main .dst-u small{margin-top:2px}
 @media(max-width:1200px){.painel4{grid-template-columns:repeat(2,minmax(0,1fr))}.painel4>div:nth-child(3){border-left:0}.painel4>div:nth-child(n+3){border-top:1px solid var(--fio)}}
 @media(max-width:980px){
   .abre{grid-template-columns:minmax(0,1fr);gap:6px;padding-top:28px;min-height:0}
-  .sb{max-width:none}.cena{position:relative;left:0;height:270px;margin:0 -24px}
+  .sb{max-width:none}.abre>div:first-child{left:0}.cena{position:relative;left:0;right:auto;height:270px;margin:0 -24px}
   .corpo{grid-template-columns:minmax(0,1fr)}
   .lis{border-left:0;border-top:1px solid var(--fio)}
   .nums{display:flex;overflow-x:auto;scrollbar-width:none}
