@@ -40,6 +40,13 @@
   Object.keys(BR).forEach(function (t) { BR[t].prov.filter(function (p) { return p[2] >= hoje; }).map(function (p) { return [t, p]; }).sort(porData).slice(0, 2).forEach(function (x) { prox.push(x); }); });
   prox.sort(porData).forEach(function (x) { var p = x[1]; PROV.push([x[0], p[0], curta(p[1]), curta(p[2]), p[3]]); });
 
+  /* com a lista completa: todos os pagamentos anunciados, na ordem em que caem, um por papel e data */
+  function proximos() {
+    if (!window.EU_ATIVOS) return PROV;
+    var l = []; A.forEach(function (x) { (x.prov || []).forEach(function (p) { if (p[2] && p[2] >= hoje) l.push([x.t, p]); }); });
+    return l.sort(porData).map(function (x) { var p = x[1]; return [x[0], p[0], curta(p[1]), curta(p[2]), p[3]]; });
+  }
+
   /* série de exemplo que termina no valor atual; a semente fixa faz o desenho ser sempre o mesmo */
   function serie(semente, n, inicio, fim, ruido) {
     var s = semente, out = [], acc = 0, i;
@@ -64,8 +71,11 @@
   var milhar = function (v) { return Math.round(v).toLocaleString("pt-BR"); };
   var pct = function (v) { return '<span class="pc ' + F.cls(v) + '">' + F.pct(v) + '</span>'; };
   var um = function (v) { return v == null ? "—" : F.num(v, 1); };
+  /* empresa pequena em milhões, para não virar "R$ 0,0 bi" */
+  var bi = function (v) { return !v ? "—" : v < 1 ? "R$ " + F.num(v * 1000, 0) + " mi" : "R$ " + F.num(v, 1) + " bi"; };
   var link = function (t) { return "#/acoes/" + t.toLowerCase(); };
   function mini(t, var12, w, h) {
+    var tr = window.EU_ATIVOS && !BR[t] && window.EU_ATIVOS.mini(t, w, h); if (tr) return tr;
     var v = serie(semente(t), 26, 100, 100 * (1 + var12 / 100), 0.045);
     if (t === "IBOV" && ibov()) return window.EU_KIT.mini("ibov", var12, w, h);
     if (BR[t]) { var hs = BR[t].hist.filter(function (p) { return p[0] >= new Date(Date.now() - 365 * 864e5).toISOString().slice(0, 10); }); v = hs.filter(function (p, i) { return i % Math.ceil(hs.length / 26) === 0 || i === hs.length - 1; }).map(function (p) { return p[1]; }); }
@@ -74,7 +84,8 @@
     return '<svg class="spk" width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + " " + h + '" aria-hidden="true"><path d="' + d + '"/></svg>';
   }
   function nome(x) { return '<a class="atv" href="' + link(x.t) + '">' + window.logo(x.t) + '<span><b>' + x.t + '</b><small>' + x.n + '</small></span></a>'; }
-  var por = function (campo, sinal) { return A.filter(function (x) { return x[campo] != null; }).sort(function (a, b) { return sinal * (a[campo] - b[campo]); }); };
+  /* destaques: só papel com negócio todo dia; valor de mercado é da empresa, então ela entra uma vez só */
+  var por = function (campo, sinal) { var T = window.EU_ATIVOS, l = T ? A.filter(T.negociado) : A; if (T && campo === "vm") l = T.umaPorEmpresa(l); return l.filter(function (x) { return x[campo] != null; }).sort(function (a, b) { return sinal * (a[campo] - b[campo]); }); };
   function linha(x, valor) { return '<div class="lin">' + nome(x) + valor + '</div>'; }
   function cartao(t, corpo, dir) { return '<section class="card"><header><h3>' + t + '</h3><div>' + (dir || "") + '</div></header><div class="cb">' + corpo + '</div></section>'; }
   function botoes(cls, itens, on) { return '<div class="per ' + cls + '">' + itens.map(function (x) { return '<button type="button" data-v="' + x + '"' + (x === on ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"') + '>' + x + '</button>'; }).join("") + '</div>'; }
@@ -99,7 +110,7 @@
     }).join("");
     var tr = v.map(function (x) {
       return '<tr><td>' + nome(x) + '</td><td>' + F.brl(x.p) + '</td><td>' + pct(x.d) + '</td><td>' + pct(x.a) + '</td><td>' + F.pct(x.dy, false) + '</td><td>' + um(x.pl) + '</td><td>' + um(x.pvp) + '</td><td>' +
-        (x.roe == null ? "—" : F.num(x.roe, 1) + "%") + '</td><td>R$ ' + String(x.vm).replace(".", ",") + ' bi</td><td>' + (x.teto ? F.brl(x.teto) : "—") + '</td><td>' + mini(x.t, x.a, 90, 26) + '</td></tr>';
+        (x.roe == null ? "—" : F.num(x.roe, 1) + "%") + '</td><td>' + bi(x.vm) + '</td><td>' + (x.teto ? F.brl(x.teto) : "—") + '</td><td>' + mini(x.t, x.a, 90, 26) + '</td></tr>';
     }).join("");
     var rodape = l.length > 12 ? '<button type="button" class="btn o sm" data-tudo>' + (est.tudo ? "Mostrar menos" : "Mostrar todas (" + l.length + ")") + '</button>' : '';
     return (l.length ? '<div class="tw"><table class="tb tb-a"><thead><tr>' + th + '</tr></thead><tbody>' + tr + '</tbody></table></div>' : '<p class="mut">Nenhuma ação com esse filtro.</p>') + '<div class="pe">' + rodape + '</div>';
@@ -155,7 +166,7 @@
       '<select id="fs" aria-label="Setor">' + setores.map(function (s) { return '<option' + (s === est.setor ? " selected" : "") + '>' + s + '</option>'; }).join("") + '</select></div><div id="tabela">' + tabela() + '</div>' +
       '<p class="aviso">Preço teto de Bazin: dividendos de 12 meses divididos por 6%. É uma conta, não uma recomendação.</p>', '<span class="mut">clique no título para ordenar</span>');
     var ag = cartao("Próximos dividendos", '<div class="tw"><table class="tb"><thead><tr><th>Empresa</th><th>Tipo</th><th>Data com</th><th>Pagamento</th><th>Valor por ação</th></tr></thead><tbody>' +
-      PROV.map(function (p) { var x = A.filter(function (a) { return a.t === p[0]; })[0]; return '<tr><td>' + nome(x) + '</td><td>' + p[1] + '</td><td>' + p[2] + '</td><td>' + p[3] + '</td><td>' + F.brl(p[4]) + '</td></tr>'; }).join("") + '</tbody></table></div>',
+      proximos().slice(0, 10).map(function (p) { var x = A.filter(function (a) { return a.t === p[0]; })[0]; return '<tr><td>' + nome(x) + '</td><td>' + p[1] + '</td><td>' + p[2] + '</td><td>' + p[3] + '</td><td>' + F.brl(p[4]) + '</td></tr>'; }).join("") + '</tbody></table></div>',
       '<a class="mais" href="#/agenda-dividendos">Ver agenda</a>');
     var exemplo = '<p class="sub ex">Atualizado em 05/12/2026 · números de exemplo, para ver o desenho da página</p>';
     var aviso = window.EU_BR ? window.EU_BR.nota(A, exemplo) : exemplo;
@@ -178,5 +189,5 @@
   }
   var espera;
   window.addEventListener("resize", function () { clearTimeout(espera); espera = setTimeout(function () { var g = document.getElementById("gi"); if (g) desenhar(g); }, 150); });
-  window.EU_ACOES = { html: html, ligar: ligar, A: A, serie: serie, semente: semente, nome: nome, PROV: PROV };
+  window.EU_ACOES = { html: html, ligar: ligar, A: A, serie: serie, semente: semente, nome: nome, PROV: PROV, proximos: proximos };
 })();

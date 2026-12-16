@@ -20,6 +20,29 @@
   Object.keys(FUNDOS).forEach(function (k) { NOMES[k] = FUNDOS[k]; });
   var nomeDe = function (t) { return NOMES[t] || (FI[t] && FI[t].nome ? FI[t].nome.split(" ").slice(0, 3).join(" ") : t); };
 
+  /* com a lista completa da B3 (ativos/lista.js) os quadros comparam todos os papéis que negociam todo dia
+     (ações: R$ 5 milhões por dia e preço a partir de R$ 1,00; os demais: R$ 1 milhão), e não só os que têm a ficha inteira em mercado.js */
+  var B3 = window.EU_B3, ONDE = {}, AT = A, FT = FI;
+  function completa(cl, base) {
+    var cols = B3.cols[cl], o = {};
+    B3[cl].forEach(function (v) {
+      var x = {}; cols.forEach(function (c, i) { x[c] = v[i]; });
+      ONDE[x.t] = [cl, x.n];
+      if (x.liq < (cl === "acoes" ? 5 : 1) || (cl === "acoes" && x.p < 1)) return;
+      if (!NOMES[x.t]) NOMES[x.t] = x.n.replace(/ (ON|PN[A-D]?)$/, "");
+      x.prov = B3.prov[x.t] || [];
+      o[x.t] = base[x.t] || x;
+      o[x.t].giro = x.liq;
+    });
+    return o;
+  }
+  if (B3) { AT = completa("acoes", A); FT = completa("fiis", FI); completa("etfs", {}); completa("bdrs", {}); }
+  /* valor de mercado e receita são da empresa: ela aparece uma vez, com o papel mais negociado */
+  function empresas(o) {
+    var m = {}; Object.keys(o).forEach(function (t) { var k = t.slice(0, 4); if (!m[k] || (o[t].giro || 0) > (o[m[k]].giro || 0)) m[k] = t; });
+    var r = {}; Object.keys(m).forEach(function (k) { r[m[k]] = o[m[k]]; }); return r;
+  }
+
   function n(v, c) { return v.toLocaleString("pt-BR", { minimumFractionDigits: c, maximumFractionDigits: c }); }
   function pctS(v) { return (v > 0 ? "+" : v < 0 ? "−" : "") + n(Math.abs(v), 1) + "%"; }
   function grande(v, moeda) { return v >= 1000 ? moeda + " " + n(v / 1000, 1) + " tri" : moeda + " " + n(v, v < 10 ? 1 : 0) + " bi"; }
@@ -33,17 +56,17 @@
   }
   var porDy = function (o) { return o.dy > 0 ? o.dy : null; };
   var dyTxt = function (v) { return n(v, 2) + "%"; };
-  var receita = function (o) { var l = o.bal && o.bal.ltm; return l && l.rec != null ? l.rec / 1e6 : null; };
+  var receita = function (o) { var l = o.bal && o.bal.ltm; return l && l.rec != null ? l.rec / 1e6 : o.rec || null; };
   var negociado = function (o) { return o.vol > 0 ? o.vol / 1e9 : null; };
 
-  var H = window.HB = { quando: quando };
+  var H = window.HB = { quando: quando, acoes: AT, onde: ONDE };
   H.rank = {
-    acoes: [["Maior Valor de Mercado", topo(A, function (o) { return o.vm; }, -1, function (v) { return grande(v, "R$"); })],
-            ["Maior Dividend Yield", topo(A, porDy, -1, dyTxt)],
-            ["Maiores Receitas", topo(A, receita, -1, function (v) { return grande(v, "R$"); })]],
-    fiis: [["Maior Patrimônio", topo(FI, function (o) { return o.patr; }, -1, function (v) { return grande(v, "R$"); })],
-           ["Maior Dividend Yield", topo(FI, porDy, -1, dyTxt)],
-           ["Menor P/VP", topo(FI, function (o) { return o.pvp > 0 ? o.pvp : null; }, 1, function (v) { return n(v, 2); })]],
+    acoes: [["Maior Valor de Mercado", topo(empresas(AT), function (o) { return o.vm; }, -1, function (v) { return grande(v, "R$"); })],
+            ["Maior Dividend Yield", topo(AT, porDy, -1, dyTxt)],
+            ["Maiores Receitas", topo(empresas(AT), receita, -1, function (v) { return grande(v, "R$"); })]],
+    fiis: [["Maior Patrimônio", topo(FT, function (o) { return o.patr; }, -1, function (v) { return grande(v, "R$"); })],
+           ["Maior Dividend Yield", topo(FT, porDy, -1, dyTxt)],
+           ["Menor P/VP", topo(FT, function (o) { return o.pvp > 0 ? o.pvp : null; }, 1, function (v) { return n(v, 2); })]],
     ext: [["Maior Valor de Mercado", topo(S, function (o) { return o.vm; }, -1, function (v) { return grande(v, "US$"); })],
           ["Maior Alta em 12 meses", topo(S, function (o) { return o.a; }, -1, pctS)],
           ["Maior Dividend Yield", topo(S, porDy, -1, dyTxt)]],
@@ -85,7 +108,7 @@
       return l.length ? [t, l[0]] : null;
     }).filter(Boolean).sort(porData).slice(0, quantos);
   };
-  H.agenda = proximos(A, 4).concat(proximos(FI, 3)).sort(porData).map(function (x) {
+  H.agenda = proximos(AT, 4).concat(proximos(FT, 3)).sort(porData).map(function (x) {
     var p = x[1], v = p[3];
     return [x[0], p[0], p[1] ? dm(p[1]) + (p[1].slice(0, 4) === hoje.slice(0, 4) ? "" : "/" + p[1].slice(2, 4)) : "—", dm(p[2]) + (p[2].slice(0, 4) === hoje.slice(0, 4) ? "" : "/" + p[2].slice(2, 4)), n(v, v < 0.1 ? 4 : 2)];
   });

@@ -9,7 +9,7 @@
   function link(t) {
     var onde = { ativos: "acoes", fiis: "fiis", bdrs: "bdrs", etfs: "etfs", stocks: "stocks", reits: "reits", criptomoedas: "criptomoedas" };
     for (var k in onde) if (B[k] && B[k][t]) return "app/index.html#/" + onde[k] + "/" + t.toLowerCase();
-    return null;
+    return H.onde && H.onde[t] ? "app/index.html#/" + H.onde[t][0] + "/" + t.toLowerCase() : null;
   }
   /* uma linha só para todas as listas da página */
   function li(o) {
@@ -105,11 +105,29 @@
   function poe(id, l) { $(id).innerHTML = l.map(li).join(""); }
   function tris(r) { return r.map(function (q) { return "<div><h3>" + q[0] + "</h3>" + q[1].map(function (x) { return li({ t: x[0], s: x[1], v: x[2] }); }).join("") + "</div>"; }).join(""); }
   function preco(k, t, c) { var o = (B[k] || {})[t] || {}; return { t: t, s: c, v: o.p ? "R$ " + n(o.p, 2) : "—", d: o.d }; }
-  var ac = Object.keys(A).filter(function (t) { return A[t].p && typeof A[t].d === "number"; }).map(function (t) { return { t: t, v: "R$ " + n(A[t].p, 2), d: A[t].d }; }).sort(function (a, b) { return b.d - a.d; });
+  var AT = H.acoes || A, ac = Object.keys(AT).filter(function (t) { return AT[t].p && typeof AT[t].d === "number"; }).map(function (t) { return { t: t, v: "R$ " + n(AT[t].p, 2), d: AT[t].d }; }).sort(function (a, b) { return b.d - a.d; });
   var NC = { BTC: "Bitcoin", ETH: "Ethereum", SOL: "Solana", XRP: "XRP", BNB: "BNB" };
   poe("altas", ac.filter(function (a) { return a.d > 0; }).slice(0, 5));
   poe("baixas", ac.filter(function (a) { return a.d < 0; }).reverse().slice(0, 5));
-  $("setores").innerHTML = M.setores.map(function (x) { return "<div><span>" + x.n + '</span><b class="' + cor(x.d) + '">' + pc(x.d) + "</b></div>"; }).join("");
+  /* variação do dia de cada setor: média das ações da B3 com os preços de agora, com peso pelo valor de mercado;
+     cada empresa entra uma vez, com o papel mais negociado. Fundos imobiliários é o IFIX. */
+  function setores() {
+    var L = window.EU_B3; if (!L) return M.setores;
+    var G8 = { "Financeiro": ["Bancos", "Serviços financeiros"], "Energia elétrica": ["Energia elétrica"], "Petróleo e gás": ["Petróleo e gás"], "Materiais": ["Materiais básicos", "Mineração", "Siderurgia"],
+      "Consumo": ["Consumo", "Alimentos", "Agronegócio"], "Industrial": ["Bens de capital", "Aeroespacial", "Transporte e logística"], "Imobiliário": ["Construção e imóveis"] };
+    var emp = {};
+    L.acoes.forEach(function (v) {
+      var x = {}; L.cols.acoes.forEach(function (c, i) { x[c] = v[i]; });
+      if (A[x.t] && typeof A[x.t].d === "number") x.d = A[x.t].d;
+      var k = x.emp || x.t; if (x.vm > 0 && typeof x.d === "number" && x.liq >= 1 && (!emp[k] || x.liq > emp[k].liq)) emp[k] = x;
+    });
+    var l = Object.keys(G8).map(function (nome) {
+      var soma = 0, peso = 0; Object.keys(emp).forEach(function (k) { var x = emp[k]; if (G8[nome].indexOf(x.s) >= 0) { soma += x.vm * x.d; peso += x.vm; } });
+      return { n: nome, d: peso ? soma / peso : null };
+    });
+    return G.ifix && typeof G.ifix.d === "number" ? l.concat({ n: "Fundos imobiliários", d: G.ifix.d }) : l;
+  }
+  $("setores").innerHTML = setores().map(function (x) { return "<div><span>" + x.n + '</span><b class="' + cor(x.d) + '">' + pc(x.d) + "</b></div>"; }).join("");
   poe("moedas", [["Dólar", "dolar", "$"], ["Euro", "euro", "€"], ["Libra", "libra", "£"], ["Franco suíço", "franco-suico", "Fr"], ["Dólar canadense", "dolar-canadense", "C$"]].filter(function (m) { return G[m[1]]; }).map(function (m) { return { i: m[2], n: m[0], v: "R$ " + n(G[m[1]].v, 2), d: G[m[1]].d }; }));
   if ($("cripto")) poe("cripto", Object.keys(NC).filter(function (k) { return B.criptomoedas[k] && B.criptomoedas[k].p; }).map(function (k) { var c = B.criptomoedas[k]; return { t: k, n: NC[k], v: "R$ " + n(c.p, c.p < 1000 ? 2 : 0), d: c.d }; }));
   /* mesmo desenho das colunas vizinhas: símbolo, nome, valor e, no lugar da variação, o prazo. Juro real é a mesma conta da tela Mercado */
@@ -177,7 +195,13 @@
   function busca() {
     var s = q.value.trim().toUpperCase(), r = [];
     if (s) TIPOS.forEach(function (c) { Object.keys(B[c[0]] || {}).forEach(function (t) { if (t.indexOf(s) === 0) r.push(item(t, c[1])); }); });
-    res.innerHTML = s ? r.slice(0, 7).join("") || "<p>Nenhum ativo com esse código. Tente PETR4 ou HGLG11.</p>" : "<p>Mais buscados</p>" + [["PETR4", "Ação"], ["VALE3", "Ação"], ["ITUB4", "Ação"], ["HGLG11", "FII"], ["KNCR11", "FII"], ["IVVB11", "ETF"]].map(function (x) { return item(x[0], x[1]); }).join("");
+    /* todos os ativos da B3: pelo código e, quando sobra espaço, pelo nome ("sabesp", "itau") */
+    if (s && H.onde) {
+      var limpo = function (x) { return x.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase(); }, ja = r.join(""), cod = [], nom = [], TP = { acoes: "Ação", fiis: "FII", etfs: "ETF", bdrs: "BDR" };
+      Object.keys(H.onde).forEach(function (t) { var o = H.onde[t]; if (ja.indexOf("<b>" + t + "</b>") >= 0) return; if (t.indexOf(s) === 0) cod.push(item(t, TP[o[0]])); else if (s.length > 2 && limpo(o[1]).indexOf(limpo(s)) >= 0) nom.push(item(t, TP[o[0]])); });
+      r = r.concat(cod, nom);
+    }
+    res.innerHTML = s ? r.slice(0, 7).join("") || "<p>Nenhum ativo com esse código ou nome. Tente PETR4 ou HGLG11.</p>" : "<p>Mais buscados</p>" + [["PETR4", "Ação"], ["VALE3", "Ação"], ["ITUB4", "Ação"], ["HGLG11", "FII"], ["KNCR11", "FII"], ["IVVB11", "ETF"]].map(function (x) { return item(x[0], x[1]); }).join("");
     res.style.display = "block";
   }
   q.onfocus = q.oninput = busca;

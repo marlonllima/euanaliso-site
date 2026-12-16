@@ -2,7 +2,7 @@
 (function () {
   var K = window.EU_KIT, P = window.EU_PAGES, U = K.U;
   var sub = "";
-  var bi = function (x) { return x.vm == null ? "—" : (x.cur === "US$" ? "US$ " : "R$ ") + K.num(x.vm, x.vm < 100 ? 1 : 0) + " bi"; };
+  var bi = function (x) { return x.vm == null ? "—" : x.vm < 1 && x.cur !== "US$" ? "R$ " + K.num(x.vm * 1000, 0) + " mi" : (x.cur === "US$" ? "US$ " : "R$ ") + K.num(x.vm, x.vm < 100 ? 1 : 0) + " bi"; };
   if (K.semDado) Object.keys(GRUPOS).forEach(function (g) { GRUPOS[g].itens = GRUPOS[g].itens.filter(function (i) { return !K.semDado(i[1]); }); });
   var BR = window.EU_BR, sub_ = function (l) { return BR ? BR.nota(l, sub) : sub; };
   var bi0 = function (x) { return x.vm == null ? "—" : "US$ " + K.num(x.vm, 0) + " bi"; };

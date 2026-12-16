@@ -44,9 +44,11 @@
 
   var guardado = {};
   function dados(a) {
-    if (a.br && a.br.bal) { var z = a.br.bal; return { real: true, brapi: true, banco: z.banco, anos: z.anos, tris: z.tris, ltm: z.ltm, acionistas: a.br.acionistas || exemplo(a).acionistas, acionistasBrapi: !!a.br.acionistas, cad: a.br.emp }; }
+    if (a.br && a.br.bal) { var z = a.br.bal; return { real: true, brapi: true, banco: z.banco, anos: z.anos, tris: z.tris, ltm: z.ltm, acionistas: a.br.acionistas || { ref: "", lista: [] }, acionistasBrapi: !!a.br.acionistas, cad: a.br.emp }; }
     var e = D[a.t];
     if (e && e.anos) return { real: true, banco: e.banco, anos: e.anos, tris: e.tris, ltm: e.ltm, acionistas: e.acionistas, cad: e.cad };
+    /* papel de verdade sem balanço entregue: nada de número inventado, as partes que dependem dele somem */
+    if (a.br && a.br.hist) return { real: true, brapi: true, vazio: true, anos: {}, tris: {}, ltm: {}, acionistas: a.br.acionistas || { ref: "", lista: [] }, cad: a.br.emp };
     var x = guardado[a.t] || (guardado[a.t] = exemplo(a));
     if (e) { x.cad = e.cad; if (e.acionistas) { x.acionistas = e.acionistas; x.acionistasReais = true; } }
     return x;

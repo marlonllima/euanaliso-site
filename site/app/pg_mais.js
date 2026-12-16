@@ -9,14 +9,15 @@
   };
 
   P.home = function (p, a, b, api) {
+    var T = window.EU_ATIVOS;
     var ind = [["Ibovespa", "indices", "ibov"], ["IFIX", "indices", "ifix"], ["Dólar", "moedas", "dolar"], ["Euro", "moedas", "euro"], ["Selic", "indices", "selic"], ["CDI", "indices", "cdi"], ["IPCA", "indices", "ipca"], ["S&P 500", "indices", "spx"]];
     var tiles = '<div class="tiles">' + ind.map(function (x) { var v = K.GV[x[2]]; return '<a class="tile dest" href="#/' + x[1] + '/' + x[2] + '"><small>' + x[0] + '</small><b class="kv">' + K.gv(x[2]) + '</b>' + (v[1] ? K.pct(v[1]) : '') + (K.REAL[x[2]] ? '<small>' + K.REAL[x[2]].curto + '</small>' : v[1] ? '' : '<small>ao ano</small>') + '</a>'; }).join("") + '</div>';
     var rk = K.troca("Maiores do mercado", ["Ações", "FIIs", "Stocks", "Cripto"], function (v) {
-      var cl = { "Ações": "acoes", "FIIs": "fiis", "Stocks": "stocks", "Cripto": "criptomoedas" }[v], l = U[cl];
-      var cols = [["Maior valor", por(l, cl === "fiis" ? "patr" : "vm", -1), function (x) { return K.din(x); }], ["Maiores altas do dia", por(l, "d", -1), function (x) { return K.pct(x.d); }], cl === "criptomoedas" ? ["Maiores altas em 12 meses", por(l, "a", -1), function (x) { return K.pct(x.a); }] : ["Maiores dividend yield", por(l, "dy", -1), function (x) { return K.pc(x.dy); }]];
+      var cl = { "Ações": "acoes", "FIIs": "fiis", "Stocks": "stocks", "Cripto": "criptomoedas" }[v], l = T ? U[cl].filter(T.negociado) : U[cl];
+      var cols = [["Maior valor", por(T && cl === "acoes" ? T.umaPorEmpresa(l) : l, cl === "fiis" ? "patr" : "vm", -1), function (x) { return K.din(x); }], ["Maiores altas do dia", por(l, "d", -1), function (x) { return K.pct(x.d); }], cl === "criptomoedas" ? ["Maiores altas em 12 meses", por(l, "a", -1), function (x) { return K.pct(x.a); }] : ["Maiores dividend yield", por(l, "dy", -1), function (x) { return K.pc(x.dy); }]];
       return '<div class="cols3">' + cols.map(function (c) { return '<div><h4>' + c[0] + '</h4>' + c[1].slice(0, 5).map(function (x) { return K.linha(x, '<b>' + c[2](x) + '</b>'); }).join("") + '</div>'; }).join("") + '</div>';
     });
-    var ag = K.card("Próximos dividendos", K.tb(["Empresa", "Data com", "Pagamento", "Valor"], window.EU_ACOES.PROV.map(function (x) { return [K.nome(K.achar("acoes", x[0])), x[2], x[3], K.brl(x[4])]; })), '<a class="mais" href="#/agenda-dividendos">Ver agenda</a>');
+    var ag = K.card("Próximos dividendos", K.tb(["Empresa", "Data com", "Pagamento", "Valor"], (window.EU_ACOES.proximos ? window.EU_ACOES.proximos().slice(0, 12) : window.EU_ACOES.PROV).map(function (x) { return [K.nome(K.achar("acoes", x[0])), x[2], x[3], K.brl(x[4])]; })), '<a class="mais" href="#/agenda-dividendos">Ver agenda</a>');
     var fer = K.card("Ferramentas", '<div class="gridl">' + [["carteira", "Minha carteira"], ["rastreador", "Rastreador de ativos"], ["comparador", "Comparador"], ["radar-dividendos", "Radar de dividendos"], ["preco-alvo", "Meu preço-alvo"], ["calculadoras", "Calculadoras"]].map(function (x) { return '<a class="tl" href="#/' + x[0] + '">' + x[1] + '</a>'; }).join("") + '</div>');
     var nt = K.card("Notícias", window.EU_NEWS ? EU_NEWS.todas().slice(0, 5).map(function (n) { return '<a class="noti" href="#/noticias/' + encodeURIComponent(n.id) + '"><b>' + K.esc(n.t) + '</b><small>' + K.esc(n.cat) + ', ' + EU_NEWS.quando(n.iso) + '</small></a>'; }).join("") : noticias(5), '<a class="mais" href="#/noticias">Ver todas</a>');
     return '<div class="ph"><div><h1>Visão geral do mercado</h1></div></div>' + (window.EU_BR ? window.EU_BR.nota([].concat(U.acoes, U.fiis, U.stocks, U.criptomoedas), sub) : sub) + tiles + '<div class="two-c"><div>' + rk + ag + '</div><div>' + fer + nt + '</div></div>' + api.AVISO;

@@ -34,9 +34,9 @@
 <script src="../dados.js"></script>
 <script src="../layout.js?v=12"></script>
 <script src="mapa.js"></script>
-<script src="acoes.js?v=8"></script>
-<script src="ficha.js?v=8"></script>
-<script src="fiis.js"></script>
+<script src="acoes.js?v=9"></script>
+<script src="ficha.js?v=9"></script>
+<script src="fiis.js?v=9"></script>
 <script src="../noticias.js"></script>
 <script src="../materias.js"></script>
 <script src="../fotos.js"></script>
@@ -46,20 +46,22 @@
 <script src="cvm.js"></script>
 <script src="cvm_ui.js"></script>
 <script src="balancos.js"></script>
-<script src="balancos_ui.js"></script>
+<script src="balancos_ui.js?v=9"></script>
 <script src="kit.js?v=8"></script>
 <script src="brapi_liga.js"></script>
-<script src="pg_mercado.js?v=8"></script>
+<script src="../ativos/lista.js"></script>
+<script src="ativos_liga.js?v=9"></script>
+<script src="pg_mercado.js?v=9"></script>
 <script src="../calc.js"></script>
-<script src="pg_ferramentas.js"></script>
+<script src="pg_ferramentas.js?v=9"></script>
 <script src="pg_carteira.js"></script>
-<script src="pg_mais.js"></script>
+<script src="pg_mais.js?v=9"></script>
 <script src="../fundos_br.js"></script>
 <script src="fundos_brapi.js?v=8"></script>
 <script>
 /* a área interna só abre depois de conferir a sessão e trazer a carteira da conta */
 (function () {
-  var fila = ["app.js", "../glossario.js", "dicas.js"];
+  var fila = ["app.js?v=9", "../glossario.js", "dicas.js"];
   function proximo() {
     var f = fila.shift(); if (!f) return;
     var e = document.createElement("script"); e.src = f; e.async = false; e.onload = proximo; document.body.appendChild(e);

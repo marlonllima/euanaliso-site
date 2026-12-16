@@ -12,7 +12,7 @@
   var n1 = function (v) { return v == null ? "—" : F.num(v, 1); };
   var pc1 = function (v) { return v == null ? "—" : F.num(v, 1) + "%"; };
   var pct = function (v) { return '<span class="pc ' + F.cls(v) + '">' + F.pct(v) + '</span>'; };
-  var bi = function (v) { return "R$ " + F.num(v, 1) + " bi"; };
+  var bi = function (v) { return Math.abs(v) < 1 ? "R$ " + F.num(v * 1000, 0) + " mi" : "R$ " + F.num(v, 1) + " bi"; };
   function card(t, corpo, dir, id) { return '<section class="card"' + (id ? ' id="' + id + '"' : '') + '><header><h3>' + t + '</h3><div>' + (dir || "") + '</div></header><div class="cb">' + corpo + '</div></section>'; }
   function tb(cols, linhas) { return '<div class="tw"><table class="tb tb-s"><thead><tr>' + cols.map(function (c) { return '<th>' + c + '</th>'; }).join("") + '</tr></thead><tbody>' + linhas.map(function (l) { return '<tr>' + l.map(function (c) { return '<td>' + c + '</td>'; }).join("") + '</tr>'; }).join("") + '</tbody></table></div>'; }
   function kps(itens) { return '<div class="kps">' + itens.map(function (k) { return '<div class="kp"><small>' + k[0] + '</small><b class="kv' + (/\d/.test(String(k[1]).replace(/<[^>]*>/g, "")) || String(k[1]).replace(/<[^>]*>/g, "").length < 11 ? "" : " tx") + '">' + k[1] + '</b>' + (k[2] ? '<small class="mut">' + k[2] + '</small>' : '') + '</div>'; }).join("") + '</div>'; }
@@ -134,7 +134,7 @@
       '<div class="card fh">' + window.logo(a.t, "lg") + '<div class="fh-id"><h1>' + a.n + '</h1><div class="fh-sub"><span class="tk">' + a.t + '</span>' + a.s + '</div></div>' +
       '<div class="px"><b class="preco">' + F.brl(a.p) + '</b><span class="fh-dia">' + pct(a.d) + ' hoje</span></div>' +
       '<div class="acts"><a class="btn o" href="#/preco-alvo?t=' + a.t + '">Meu preço-alvo</a><a class="btn o" href="#/comparador?c=acoes&t=' + a.t + '">Comparar</a><a class="btn p" href="#/carteira/lancamentos?t=' + a.t + '">Adicionar à carteira</a></div></div>';
-    var topo = kps([["P/L", n1(a.pl), "preço ÷ lucro"], ["P/VP", n1(a.pvp), "preço ÷ patrimônio"], ["Dividend yield", F.pct(a.dy, false), "em 12 meses"], ["ROE", pc1(a.roe), "retorno sobre o patrimônio"], ["Valor de mercado", "R$ " + F.num(a.vm, 1) + " bi", "todas as classes de ação"], ["12 meses", pct(a.a), "variação do preço"]]);
+    var topo = kps([["P/L", n1(a.pl), "preço ÷ lucro"], ["P/VP", n1(a.pvp), "preço ÷ patrimônio"], ["Dividend yield", F.pct(a.dy, false), "em 12 meses"], ["ROE", pc1(a.roe), "retorno sobre o patrimônio"], ["Valor de mercado", a.vm ? bi(a.vm) : "—", "todas as classes de ação"], ["12 meses", pct(a.a), "variação do preço"]]);
     var com_ = [];
     var V = window.EU_CVM, cvm = V.empresa(a.t);
 
@@ -152,17 +152,18 @@
 
     var anosInd = Object.keys(br.anual).sort().slice(-5), serieInd = function (c, atual) { return fio(anosInd.map(function (y) { var v = br.anual[y][c]; return c === "pl" && !(v > 0) ? null : v; }).concat([atual])); };
     var grupo = function (t, l) { return '<div><h4>' + t + '</h4>' + l.filter(function (i) { return i[1] !== "—"; }).map(function (i) { return '<div class="ln"><span class="mut">' + i[0] + '</span><b>' + i[1] + '</b>' + (i[2] || "") + '</div>'; }).join("") + '</div>'; };
-    var ys = Object.keys(bal.anos).sort(), a0 = bal.anos[ys[0]], a1 = bal.anos[ys[ys.length - 1]], n = ys.length - 1;
+    var ys = Object.keys(bal.anos).sort(), a0 = bal.anos[ys[0]], a1 = bal.anos[ys[ys.length - 1]], n = ys.length - 1, tem = ys.length > 0;
+    if (!tem) a0 = a1 = {};
     var ind = card("Indicadores", '<div class="grp">' +
       grupo("Preço em relação ao negócio", [["P/L", n1(a.pl), serieInd("pl", a.pl)], ["P/VP", n1(a.pvp), serieInd("pvp", a.pvp)], ["EV/EBITDA", a.s === "Bancos" ? "—" : n1(br.evEbitda)], ["P/Receita", n1(br.pReceita)], ["Lucro por ação", lpa ? F.brl(lpa) : "—"], ["Patrimônio por ação", vpa ? F.brl(vpa) : "—"]]) +
       grupo("Rentabilidade", [["ROE", pc1(a.roe), serieInd("roe", a.roe)], ["ROA", pc1(I.roa)], ["ROIC", a.s === "Bancos" ? "—" : pc1(br.roic)], ["Margem bruta", pc1(I.mbruta)], ["Margem EBITDA", pc1(I.mebitda)], ["Margem líquida", pc1(mliq), serieInd("mliq", mliq)], ["Giro dos ativos", n1(I.giro)]]) +
       grupo("Dividendos", [["Dividend yield", F.pct(a.dy, false), serieInd("dy", a.dy)], ["Média de 5 anos", F.pct(media(anosInd.map(function (y) { return br.anual[y].dy; })), false)], ["Payout", lpa > 0 ? Math.round(dps / lpa * 100) + "%" : "—"], ["Por ação em 12 meses", F.brl(dps)]]) +
       grupo("Dívida", [["Dív. líquida / EBITDA", n1(divida)], ["Dív. líquida / Patrimônio", n1(I.divPl)], ["Liquidez corrente", n1(I.liqCorrente)]]) +
-      grupo("Crescimento ao ano, de " + ys[0] + " a " + ys[ys.length - 1], [["Receita", pc1(cresce(a0.rec, a1.rec, n))], ["Lucro", pc1(cresce(a0.lucro, a1.lucro, n))], ["Dividendos", pc1(cresce(somaAno[ys[0]], somaAno[ys[ys.length - 1]], n))]]) +
+      (n < 1 ? "" : grupo("Crescimento ao ano, de " + ys[0] + " a " + ys[ys.length - 1], [["Receita", pc1(cresce(a0.rec, a1.rec, n))], ["Lucro", pc1(cresce(a0.lucro, a1.lucro, n))], ["Dividendos", pc1(cresce(somaAno[ys[0]], somaAno[ys[ys.length - 1]], n))]])) +
       '</div><p class="aviso">A linha ao lado do número mostra como ele andou nos últimos anos.</p>', "", "ind");
     var hist = card("Histórico de indicadores", tb(["Ano", "P/L", "P/VP", "Dividend yield", "ROE", "Margem líquida"], [["Atual", n1(a.pl), n1(a.pvp), F.pct(a.dy, false), pc1(a.roe), pc1(mliq)]].concat(anosInd.slice().reverse().map(function (y) { var o = br.anual[y]; return [y, n1(o.pl > 0 ? o.pl : null), n1(o.pvp), o.dy == null ? "—" : F.pct(o.dy, false), pc1(o.roe), pc1(o.mliq)]; }))));
 
-    var crit = [["Dividend yield acima de 6% em 12 meses", a.dy > 6], ["P/L entre 0 e 10", a.pl != null && a.pl > 0 && a.pl < 10], ["P/VP abaixo de 2", a.pvp != null && a.pvp < 2], ["ROE acima de 10%", a.roe > 10], ["Lucro nos últimos 12 meses", I.lucro > 0], ["Liquidez diária acima de R$ 100 milhões", liq > 100], ["Dívida líquida até 3 vezes o EBITDA", divida == null ? null : divida <= 3]];
+    var crit = [["Dividend yield acima de 6% em 12 meses", a.dy > 6], ["P/L entre 0 e 10", a.pl != null && a.pl > 0 && a.pl < 10], ["P/VP abaixo de 2", a.pvp != null && a.pvp < 2], ["ROE acima de 10%", a.roe > 10], ["Lucro nos últimos 12 meses", I.lucro == null ? null : I.lucro > 0], ["Liquidez diária acima de R$ 100 milhões", liq > 100], ["Dívida líquida até 3 vezes o EBITDA", divida == null ? null : divida <= 3]];
     var sins = crit.filter(function (c) { return c[1]; }).length, valem = crit.filter(function (c) { return c[1] != null; }).length;
     var chk = card("Critérios objetivos", '<div class="placar"><b>' + sins + '</b><span>de ' + valem + ' critérios atendidos</span><i><em style="width:' + Math.round(sins / valem * 100) + '%"></em></i></div>' + crit.map(function (c) { return '<div class="crit"><span>' + c[0] + '</span><em class="' + (c[1] == null ? "na" : c[1] ? "sim" : "nao") + '">' + (c[1] == null ? "Não se aplica" : c[1] ? "Sim" : "Não") + '</em></div>'; }).join("") + '<p class="aviso">São filtros de números, não uma nota nem uma recomendação.</p>', "", "chk");
 
@@ -185,19 +186,19 @@
     var sobre = B.cadastro(a, bal), de = origem(br);
     var emp = '<div id="emp"' + (sobre && de ? ' class="two-c"' : '') + '>' + (sobre ? card("Sobre a empresa", sobre) : "") + (de ? card("De onde vem a receita", de) : "") + '</div>';
 
-    var lc = '<div id="lc" class="two-c">' + card("Lucro líquido por ano", K.barras(Object.keys(bal.anos).sort().map(function (y) { var o = bal.anos[y]; return [y, (o.lucroc == null ? o.lucro : o.lucroc) / 1e6]; }), function (v) { return K.num(v, 1) + " bi"; })) +
+    var lc = !tem ? "" : '<div id="lc" class="two-c">' + card("Lucro líquido por ano", K.barras(Object.keys(bal.anos).sort().map(function (y) { var o = bal.anos[y]; return [y, (o.lucroc == null ? o.lucro : o.lucroc) / 1e6]; }), function (v) { return K.num(v, 1) + " bi"; })) +
       card("Preço médio por ano", K.barras(anos.map(function (y) { return [String(y), media(br.hist.filter(function (h) { return +h[0].slice(0, 4) === y; }).map(function (h) { return h[1]; }))]; }).filter(function (l) { return l[1] != null; }), F.brl)) + '</div>';
     var patr = I.patr / 1e6, bruta = I.bruta == null ? null : I.bruta / 1e6, caixa = I.caixa == null ? null : I.caixa / 1e6, liqd = I.liquida == null ? null : I.liquida / 1e6;
     var seg = { NM: "Novo Mercado", N1: "Nível 1", N2: "Nível 2" }[br.emp.segmento] || br.emp.segmento;
-    var dad = card("Dados da empresa", kps([["Valor de mercado", bi(a.vm)], ["Valor de firma", liqd == null ? "—" : bi(a.vm + liqd)], ["Patrimônio líquido", bi(patr)], ["Ativos totais", bi(I.ativo / 1e6)], ["Dívida bruta", bruta == null ? "—" : bi(bruta)], ["Caixa e aplicações", caixa == null ? "—" : bi(caixa)], ["Dívida líquida", liqd == null ? "—" : bi(liqd)], ["Número de papéis", br.acoes ? F.num(br.acoes / 1e9, 2) + " bi" : "—"], ["Segmento de listagem", seg || "—"], ["Negociação por dia", "R$ " + F.num(liq, 0) + " mi"]].filter(function (i) { return i[1] !== "—"; })), "", "dad");
+    var dad = card("Dados da empresa", kps([["Valor de mercado", bi(a.vm)], ["Valor de firma", liqd == null ? "—" : bi(a.vm + liqd)], ["Patrimônio líquido", tem ? bi(patr) : "—"], ["Ativos totais", tem ? bi(I.ativo / 1e6) : "—"], ["Dívida bruta", bruta == null ? "—" : bi(bruta)], ["Caixa e aplicações", caixa == null ? "—" : bi(caixa)], ["Dívida líquida", liqd == null ? "—" : bi(liqd)], ["Número de papéis", br.acoes ? F.num(br.acoes / 1e9, 2) + " bi" : "—"], ["Segmento de listagem", seg || "—"], ["Negociação por dia", "R$ " + F.num(liq, liq < 10 ? 1 : 0) + " mi"]].filter(function (i) { return i[1] !== "—"; })), "", "dad");
     var com = cvm ? card("Comunicados à CVM", tb(["Data", "Comunicado", ""], cvm.docs.slice(0, 6).map(function (d) { return [V.data(d.d), '<span class="ass"><small class="mut">' + d.c + '</small>' + K.esc(V.curto(d.a)) + '</span>', V.fora(d.u, "Abrir")]; })), '<a class="mais" href="#/fatos-relevantes?c=acoes">Ver todos</a>', "com") : "";
 
-    var rl = B.receita(bal);
-    var res = B.cartao("Resultados (demonstração do resultado)", bal, "res", "res", '<a class="mais" href="#/agenda-resultados">Agenda de resultados</a>');
-    var bp = B.cartao("Balanço patrimonial", bal, "bal", "bp") + B.patrimonio(bal);
-    var cx = B.cartao("Fluxo de caixa", bal, "cx", "cx");
+    var rl = tem ? B.receita(bal) : "";
+    var res = !tem ? "" : B.cartao("Resultados (demonstração do resultado)", bal, "res", "res", '<a class="mais" href="#/agenda-resultados">Agenda de resultados</a>');
+    var bp = !tem ? "" : B.cartao("Balanço patrimonial", bal, "bal", "bp") + B.patrimonio(bal);
+    var cx = !tem ? "" : B.cartao("Fluxo de caixa", bal, "cx", "cx");
 
-    var corpo = cot + '<div class="two-c">' + ren + sim + '</div>' + ind + hist + '<div class="two-c">' + chk + con + '</div>' + div + rl + res + bp + cx + cmp + emp + B.acionistas(bal) + dad + lc + com + B.noticias(a) + B.duvidas(a, bal) + B.vizinhas(a);
+    var corpo = cot + '<div class="two-c">' + ren + sim + '</div>' + ind + hist + '<div class="two-c">' + chk + con + '</div>' + div + rl + res + bp + cx + cmp + emp + B.acionistas(bal) + dad + lc + com + B.noticias(a) + (tem ? B.duvidas(a, bal) : "") + B.vizinhas(a);
     /* a barra de seções só lista o que de fato existe na página */
     var nav = '<nav class="fnav fixa" aria-label="Seções">' + SEC.filter(function (s) { return corpo.indexOf('id="' + s[0] + '"') >= 0; }).sort(function (x, y) { return corpo.indexOf('id="' + x[0] + '"') - corpo.indexOf('id="' + y[0] + '"'); }).map(function (s) { return '<a data-go="' + s[0] + '">' + s[1] + '</a>'; }).join("") + '</nav>';
     return '<div id="ficha">' + cab + topo + nav + corpo + '</div>';

@@ -315,6 +315,13 @@
     if (/^carteira(\/|$)/.test(path) && window.EU_CONTA && !EU_CONTA.guarda()) {
       $("#main").innerHTML = EU_CONTA.telaBloqueada(); EU_MARCAR("carteira"); window.scrollTo(0, 0); document.title = "euanaliso / Gerenciador de carteira"; return;
     }
+    /* ativo da lista completa: traz o histórico e os balanços antes de desenhar */
+    var AT = window.EU_ATIVOS, falta = AT ? AT.precisa(path, q) : [];
+    if (falta.length) {
+      $("#main").innerHTML = '<p class="sub" role="status">Carregando ' + falta.map(function (x) { return x.t; }).join(" e ") + '…</p>'; window.scrollTo(0, 0);
+      var aqui = location.hash; AT.garantir(falta, function () { if (location.hash === aqui) rota(); }); return;
+    }
+    if (AT && AT.falhou(path)) { $("#main").innerHTML = card("Não deu para carregar este ativo", '<p>Confira a sua internet e tente de novo.</p><a class="btn p" href="' + esc(location.hash) + '" onclick="setTimeout(function () { window.dispatchEvent(new Event(\'hashchange\')); }, 0)">Tentar de novo</a>'); return; }
     if (p) html = R[p.tipo](p, q);
     else if (path.indexOf("noticias/") === 0 && window.EU_NEWS) {
       var materia = EU_NEWS.artigo(decodeURIComponent(path.slice(9)), "#/noticias/");

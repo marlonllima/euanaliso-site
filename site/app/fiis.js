@@ -44,12 +44,13 @@
   var link = function (t) { return "#/fiis/" + t.toLowerCase(); };
   function mini(t, v12, w, h) {
     if (window.EU_BR && window.EU_BR.H[t]) return window.EU_KIT.mini(t, v12, w, h);
+    var tr = window.EU_ATIVOS && window.EU_ATIVOS.mini(t, w, h); if (tr) return tr;
     var v = X.serie(X.semente(t), 26, 100, 100 * (1 + v12 / 100), 0.03), mn = Math.min.apply(null, v), mx = Math.max.apply(null, v);
     var d = v.map(function (y, i) { return (i ? "L" : "M") + (1 + i * (w - 2) / 25).toFixed(1) + " " + (h - 2 - (y - mn) / (mx - mn || 1) * (h - 4)).toFixed(1); }).join("");
     return '<svg class="spk" width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + " " + h + '" aria-hidden="true"><path d="' + d + '"/></svg>';
   }
   function nome(x) { return '<a class="atv" href="' + link(x.t) + '">' + window.logo(x.t) + '<span><b>' + x.t + '</b><small>' + x.n + '</small></span></a>'; }
-  var por = function (campo, sinal) { return A.filter(function (x) { return x[campo] != null; }).sort(function (a, b) { return sinal * (a[campo] - b[campo]); }); };
+  var por = function (campo, sinal) { var T = window.EU_ATIVOS; return (T ? A.filter(T.negociado) : A).filter(function (x) { return x[campo] != null; }).sort(function (a, b) { return sinal * (a[campo] - b[campo]); }); };
   function linha(x, valor) { return '<div class="lin">' + nome(x) + valor + '</div>'; }
   function cartao(t, corpo, dir) { return '<section class="card"><header><h3>' + t + '</h3><div>' + (dir || "") + '</div></header><div class="cb">' + corpo + '</div></section>'; }
   function botoes(cls, itens, on) { return '<div class="per ' + cls + '">' + itens.map(function (x) { return '<button type="button" data-v="' + x + '"' + (x === on ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"') + '>' + x + '</button>'; }).join("") + '</div>'; }
@@ -58,6 +59,7 @@
   /* ---------- tabela principal ---------- */
   var COLS = [["t", "Fundo"], ["p", "Preço"], ["d", "Dia"], ["a", "12 meses"], ["pvp", "P/VP"], ["dy", "DY 12m"], ["dy5", "DY médio 5 anos"], ["ult", "Último rendimento"], ["liq", "Liquidez diária"], ["patr", "Patrimônio"], ["s", "Segmento"], ["", "Últimos 12 meses"]];
   var TIPOS = ["Todos", "Papel", "Tijolo", "Híbrido", "Fundo de fundos", "Fiagro"];
+  if (window.EU_B3) TIPOS.push("FI-Infra");
   var est = { tipo: "Todos", busca: "", ordem: "liq", sinal: -1, tudo: false };
   function filtrados() {
     var q = est.busca.trim().toLowerCase(), c = est.ordem;
@@ -73,7 +75,7 @@
     }).join("");
     var tr = v.map(function (x) {
       return '<tr><td>' + nome(x) + '</td><td>' + F.brl(x.p) + '</td><td>' + pct(x.d) + '</td><td>' + pct(x.a) + '</td><td>' + tr_(x.pvp, F.num) + '</td><td>' + F.pct(x.dy, false) + '</td><td>' + F.pct(x.dy5, false) + '</td><td>' + tr_(x.ult, F.brl) +
-        '</td><td>' + tr_(x.liq, function (v) { return "R$ " + um(v) + " mi"; }) + '</td><td>' + tr_(x.patr, function (v) { return "R$ " + um(v) + " bi"; }) + '</td><td>' + x.s + '</td><td>' + mini(x.t, x.a, 90, 26) + '</td></tr>';
+        '</td><td>' + tr_(x.liq, function (v) { return "R$ " + um(v) + " mi"; }) + '</td><td>' + tr_(x.patr, function (v) { return v < 1 ? "R$ " + F.num(v * 1000, 0) + " mi" : "R$ " + um(v) + " bi"; }) + '</td><td>' + x.s + '</td><td>' + mini(x.t, x.a, 90, 26) + '</td></tr>';
     }).join("");
     var rodape = l.length > 12 ? '<button type="button" class="btn o sm" data-tudo>' + (est.tudo ? "Mostrar menos" : "Mostrar todos (" + l.length + ")") + '</button>' : '';
     return (l.length ? '<div class="tw"><table class="tb tb-a"><thead><tr>' + th + '</tr></thead><tbody>' + tr + '</tbody></table></div>' : '<p class="mut">Nenhum fundo com esse filtro.</p>') + '<div class="pe">' + rodape + '</div>';
