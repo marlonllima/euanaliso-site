@@ -260,6 +260,9 @@
   function rota() {
     var h = location.hash.replace(/^#\/?/, ""), i = h.indexOf("?"), path = (i < 0 ? h : h.slice(0, i)).replace(/\/$/, ""), q = new URLSearchParams(i < 0 ? "" : h.slice(i + 1));
     var p = PAGES.filter(function (x) { return x.r === path; })[0], html, ativo = path;
+    if (/^carteira(\/|$)/.test(path) && window.EU_CONTA && !EU_CONTA.guarda()) {
+      $("#main").innerHTML = EU_CONTA.telaBloqueada(); EU_MARCAR("carteira"); window.scrollTo(0, 0); document.title = "euanaliso / Gerenciador de carteira"; return;
+    }
     if (p) html = R[p.tipo](p, q);
     else if (path.indexOf("noticias/") === 0 && window.EU_NEWS) {
       var materia = EU_NEWS.artigo(decodeURIComponent(path.slice(9)), "#/noticias/");

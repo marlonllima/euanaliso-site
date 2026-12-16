@@ -27,6 +27,7 @@
 <body>
 <div id="topo"></div><main class="main" id="main"></main><div id="rodape"></div>
 <script>window.EU_CFG = { base: "../", home: "index.html", app: "", aviso: "Site em construção · alguns números ainda são <b>exemplo</b>" };</script>
+<script src="../conta.js"></script>
 <script src="../mercado.js"></script>
 <script src="../dados.js"></script>
 <script src="../layout.js"></script>
@@ -53,8 +54,16 @@
 <script src="pg_mais.js"></script>
 <script src="../fundos_br.js"></script>
 <script src="fundos_brapi.js"></script>
-<script src="app.js"></script>
-<script src="../glossario.js"></script>
-<script src="dicas.js"></script>
+<script>
+/* a área interna só abre depois de conferir a sessão e trazer a carteira da conta */
+(function () {
+  var fila = ["app.js", "../glossario.js", "dicas.js"];
+  function proximo() {
+    var f = fila.shift(); if (!f) return;
+    var e = document.createElement("script"); e.src = f; e.async = false; e.onload = proximo; document.body.appendChild(e);
+  }
+  (window.EU_CONTA ? window.EU_CONTA.pronto : Promise.resolve()).then(proximo);
+})();
+</script>
 </body>
 </html>

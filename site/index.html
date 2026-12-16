@@ -331,8 +331,8 @@ footer{margin-top:0}
       <span class="cadeado" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
       <h3>Sua carteira, do seu jeito</h3>
       <p>Faça login para montar, editar e acompanhar a sua carteira.</p>
-      <a class="btn p lg" href="entrar.html">Entrar</a>
-      <small>O acesso abre em breve.</small>
+      <a class="btn p lg" id="cart-btn" href="entrar.html?volta=app%2Findex.html%23%2Fcarteira">Entrar</a>
+      <small id="cart-peq">Ainda não tem conta? <a href="entrar.html?volta=app%2Findex.html%23%2Fcarteira#cadastro" style="color:#2D5A4C;font-weight:700">Crie grátis</a></small>
      </div>
     </div>
   </div>
@@ -542,6 +542,18 @@ section.fx{position:relative}
   addEventListener("load", monta);
   addEventListener("resize", monta);
 })();
+</script>
+<script>
+/* quem já entrou vê o atalho para a própria carteira no lugar do convite */
+(function(){ try {
+  var t = JSON.parse(localStorage.getItem("sb-trejgqstbpbcimofftcm-auth-token"));
+  if (!t || !t.user) return;
+  var b = document.getElementById("cart-btn"), s = document.getElementById("cart-peq"); if (!b) return;
+  var c = b.closest(".carteira-cartao");
+  b.href = "app/index.html#/carteira"; b.textContent = "Abrir minha carteira";
+  var cd = c.querySelector(".cadeado"); if (cd) cd.style.display = "none"; c.querySelector("h3").textContent = "Sua carteira"; c.querySelector("p").textContent = "Acompanhe e atualize os seus ativos.";
+  if (s) s.remove();
+} catch (e) {} })();
 </script>
 </body>
 </html>

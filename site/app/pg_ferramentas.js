@@ -213,11 +213,11 @@
       f.querySelector("[data-add]").onclick = function () {
         var x = K.qualquer(f.querySelector("[data-f=t]").value.trim()), v = K.lerNum(f.querySelector("[data-f=v]").value);
         if (!x || !(v > 0)) { msg.textContent = "Digite um código da lista e um preço maior que zero."; return; }
-        alvos.unshift({ t: x.t, v: v, lado: v < x.p ? "cair" : "subir" }); guardar("eu_alvos", alvos); msg.textContent = "Alerta criado neste navegador."; l.innerHTML = lista();
+        alvos.unshift({ t: x.t, v: v, lado: v < x.p ? "cair" : "subir" }); guardar("eu_alvos", alvos); msg.textContent = "Alerta salvo."; l.innerHTML = lista();
       };
       l.onclick = function (e) { var bt = e.target.closest("[data-x]"); if (bt) { alvos.splice(+bt.getAttribute("data-x"), 1); guardar("eu_alvos", alvos); l.innerHTML = lista(); } };
     });
-    return api.cab(p) + nota(U.acoes) + K.card("Novo alerta", form) + K.card("Meus alertas", '<div id="' + id + 'l">' + lista() + '</div><p class="aviso">No site pronto o aviso chega por e-mail ou Telegram. Aqui o alerta fica só neste navegador.</p>') + api.AVISO;
+    return api.cab(p) + nota(U.acoes) + K.card("Novo alerta", form) + K.card("Meus alertas", '<div id="' + id + 'l">' + lista() + '</div><p class="aviso">O alerta fica salvo. O aviso por e-mail ou Telegram ainda não está ligado.</p>') + api.AVISO;
   };
 
   /* ---------- calculadoras ---------- */

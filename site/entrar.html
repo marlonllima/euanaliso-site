@@ -135,8 +135,9 @@ input:focus{outline:2px solid var(--musgo);outline-offset:-1px;background:#fff}
       <section id="v-conta" hidden>
         <h1 id="conta-titulo">Você está dentro</h1>
         <div class="msg ok" id="o-conta" hidden></div>
-        <p class="corpo">Conta: <b id="conta-email"></b><br>A área de membros, com carteira e favoritos, abre em breve. Enquanto isso, todo o conteúdo aberto do site continua disponível.</p>
-        <a class="btn-form" href="index.html" style="display:block;text-align:center;line-height:48px;text-decoration:none">Ir para o site</a>
+        <p class="corpo">Conta: <b id="conta-email"></b><br>Sua carteira e seus favoritos ficam salvos na sua conta e abrem em qualquer aparelho.</p>
+        <a class="btn-form" id="abrir-carteira" href="app/index.html#/carteira" style="display:block;text-align:center;line-height:48px;text-decoration:none">Abrir minha carteira</a>
+        <a class="btn-sec" href="index.html" style="display:block;text-align:center;line-height:44px;text-decoration:none;box-sizing:border-box">Ir para o site</a>
         <button class="btn-sec" type="button" id="sair">Sair</button>
       </section>
     </div>
@@ -158,6 +159,12 @@ input:focus{outline:2px solid var(--musgo);outline-offset:-1px;background:#fff}
   var chegouDoEmail = /access_token|[?&]code=/.test(location.href);
   var emRecuperacao = /type=recovery/.test(location.hash);
   var sessaoAtiva = null;
+  var CHAVES = ["eu_lanc","eu_cart","eu_fav","eu_meta","eu_metas_cl","eu_alvos"]; /* a carteira guardada neste aparelho */
+  /* para onde ir depois de entrar: só páginas da área interna do próprio site */
+  var DESTINO = (function(){
+    var v = new URLSearchParams(location.search).get("volta") || "";
+    return /^app\/index\.html#\/[A-Za-z0-9\/_-]*$/.test(v) ? v : "app/index.html#/carteira";
+  })();
 
   function msg(id, texto){ var e = $(id); if(!e) return; if(texto){ e.textContent = texto; e.hidden = false; } else { e.hidden = true; } }
   function limpa(){ ["e-entrar","e-cadastro","e-confirme","o-confirme","e-esqueci","o-esqueci","e-nova","o-conta"].forEach(function(i){ msg(i, ""); }); }
@@ -215,6 +222,7 @@ input:focus{outline:2px solid var(--musgo);outline-offset:-1px;background:#fff}
         return;
       }
       $("entrar-senha").value = "";
+      location.href = DESTINO;
     });
   });
 
@@ -273,7 +281,7 @@ input:focus{outline:2px solid var(--musgo);outline-offset:-1px;background:#fff}
   });
 
   $("sair").addEventListener("click", function(){
-    if(sb) sb.auth.signOut().then(function(){ sessaoAtiva = null; history.replaceState(null, "", location.pathname); mostra("entrar"); });
+    if(sb) sb.auth.signOut().then(function(){ sessaoAtiva = null; CHAVES.forEach(function(k){ try{ localStorage.removeItem(k); }catch(e){} }); history.replaceState(null, "", location.pathname); mostra("entrar"); });
   });
 
   function pinta(sessao){

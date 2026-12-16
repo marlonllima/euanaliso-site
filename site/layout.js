@@ -171,10 +171,20 @@
     return '<div class="mg" data-g="ferr">' + a(ir("rastreador"), "Ferramentas") + '<div class="mega fm">' + cima + listas + '</div></div>';
   }
   function carteira(){ return '<div class="mg s" data-g="cart">' + a(ir("carteira"), "Carteira") + '<div class="drop dir">' + CART.map(function(i){ return a(ir(i[0]), i[1]); }).join("") + '</div></div>'; }
+  /* quem já entrou vê o nome no lugar do botão Entrar (a sessão fica guardada no aparelho) */
+  var USR = (function(){ try { var t = JSON.parse(localStorage.getItem("sb-trejgqstbpbcimofftcm-auth-token")); return t && t.user ? t.user : null; } catch(e){ return null; } })();
+  function esc(x){ return String(x).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+  function contaMenu(){
+    var nome = (USR.user_metadata && USR.user_metadata.nome) || String(USR.email || "").replace(/@.*/, "");
+    var p = nome.split(/[\s._-]+/).filter(Boolean), ini = ((p[0] || "?").charAt(0) + (p[1] ? p[1].charAt(0) : "")).toUpperCase();
+    return '<div class="cta"><div class="usr" id="usr"><button class="usr-b" id="usr-b" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Minha conta">' + esc(ini) + '</button>' +
+      '<div class="usr-m" role="menu"><div class="usr-n"><b>' + esc(nome) + '</b><small>' + esc(USR.email || "") + '</small></div>' +
+      '<a href="' + ir("carteira") + '" role="menuitem">Minha carteira</a><button id="usr-sair" type="button" role="menuitem">Sair</button></div></div></div>';
+  }
+  var cta = USR ? contaMenu() : '<div class="cta"><a class="btn p" href="' + B + 'entrar.html">Entrar</a></div>';
   var direita = APP === ""
-    ? '<form class="bsc" id="bsc"><input id="q" placeholder="Código ou nome" autocomplete="off" aria-label="Pesquisar ativo"></form>' +
-      '<div class="cta"><a class="btn p" href="' + B + 'entrar.html">Entrar</a></div>'
-    : '<div class="cta"><a class="btn p" href="' + (APP === null ? B + "entrar.html" : APP) + '">Entrar</a></div>';
+    ? '<form class="bsc" id="bsc"><input id="q" placeholder="Código ou nome" autocomplete="off" aria-label="Pesquisar ativo"></form>' + cta
+    : cta;
   var topo =
     (C.aviso ? '<div class="proto" role="note">' + C.aviso + '</div>' : '') +
     '<header class="top"><div class="w nav">' +
@@ -206,6 +216,26 @@
   var t = document.getElementById("topo"), r = document.getElementById("rodape");
   if (t) t.innerHTML = topo;
   if (r) r.innerHTML = rodape;
+
+  /* menu da conta: abre no clique, fecha fora dele e sai pela conta.js */
+  if (USR && t) {
+    var est = document.createElement("style");
+    est.textContent = ".usr{position:relative}.usr-b{width:38px;height:38px;border-radius:50%;border:0;background:var(--musgo,#2D5A4C);color:#fff;font:700 13px 'Manrope',sans-serif;cursor:pointer;letter-spacing:.02em}.usr-b:hover{background:#244A3E}" +
+      ".usr-m{display:none;position:absolute;right:0;top:calc(100% + 10px);min-width:230px;background:#fff;border:1px solid var(--line,#E3E6EA);border-radius:12px;box-shadow:0 12px 32px rgba(17,18,20,.12);padding:6px;z-index:60}.usr.ab .usr-m{display:block}" +
+      ".usr-n{padding:10px 12px 8px;border-bottom:1px solid var(--line,#E3E6EA);margin-bottom:4px}.usr-n b{display:block;font:700 14px 'Manrope',sans-serif;color:var(--ink,#111214)}.usr-n small{display:block;font:500 12px 'Manrope',sans-serif;color:var(--stone,#6B7280);word-break:break-all}" +
+      ".usr-m a,.usr-m button{display:block;width:100%;text-align:left;padding:9px 12px;border:0;background:none;border-radius:8px;font:600 14px 'Manrope',sans-serif;color:var(--ink,#111214);cursor:pointer}.usr-m a:hover,.usr-m button:hover{background:var(--soft,#F5F7F6)}";
+    document.head.appendChild(est);
+    var ub = document.getElementById("usr-b"), uw = document.getElementById("usr");
+    ub.addEventListener("click", function(e){ e.stopPropagation(); var ab = uw.classList.toggle("ab"); ub.setAttribute("aria-expanded", ab ? "true" : "false"); });
+    document.addEventListener("click", function(e){ if (!uw.contains(e.target)) { uw.classList.remove("ab"); ub.setAttribute("aria-expanded", "false"); } });
+    document.addEventListener("keydown", function(e){ if (e.key === "Escape") { uw.classList.remove("ab"); ub.setAttribute("aria-expanded", "false"); } });
+    function contaJs(){
+      if (window.EU_CONTA) return Promise.resolve(window.EU_CONTA);
+      return new Promise(function(ok){ var sc = document.createElement("script"); sc.src = B + "conta.js"; sc.onload = function(){ ok(window.EU_CONTA); }; document.head.appendChild(sc); });
+    }
+    contaJs();
+    document.getElementById("usr-sair").addEventListener("click", function(){ this.disabled = true; contaJs().then(function(c){ c.sair(); }); });
+  }
 
   /* marca no menu onde a pessoa está (usado pela área interna) */
   window.EU_MARCAR = function(caminho){
