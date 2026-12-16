@@ -131,10 +131,17 @@
     return cab(p) + t + card("Títulos disponíveis", tabela(["Título", "Rentabilidade anual", "Rentabilidade estimada", "Preço (unidade)", "Vencimento"], 8)) + card("Quanto rende e quanto paga de imposto", tabela(["Dias", "Alíquota", "Dias", "Alíquota"], 4, false)) + FAQ;
   };
   /* ---------- carteiras (exemplo): o seletor é funcional, os números continuam placeholders ---------- */
-  var CARTS = [{ id: "b3", n: "Carteira B3", o: "B3" }, { id: "man", n: "Carteira manual", o: "Manual" }, { id: "out", n: "Outra corretora", o: "Manual" }];
-  var EST = { cur: "todas" };
-  try { var sv = JSON.parse(localStorage.getItem("eu_cart") || "null"); if (sv && sv.carts && sv.carts.length) { CARTS = sv.carts; EST.cur = sv.cur; } } catch (e) { }
-  function salvar() { try { localStorage.setItem("eu_cart", JSON.stringify({ carts: CARTS, cur: EST.cur })); } catch (e) { } }
+  var EXEMPLO = false; try { EXEMPLO = sessionStorage.getItem("eu_exemplo") === "1"; } catch (e) { }
+  var CARTS = EXEMPLO ? [{ id: "b3", n: "Carteira B3", o: "B3" }, { id: "man", n: "Carteira manual", o: "Manual" }, { id: "out", n: "Outra corretora", o: "Manual" }] : [{ id: "man", n: "Minha carteira", o: "Manual" }];
+  var EST = { cur: EXEMPLO ? "todas" : "man" };
+  if (!EXEMPLO) try {
+    var sv = JSON.parse(localStorage.getItem("eu_cart") || "null");
+    if (sv && sv.carts) { /* carteiras de demonstração de versões antigas não entram na conta da pessoa */
+      var cs = sv.carts.filter(function (c) { return c.id !== "b3" && c.id !== "out"; });
+      if (cs.length) { CARTS = cs; EST.cur = sv.cur === "todas" || cs.some(function (c) { return c.id === sv.cur; }) ? sv.cur : cs[0].id; }
+    }
+  } catch (e) { }
+  function salvar() { if (EXEMPLO) return; try { localStorage.setItem("eu_cart", JSON.stringify({ carts: CARTS, cur: EST.cur })); } catch (e) { } }
   function atual() { return CARTS.filter(function (c) { return c.id === EST.cur; })[0] || null; }
   function wsHtml() {
     var c = atual();
@@ -159,9 +166,9 @@
   var CABAS = [["carteira", "Resumo"], ["carteira/rentabilidade", "Rentabilidade"], ["carteira/patrimonio", "Patrimônio"], ["carteira/lancamentos", "Lançamentos"], ["carteira/proventos", "Proventos"], ["carteira/rebalanceamento", "Rebalanceamento"], ["carteira/metas", "Metas"], ["carteira/imposto-de-renda", "Imposto de renda"], ["carteira/integracao-b3", "Integração B3"], ["carteira/favoritos", "Favoritos"]];
   function cartTop(r) {
     var c = atual(), x;
-    if (!c) x = '<div class="cx"><span class="mut">consolidado de ' + CARTS.length + ' carteiras</span></div><div class="alert">A visão consolidada soma todas as carteiras. Se o mesmo ativo está em duas delas (por exemplo, na carteira sincronizada com a B3 e também lançado à mão), a posição aparece somada e marcada com ⚠ para você conferir a duplicidade. O imposto de renda é sempre apurado por CPF, portanto consolidado.</div>';
+    if (!c) x = (CARTS.length > 1 ? '<div class="cx"><span class="mut">consolidado de ' + CARTS.length + ' carteiras</span></div><div class="alert">A visão consolidada soma todas as carteiras. Se o mesmo ativo está em duas delas (por exemplo, na carteira sincronizada com a B3 e também lançado à mão), a posição aparece somada e marcada com ⚠ para você conferir a duplicidade. O imposto de renda é sempre apurado por CPF, portanto consolidado.</div>' : "");
     else x = '<div class="cx">' + (c.o === "B3" ? '<span class="chip free">B3 · somente leitura</span><span class="mut">Posição pode ter até 4 dias úteis de atraso. Renda fixa bancária, CRI/CRA, debêntures, termo, aluguel e cripto não vêm da B3.</span>' : '<span class="chip dep">Manual</span><span class="mut">Você lança, importa planilha ou nota de corretagem.</span>') + '</div>';
-    return '<div class="ws top-ws" id="ws"></div><p class="demo"><span class="chip dep">Carteira de demonstração</span></p>' + x + '<div class="tabs">' + CABAS.map(function (t) { return '<a class="' + (t[0] === r ? "on" : "") + '" href="#/' + t[0] + '">' + t[1] + '</a>'; }).join("") + '</div>';
+    return '<div class="ws top-ws" id="ws"></div>' + (EXEMPLO ? '<p class="demo"><span class="chip dep">Exemplo</span> <span class="mut">Números fictícios, só para conhecer a ferramenta.</span> <a href="#" data-exemplo="0">Voltar para a minha carteira</a></p>' : "") + x + '<div class="tabs">' + CABAS.map(function (t) { return '<a class="' + (t[0] === r ? "on" : "") + '" href="#/' + t[0] + '">' + t[1] + '</a>'; }).join("") + '</div>';
   }
   function barras() {
     var s = ""; [60, 72, 68, 80, 76, 90, 84, 96, 92, 100, 104, 110].forEach(function (h, i) { s += '<rect x="' + (14 + i * 48) + '" y="' + (190 - h) + '" width="32" height="' + h * 0.62 + '" fill="#E3E5EA"/><rect x="' + (14 + i * 48) + '" y="' + (190 - h * 0.38) + '" width="32" height="' + h * 0.38 + '" fill="#F0F1F4"/>'; });
@@ -296,6 +303,11 @@
   Object.keys(window.EU_PAGES || {}).forEach(function (k) {
     var velho = R[k];
     R[k] = function (p, a, b) { var h = window.EU_PAGES[k](p, a, b, API); return h == null ? velho(p, a, b) : h; };
+  });
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("[data-exemplo]"); if (!a) return; e.preventDefault();
+    try { if (a.getAttribute("data-exemplo") === "1") sessionStorage.setItem("eu_exemplo", "1"); else sessionStorage.removeItem("eu_exemplo"); } catch (x) { }
+    location.hash = "#/carteira"; location.reload();
   });
   casca(); window.addEventListener("hashchange", rota); rota();
 })();

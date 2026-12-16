@@ -1,17 +1,18 @@
-/* Minha carteira: resumo e abas. Posições de EXEMPLO; o que a pessoa lança fica só no navegador dela. */
+/* Minha carteira: resumo e abas. A carteira da pessoa nasce vazia; o exemplo (números fictícios) só aparece se ela pedir e nunca grava nada. */
 (function () {
   var K = window.EU_KIT, P = window.EU_PAGES;
-  var guardar = function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } };
+  var EXEMPLO = false; try { EXEMPLO = sessionStorage.getItem("eu_exemplo") === "1"; } catch (e) { }
+  var guardar = function (k, v) { if (EXEMPLO) return; try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } };
   var ler = function (k, padrao) { try { return JSON.parse(localStorage.getItem(k)) || padrao; } catch (e) { return padrao; } };
   var CLASSE = { acoes: "Ações", fiis: "FIIs", etfs: "ETFs", bdrs: "BDRs", stocks: "Stocks", reits: "REITs", criptomoedas: "Criptomoedas", rf: "Renda fixa" };
   var qtd = function (v) { return Number(v).toLocaleString("pt-BR", { maximumFractionDigits: 8 }); }; /* cripto tem fração */
   /* carteira, código, quantidade, preço médio */
-  var BASE = {
+  var BASE = EXEMPLO ? {
     b3: [["PETR4", 400, 29.33], ["VALE3", 200, 54.87], ["ITUB4", 500, 25.28], ["WEGE3", 150, 34.31], ["HGLG11", 120, 136.05], ["KNCR11", 200, 87.29], ["IVVB11", 40, 333.68]],
     man: [["BBAS3", 300, 23.39], ["MXRF11", 1500, 8.64], ["BOVA11", 80, 121.52], ["AAPL34", 120, 52.46]],
     out: [["TAEE11", 250, 29.76], ["XPML11", 90, 95.80], ["rf:CDB 110% do CDI", 1, 25000], ["rf:Tesouro IPCA+ 2035", 1, 18000]]
-  };
-  var lanc = function () { return ler("eu_lanc", []); };
+  } : {};
+  var lanc = function () { return EXEMPLO ? [] : ler("eu_lanc", []); };
 
   var quando = function (d) { var m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(d || ""); return m ? m[3] * 10000 + m[2] * 100 + +m[1] : 0; };
   /* operações de uma carteira na ordem em que aconteceram: as do exemplo e depois as lançadas, por data.
@@ -110,7 +111,7 @@
   }
   function provMes(pos) { var ano = soma(pos, "prov"), r = K.rnd("prov"); return MESES.map(function (m, i) { return [m, ano / 12 * r(0.5, 1.6)]; }); }
   var curto = function (v) { return v >= 1000 ? K.num(v / 1000, 1) + " mil" : K.num(v, 0); };
-  var vazia = '<div class="empty"><b>Esta carteira está vazia</b><span>Comece lançando uma compra.</span><div><a class="btn p" href="#/carteira/lancamentos">Adicionar lançamento</a></div></div>';
+  var vazia = '<div class="empty"><b>Sua carteira ainda está vazia</b><span>Adicione o seu primeiro lançamento para ver patrimônio, rentabilidade e proventos.</span><div><a class="btn p" href="#/carteira/lancamentos">Adicionar lançamento</a><a class="btn o" href="#" data-exemplo="1">Ver uma carteira de exemplo</a><a class="btn o dis">Importar planilha (em breve)</a></div></div>';
   /* legenda embaixo do gráfico, com o mesmo traço da linha */
   var leg = function (l) { return '<div class="leg-g">' + l.map(function (x) { return '<span><i style="border-top:2px ' + (x[2] ? "dashed " : "solid ") + x[1] + '"></i>' + x[0] + '</span>'; }).join("") + '</div>'; };
   var CARTEIRAS = { b3: "Carteira B3", man: "Carteira manual", out: "Outra corretora" };
@@ -166,7 +167,6 @@
   function topo(api, titulo, r) { var c = api.atual(); return '<div class="crumb"><a href="#/">Início</a> › Minha carteira</div><div class="ph"><div><h1>' + titulo + '</h1></div></div>' + api.cartTop(r); }
   P.carteira = function (p, a, b, api) {
     var c = api.atual();
-    if (c && c.vazia && !posicoes(c).length) return null;
     return topo(api, "Resumo", "carteira") + resumo(c) + api.AVISO;
   };
 
@@ -248,6 +248,7 @@
       var f = m.querySelector("#" + id), l = m.querySelector("#" + id + "l"), msg = m.querySelector("#" + id + "m");
       if (f) f.querySelector("button").onclick = function () {
         var g = function (n) { return f.querySelector("[data-f=" + n + "]").value.trim(); }, x = K.qualquer(g("t")), q = K.lerNum(g("q")), pm = K.lerNum(g("pm"));
+        if (EXEMPLO) { msg.textContent = "Esta é uma carteira de exemplo e não grava lançamentos. Volte para a sua carteira para lançar."; return; }
         if (!x || !(q > 0) || !(pm > 0)) { msg.textContent = "Informe um código da lista, a quantidade e o preço."; return; }
         if (!quando(g("data"))) { msg.textContent = "Escreva a data assim: 05/12/2026."; return; }
         var todos = lanc(), antes = excesso(cart, todos, x.t); todos.unshift({ cart: cart, op: g("op"), t: x.t, data: g("data"), q: q, pm: pm });
