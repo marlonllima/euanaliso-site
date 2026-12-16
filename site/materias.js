@@ -1,5 +1,27 @@
 window.MATERIAS = [
  {
+  "id": "acervo-da-biblioteca-nacional-sera-usado-para-criar-ia-brasileira",
+  "t": "Acervo da Biblioteca Nacional será usado para criar IA brasileira",
+  "iso": "2026-12-16T17:16-03:00",
+  "cat": "Economia",
+  "resumo": "",
+  "img": "https://imagens.ebc.com.br/cB8QMK7XG-6_urbbA38yOH-YcXc=/1170x700/smart/https://agenciabrasil.ebc.com.br/sites/default/files/thumbnails/image/_82t3959_1.jpg?itok=ETW5Cmgr",
+  "foto": "Fernando Frazão/Agência Brasil",
+  "corpo": "<p>O vasto acervo da Fundação Biblioteca Nacional (FBN) será usado na criação de uma inteligência artificial (IA) brasileira. O protocolo de intenções que marca o início do projeto foi firmado nesta semana, em Brasília, entre a FBN, a Agência Brasileira de Inteligência (ABIN) e o Laboratório Nacional de Computação Científica (LNCC).<\/p>\n<p><strong>A proposta utilizará mais de 3 milhões de documentos de livre acesso<\/strong>, incluindo mais de 8 mil títulos de periódicos digitalizados, o que representa milhões de páginas de informação, além de um acervo com mais de 10 milhões de itens.<\/p>\n<p> De acordo com o Ministério da Cultura (MinC), ao qual a FBN é vinculada, a IA vai ajudar a integrar o patrimônio da memória brasileira, ampliando seus níveis e possibilidades de consulta e acesso.<\/p>\n<p>Segundo o protocolo, <strong>caberá ao LNCC e à Abin produzir, em conjunto, tecnologia em software e hardware para atender às demandas mais avançadas dos modelos de linguagem de aprendizado<\/strong>.<\/p>\n<p>“Acreditamos que esse primeiro passo representará um importante reforço à nossa soberania digital, incluindo todos os brasileiros e brasileiras, sem distinção, e contribuindo para que essa ferramenta tão relevante torne nossa República cada vez mais democrática”, disse a ministra da Cultura, Margareth Menezes.<\/p>\nO diretor-geral da ABIN, Luiz Fernando Corrêa, recebeu o presidente da Fundação Biblioteca Nacional, o professor Marco Americo Lucchesi, para assinatura de Protocolo de Intenções entre as duas instituições. Foto: <strong>ABIN/Divulgação<\/strong>",
+  "link": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/acervo-da-biblioteca-nacional-sera-usado-para-criar-ia-brasileira"
+ },
+ {
+  "id": "viamobilidade-tem-sete-dias-para-se-pronunciar-sobre-processos",
+  "t": "ViaMobilidade tem sete dias para se pronunciar sobre processos",
+  "iso": "2026-12-16T17:05-03:00",
+  "cat": "Economia",
+  "resumo": "",
+  "img": "https://imagens.ebc.com.br/nvo7d_qtPQLfCzh7cyRvt1pUVDA=/1170x700/smart/https://agenciabrasil.ebc.com.br/sites/default/files/thumbnails/image/img_8379.jpg?itok=A-lx3vwV",
+  "foto": "Rovena Rosa/Agência Brasil",
+  "corpo": "<p>Um dia depois de o governador de São Paulo, Tarcísio de Freitas, <a href=\"https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/sao-paulo-fara-intervencao-em-duas-linhas-de-trem-da-mobilidade\" target=\"_blank\" rel=\"noopener nofollow\">ter anunciado uma intervenção na concessão<\/a> das linhas 8-Diamante e 9-Esmeralda de trens metropolitanos, <strong>a Agência Reguladora de Serviços Públicos Delegados de Transporte do estado de São Paulo (Artesp) deu um prazo de sete dias para que Via Mobilidade, concessionária responsável pelas linhas, apresente suas alegações finais sobre quatro processos administrativos sancionadores que tramitam há alguns anos.<\/strong><\/p>\n<p>As quatro notificações foram publicadas na edição desta quarta-feira (16) do Diário Oficial do Estado. <strong>A concessionária deverá se manifestar antes que a Artesp aplique ou não penalidades sobre a empresa.<\/strong><\/p>\n<p> Também hoje, o governo de São Paulo publicou, no Diário Oficial, o <a href=\"https://doe.sp.gov.br/executivo/decretos/decreto-n-71111-de-16-de-dezembro-de-2026-202612161182022363350\" target=\"_blank\" rel=\"noopener nofollow\">decreto que formaliza a intervenção nas duas linhas de trem<\/a>. <strong>Segundo o decreto, a intervenção ocorrerá pelo prazo de 180 dias, sem possibilidade de prorrogação. <\/strong><\/p>\n<p>O decreto determina que o interventor será Michael Sotelo Cerqueira, atual presidente da Companhia Paulista de Trens Metropolitanos (CPTM). Ele ficará responsável pelos “atos de gestão e de administração da concessionária”.<\/p>\n<p>A Linha 8-Diamante liga as estações Júlio Prestes (na capital paulista) a Amador Bueno (na cidade de Itapevi). Já a Linha 9-Esmeralda liga a estação Osasco (na cidade de mesmo nome) a Varginha (no extremo sul da capital paulista).<\/p>\n<p>Procurada pela <strong>Agência Brasil<\/strong>, a Via Mobilidade informou estar ciente das notificações que foram publicadas hoje no Diário Oficial e disse que “apresentará suas manifestações dentro do prazo legal de sete dias”.<\/p>\n<p>“A concessionária reitera seu compromisso com a transparência, a conformidade regulatória e a qualidade dos serviços prestados aos clientes, permanecendo à disposição das autoridades para os esclarecimentos necessários”, escreveu ela, em nota.<\/p>",
+  "link": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/viamobilidade-tem-sete-dias-para-se-pronunciar-sobre-processos"
+ },
+ {
   "id": "brasil-criou-56-milhoes-de-empregos-com-carteira-desde-2023-diz-mte",
   "t": "Brasil criou 5,6 milhões de empregos com carteira desde 2023, diz MTE",
   "iso": "2026-12-16T15:01-03:00",
