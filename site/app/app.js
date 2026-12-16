@@ -149,7 +149,51 @@
     return '<button class="wb" type="button"><span class="wi">▤</span><span class="wn"><small>Carteira</small><b>' + (c ? esc(c.n) : "Todas as carteiras") + '</b></span><i class="chev"></i></button><div class="wl">' +
       op("todas", "Todas as carteiras", "Visão consolidada · " + CARTS.length + " carteiras", !c) +
       CARTS.map(function (x) { return op(x.id, x.n, x.o === "B3" ? "Sincronizada com a B3 · somente leitura" : "Lançamentos manuais", c && c.id === x.id); }).join("") +
-      '<button class="wo add" type="button" data-c="nova">+ Criar nova carteira</button></div>';
+      '<button class="wo add" type="button" data-c="nova">+ Criar nova carteira</button>' +
+      (EXEMPLO ? "" : '<button class="wo add" type="button" data-c="gerenciar">Gerenciar carteiras</button>') + '</div>';
+  }
+  /* janela "Gerenciar carteiras": renomear, excluir e apagar tudo (só na carteira da pessoa, nunca no exemplo) */
+  var CHAVES_CART = ["eu_lanc", "eu_cart", "eu_fav", "eu_meta", "eu_metas_cl", "eu_alvos"];
+  function lancsSalvos() { try { return JSON.parse(localStorage.getItem("eu_lanc") || "[]") || []; } catch (e) { return []; } }
+  function gerenciar() {
+    if (EXEMPLO || document.querySelector(".mdl")) return;
+    var m = document.createElement("div"), conf = null, aviso = "";
+    m.className = "mdl";
+    function fecha() { document.removeEventListener("keydown", tecla); m.remove(); }
+    function tecla(e) { if (e.key === "Escape") fecha(); }
+    function desenha() {
+      var ls = lancsSalvos(), unica = CARTS.length === 1;
+      m.innerHTML = '<div class="mdl-c" role="dialog" aria-modal="true" aria-label="Gerenciar carteiras"><header><b>Gerenciar carteiras</b><button type="button" class="mdl-x" data-a="fecha" aria-label="Fechar">×</button></header>' +
+        (aviso ? '<p class="mdl-ok">' + esc(aviso) + '</p>' : "") +
+        CARTS.map(function (c, i) {
+          var n = ls.filter(function (l) { return l.cart === c.id; }).length, rotulo = n + (n === 1 ? " lançamento" : " lançamentos");
+          var q = conf === "c" + i ? '<div class="mdl-q"><span>' + (unica ? "Apagar " + rotulo + " desta carteira?" : "Excluir “" + esc(c.n) + "” com " + rotulo + "?") + " Não dá para desfazer.</span><div><button type=\"button\" class=\"btn o sm dg\" data-a=\"sim\">" + (unica ? "Sim, apagar" : "Sim, excluir") + '</button> <button type="button" class="btn o sm" data-a="nao">Cancelar</button></div></div>' : "";
+          return '<div class="mdl-r" data-i="' + i + '"><input class="inp" value="' + esc(c.n) + '" maxlength="40" aria-label="Nome da carteira"><small class="mut">' + rotulo + '</small><div><button type="button" class="btn o sm" data-a="ren">Salvar nome</button> <button type="button" class="btn o sm dg" data-a="del">' + (unica ? "Esvaziar" : "Excluir") + '</button></div>' + q + '</div>';
+        }).join("") +
+        '<div class="mdl-z"><b>Apagar tudo</b><span class="mut">Remove carteiras, lançamentos, favoritos, metas e alertas da sua conta.</span>' +
+        (conf === "tudo" ? '<div class="mdl-q"><span>Apagar todos os seus dados da carteira? Não dá para desfazer.</span><div><button type="button" class="btn o sm dg" data-a="sim">Sim, apagar tudo</button> <button type="button" class="btn o sm" data-a="nao">Cancelar</button></div></div>' : '<div><button type="button" class="btn o sm dg" data-a="tudo">Apagar todos os meus dados da carteira</button></div>') + '</div></div>';
+    }
+    m.addEventListener("click", function (e) {
+      if (e.target === m) return fecha();
+      var b = e.target.closest("[data-a]"); if (!b) return;
+      var a = b.getAttribute("data-a"), row = b.closest(".mdl-r"), i = row ? +row.getAttribute("data-i") : -1;
+      aviso = "";
+      if (a === "fecha") return fecha();
+      if (a === "ren") { var nome = row.querySelector("input").value.trim(); if (!nome) { aviso = "Escreva um nome para a carteira."; } else { CARTS[i].n = nome.slice(0, 40); salvar(); ligaWs(); rota(); aviso = "Nome salvo."; } }
+      else if (a === "del") conf = "c" + i;
+      else if (a === "tudo") conf = "tudo";
+      else if (a === "nao") conf = null;
+      else if (a === "sim") {
+        if (conf === "tudo") { CHAVES_CART.forEach(function (k) { try { localStorage.removeItem(k); } catch (x) { } }); location.hash = "#/carteira"; location.reload(); return; }
+        var k = +conf.slice(1), id = CARTS[k].id, nome2 = CARTS[k].n;
+        try { localStorage.setItem("eu_lanc", JSON.stringify(lancsSalvos().filter(function (l) { return l.cart !== id; }))); } catch (x) { }
+        if (CARTS.length > 1) { CARTS.splice(k, 1); if (EST.cur === id) EST.cur = CARTS[0].id; aviso = "Carteira “" + nome2 + "” excluída."; } else aviso = "Lançamentos apagados.";
+        conf = null; salvar(); ligaWs(); rota();
+      }
+      desenha();
+    });
+    document.addEventListener("keydown", tecla);
+    desenha(); document.body.appendChild(m);
   }
   function ligaWs() {
     var w = $("#ws"); w.innerHTML = wsHtml();
@@ -157,6 +201,7 @@
     [].forEach.call(w.querySelectorAll(".wo"), function (b) {
       b.onclick = function () {
         var id = b.getAttribute("data-c");
+        if (id === "gerenciar") { w.classList.remove("open"); gerenciar(); return; }
         if (id === "nova") { var n = CARTS.length + 1; CARTS.push({ id: "n" + Date.now(), n: "Nova carteira " + n, o: "Manual", vazia: true }); id = CARTS[CARTS.length - 1].id; }
         EST.cur = id; salvar(); ligaWs(); w.classList.remove("open");
         if (location.hash.indexOf("#/carteira") !== 0) location.hash = "#/carteira"; else rota();
@@ -299,7 +344,7 @@
     document.title = "euanaliso / " + (p ? p.t : $("#main h1") && /^Não encontramos/.test($("#main h1").textContent) ? "Página não encontrada" : /^(acoes|fiis|etfs|stocks|bdrs|reits|criptomoedas)\/(?!conversor)/.test(path) ? decodeURIComponent(path.split("/")[1]).toUpperCase() : (($("#main h1") || {}).textContent || "Início").trim());
   }
   /* páginas prontas (arquivos pg_*.js) entram no lugar do esqueleto; se devolverem null, fica o desenho antigo */
-  var API = { cab: cab, AVISO: AVISO, chip: chip, atual: atual, cartTop: cartTop };
+  var API = { cab: cab, AVISO: AVISO, chip: chip, atual: atual, cartTop: cartTop, carts: function () { return CARTS; } };
   Object.keys(window.EU_PAGES || {}).forEach(function (k) {
     var velho = R[k];
     R[k] = function (p, a, b) { var h = window.EU_PAGES[k](p, a, b, API); return h == null ? velho(p, a, b) : h; };

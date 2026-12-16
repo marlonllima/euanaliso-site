@@ -236,7 +236,7 @@
     }
   };
   function lancamentos(api, ativo) {
-    var c = api.atual(), cart = c ? c.id : "man", id = K.id("ln"), b3 = c && c.o === "B3";
+    var c = api.atual(), cart = c ? c.id : ((api.carts().filter(function (x) { return x.o !== "B3"; })[0] || {}).id || "man"), id = K.id("ln"), b3 = c && c.o === "B3";
     var lista = function () {
       var meus = lanc().map(function (l, i) { return { l: l, i: i }; }).filter(function (o) { return !c || o.l.cart === c.id; });
       var base = Object.keys(BASE).filter(function (k) { return !c || k === c.id; }).reduce(function (a, k) { return a.concat(BASE[k].map(function (x, j) { return { l: { t: x[0], q: x[1], pm: x[2], op: "Compra", data: K.dois(3 + j * 3) + "/0" + (2 + j % 7) + "/2026" } }; })); }, []);
