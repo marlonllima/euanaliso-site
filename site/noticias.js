@@ -1,16 +1,34 @@
-/* coletado pela brapi.dev em 2026-12-16T11:20-03:00 */
+/* coletado pela brapi.dev em 2026-12-16T12:20-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "Juros do Tesouro IPCA+ recuam após abertura em alta com dólar mais fraco",
+  "link": "https://www.infomoney.com.br/onde-investir/tesouro-direto-abertura-fechamento-16122026/",
+  "quando": "16/12 12:13",
+  "fonte": "InfoMoney"
+ },
+ {
+  "t": "Fed: Bowman diz que inflação nos EUA segue persistente e mais disseminada",
+  "link": "https://valor.globo.com/financas/noticia/2026/12/16/bowman-do-fed-diz-que-presses-inflacionrias-persistem-e-esto-se-tornando-mais-disseminadas-nos-eua.ghtml",
+  "quando": "16/12 12:00",
+  "fonte": "Valor Econômico"
+ },
+ {
+  "t": "Dólar renova máxima em 21 meses com aposta de alta do Fed em janeiro",
+  "link": "https://valor.globo.com/financas/noticia/2026/12/16/dolar-hoje-segue-nas-maximas-de-quase-2-anos-no-exterior-com-apostas-em-altas-de-juros-pelo-fed.ghtml",
+  "quando": "16/12 11:18",
+  "fonte": "Valor Econômico"
+ },
+ {
+  "t": "Cagece leiloa PPPs de esgoto com R$ 2,9 bilhões em investimentos",
+  "link": "https://valor.globo.com/empresas/noticia/2026/12/16/leilao-saneamento-ceara-licita-2-ppps-de-esgoto-com-previsao-de-r-29-bi-de-investimento.ghtml",
+  "quando": "16/12 11:17",
+  "fonte": "Valor Econômico"
+ },
  {
   "t": "Marinho diz que corte de vale-alimentação após fim da escala 6x1 seria mesquinharia",
   "link": "https://g1.globo.com/economia/noticia/2026/12/16/fim-da-escala-6x1-ministro-do-trabalho-diz-que-seria-mesquinharia-empresa-reduzir-vale-alimentacao-ou-refeicao.ghtml",
   "quando": "16/12 11:06",
   "fonte": "g1"
- },
- {
-  "t": "TRXF11 puxa giro de R$ 558 milhões por dia e concentração do mercado sobe a 45,3%",
-  "link": "https://www.infomoney.com.br/onde-investir/fiis-mais-negociados-novembro-trxf11/",
-  "quando": "16/12 11:00",
-  "fonte": "InfoMoney"
  },
  {
   "t": "Dívida pública: cronograma de emissões de 2027 sai sexta, às 15h, com entrevista de Daniel Cardoso Leal",
@@ -43,33 +61,15 @@ window.NOTICIAS = [
   "fonte": "InvestNews"
  },
  {
-  "t": "Dólar fica perto de R$ 5,77 com DXY em alta de 0,57% e euro caindo 0,71%",
+  "t": "Dólar recua 0,07% ante o real e destoa de moeda forte no exterior",
   "link": "https://valor.globo.com/financas/noticia/2026/12/16/dolar-a-vista-opera-estavel-mesmo-com-valorizacao-global-da-moeda-americana.ghtml",
   "quando": "16/12 09:40",
   "fonte": "Valor Econômico"
  },
  {
-  "t": "Dólar sobe 0,44% e retoma os R$ 5,80 com apostas em juros altos em 2027",
-  "link": "https://www.infomoney.com.br/mercados/dolar-hoje-abertura-fechamento-comercial-turismo-16122026/",
-  "quando": "16/12 09:22",
+  "t": "PMI composto dos EUA desacelera a 51,3 em dezembro e produção nas fábricas contrai",
+  "link": "https://www.infomoney.com.br/economia/atividade-empresarial-nos-eua-desacelera-com-contracao-nas-fabricas-mostra-pmi/",
+  "quando": "16/12 12:13",
   "fonte": "InfoMoney"
- },
- {
-  "t": "Ibovespa Futuro cede 0,37% com foco em IA e juros de 2027",
-  "link": "https://www.infomoney.com.br/mercados/ibovespa-futuro-hoje-abertura-fechamento-16122026/",
-  "quando": "16/12 09:14",
-  "fonte": "InfoMoney"
- },
- {
-  "t": "Ibovespa cai a 162.466 pontos, menor nível desde 13 de janeiro",
-  "link": "https://g1.globo.com/economia/noticia/2026/12/16/dolar-ibovespa.ghtml",
-  "quando": "16/12 09:00",
-  "fonte": "g1"
- },
- {
-  "t": "Índice do dólar a 106,34 derruba ouro para US$ 3.655,9 por onça",
-  "link": "https://valor.globo.com/financas/noticia/2026/12/16/ouro-cai-mais-de-1-pontos-percentuais-com-dlar-forte-e-apostas-em-aumento-de-juros-pelo-fed.ghtml",
-  "quando": "16/12 08:36",
-  "fonte": "Valor Econômico"
  }
 ];
