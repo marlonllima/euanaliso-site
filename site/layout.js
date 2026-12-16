@@ -194,10 +194,15 @@
       '<div><img src="' + B + 'assets/logo-escuro.svg" alt="euanaliso"><p style="max-width:300px;margin:0">Dados de mercado e ferramentas para quem investe por conta própria. O que importa para decidir.</p></div>' +
       '<div><h6>Mercado</h6>' + col([["Ações", classeF("acoes")], ["FIIs", classeF("fiis")], ["ETFs", classeF("etfs")], APP === null ? ["Resumo do mercado", B + "mercado-hoje.html"] : ["BDRs", ir("bdrs")]]) + '</div>' +
       '<div><h6>Ferramentas</h6>' + col(APP === null ? [["Calculadoras", B + "calculadoras.html"], ["Glossário", B + "glossario.html"], ["Comparar", HOME + "#comparar"], ["Ferramentas", HOME + "#ferramentas"], ["Notícias", HOME + "#noticias"]] : [["Comparador", ir("comparador")], ["Calculadoras", ir("calculadoras")], ["Agenda de dividendos", ir("agenda-dividendos")], ["Carteira", ir("carteira")]]) + '</div>' +
+      '<div><h6>euanaliso</h6>' + col([["Sobre", B + "sobre.html"], ["Contato", B + "contato.html"], ["Perguntas frequentes", B + "perguntas.html"]]) + '</div>' +
       '</div><div class="legal">O euanaliso é um site de dados e ferramentas. Todo o conteúdo é informativo e não constitui recomendação, oferta ou aconselhamento de investimento. ' +
     'Rentabilidade passada não garante resultados futuros. ' +
     'Dados de provedores de mercado e de fontes públicas, como CVM, Banco Central e Tesouro Nacional; confira a data de cada número e os selos de exemplo. ' +
-    'Cada investidor é responsável pelas suas decisões.</div></div></footer>';
+    'Cada investidor é responsável pelas suas decisões. ' +
+    'O euanaliso não entra em contato para pedir senhas, dados bancários ou informações pessoais por telefone ou e-mail; fique atento a tentativas de fraude.</div>' +
+    '<div class="rod-fim"><span>© 2026 euanaliso. Todos os direitos reservados.</span><nav aria-label="Informações legais">' +
+      a(B + "termos.html", "Termos de uso") + a(B + "privacidade.html", "Política de privacidade") + a(B + "aviso-legal.html", "Aviso legal") + a(B + "contato.html", "Fale conosco") +
+    '</nav></div></div></footer>';
   var t = document.getElementById("topo"), r = document.getElementById("rodape");
   if (t) t.innerHTML = topo;
   if (r) r.innerHTML = rodape;

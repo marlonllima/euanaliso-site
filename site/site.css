@@ -157,6 +157,9 @@ footer img{height:24px;margin-bottom:14px}
 footer h6{margin:0 0 12px;color:#fff;font-size:13px}
 footer a{display:block;padding:4px 0}
 footer a:hover{color:#fff}
+footer .rod-fim{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;margin-top:18px;font-size:12.5px;color:#80869A}
+footer .rod-fim nav{display:flex;flex-wrap:wrap;gap:6px 22px}
+footer .rod-fim a{display:inline;padding:0}
 footer .legal{border-top:1px solid var(--dkline);margin-top:34px;padding-top:22px;font-size:12.5px;line-height:1.6;color:#80869A}
 
 /* ficha do ativo */
