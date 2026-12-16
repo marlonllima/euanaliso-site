@@ -1,13 +1,37 @@
-/* coletado pela brapi.dev em 2026-12-16T10:20-03:00 */
+/* coletado pela brapi.dev em 2026-12-16T11:20-03:00 */
 window.NOTICIAS = [
  {
-  "t": "Mercado prevê desaceleração em 2027 sem alívio proporcional na ociosidade",
+  "t": "Marinho diz que corte de vale-alimentação após fim da escala 6x1 seria mesquinharia",
+  "link": "https://g1.globo.com/economia/noticia/2026/12/16/fim-da-escala-6x1-ministro-do-trabalho-diz-que-seria-mesquinharia-empresa-reduzir-vale-alimentacao-ou-refeicao.ghtml",
+  "quando": "16/12 11:06",
+  "fonte": "g1"
+ },
+ {
+  "t": "TRXF11 puxa giro de R$ 558 milhões por dia e concentração do mercado sobe a 45,3%",
+  "link": "https://www.infomoney.com.br/onde-investir/fiis-mais-negociados-novembro-trxf11/",
+  "quando": "16/12 11:00",
+  "fonte": "InfoMoney"
+ },
+ {
+  "t": "Dívida pública: cronograma de emissões de 2027 sai sexta, às 15h, com entrevista de Daniel Cardoso Leal",
+  "link": "https://valor.globo.com/brasil/noticia/2026/12/16/tesouro-nacional-publicara-plano-anual-de-financiamento-da-divida-publica-de-2027-nesta-sexta-feira.ghtml",
+  "quando": "16/12 10:22",
+  "fonte": "Valor Econômico"
+ },
+ {
+  "t": "Ibovespa devolve alta e ronda 162,6 mil pontos com dólar a R$ 5,75",
+  "link": "https://bpmoney.com.br/noticias/ibovespa-sobe-com-vale-e-petrobras-dolar-recua-a-r-575/",
+  "quando": "16/12 10:20",
+  "fonte": "BP Money"
+ },
+ {
+  "t": "Pré-Copom vê desaceleração em 2027 sem alta proporcional de ociosidade",
   "link": "https://valor.globo.com/financas/noticia/2026/12/16/analise-mercado-ve-economia-mais-fraca-mas-ociosidade-aumenta-pouco.ghtml",
   "quando": "16/12 10:11",
   "fonte": "Valor Econômico"
  },
  {
-  "t": "Reforma tributária deve acrescentar 0,4 ponto à inflação de 2027, aponta pré-Copom",
+  "t": "Instituições calculam em 0,4 ponto impacto da reforma na inflação de 2027",
   "link": "https://valor.globo.com/financas/noticia/2026/12/16/reforma-tributria-impactar-a-inflao-em-04-ponto-percentual-em-2027-dizem-instituies-ao-bc.ghtml",
   "quando": "16/12 09:59",
   "fonte": "Valor Econômico"
@@ -25,7 +49,7 @@ window.NOTICIAS = [
   "fonte": "Valor Econômico"
  },
  {
-  "t": "Dólar sobe 0,44% e chega a R$ 5,797 na venda nesta quarta",
+  "t": "Dólar sobe 0,44% e retoma os R$ 5,80 com apostas em juros altos em 2027",
   "link": "https://www.infomoney.com.br/mercados/dolar-hoje-abertura-fechamento-comercial-turismo-16122026/",
   "quando": "16/12 09:22",
   "fonte": "InfoMoney"
@@ -47,29 +71,5 @@ window.NOTICIAS = [
   "link": "https://valor.globo.com/financas/noticia/2026/12/16/ouro-cai-mais-de-1-pontos-percentuais-com-dlar-forte-e-apostas-em-aumento-de-juros-pelo-fed.ghtml",
   "quando": "16/12 08:36",
   "fonte": "Valor Econômico"
- },
- {
-  "t": "Mercado Bitcoin encerra operações em Portugal após negativa de licença MiCA",
-  "link": "https://investnews.com.br/investimentos/por-que-a-exchange-mercado-bitcoin-nao-conseguiu-autorizacao-para-operar-na-europa/",
-  "quando": "16/12 07:52",
-  "fonte": "InvestNews"
- },
- {
-  "t": "Ibovespa inclui Itaú ON e Movida e passa a ter 78 ativos em janeiro",
-  "link": "https://www.infomoney.com.br/mercados/b3-2a-previa-do-ibovespa-confirma-inclusao-das-acoes-on-do-itau-e-da-movida/",
-  "quando": "16/12 07:41",
-  "fonte": "InfoMoney"
- },
- {
-  "t": "Dólar futuro sobe 0,16% aos 5.797 pontos e investidor acompanha dados dos EUA",
-  "link": "https://www.infomoney.com.br/mercados/minidolar-hoje-futuro-do-dolar-wdof27-16122026/",
-  "quando": "16/12 07:11",
-  "fonte": "InfoMoney"
- },
- {
-  "t": "Ibovespa cai 8,3% em dezembro e precisa subir 9% para apagar perda do mês",
-  "link": "https://www.moneytimes.com.br/rali-de-natal-ameacado-ibovespa-contraria-tradicao-de-dezembro-e-tem-cada-vez-menos-tempo-para-reagir-mlem/",
-  "quando": "16/12 07:00",
-  "fonte": "Money Times"
  }
 ];
