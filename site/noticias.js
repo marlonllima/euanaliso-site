@@ -1,7 +1,19 @@
-/* coletado pela brapi.dev em 2026-12-16T15:20-03:00 */
+/* coletado pela brapi.dev em 2026-12-16T16:20-03:00 */
 window.NOTICIAS = [
  {
-  "t": "Ibovespa sobe 0,27% com NY em alta e liquidez fraca; Vale recua 1,30%",
+  "t": "Conselheiros apontam endividamento e crédito como maiores riscos de 2027",
+  "link": "https://www.estadao.com.br/economia/governanca/endividamento-credito-riscos-empresas-2027-conselheiros/",
+  "quando": "16/12 15:45",
+  "fonte": "Estadão"
+ },
+ {
+  "t": "Dólares deixam o país em volume líquido de US$ 1,515 bi em semana de dezembro",
+  "link": "https://valor.globo.com/financas/noticia/2026/12/16/fluxo-cambial-mostra-1o-sinal-de-saida-de-capital-em-dezembro-mas-segue-positivo-no-mes.ghtml",
+  "quando": "16/12 15:30",
+  "fonte": "Valor Econômico"
+ },
+ {
+  "t": "Ibovespa sobe 0,27% com techs em NY; dólar recua a R$ 5,7648",
   "link": "https://valor.globo.com/financas/noticia/2026/12/16/techs-impulsionam-bolsas-em-ny-e-rendimentos-dos-treasuries-vao-para-maximas.ghtml",
   "quando": "16/12 15:07",
   "fonte": "Valor Econômico"
@@ -43,33 +55,21 @@ window.NOTICIAS = [
   "fonte": "Valor Econômico"
  },
  {
-  "t": "Tesouro IPCA+ 2050 devolve alta da abertura e volta a pagar 7,17%",
-  "link": "https://www.infomoney.com.br/onde-investir/tesouro-direto-abertura-fechamento-16122026/",
-  "quando": "16/12 12:13",
-  "fonte": "InfoMoney"
- },
- {
-  "t": "Fed: Bowman diz que inflação nos EUA segue persistente e mais disseminada",
-  "link": "https://valor.globo.com/financas/noticia/2026/12/16/bowman-do-fed-diz-que-presses-inflacionrias-persistem-e-esto-se-tornando-mais-disseminadas-nos-eua.ghtml",
-  "quando": "16/12 12:00",
+  "t": "Câmara aprova 21,55% de reajuste a servidores e 91 cargos comissionados na DPU",
+  "link": "https://valor.globo.com/politica/noticia/2026/12/16/cmara-aprova-reajuste-para-servidores-da-casa-e-da-defensoria-pblica-da-unio.ghtml",
+  "quando": "16/12 16:14",
   "fonte": "Valor Econômico"
  },
  {
-  "t": "Balanço do MTE registra 5,665 milhões de vagas formais abertas entre 2023 e outubro de 2026",
-  "link": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/brasil-criou-56-milhoes-de-empregos-com-carteira-desde-2023-diz-mte",
-  "quando": "16/12 15:01",
-  "fonte": "Agência Brasil"
+  "t": "Tijolo puxa 57,9% de R$ 2,44 bi movimentados em FIIs na semana",
+  "link": "https://www.suno.com.br/noticias/fundos-imobiliarios-volume-negociado-semana/",
+  "quando": "16/12 16:10",
+  "fonte": "Suno Notícias"
  },
  {
-  "t": "Governador interino do Rio alerta para queda do petróleo em 2027 e dependência de royalties",
-  "link": "https://valor.globo.com/brasil/noticia/2026/12/16/rio-deve-se-preparar-para-queda-do-preo-do-petrleo-em-2027-diz-governador.ghtml",
-  "quando": "16/12 14:57",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "Acordo de partilha dá 1/3 da produção a Reliance, Repsol e ONGC na Venezuela",
-  "link": "https://valor.globo.com/empresas/noticia/2026/12/16/reliance-industries-se-unir-a-repsol-e-ongc-em-projeto-de-petrleo-na-venezuela.ghtml",
-  "quando": "16/12 14:56",
+  "t": "Aneel propõe corte de 27,7% na tarifa de repasse de Itaipu para 2027",
+  "link": "https://valor.globo.com/brasil/noticia/2026/12/16/ministros-do-brasil-e-paraguai-se-renem-para-discutir-tarifa-de-energia-de-itaipu.ghtml",
+  "quando": "16/12 16:06",
   "fonte": "Valor Econômico"
  }
 ];
