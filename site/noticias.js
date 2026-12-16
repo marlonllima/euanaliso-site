@@ -1,5 +1,17 @@
-/* coletado pela brapi.dev em 2026-12-16T14:20-03:00 */
+/* coletado pela brapi.dev em 2026-12-16T15:20-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "Ibovespa sobe 0,27% com NY em alta e liquidez fraca; Vale recua 1,30%",
+  "link": "https://valor.globo.com/financas/noticia/2026/12/16/techs-impulsionam-bolsas-em-ny-e-rendimentos-dos-treasuries-vao-para-maximas.ghtml",
+  "quando": "16/12 15:07",
+  "fonte": "Valor Econômico"
+ },
+ {
+  "t": "UE e Índia fecham acordo comercial após quase 20 anos de negociações",
+  "link": "https://valor.globo.com/mundo/noticia/2026/12/16/unio-europeia-e-ndia-assinam-acordo-de-livre-comrcio.ghtml",
+  "quando": "16/12 14:41",
+  "fonte": "Valor Econômico"
+ },
  {
   "t": "Ciberataques lideram temores de investidores para 2027, aponta Deutsche Bank",
   "link": "https://www.infomoney.com.br/mercados/divida-juro-ataques-ciberneticos-sao-o-maior-temor-do-mercado-em-2027-diz-deutsche/",
@@ -43,33 +55,21 @@ window.NOTICIAS = [
   "fonte": "Valor Econômico"
  },
  {
-  "t": "Dólar renova máxima em 21 meses com aposta de alta do Fed em janeiro",
-  "link": "https://valor.globo.com/financas/noticia/2026/12/16/dolar-hoje-segue-nas-maximas-de-quase-2-anos-no-exterior-com-apostas-em-altas-de-juros-pelo-fed.ghtml",
-  "quando": "16/12 11:18",
+  "t": "Balanço do MTE registra 5,665 milhões de vagas formais abertas entre 2023 e outubro de 2026",
+  "link": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/brasil-criou-56-milhoes-de-empregos-com-carteira-desde-2023-diz-mte",
+  "quando": "16/12 15:01",
+  "fonte": "Agência Brasil"
+ },
+ {
+  "t": "Governador interino do Rio alerta para queda do petróleo em 2027 e dependência de royalties",
+  "link": "https://valor.globo.com/brasil/noticia/2026/12/16/rio-deve-se-preparar-para-queda-do-preo-do-petrleo-em-2027-diz-governador.ghtml",
+  "quando": "16/12 14:57",
   "fonte": "Valor Econômico"
  },
  {
-  "t": "Cagece leiloa PPPs de esgoto com R$ 2,9 bilhões em investimentos",
-  "link": "https://valor.globo.com/empresas/noticia/2026/12/16/leilao-saneamento-ceara-licita-2-ppps-de-esgoto-com-previsao-de-r-29-bi-de-investimento.ghtml",
-  "quando": "16/12 11:17",
+  "t": "Acordo de partilha dá 1/3 da produção a Reliance, Repsol e ONGC na Venezuela",
+  "link": "https://valor.globo.com/empresas/noticia/2026/12/16/reliance-industries-se-unir-a-repsol-e-ongc-em-projeto-de-petrleo-na-venezuela.ghtml",
+  "quando": "16/12 14:56",
   "fonte": "Valor Econômico"
- },
- {
-  "t": "Marinho diz que corte de vale-alimentação após fim da escala 6x1 seria mesquinharia",
-  "link": "https://g1.globo.com/economia/noticia/2026/12/16/fim-da-escala-6x1-ministro-do-trabalho-diz-que-seria-mesquinharia-empresa-reduzir-vale-alimentacao-ou-refeicao.ghtml",
-  "quando": "16/12 11:06",
-  "fonte": "g1"
- },
- {
-  "t": "Arrecadação do seguro de veículos chega a R$ 53,48 bi e representa 43% do ramo de danos",
-  "link": "https://www.infomoney.com.br/minhas-financas/seguro-auto-movimenta-r-5348-bi-ate-outubro-de-2026/",
-  "quando": "16/12 14:15",
-  "fonte": "InfoMoney"
- },
- {
-  "t": "Alerj vota reajuste de até 84,6% em salários do Executivo do RJ; impacto de R$ 16,4 mi",
-  "link": "https://www.infomoney.com.br/politica/alerj-vota-aumento-de-64-do-salario-do-governador-em-meio-a-deficit-bilionario/",
-  "quando": "16/12 14:12",
-  "fonte": "InfoMoney"
  }
 ];
