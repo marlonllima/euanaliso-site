@@ -1,9 +1,9 @@
-/* coletado pela brapi.dev em 2026-12-16T13:20-03:00 */
+/* coletado pela brapi.dev em 2026-12-16T14:20-03:00 */
 window.NOTICIAS = [
  {
-  "t": "Cepal projeta alta de 1,9% do PIB do Brasil em 2027, após 2,0% neste ano",
-  "link": "https://www.infomoney.com.br/economia/cepal-ve-economia-da-a-latina-crescendo-24-em-2027-estimativa-do-brasil-e-de-19/",
-  "quando": "16/12 12:59",
+  "t": "Ciberataques lideram temores de investidores para 2027, aponta Deutsche Bank",
+  "link": "https://www.infomoney.com.br/mercados/divida-juro-ataques-ciberneticos-sao-o-maior-temor-do-mercado-em-2027-diz-deutsche/",
+  "quando": "16/12 13:16",
   "fonte": "InfoMoney"
  },
  {
@@ -11,6 +11,12 @@ window.NOTICIAS = [
   "link": "https://timesbrasil.com.br/brasil/tarcisio-apresenta-balanco-de-gestao-com-quase-r-1-trilhao-em-investimentos-privados-e-retomada-de-obras-em-sp/",
   "quando": "16/12 12:46",
   "fonte": "Times Brasil"
+ },
+ {
+  "t": "Nova jornada eleva IPCA de 2027 em até 0,3 ponto, com 0,2 já nas projeções",
+  "link": "https://www.estadao.com.br/economia/fim-6x1-mudanca-escala-impacto-ipca-2027-economistas/",
+  "quando": "16/12 12:44",
+  "fonte": "Estadão"
  },
  {
   "t": "Citi corta exposição ao consumo e inclui Itaú e SmartFit em carteira de ações",
@@ -55,21 +61,15 @@ window.NOTICIAS = [
   "fonte": "g1"
  },
  {
-  "t": "MTE lança portal com regras da jornada 5x2 e fiscalização educativa",
-  "link": "https://g1.globo.com/trabalho-e-carreira/noticia/2026/12/16/governo-lanca-plataforma-para-orientar-transicao-da-6x1-para-5x2.ghtml",
-  "quando": "16/12 10:33",
-  "fonte": "g1"
+  "t": "Arrecadação do seguro de veículos chega a R$ 53,48 bi e representa 43% do ramo de danos",
+  "link": "https://www.infomoney.com.br/minhas-financas/seguro-auto-movimenta-r-5348-bi-ate-outubro-de-2026/",
+  "quando": "16/12 14:15",
+  "fonte": "InfoMoney"
  },
  {
-  "t": "Dívida pública: cronograma de emissões de 2027 sai sexta, às 15h, com entrevista de Daniel Cardoso Leal",
-  "link": "https://valor.globo.com/brasil/noticia/2026/12/16/tesouro-nacional-publicara-plano-anual-de-financiamento-da-divida-publica-de-2027-nesta-sexta-feira.ghtml",
-  "quando": "16/12 10:22",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "Ibovespa devolve alta e ronda 162,6 mil pontos com dólar a R$ 5,75",
-  "link": "https://bpmoney.com.br/noticias/ibovespa-sobe-com-vale-e-petrobras-dolar-recua-a-r-575/",
-  "quando": "16/12 10:20",
-  "fonte": "BP Money"
+  "t": "Alerj vota reajuste de até 84,6% em salários do Executivo do RJ; impacto de R$ 16,4 mi",
+  "link": "https://www.infomoney.com.br/politica/alerj-vota-aumento-de-64-do-salario-do-governador-em-meio-a-deficit-bilionario/",
+  "quando": "16/12 14:12",
+  "fonte": "InfoMoney"
  }
 ];
