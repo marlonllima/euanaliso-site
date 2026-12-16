@@ -155,6 +155,7 @@ input:focus{outline:2px solid var(--musgo);outline-offset:-1px;background:#fff}
   var $ = function(id){ return document.getElementById(id); };
   var sb = window.supabase ? window.supabase.createClient(URL_SB, CHAVE) : null;
   var emailPendente = "";
+  var chegouDoEmail = /access_token|[?&]code=/.test(location.href);
   var emRecuperacao = /type=recovery/.test(location.hash);
   var sessaoAtiva = null;
 
@@ -290,7 +291,7 @@ input:focus{outline:2px solid var(--musgo);outline-offset:-1px;background:#fff}
       if(evento === "PASSWORD_RECOVERY"){ emRecuperacao = true; pinta(sessao); mostra("nova"); return; }
       pinta(sessao);
       if(evento === "SIGNED_IN" && !emRecuperacao){
-        var veioDoEmail = /access_token|[?&]code=/.test(location.href);
+        var veioDoEmail = chegouDoEmail; chegouDoEmail = false;
         mostra("conta");
         if(veioDoEmail){ history.replaceState(null, "", location.pathname); msg("o-conta", "E-mail confirmado. Sua conta está ativa."); }
       }
