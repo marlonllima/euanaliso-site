@@ -1,7 +1,31 @@
-/* coletado pela brapi.dev em 2026-12-16T12:20-03:00 */
+/* coletado pela brapi.dev em 2026-12-16T13:20-03:00 */
 window.NOTICIAS = [
  {
-  "t": "Juros do Tesouro IPCA+ recuam após abertura em alta com dólar mais fraco",
+  "t": "Cepal projeta alta de 1,9% do PIB do Brasil em 2027, após 2,0% neste ano",
+  "link": "https://www.infomoney.com.br/economia/cepal-ve-economia-da-a-latina-crescendo-24-em-2027-estimativa-do-brasil-e-de-19/",
+  "quando": "16/12 12:59",
+  "fonte": "InfoMoney"
+ },
+ {
+  "t": "Tarcísio contabiliza R$ 988 bi em investimentos privados em quatro anos de gestão em SP",
+  "link": "https://timesbrasil.com.br/brasil/tarcisio-apresenta-balanco-de-gestao-com-quase-r-1-trilhao-em-investimentos-privados-e-retomada-de-obras-em-sp/",
+  "quando": "16/12 12:46",
+  "fonte": "Times Brasil"
+ },
+ {
+  "t": "Citi corta exposição ao consumo e inclui Itaú e SmartFit em carteira de ações",
+  "link": "https://www.infomoney.com.br/mercados/citi-adota-postura-defensiva-em-acoes-brasileiras-apos-resgates-veja-o-que-mudou/",
+  "quando": "16/12 12:38",
+  "fonte": "InfoMoney"
+ },
+ {
+  "t": "PMI fraco segura juros curtos dos EUA em 4,679% e dólar fica estável no Brasil",
+  "link": "https://valor.globo.com/financas/noticia/2026/12/16/rendimentos-dos-treasuries-de-curto-prazo-devolvem-alta-apos-pmi.ghtml",
+  "quando": "16/12 12:38",
+  "fonte": "Valor Econômico"
+ },
+ {
+  "t": "Tesouro IPCA+ 2050 devolve alta da abertura e volta a pagar 7,17%",
   "link": "https://www.infomoney.com.br/onde-investir/tesouro-direto-abertura-fechamento-16122026/",
   "quando": "16/12 12:13",
   "fonte": "InfoMoney"
@@ -31,6 +55,12 @@ window.NOTICIAS = [
   "fonte": "g1"
  },
  {
+  "t": "MTE lança portal com regras da jornada 5x2 e fiscalização educativa",
+  "link": "https://g1.globo.com/trabalho-e-carreira/noticia/2026/12/16/governo-lanca-plataforma-para-orientar-transicao-da-6x1-para-5x2.ghtml",
+  "quando": "16/12 10:33",
+  "fonte": "g1"
+ },
+ {
   "t": "Dívida pública: cronograma de emissões de 2027 sai sexta, às 15h, com entrevista de Daniel Cardoso Leal",
   "link": "https://valor.globo.com/brasil/noticia/2026/12/16/tesouro-nacional-publicara-plano-anual-de-financiamento-da-divida-publica-de-2027-nesta-sexta-feira.ghtml",
   "quando": "16/12 10:22",
@@ -41,35 +71,5 @@ window.NOTICIAS = [
   "link": "https://bpmoney.com.br/noticias/ibovespa-sobe-com-vale-e-petrobras-dolar-recua-a-r-575/",
   "quando": "16/12 10:20",
   "fonte": "BP Money"
- },
- {
-  "t": "Pré-Copom vê desaceleração em 2027 sem alta proporcional de ociosidade",
-  "link": "https://valor.globo.com/financas/noticia/2026/12/16/analise-mercado-ve-economia-mais-fraca-mas-ociosidade-aumenta-pouco.ghtml",
-  "quando": "16/12 10:11",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "Instituições calculam em 0,4 ponto impacto da reforma na inflação de 2027",
-  "link": "https://valor.globo.com/financas/noticia/2026/12/16/reforma-tributria-impactar-a-inflao-em-04-ponto-percentual-em-2027-dizem-instituies-ao-bc.ghtml",
-  "quando": "16/12 09:59",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "Taxas do Tesouro Direto sobem com ponta longa; RendA+ 2065 vai a IPCA + 7,22%",
-  "link": "https://investnews.com.br/investimentos/tesouro-direto-taxas-rendimento-hoje-alta-renda-longo-16122026/",
-  "quando": "16/12 09:43",
-  "fonte": "InvestNews"
- },
- {
-  "t": "Dólar recua 0,07% ante o real e destoa de moeda forte no exterior",
-  "link": "https://valor.globo.com/financas/noticia/2026/12/16/dolar-a-vista-opera-estavel-mesmo-com-valorizacao-global-da-moeda-americana.ghtml",
-  "quando": "16/12 09:40",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "PMI composto dos EUA desacelera a 51,3 em dezembro e produção nas fábricas contrai",
-  "link": "https://www.infomoney.com.br/economia/atividade-empresarial-nos-eua-desacelera-com-contracao-nas-fabricas-mostra-pmi/",
-  "quando": "16/12 12:13",
-  "fonte": "InfoMoney"
  }
 ];
