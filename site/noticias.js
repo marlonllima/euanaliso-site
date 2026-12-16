@@ -1,5 +1,11 @@
-/* coletado pela brapi.dev em 2026-12-16T16:20-03:00 */
+/* coletado pela brapi.dev em 2026-12-16T17:20-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "El Niño tem 81% de chance de seguir forte e pressionar inflação, alerta JPMorgan",
+  "link": "https://www.infomoney.com.br/mercados/jpmorgan-ve-risco-subestimado-do-el-nino-e-aponta-acoes-brasileiras-afetadas/",
+  "quando": "16/12 16:49",
+  "fonte": "InfoMoney"
+ },
  {
   "t": "Conselheiros apontam endividamento e crédito como maiores riscos de 2027",
   "link": "https://www.estadao.com.br/economia/governanca/endividamento-credito-riscos-empresas-2027-conselheiros/",
@@ -31,45 +37,39 @@ window.NOTICIAS = [
   "fonte": "InfoMoney"
  },
  {
-  "t": "Tarcísio contabiliza R$ 988 bi em investimentos privados em quatro anos de gestão em SP",
-  "link": "https://timesbrasil.com.br/brasil/tarcisio-apresenta-balanco-de-gestao-com-quase-r-1-trilhao-em-investimentos-privados-e-retomada-de-obras-em-sp/",
-  "quando": "16/12 12:46",
-  "fonte": "Times Brasil"
+  "t": "CVM marca 30 julgamentos sancionadores para dezembro, com casos de Itaú e SulAmérica",
+  "link": "https://valor.globo.com/financas/noticia/2026/12/16/cvm-pauta-30-processos-sancionadores-para-julgamento-na-reta-final-do-ano.ghtml",
+  "quando": "16/12 17:07",
+  "fonte": "Valor Econômico"
  },
  {
-  "t": "Nova jornada eleva IPCA de 2027 em até 0,3 ponto, com 0,2 já nas projeções",
-  "link": "https://www.estadao.com.br/economia/fim-6x1-mudanca-escala-impacto-ipca-2027-economistas/",
-  "quando": "16/12 12:44",
-  "fonte": "Estadão"
- },
- {
-  "t": "Citi corta exposição ao consumo e inclui Itaú e SmartFit em carteira de ações",
-  "link": "https://www.infomoney.com.br/mercados/citi-adota-postura-defensiva-em-acoes-brasileiras-apos-resgates-veja-o-que-mudou/",
-  "quando": "16/12 12:38",
+  "t": "Marinho defende lei para regulamentar trabalho por aplicativo e enquadrar empresas",
+  "link": "https://www.infomoney.com.br/politica/marinho-e-preciso-ter-lei-que-regulamente-o-trabalho-por-app-e-enquadre-as-empresas/",
+  "quando": "16/12 16:42",
   "fonte": "InfoMoney"
  },
  {
-  "t": "PMI fraco segura juros curtos dos EUA em 4,679% e dólar fica estável no Brasil",
-  "link": "https://valor.globo.com/financas/noticia/2026/12/16/rendimentos-dos-treasuries-de-curto-prazo-devolvem-alta-apos-pmi.ghtml",
-  "quando": "16/12 12:38",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "Câmara aprova 21,55% de reajuste a servidores e 91 cargos comissionados na DPU",
-  "link": "https://valor.globo.com/politica/noticia/2026/12/16/cmara-aprova-reajuste-para-servidores-da-casa-e-da-defensoria-pblica-da-unio.ghtml",
-  "quando": "16/12 16:14",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "Tijolo puxa 57,9% de R$ 2,44 bi movimentados em FIIs na semana",
-  "link": "https://www.suno.com.br/noticias/fundos-imobiliarios-volume-negociado-semana/",
-  "quando": "16/12 16:10",
+  "t": "Varejo aplica R$ 128,8 milhões em FIIs e absorve vendas de institucionais e estrangeiros",
+  "link": "https://www.suno.com.br/noticias/fundos-imobiliarios-compra-pessoa-fisica-semana/",
+  "quando": "16/12 16:41",
   "fonte": "Suno Notícias"
  },
  {
-  "t": "Aneel propõe corte de 27,7% na tarifa de repasse de Itaipu para 2027",
-  "link": "https://valor.globo.com/brasil/noticia/2026/12/16/ministros-do-brasil-e-paraguai-se-renem-para-discutir-tarifa-de-energia-de-itaipu.ghtml",
-  "quando": "16/12 16:06",
+  "t": "ANP fixa regras de certificação do SAF e referência de 89 gCO2eq/MJ",
+  "link": "https://timesbrasil.com.br/empresas-e-negocios/energia/anp-aprova-regras-para-certificacao-do-combustivel-sustentavel-de-aviacao/",
+  "quando": "16/12 16:39",
+  "fonte": "Times Brasil"
+ },
+ {
+  "t": "Economia argentina encolhe 1,6% e entra em recessão técnica no 3º trimestre",
+  "link": "https://valor.globo.com/mundo/noticia/2026/12/16/argentina-confirma-recesso-tcnica-aps-pib-cair-16-pontos-percentuais-no-terceiro-tri.ghtml",
+  "quando": "16/12 16:33",
   "fonte": "Valor Econômico"
+ },
+ {
+  "t": "Câmara aprova R$ 1,54 bi em renúncias sem compensação; Planejamento contesta",
+  "link": "https://www.estadao.com.br/economia/governo-nega-brecha-em-pacote-fiscal-e-fala-em-medidas-legais-apos-aprovacao-de-jabutis-na-camara/",
+  "quando": "16/12 16:32",
+  "fonte": "Estadão"
  }
 ];
