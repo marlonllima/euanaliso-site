@@ -5,16 +5,16 @@
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>euanaliso / Entrar</title>
-<meta name="description" content="Área de acesso do euanaliso, ainda em construção.">
+<meta name="description" content="Entre ou crie sua conta no euanaliso.">
 <meta name="theme-color" content="#111111">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="euanaliso">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="euanaliso / Entrar">
-<meta property="og:description" content="Área de acesso do euanaliso, ainda em construção.">
+<meta property="og:description" content="Entre ou crie sua conta no euanaliso.">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="euanaliso / Entrar">
-<meta name="twitter:description" content="Área de acesso do euanaliso, ainda em construção.">
+<meta name="twitter:description" content="Entre ou crie sua conta no euanaliso.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap">
@@ -29,24 +29,34 @@ body{margin:0;background:#fff}
 .caixa{width:100%;max-width:390px}
 .marca{display:block;margin:0 auto 30px;width:370px;max-width:94%}
 h1{margin:0 0 8px;font-size:24px;letter-spacing:-.02em}
-.sub{margin:0 0 16px;color:var(--ink2);font-size:14.5px}
-.sub span,.senha span{color:var(--musgo);font-weight:700}
-.aviso{background:var(--musgo-bg);color:var(--ink2);border-radius:10px;padding:11px 13px;font-size:13px;line-height:1.5;margin-bottom:20px}
-.aviso b{color:var(--musgo)}
+.sub{margin:0 0 20px;color:var(--ink2);font-size:14.5px;line-height:1.5}
+.sub a,.link{color:var(--musgo);font-weight:700;cursor:pointer;background:none;border:0;padding:0;font:inherit;font-weight:700}
+.sub a:hover,.link:hover{text-decoration:underline}
 label{display:block;font-size:12.5px;font-weight:600;color:var(--ink2);margin-bottom:16px}
-input{display:block;width:100%;box-sizing:border-box;margin-top:6px;height:42px;border:1px solid var(--line);border-radius:10px;background:var(--soft);padding:0 13px;font:500 14px var(--f);color:var(--ink)}
-input:disabled{cursor:not-allowed}
-.entrar{width:100%;height:48px;border:0;border-radius:10px;background:var(--musgo);opacity:.45;color:#fff;font:700 15px var(--f);margin-top:8px;cursor:not-allowed}
-.senha{text-align:center;font-size:14px;margin:20px 0 24px;color:var(--ink2)}
-.ou{display:flex;align-items:center;gap:14px;color:var(--stone);font-size:12.5px;margin-bottom:20px}
-.ou:before,.ou:after{content:"";flex:1;height:1px;background:var(--line)}
-.sociais{display:grid;grid-template-columns:repeat(4,46px) minmax(0,1fr);gap:10px}
-.sociais svg,.sociais i{display:block;width:20px;height:20px;margin:0 auto}
-.sociais i{-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
-.olho{display:block;position:relative}.olho input{padding-right:44px}.olho svg{position:absolute;right:13px;top:17px;width:20px;height:20px;color:var(--stone)}
-.sociais button{height:46px;padding:0;border:1px solid var(--line);border-radius:10px;background:#fff;font:700 13.5px var(--f);color:var(--ink2);cursor:not-allowed}
+input[type=text],input[type=email],input[type=password]{display:block;width:100%;box-sizing:border-box;margin-top:6px;height:42px;border:1px solid var(--line);border-radius:10px;background:var(--soft);padding:0 13px;font:500 14px var(--f);color:var(--ink)}
+input:focus{outline:2px solid var(--musgo);outline-offset:-1px;background:#fff}
+.dica{display:block;margin-top:5px;font-size:12px;font-weight:500;color:var(--stone)}
+.olho{display:block;position:relative}.olho input{padding-right:44px}
+.olho button{position:absolute;right:4px;top:6px;width:36px;height:36px;border:0;background:none;color:var(--stone);cursor:pointer;border-radius:8px}
+.olho button:hover{color:var(--musgo)}
+.olho svg{width:20px;height:20px;display:block;margin:0 auto}
+.btn-form{width:100%;height:48px;border:0;border-radius:10px;background:var(--musgo);color:#fff;font:700 15px var(--f);margin-top:8px;cursor:pointer}
+.btn-form:hover{filter:brightness(1.08)}
+.btn-form:disabled{opacity:.55;cursor:wait}
+.btn-sec{width:100%;height:46px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink2);font:700 14px var(--f);margin-top:10px;cursor:pointer}
+.btn-sec:hover{border-color:var(--musgo);color:var(--musgo)}
+.esq{display:flex;justify-content:flex-end;margin:-8px 0 14px;font-size:13px}
+.msg{border-radius:10px;padding:11px 13px;font-size:13px;line-height:1.5;margin-bottom:16px}
+.msg.erro{background:#FDECEC;color:#8A1F1F}
+.msg.ok{background:var(--musgo-bg);color:var(--ink2)}
+.aceite{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;font-weight:500;color:var(--ink2);line-height:1.5;margin:2px 0 14px}
+.aceite input{flex:none;width:18px;height:18px;margin:2px 0 0;accent-color:var(--musgo)}
+.aceite a{color:var(--musgo);font-weight:700}
 .volta{display:block;text-align:center;margin-top:22px;font-size:13.5px;font-weight:700;color:var(--stone)}
 .volta:hover{color:var(--musgo)}
+.corpo{font-size:14.5px;line-height:1.6;color:var(--ink2);margin:0 0 18px}
+.corpo b{color:var(--ink)}
+[hidden]{display:none!important}
 .lado{background:var(--dk);position:relative;overflow:hidden}
 .lado canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 @media(max-width:900px){.dois{grid-template-columns:minmax(0,1fr)}.lado{display:none}}
@@ -57,22 +67,78 @@ input:disabled{cursor:not-allowed}
   <main class="form">
     <div class="caixa">
       <a href="index.html"><img class="marca" src="assets/logo-claro.svg" alt="euanaliso"></a>
-      <h1>Entrar</h1>
-      <p class="sub">Ainda não tem conta? <span>Cadastro em breve</span></p>
-      <div class="aviso"><b>O acesso ainda não abriu.</b> O site está em construção: não há contas, e nada que esteja nesta tela é enviado.</div>
-      <label>E-mail<input type="email" disabled autocomplete="off"></label>
-      <label>Senha<span class="olho"><input type="password" disabled autocomplete="off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span></label>
-      <button class="entrar" type="button" disabled>Entrar</button>
-      <p class="senha">Esqueceu a senha? <span>Recuperação em breve</span></p>
-      <div class="ou">ou acessar com</div>
-      <div class="sociais">
-        <button type="button" disabled aria-label="Apple"><i style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@11/icons/apple.svg);background:#111214"></i></button>
-        <button type="button" disabled aria-label="Facebook"><i style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@11/icons/facebook.svg);background:#1877F2"></i></button>
-        <button type="button" disabled aria-label="Google"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg></button>
-        <button type="button" disabled aria-label="Microsoft"><svg viewBox="0 0 22 22" aria-hidden="true"><path fill="#F25022" d="M0 0h10v10H0z"/><path fill="#7FBA00" d="M12 0h10v10H12z"/><path fill="#00A4EF" d="M0 12h10v10H0z"/><path fill="#FFB900" d="M12 12h10v10H12z"/></svg></button>
-        <button type="button" disabled class="sso">SSO Corporativo</button>
-      </div>
-      <a class="volta" href="index.html">← Voltar para o site</a>
+
+      <!-- Entrar -->
+      <section id="v-entrar" hidden>
+        <h1>Entrar</h1>
+        <p class="sub">Ainda não tem conta? <a href="#cadastro">Cadastre-se</a></p>
+        <div class="msg erro" id="e-entrar" role="alert" hidden></div>
+        <form id="f-entrar" novalidate>
+          <label>E-mail<input type="email" id="entrar-email" autocomplete="email" required></label>
+          <label>Senha<span class="olho"><input type="password" id="entrar-senha" autocomplete="current-password" required><button type="button" class="ver" aria-label="Mostrar senha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></span></label>
+          <div class="esq"><a class="link" href="#esqueci">Esqueci a senha</a></div>
+          <button class="btn-form" type="submit">Entrar</button>
+        </form>
+        <a class="volta" href="index.html">← Voltar para o site</a>
+      </section>
+
+      <!-- Criar conta -->
+      <section id="v-cadastro" hidden>
+        <h1>Criar conta</h1>
+        <p class="sub">Já tem conta? <a href="#entrar">Entrar</a></p>
+        <div class="msg erro" id="e-cadastro" role="alert" hidden></div>
+        <form id="f-cadastro" novalidate>
+          <label>Nome<input type="text" id="cad-nome" autocomplete="name" maxlength="80" required></label>
+          <label>E-mail<input type="email" id="cad-email" autocomplete="email" required></label>
+          <label>Senha<span class="olho"><input type="password" id="cad-senha" autocomplete="new-password" required><button type="button" class="ver" aria-label="Mostrar senha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></span><span class="dica">Mínimo de 8 caracteres.</span></label>
+          <label class="aceite"><input type="checkbox" id="cad-aceite"><span>Tenho 18 anos ou mais e li e concordo com os <a href="termos.html" target="_blank" rel="noopener">Termos de uso</a> e a <a href="privacidade.html" target="_blank" rel="noopener">Política de privacidade</a>.</span></label>
+          <button class="btn-form" type="submit">Criar conta</button>
+        </form>
+        <a class="volta" href="index.html">← Voltar para o site</a>
+      </section>
+
+      <!-- Confirme o e-mail -->
+      <section id="v-confirme" hidden>
+        <h1>Confirme seu e-mail</h1>
+        <p class="corpo">Enviamos um link para <b id="conf-email"></b>. Abra a mensagem de <b>suporte@euanaliso.com.br</b> e clique em confirmar para ativar a conta. Se não encontrar, olhe também a caixa de spam.</p>
+        <div class="msg ok" id="o-confirme" hidden></div>
+        <div class="msg erro" id="e-confirme" role="alert" hidden></div>
+        <button class="btn-form" type="button" id="reenviar">Reenviar e-mail</button>
+        <button class="btn-sec" type="button" data-ir="entrar">Voltar para entrar</button>
+      </section>
+
+      <!-- Esqueci a senha -->
+      <section id="v-esqueci" hidden>
+        <h1>Recuperar senha</h1>
+        <p class="sub">Informe o e-mail da sua conta e enviaremos um link para criar uma nova senha.</p>
+        <div class="msg erro" id="e-esqueci" role="alert" hidden></div>
+        <div class="msg ok" id="o-esqueci" hidden></div>
+        <form id="f-esqueci" novalidate>
+          <label>E-mail<input type="email" id="esq-email" autocomplete="email" required></label>
+          <button class="btn-form" type="submit">Enviar link</button>
+        </form>
+        <a class="volta" href="#entrar">← Voltar para entrar</a>
+      </section>
+
+      <!-- Nova senha (volta do e-mail de recuperação) -->
+      <section id="v-nova" hidden>
+        <h1>Nova senha</h1>
+        <p class="sub">Escolha uma senha nova para a sua conta.</p>
+        <div class="msg erro" id="e-nova" role="alert" hidden></div>
+        <form id="f-nova" novalidate>
+          <label>Nova senha<span class="olho"><input type="password" id="nova-senha" autocomplete="new-password" required><button type="button" class="ver" aria-label="Mostrar senha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></span><span class="dica">Mínimo de 8 caracteres.</span></label>
+          <button class="btn-form" type="submit">Salvar senha</button>
+        </form>
+      </section>
+
+      <!-- Conta ativa -->
+      <section id="v-conta" hidden>
+        <h1 id="conta-titulo">Você está dentro</h1>
+        <div class="msg ok" id="o-conta" hidden></div>
+        <p class="corpo">Conta: <b id="conta-email"></b><br>A área de membros, com carteira e favoritos, abre em breve. Enquanto isso, todo o conteúdo aberto do site continua disponível.</p>
+        <a class="btn-form" href="index.html" style="display:block;text-align:center;line-height:48px;text-decoration:none">Ir para o site</a>
+        <button class="btn-sec" type="button" id="sair">Sair</button>
+      </section>
     </div>
   </main>
   <aside class="lado">
@@ -80,5 +146,160 @@ input:disabled{cursor:not-allowed}
   </aside>
 </div>
 <script src="radar.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+(function(){
+  var URL_SB = "https://trejgqstbpbcimofftcm.supabase.co";
+  var CHAVE = "sb_publishable_DN0QvQtJpfhOifM8bRGrug_4PfO6svS"; // chave publicável: pode ficar no navegador
+  var VOLTA = location.origin + location.pathname;
+  var $ = function(id){ return document.getElementById(id); };
+  var sb = window.supabase ? window.supabase.createClient(URL_SB, CHAVE) : null;
+  var emailPendente = "";
+  var emRecuperacao = /type=recovery/.test(location.hash);
+  var sessaoAtiva = null;
+
+  function msg(id, texto){ var e = $(id); if(!e) return; if(texto){ e.textContent = texto; e.hidden = false; } else { e.hidden = true; } }
+  function limpa(){ ["e-entrar","e-cadastro","e-confirme","o-confirme","e-esqueci","o-esqueci","e-nova","o-conta"].forEach(function(i){ msg(i, ""); }); }
+  function mostra(nome){
+    ["entrar","cadastro","confirme","esqueci","nova","conta"].forEach(function(n){ $("v-"+n).hidden = (n !== nome); });
+    var t = {entrar:"Entrar",cadastro:"Criar conta",confirme:"Confirme seu e-mail",esqueci:"Recuperar senha",nova:"Nova senha",conta:"Sua conta"}[nome];
+    document.title = "euanaliso / " + t;
+    window.scrollTo(0,0);
+  }
+  function rota(){
+    var h = (location.hash || "").replace("#","");
+    if(emRecuperacao){ mostra("nova"); return; }
+    limpa();
+    if(h === "cadastro") mostra("cadastro");
+    else if(h === "esqueci") mostra("esqueci");
+    else if(sessaoAtiva) mostra("conta");
+    else mostra("entrar");
+  }
+
+  function traduz(e){
+    var m = (e && e.message || "").toLowerCase();
+    if(m.indexOf("invalid login") > -1) return "E-mail ou senha incorretos.";
+    if(m.indexOf("email not confirmed") > -1) return "Confirme seu e-mail antes de entrar. Procure a mensagem de suporte@euanaliso.com.br ou olhe o spam.";
+    if(m.indexOf("rate limit") > -1 || m.indexOf("too many") > -1 || (e && e.status === 429)) return "Muitas tentativas em pouco tempo. Aguarde alguns minutos e tente de novo.";
+    if(m.indexOf("password should be at least") > -1 || m.indexOf("weak") > -1) return "Escolha uma senha com pelo menos 8 caracteres, misturando letras e números.";
+    if(m.indexOf("same password") > -1 || m.indexOf("different from the old") > -1) return "A nova senha precisa ser diferente da atual.";
+    if(m.indexOf("invalid email") > -1 || m.indexOf("unable to validate email") > -1) return "Confira o e-mail digitado.";
+    if(m.indexOf("failed to fetch") > -1 || m.indexOf("network") > -1) return "Não consegui falar com o servidor. Confira sua conexão e tente de novo.";
+    return "Não foi possível concluir agora. Tente de novo em instantes ou escreva para suporte@euanaliso.com.br.";
+  }
+  function emailValido(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }
+  function ocupado(form, sim){ var b = form.querySelector("button[type=submit]"); if(b){ b.disabled = sim; } }
+
+  Array.prototype.forEach.call(document.querySelectorAll(".ver"), function(b){
+    b.addEventListener("click", function(){
+      var i = b.parentNode.querySelector("input"); var vis = i.type === "text";
+      i.type = vis ? "password" : "text"; b.setAttribute("aria-label", vis ? "Mostrar senha" : "Ocultar senha");
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-ir]"), function(b){
+    b.addEventListener("click", function(){ location.hash = b.getAttribute("data-ir"); rota(); });
+  });
+
+  $("f-entrar").addEventListener("submit", function(ev){
+    ev.preventDefault(); limpa();
+    var email = $("entrar-email").value.trim(), senha = $("entrar-senha").value;
+    if(!emailValido(email) || !senha){ msg("e-entrar", "Preencha e-mail e senha."); return; }
+    if(!sb){ msg("e-entrar", traduz({message:"network"})); return; }
+    var f = ev.target; ocupado(f, true);
+    sb.auth.signInWithPassword({ email: email, password: senha }).then(function(r){
+      ocupado(f, false);
+      if(r.error){
+        msg("e-entrar", traduz(r.error));
+        if(/not confirmed/i.test(r.error.message)){ emailPendente = email; }
+        return;
+      }
+      $("entrar-senha").value = "";
+    });
+  });
+
+  $("f-cadastro").addEventListener("submit", function(ev){
+    ev.preventDefault(); limpa();
+    var nome = $("cad-nome").value.trim(), email = $("cad-email").value.trim(), senha = $("cad-senha").value;
+    if(nome.length < 2){ msg("e-cadastro", "Informe seu nome."); return; }
+    if(!emailValido(email)){ msg("e-cadastro", "Confira o e-mail digitado."); return; }
+    if(senha.length < 8){ msg("e-cadastro", "A senha precisa ter pelo menos 8 caracteres."); return; }
+    if(!$("cad-aceite").checked){ msg("e-cadastro", "Para criar a conta, marque que leu e concorda com os Termos de uso e a Política de privacidade."); return; }
+    if(!sb){ msg("e-cadastro", traduz({message:"network"})); return; }
+    var f = ev.target; ocupado(f, true);
+    sb.auth.signUp({ email: email, password: senha, options: { data: { nome: nome, aceite_em: new Date().toISOString(), aceite_versao: "2026-12" }, emailRedirectTo: VOLTA } }).then(function(r){
+      ocupado(f, false);
+      if(r.error){ msg("e-cadastro", traduz(r.error)); return; }
+      emailPendente = email; $("conf-email").textContent = email; $("cad-senha").value = "";
+      mostra("confirme");
+    });
+  });
+
+  $("reenviar").addEventListener("click", function(){
+    msg("o-confirme", ""); msg("e-confirme", "");
+    if(!sb || !emailPendente) return;
+    var b = $("reenviar"); b.disabled = true;
+    sb.auth.resend({ type: "signup", email: emailPendente, options: { emailRedirectTo: VOLTA } }).then(function(r){
+      setTimeout(function(){ b.disabled = false; }, 30000);
+      if(r.error){ b.disabled = false; msg("e-confirme", traduz(r.error)); return; }
+      msg("o-confirme", "Enviamos de novo. Pode levar um ou dois minutos.");
+    });
+  });
+
+  $("f-esqueci").addEventListener("submit", function(ev){
+    ev.preventDefault(); limpa();
+    var email = $("esq-email").value.trim();
+    if(!emailValido(email)){ msg("e-esqueci", "Confira o e-mail digitado."); return; }
+    if(!sb){ msg("e-esqueci", traduz({message:"network"})); return; }
+    var f = ev.target; ocupado(f, true);
+    sb.auth.resetPasswordForEmail(email, { redirectTo: VOLTA }).then(function(r){
+      ocupado(f, false);
+      if(r.error && (r.error.status === 429 || /rate/i.test(r.error.message))){ msg("e-esqueci", traduz(r.error)); return; }
+      msg("o-esqueci", "Se existir uma conta com esse e-mail, enviamos um link para criar uma nova senha. Olhe também o spam.");
+    });
+  });
+
+  $("f-nova").addEventListener("submit", function(ev){
+    ev.preventDefault(); limpa();
+    var senha = $("nova-senha").value;
+    if(senha.length < 8){ msg("e-nova", "A senha precisa ter pelo menos 8 caracteres."); return; }
+    var f = ev.target; ocupado(f, true);
+    sb.auth.updateUser({ password: senha }).then(function(r){
+      ocupado(f, false);
+      if(r.error){ msg("e-nova", traduz(r.error)); return; }
+      emRecuperacao = false; history.replaceState(null, "", location.pathname); $("nova-senha").value = "";
+      mostra("conta"); msg("o-conta", "Senha alterada. Você já está dentro.");
+    });
+  });
+
+  $("sair").addEventListener("click", function(){
+    if(sb) sb.auth.signOut().then(function(){ sessaoAtiva = null; history.replaceState(null, "", location.pathname); mostra("entrar"); });
+  });
+
+  function pinta(sessao){
+    sessaoAtiva = sessao;
+    if(sessao && sessao.user){
+      var n = sessao.user.user_metadata && sessao.user.user_metadata.nome;
+      $("conta-titulo").textContent = n ? "Olá, " + n.split(" ")[0] : "Você está dentro";
+      $("conta-email").textContent = sessao.user.email;
+    }
+  }
+  window.addEventListener("hashchange", rota);
+
+  if(sb){
+    sb.auth.onAuthStateChange(function(evento, sessao){
+      if(evento === "PASSWORD_RECOVERY"){ emRecuperacao = true; pinta(sessao); mostra("nova"); return; }
+      pinta(sessao);
+      if(evento === "SIGNED_IN" && !emRecuperacao){
+        var veioDoEmail = /access_token|[?&]code=/.test(location.href);
+        mostra("conta");
+        if(veioDoEmail){ history.replaceState(null, "", location.pathname); msg("o-conta", "E-mail confirmado. Sua conta está ativa."); }
+      }
+      if(evento === "SIGNED_OUT"){ mostra("entrar"); }
+    });
+    sb.auth.getSession().then(function(r){ pinta(r.data && r.data.session); if(!emRecuperacao) rota(); });
+  } else { rota(); }
+  if(emRecuperacao) mostra("nova");
+})();
+</script>
 </body>
 </html>
