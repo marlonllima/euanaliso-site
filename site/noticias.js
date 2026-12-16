@@ -1,5 +1,17 @@
-/* coletado pela brapi.dev em 2026-12-15T21:14-03:00 */
+/* coletado pela brapi.dev em 2026-12-15T22:09-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "Toffoli exalta credibilidade do STF em sessão marcada pela crise do caso Banco Master",
+  "link": "https://timesbrasil.com.br/brasil/toffoli-diz-que-stf-e-modelo-para-o-mundo-e-tem-credibilidade-elevada/",
+  "quando": "15/12 21:22",
+  "fonte": "Times Brasil"
+ },
+ {
+  "t": "Senado aprova por 42 a 30 punição a bancos que negarem conta a políticos",
+  "link": "https://www.estadao.com.br/politica/senado-aprova-punicao-a-bancos-por-discriminacao-de-politicos-mas-exclui-investigados-e-reus/",
+  "quando": "15/12 21:16",
+  "fonte": "Estadão"
+ },
  {
   "t": "Copom marca oito reuniões em 2027; primeira decisão da Selic é em 27 de janeiro",
   "link": "https://investnews.com.br/economia/calendario-do-copom-2027-selic-juros/",
@@ -55,21 +67,9 @@ window.NOTICIAS = [
   "fonte": "InfoMoney"
  },
  {
-  "t": "Selic recua de 15% para 13,75% em 2026 e recuperações judiciais se multiplicam",
-  "link": "https://valor.globo.com/inovacao/noticia/2026/12/15/ciberataques-ia-gta-6-e-fim-da-6x1-os-assuntos-mais-discutidos-no-linkedin-em-2026.ghtml",
-  "quando": "15/12 15:49",
+  "t": "Preços na Argentina sobem 1,5% em novembro e inflação em 12 meses cai a 31,9%",
+  "link": "https://valor.globo.com/mundo/noticia/2026/12/15/inflao-na-argentina-desacelera-para-15-pontos-percentuais-e-iguala-menor-nvel-do-governo-milei.ghtml",
+  "quando": "15/12 16:55",
   "fonte": "Valor Econômico"
- },
- {
-  "t": "Exportações de petróleo do Iraque já sofrem com Ormuz após drone atingir navio em Basra",
-  "link": "https://valor.globo.com/mundo/noticia/2026/12/15/drone-atinge-navio-tanque-perto-de-porto-petrolfero-de-basra-no-iraque.ghtml",
-  "quando": "15/12 15:41",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "B3 perde R$ 179 bi em valor de mercado em 2026; bancos puxam as quedas",
-  "link": "https://www.infomoney.com.br/mercados/empresas-da-b3-perdem-r-179-bi-em-valor-de-mercado-em-2026-veja-quem-mais-perdeu/",
-  "quando": "15/12 15:24",
-  "fonte": "InfoMoney"
  }
 ];
