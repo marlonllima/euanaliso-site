@@ -200,6 +200,8 @@
       var limpo = function (x) { return x.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase(); }, ja = r.join(""), cod = [], nom = [], TP = { acoes: "Ação", fiis: "FII", etfs: "ETF", bdrs: "BDR" };
       Object.keys(H.onde).forEach(function (t) { var o = H.onde[t]; if (ja.indexOf("<b>" + t + "</b>") >= 0) return; if (t.indexOf(s) === 0) cod.push(item(t, TP[o[0]])); else if (s.length > 2 && limpo(o[1]).indexOf(limpo(s)) >= 0) nom.push(item(t, TP[o[0]])); });
       r = r.concat(cod, nom);
+      /* o código digitado por inteiro vem na frente: "IVV" não é o IVVB11 */
+      var exato = r.filter(function (x) { return x.indexOf("<b>" + s + "</b>") >= 0; }); r = exato.concat(r.filter(function (x) { return exato.indexOf(x) < 0; }));
     }
     res.innerHTML = s ? r.slice(0, 7).join("") || "<p>Nenhum ativo com esse código ou nome. Tente PETR4 ou HGLG11.</p>" : "<p>Mais buscados</p>" + [["PETR4", "Ação"], ["VALE3", "Ação"], ["ITUB4", "Ação"], ["HGLG11", "FII"], ["KNCR11", "FII"], ["IVVB11", "ETF"]].map(function (x) { return item(x[0], x[1]); }).join("");
     res.style.display = "block";

@@ -24,9 +24,11 @@
     roe: ["ROE", function (x) { return x.roe; }, function (x) { return K.pc(x.roe, 1); }],
     vm: ["Tamanho (bi)", tam, function (x) { return (x.cl === "etfs" && x.cur === "US$" ? "US$ " : "") + K.num(tam(x), 1); }],
     liq: ["Liquidez diária (mi)", function (x) { return x.liq; }, function (x) { return K.num(x.liq, 1); }],
+    liqus: ["Liquidez diária (US$ mi)", function (x) { return x.liq; }, function (x) { return K.num(x.liq, 1); }],
+    renda: ["Dividendos", function (x) { return x.renda; }, function (x) { return K.rendaEtf(x); }],
     s: ["Categoria", function (x) { return x.s; }, function (x) { return x.s; }]
   };
-  var colsDe = function (cl) { return { acoes: ["dy", "pl", "pvp", "roe", "vm"], fiis: ["dy", "pvp", "liq", "vm"], stocks: ["dy", "pl", "pvp", "roe", "vm"], bdrs: ["dy", "pl", "pvp", "roe"], etfs: ["vm"], criptomoedas: ["vm"], reits: ["dy", "pvp", "vm"], fundos: ["vm"] }[cl].concat(["s"]).map(function (k) { return COL[k]; }); };
+  var colsDe = function (cl, fora) { return (fora ? ["liqus", "renda"] : { acoes: ["dy", "pl", "pvp", "roe", "vm"], fiis: ["dy", "pvp", "liq", "vm"], stocks: ["dy", "pl", "pvp", "roe", "vm"], bdrs: ["dy", "pl", "pvp", "roe"], etfs: ["vm"], criptomoedas: ["vm"], reits: ["dy", "pvp", "vm"], fundos: ["vm"] }[cl]).concat(["s"]).map(function (k) { return COL[k]; }); };
 
   /* ---------- rankings ---------- */
   var graham = function (x) { return x.pl > 0 && x.pvp > 0 ? Math.sqrt(22.5 * (x.p / x.pl) * (x.p / x.pvp)) : null; };
@@ -57,7 +59,7 @@
     var l = U[cl] || [];
     /* ETFs: "nacionais" são os da B3; "americanos" e "irlandeses", os listados fora */
     if (cl === "etfs" && slug === "nacionais") return l;
-    if (cl === "etfs" && (slug === "americanos" || slug === "irlandeses")) return K.FORA.filter(function (x) { return (x.s === "Irlandeses") === (slug === "irlandeses"); });
+    if (cl === "etfs" && (slug === "americanos" || slug === "irlandeses")) return K.FORA.filter(function (x) { return (x.fora === "IRL") === (slug === "irlandeses"); });
     if (SETOR[slug]) return l.filter(function (x) { return SETOR[slug].indexOf(slug === "tijolo" || slug === "papel" || slug === "fiagros" || slug === "hibrido" || slug === "fundos-de-fundos" ? x.tipo || x.s : x.s) >= 0 || (slug === "hibrido" && x.tipo === "Híbrido"); });
     var r = REGRA[slug]; return r && r[4] ? l.filter(r[4]) : l;
   }
@@ -69,14 +71,14 @@
     if (p.r === "acoes/indice-basileia") return api.cab(p) + breve("Índice de Basileia", "Vai comparar quanto capital cada banco guarda em relação ao risco que assume.") + api.AVISO;
     if (/^(mais-queridas|mais-buscados|mais-negociadas-30d|mais-negociadas-90d)$/.test(slug)) return api.cab(p) + breve(p.t, "Este ranking entra quando tivermos a contagem de verdade.") + api.AVISO;
     if (!U[cl]) return null;
-    var cols = [["#", null, null]], lista = itensDe(cl, slug);
+    var cols = [["#", null, null]], lista = itensDe(cl, slug), fora = cl === "etfs" && (slug === "americanos" || slug === "irlandeses");
     /* nos rankings entram papéis com negócio todo dia; nos que medem a empresa inteira, um papel por empresa */
     var T = window.EU_ATIVOS, minimo = r && T && (cl === "acoes" || cl === "fiis");
     if (minimo) lista = lista.filter(T.negociado);
     if (T && cl === "acoes" && /^(maiores-valor-de-mercado|maiores-lucros|maiores-receitas|maiores-margens-liquidas)$/.test(slug)) lista = T.umaPorEmpresa(lista);
     var extra = r ? [r[0], r[1], function (x) { var v = r[1](x); return v == null ? "—" : '<b>' + r[2](v) + '</b>'; }] : null;
-    var ordenada = r ? lista.filter(function (x) { return r[1](x) != null; }).sort(function (a, b) { return (r[3] ? 1 : -1) * (r[1](a) - r[1](b)); }) : lista.slice().sort(function (a, b) { return tam(b) - tam(a); });
-    cols = base().slice(0, 1).concat(extra ? [extra] : []).concat(base().slice(1)).concat(colsDe(cl).filter(function (c) { return !extra || (c[0] !== extra[0] && !(r[1] === tam && c === COL.vm)); }));
+    var ordenada = r ? lista.filter(function (x) { return r[1](x) != null; }).sort(function (a, b) { return (r[3] ? 1 : -1) * (r[1](a) - r[1](b)); }) : lista.slice().sort(function (a, b) { return fora ? b.liq - a.liq : tam(b) - tam(a); });
+    cols = base().slice(0, 1).concat(extra ? [extra] : []).concat(base().slice(1)).concat(colsDe(cl, fora).filter(function (c) { return !extra || (c[0] !== extra[0] && !(r[1] === tam && c === COL.vm)); }));
     cols.unshift(["#", null, function (x) { return ordenada.indexOf(x) + 1; }]);
     var irm = CL[cl] ? CL[cl].rank.map(function (x) { return [x[1], x[0], cl + "/rankings/" + x[1]]; }) : [];
     if (SETOR[slug] && CL[cl]) irm = CL[cl].lst.map(function (x) { return [x[1].split("/").pop(), x[0], cl + "/" + x[1]]; });
@@ -84,9 +86,12 @@
     if (cl === "criptomoedas" && r && r[1] === tam && !lista.some(function (x) { return x.vm; }))
       return api.cab(p) + subDe(cl) + K.abas(irm, slug) + breve(p.t, 'Este ranking entra quando tivermos o valor de mercado das criptomoedas. <a class="mais" href="#/criptomoedas/rankings/mais-negociadas-24h">Ver as mais negociadas em 24 horas</a>') + api.AVISO;
     /* ETFs de fora têm lista própria: a nota fala deles, não dos nacionais */
-    var aviso = cl === "etfs" && (slug === "americanos" || slug === "irlandeses") ? nota(lista) : subDe(cl);
-    return api.cab(p) + aviso + ((r || SETOR[slug]) && irm.length ? K.abas(irm, slug) : "") + K.card(p.t, K.grade({ itens: function () { return ordenada; }, cols: cols, texto: function (x) { return x.t + " " + x.n; }, max: 15 }), '<span class="mut">clique no título para ordenar</span>') +
-      K.card("Como o ranking é montado", '<p>' + (r ? "A lista usa " + r[0].toLowerCase() + ", " + (r[3] ? "do menor para o maior" : "do maior para o menor") + "." : "A lista mostra os ativos deste grupo, do maior para o menor.") + (minimo ? (cl === "acoes" ? " Entram as que negociam pelo menos R$ " + T.MINIMO.acoes + " milhões por dia, em média, e custam a partir de R$ 1,00." : " Entram os que negociam pelo menos R$ 1 milhão por dia, em média.") : "") + (/dividend-yield/.test(slug) ? " O cálculo soma tudo o que foi distribuído em 12 meses, inclusive pagamentos extraordinários, que podem não se repetir." : "") + ' É uma ordenação de números, não uma indicação de compra.</p>') + api.AVISO;
+    var aviso = fora ? nota(lista) : subDe(cl);
+    return api.cab(p) + aviso + ((r || SETOR[slug]) && irm.length ? K.abas(irm, slug) : "") + K.card(p.t, K.grade({ itens: function () { return ordenada; }, cols: cols, texto: function (x) { return x.t + " " + x.n; }, max: fora ? 25 : 15, grupo: fora ? function (x) { return x.s; } : null }), '<span class="mut">clique no título para ordenar</span>') +
+      (fora ? K.card(slug === "irlandeses" ? "O que são ETFs irlandeses" : "O que são ETFs americanos", slug === "irlandeses" ?
+        '<p>São fundos de índice com sede na Irlanda, negociados em dólar na Bolsa de Londres. Muitos seguem os mesmos índices dos americanos. A diferença está no imposto: dentro do fundo, os dividendos das ações dos Estados Unidos pagam 15%, e não 30%, e as cotas ficam fora do imposto sobre herança de lá.</p><p>No nome, <b>Acc</b> é o fundo que reinveste os dividendos e <b>Dist</b> é o que paga ao cotista.</p>' :
+        '<p>São fundos de índice listados nas bolsas dos Estados Unidos e negociados em dólar. Para comprar é preciso conta em corretora no exterior. Os dividendos pagam 30% de imposto na fonte, nos Estados Unidos.</p>') :
+      K.card("Como o ranking é montado", '<p>' + (r ? "A lista usa " + r[0].toLowerCase() + ", " + (r[3] ? "do menor para o maior" : "do maior para o menor") + "." : "A lista mostra os ativos deste grupo, do maior para o menor.") + (minimo ? (cl === "acoes" ? " Entram as que negociam pelo menos R$ " + T.MINIMO.acoes + " milhões por dia, em média, e custam a partir de R$ 1,00." : " Entram os que negociam pelo menos R$ 1 milhão por dia, em média.") : "") + (/dividend-yield/.test(slug) ? " O cálculo soma tudo o que foi distribuído em 12 meses, inclusive pagamentos extraordinários, que podem não se repetir." : "") + ' É uma ordenação de números, não uma indicação de compra.</p>')) + api.AVISO;
   };
   P.rankings = function (p, q, b, api) {
     var k = CL[p.cl]; if (!k || !U[p.cl]) return null;
@@ -119,7 +124,7 @@
     var escolhidos = function () { return sel.map(function (t) { return t && K.achar(c, t); }).filter(Boolean); };
     var series = function () { return escolhidos().map(function (x) { var i = sel.indexOf(x.t), s = K.precos(x, "1A"); return { n: x.t, c: cores[i], p: s.map(function (v) { return { d: v.d, v: v.v / s[0].v * 100 }; }) }; }); };
     var tabela = function () {
-      var e = escolhidos(), linhas = [["Preço", function (x) { return K.din(x); }], ["Dia", function (x) { return K.pct(x.d); }], ["12 meses", function (x) { return K.pct(x.a); }]].concat(colsDe(c).map(function (k) { return [k[0], k[2]]; }));
+      var e = escolhidos(), linhas = [["Preço", function (x) { return K.din(x); }], ["Dia", function (x) { return K.pct(x.d); }], ["12 meses", function (x) { return K.pct(x.a); }]].concat(colsDe(c, e.length && e.every(function (x) { return x.fora; })).map(function (k) { return [k[0], k[2]]; }));
       /* quem não tem dado real é nomeado embaixo da tabela */
       var falso = window.EU_BR ? e.filter(function (x) { return !x.real; }) : [];
       return K.tb(["Indicador"].concat(e.map(function (x) { return K.nome(x); })), linhas.map(function (li) { return [li[0]].concat(e.map(li[1])); }), "tb-c") +

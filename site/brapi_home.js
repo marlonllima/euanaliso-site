@@ -37,6 +37,8 @@
     return o;
   }
   if (B3) { AT = completa("acoes", A); FT = completa("fiis", FI); completa("etfs", {}); completa("bdrs", {}); }
+  /* ETFs americanos e irlandeses: só na busca */
+  if (window.EU_FORA) window.EU_FORA.etfs.forEach(function (v) { ONDE[v[0]] = ["etfs", v[1]]; });
   /* valor de mercado e receita são da empresa: ela aparece uma vez, com o papel mais negociado */
   function empresas(o) {
     var m = {}; Object.keys(o).forEach(function (t) { var k = t.slice(0, 4); if (!m[k] || (o[t].giro || 0) > (o[m[k]].giro || 0)) m[k] = t; });

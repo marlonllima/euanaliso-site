@@ -10,6 +10,8 @@
   var real = function (slug, per) { return BR && BR.H[slug] ? BR.serie(BR.H[slug], per) : null; };
   var por = function (l, campo, sinal) { return l.filter(function (x) { return x[campo] != null; }).sort(function (a, b) { return sinal * (a[campo] - b[campo]); }); };
 
+  var liqUS = function (x) { return x.liq == null ? "—" : x.liq >= 1000 ? "US$ " + K.num(x.liq / 1000, 1) + " bi" : "US$ " + K.num(x.liq, x.liq < 1 ? 2 : 1) + " mi"; };
+  K.rendaEtf = function (x) { return x.renda === 1 ? "Paga" : x.renda === 0 ? "Reinveste" : "—"; };
   var CFG = {
     etfs: { idx: ["ibov", "Ibovespa"], grupo: "Categoria", destaque: ["Maior em 12 meses", "a"], rank: [["Maior patrimônio", "vm", -1, bi], ["Maiores altas em 12 meses", "a", -1, function (x) { return K.pct(x.a); }], ["Maiores altas do dia", "d", -1, function (x) { return K.pct(x.d); }]], o: ["O que é um ETF", "É um fundo negociado na bolsa que segue um índice. Com uma cota você compra, de uma vez, uma cesta de ativos. Há ETFs de ações do Brasil, do exterior, de renda fixa, de ouro e de cripto."] },
     stocks: { idx: ["spx", "S&P 500"], grupo: "Setor", destaque: ["Maior dividend yield", "dy"], rank: [["Maior valor de mercado", "vm", -1, bi], ["Maiores dividend yield", "dy", -1, function (x) { return K.pc(x.dy); }], ["Menores P/L", "pl", 1, function (x) { return K.num(x.pl, 1); }]], o: ["O que são stocks", "São ações de empresas listadas nos Estados Unidos, negociadas em dólar. Para comprar é preciso conta em corretora no exterior, e o imposto segue regras próprias."] },
@@ -41,6 +43,10 @@
     var rank = semCap ? [["Mais negociadas em 24 horas", "vol", -1, vol]].concat(c.rank.slice(1)) : c.rank;
     var trio = '<div class="three">' + rank.map(function (r) { return K.card(r[0], por(l, r[1], r[2]).slice(0, 5).map(function (x) { return K.linha(x, '<b>' + r[3](x) + '</b>'); }).join("")); }).join("") + '</div>';
     var conv = cl === "criptomoedas" ? conversor() : "";
+    if (cl === "etfs" && K.FORA.some(function (x) { return x.fora; })) conv = '<div class="two-c">' + [["ETFs americanos mais negociados", "EUA", "americanos"], ["ETFs irlandeses mais negociados", "IRL", "irlandeses"]].map(function (g) {
+      var lf = K.FORA.filter(function (x) { return x.fora === g[1]; });
+      return K.card(g[0], por(lf, "liq", -1).slice(0, 5).map(function (x) { return K.linha(x, '<b>' + K.din(x) + '</b>' + K.pct(x.d)); }).join(""), '<a class="mais" href="#/etfs/categoria/' + g[2] + '">Ver todos (' + lf.length + ')</a>');
+    }).join("") + '</div>';
     var cols = [["Ativo", function (x) { return x.t; }, K.nome], ["Preço", function (x) { return x.p; }, function (x) { return K.din(x); }], ["Dia", function (x) { return x.d; }, function (x) { return K.pct(x.d); }], ["12 meses", function (x) { return x.a; }, function (x) { return K.pct(x.a); }]];
     if (cl === "stocks" || cl === "bdrs") cols = cols.concat([["DY", function (x) { return x.dy; }, function (x) { return K.pc(x.dy); }], ["P/L", function (x) { return x.pl; }, function (x) { return K.num(x.pl, 1); }], ["P/VP", function (x) { return x.pvp; }, function (x) { return K.num(x.pvp, 1); }], ["ROE", function (x) { return x.roe; }, function (x) { return K.pc(x.roe, 1); }]]);
     if (cl === "reits") cols = cols.concat([["DY", function (x) { return x.dy; }, function (x) { return K.pc(x.dy); }], ["P/VP", function (x) { return x.pvp; }, function (x) { return K.num(x.pvp, 1); }]]);
@@ -116,7 +122,7 @@
     "Rentabilidade": function (x) {
       var idv = K.id("sv"), ids = K.id("sr");
       K.depois(function (m) { var i = m.querySelector("#" + idv), f = function () { var v = K.lerNum(i.value); m.querySelector("#" + ids).innerHTML = x.a == null ? '<span class="mut">Este ativo ainda não tem um ano de histórico.</span>' : v > 0 ? '<small class="mut">Há 1 ano, hoje você teria</small><b>' + K.din(x, v * (1 + x.a / 100)) + '</b><span class="mut">só pela variação do preço' + (x.cur === "US$" ? ", sem o câmbio" : "") + '</span>' : '<span class="mut">Digite um valor.</span>'; }; i.oninput = f; f(); });
-      return '<div class="two-c">' + K.card("Rentabilidade nominal e real", K.tb(["Período", "Nominal", "Real (descontado o IPCA)"], [["1 mês", "1M", (window.PUBLICOS ? window.PUBLICOS.ipca.mes : 0.4)], ["6 meses", "6M", 2.2], ["1 ano", "1A", (window.PUBLICOS ? window.PUBLICOS.ipca.doze : 4.5)], ["5 anos", "5A", 31]].map(function (p) { var meses = { "1M": 1, "6M": 6, "1A": 12, "5A": 60 }[p[1]], n, infl = p[2]; if (x.real) { n = BR.variacao(x.hist, p[1]); infl = BR.ipca(meses); } else { var s = K.precos(x, p[1]); n = (x.p / s[0].v - 1) * 100; } return [p[0], K.pct(n), n == null || infl == null ? "—" : K.pct(((1 + n / 100) / (1 + infl / 100) - 1) * 100)]; })) + '<p class="aviso">' + (x.real && BR.ipca(60) != null ? "“—” é prazo maior que o histórico do ativo." : "IPCA oficial em 1 mês e 1 ano; nos outros prazos é exemplo.") + '</p>') +
+      return '<div class="two-c">' + K.card("Rentabilidade nominal e real", K.tb(["Período", x.cur === "US$" ? "Em dólar" : "Nominal", x.cur === "US$" ? "Em reais, com o câmbio" : "Real (descontado o IPCA)"], [["1 mês", "1M", (window.PUBLICOS ? window.PUBLICOS.ipca.mes : 0.4)], ["6 meses", "6M", 2.2], ["1 ano", "1A", (window.PUBLICOS ? window.PUBLICOS.ipca.doze : 4.5)], ["5 anos", "5A", 31]].map(function (p) { var meses = { "1M": 1, "6M": 6, "1A": 12, "5A": 60 }[p[1]], n, infl = p[2]; if (x.real) { n = BR.variacao(x.hist, p[1]); infl = BR.ipca(meses); } else { var s = K.precos(x, p[1]); n = (x.p / s[0].v - 1) * 100; } if (x.cur === "US$") { var us = BR && BR.H.dolar ? BR.variacao(BR.H.dolar, p[1]) : null; return [p[0], K.pct(n), n == null || us == null ? "—" : K.pct(((1 + n / 100) * (1 + us / 100) - 1) * 100)]; } return [p[0], K.pct(n), n == null || infl == null ? "—" : K.pct(((1 + n / 100) / (1 + infl / 100) - 1) * 100)]; })) + '<p class="aviso">' + (x.cur === "US$" ? "Em reais, a conta vai até 1 ano." : x.real && BR.ipca(60) != null ? "“—” é prazo maior que o histórico do ativo." : "IPCA oficial em 1 mês e 1 ano; nos outros prazos é exemplo.") + '</p>') +
         K.card("Se você tivesse investido", '<div class="form"><label>Valor (' + (x.cur || "R$") + ')<input class="inp" id="' + idv + '" inputmode="decimal" value="1.000,00"></label></div><div class="res" id="' + ids + '" aria-live="polite"></div>') + '</div>';
     },
     "Informações": function (x) {
@@ -156,7 +162,7 @@
     },
     "Índices": function (x) { return comparaIndice(x); },
     "Comparação": function (x) {
-      var par = (x.cl === "etfs" && x.cur === "US$" ? K.FORA : U[x.cl]).filter(function (y) { return y.t !== x.t; }).sort(function (a, b) { return (b.s === x.s) - (a.s === x.s) || b.vm - a.vm; }).slice(0, 4);
+      var par = (x.fora ? K.FORA : U[x.cl]).filter(function (y) { return y.t !== x.t && y.fora === x.fora; }).sort(function (a, b) { return (b.s === x.s) - (a.s === x.s) || (x.fora ? b.liq - a.liq : b.vm - a.vm); }).slice(0, 4);
       var cols = x.cl === "fiis" ? [["P/VP", function (y) { return K.num(y.pvp); }], ["DY", function (y) { return K.pc(y.dy); }], ["Segmento", function (y) { return y.s; }]] : x.cl === "stocks" || x.cl === "bdrs" ? [["P/L", function (y) { return K.num(y.pl, 1); }], ["DY", function (y) { return K.pc(y.dy); }], ["ROE", function (y) { return K.pc(y.roe, 1); }]] : [["Categoria", function (y) { return y.s; }]];
       return K.card("Comparação com semelhantes", K.tb(["Ativo", "Preço", "Dia", "12 meses"].concat(cols.map(function (c) { return c[0]; })), [x].concat(par).map(function (y) { return [K.nome(y), K.din(y), K.pct(y.d), K.pct(y.a)].concat(cols.map(function (c) { return c[1](y); })); })), '<a class="mais" href="#/comparador?c=' + x.cl + '">Abrir comparador</a>');
     },
@@ -205,7 +211,7 @@
       }
       return "";
     },
-    "Estrutura": function (x) { if (x.real) { var o = x.br; return K.card("Estrutura e custos", K.kps([["Patrimônio", o.patr ? "R$ " + K.num(o.patr, 2) + " bi" : "—"], ["Liquidez diária", x.liq ? (x.cur || "R$") + " " + K.num(x.liq, 1) + " mi" : "—"], ["Cotistas", o.cotistas ? K.milhar(o.cotistas) : "—"], ["Valor patrimonial da cota", o.vpc ? K.brl(o.vpc) : "—"], ["Negociação", x.s === "Irlandeses" ? "Bolsa de Londres" : x.cur === "US$" ? "Bolsas dos EUA" : "Na B3"]])); } return ""; },
+    "Estrutura": function (x) { if (x.fora) return K.card("Estrutura", K.kps([["Sede do fundo", x.fora === "IRL" ? "Irlanda" : "Estados Unidos"], ["Negociação", x.fora === "IRL" ? "Bolsa de Londres" : "Bolsas dos EUA"], ["Moeda", "Dólar"], ["Liquidez diária", liqUS(x)]].concat(x.renda == null ? [] : [["Dividendos", x.renda ? "Paga ao cotista" : "Reinveste no fundo"]]))); if (x.real) { var o = x.br; return K.card("Estrutura e custos", K.kps([["Patrimônio", o.patr ? "R$ " + K.num(o.patr, 2) + " bi" : "—"], ["Liquidez diária", x.liq ? (x.cur || "R$") + " " + K.num(x.liq, 1) + " mi" : "—"], ["Cotistas", o.cotistas ? K.milhar(o.cotistas) : "—"], ["Valor patrimonial da cota", o.vpc ? K.brl(o.vpc) : "—"], ["Negociação", "Na B3"]])); } return ""; },
     "Mês a mês": function (x) { return K.card("Rentabilidade mês a mês", mesames(x.t)); },
     "Conversor": function (x) {
       var idq = K.id("cq"), ido = K.id("co");
@@ -214,7 +220,7 @@
     },
     "Sobre": function (x) {
       var o = x.br || {};
-      var onde = x.s === "Irlandeses" ? "Bolsa de Londres" : x.cur === "US$" ? "Bolsas dos EUA" : x.cl === "criptomoedas" ? "Corretoras de cripto, 24h" : "B3";
+      var onde = x.fora === "IRL" ? "Bolsa de Londres" : x.cur === "US$" ? "Bolsas dos EUA" : x.cl === "criptomoedas" ? "Corretoras de cripto, 24h" : "B3";
       var linhas = [["Nome", o.nome && K.esc(o.nome)], ["Código", x.t], ["Categoria", x.s], ["Gestão", o.gestao && K.esc(o.gestao)], ["Administrador", o.adm && K.esc(o.adm)], ["CNPJ", o.cnpj && K.esc(o.cnpj)], ["Cotas emitidas", o.cotas && K.milhar(o.cotas)], ["Negociado em", onde]];
       return K.card("Sobre " + x.n, ln(linhas.filter(function (l) { return l[1]; })));
     }
@@ -224,7 +230,7 @@
     if (x.cl === "stocks" || x.cl === "bdrs") return [["P/L", K.num(x.pl, 1)], ["P/VP", K.num(x.pvp, 1)], ["Dividend yield", K.pc(x.dy)], ["ROE", K.pc(x.roe, 1)], ["Valor de mercado", bi0(x)], ["12 meses", K.pct(x.a)]];
     if (x.cl === "reits") return [["Dividend yield", K.pc(x.dy)], ["P/VP", K.num(x.pvp, 1)], ["Segmento", x.s], ["Valor de mercado", bi0(x)], ["12 meses", K.pct(x.a)], ["Dia", K.pct(x.d)]];
     var ano = x.real ? BR.serie(x.hist, "1A").map(function (p) { return p.v; }) : null;
-    return [["Dia", K.pct(x.d)], ["12 meses", K.pct(x.a)], ["Categoria", x.s], x.cl === "criptomoedas" && !x.vm ? ["Volume 24h", x.vol ? "R$ " + K.num(x.vol / (x.vol >= 1e9 ? 1e9 : 1e6), x.vol >= 1e9 ? 1 : 0) + (x.vol >= 1e9 ? " bi" : " mi") : "—"] : [x.cl === "criptomoedas" ? "Capitalização" : "Patrimônio", bi(x)], ["Máxima em 12 meses", K.din(x, ano ? Math.max.apply(null, ano.concat([x.p])) : x.p * (1.04 + Math.max(0, -x.a) / 100))], ["Mínima em 12 meses", K.din(x, ano ? Math.min.apply(null, ano.concat([x.p])) : x.p * (0.96 - Math.max(0, x.a) / 200))]];
+    return [["Dia", K.pct(x.d)], ["12 meses", K.pct(x.a)], ["Categoria", x.s], x.cl === "criptomoedas" && !x.vm ? ["Volume 24h", x.vol ? "R$ " + K.num(x.vol / (x.vol >= 1e9 ? 1e9 : 1e6), x.vol >= 1e9 ? 1 : 0) + (x.vol >= 1e9 ? " bi" : " mi") : "—"] : x.fora ? ["Liquidez diária", liqUS(x)] : [x.cl === "criptomoedas" ? "Capitalização" : "Patrimônio", bi(x)], ["Máxima em 12 meses", K.din(x, ano ? Math.max.apply(null, ano.concat([x.p])) : x.p * (1.04 + Math.max(0, -x.a) / 100))], ["Mínima em 12 meses", K.din(x, ano ? Math.min.apply(null, ano.concat([x.p])) : x.p * (0.96 - Math.max(0, x.a) / 200))]];
   }
   function fichaAtivo(x, nomeCl) {
     var sec = SECOES[x.cl], cab = '<div class="crumb"><a href="#/">Início</a> › <a href="#/' + x.cl + '">' + nomeCl + '</a> › ' + x.t + '</div>' +

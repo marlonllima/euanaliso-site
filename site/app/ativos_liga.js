@@ -25,6 +25,18 @@
     });
   });
 
+  /* ETFs americanos e irlandeses (fora/lista.js), com o arquivo de cada um em fora/<CÓDIGO>.js */
+  var F = window.EU_FORA, PASTAF = PASTA.replace(/ativos\/$/, "fora/");
+  if (F) {
+    K.FORA.length = 0;
+    F.etfs.forEach(function (v) {
+      var o = {}; F.cols.forEach(function (c, i) { o[c] = v[i] == null ? null : v[i]; });
+      if (o.traco) TRACO[o.t] = o.traco;
+      K.FORA.push({ cl: "etfs", cur: "US$", fora: o.dom, real: true, leve: true, hist: [], prov: [], br: {}, t: o.t, n: o.n, s: o.s, p: o.p, d: o.d, a: o.a, liq: o.liq, renda: o.renda,
+        dy: null, pl: null, pvp: null, roe: null, vm: null, vari: { "1M": o.v1, "6M": o.v6, "1A": o.a, "24M": o.v24 }, meses: [] });
+    });
+  }
+
   /* destaques e rankings: só papel com negócio todo dia, para uma alta de poucos negócios não virar manchete */
   R.MINIMO = { acoes: 5, fiis: 1 }; /* R$ milhões por dia, em média */
   R.negociado = function (x) { var m = R.MINIMO[x.cl || ""]; return !m || x.liq == null || (x.liq >= m && (x.cl !== "acoes" || x.p >= 1)); };
@@ -50,11 +62,11 @@
   /* ---------- arquivo de cada ativo ---------- */
   window.EU_ATIVO = function (t, o) {
     CLS.forEach(function (cl) {
-      K.U[cl].forEach(function (x) {
+      K.todos(cl).forEach(function (x) {
         if (x.t !== t || !x.leve) return;
-        var h = o.hist || [], u = h[h.length - 1];
+        var h = o.hist || [], u = h[h.length - 1], dia = x.fora ? F.dia : L.dia;
         /* o arquivo é do fim do dia; o preço de agora vem da lista */
-        if (u && x.p != null) { if (L.dia > u[0]) h.push([L.dia, x.p]); else if (L.dia === u[0]) u[1] = x.p; }
+        if (u && x.p != null) { if (dia > u[0]) h.push([dia, x.p]); else if (dia === u[0]) u[1] = x.p; }
         x.br = o; x.hist = h; x.prov = o.prov || []; x.leve = false; x.falhou = false;
         if (h.length > 1) BR.H[t] = h;
       });
@@ -64,7 +76,7 @@
     if (espera[x.t]) return espera[x.t].push(fim);
     espera[x.t] = [fim];
     var s = document.createElement("script"), pronto = function (ruim) { if (x.leve) x.falhou = true; var l = espera[x.t]; delete espera[x.t]; s.remove(); l.forEach(function (f) { f(); }); };
-    s.src = PASTA + x.t + ".js?d=" + L.lote; s.onload = pronto; s.onerror = pronto;
+    s.src = x.fora ? PASTAF + x.t + ".js?d=" + F.lote : PASTA + x.t + ".js?d=" + L.lote; s.onload = pronto; s.onerror = pronto;
     document.head.appendChild(s);
   }
   /* traz o que falta de cada ativo da lista e chama fim(); sem nada a trazer, chama na hora */
