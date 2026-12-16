@@ -1,5 +1,17 @@
-/* coletado pela brapi.dev em 2026-12-16T19:53-03:00 */
+/* coletado pela brapi.dev em 2026-12-16T20:20-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "Camex mantém por mais 60 dias imposto de 12% sobre exportação de petróleo bruto",
+  "link": "https://g1.globo.com/economia/noticia/2026/12/16/camex-prorroga-por-mais-dois-meses-imposto-de-12percent-de-exportacao-para-petroleo.ghtml",
+  "quando": "16/12 20:12",
+  "fonte": "g1"
+ },
+ {
+  "t": "Colunista vê Galípolo como hawkish e dúvida sobre quem fará o ajuste: fiscal ou juros",
+  "link": "https://www.seudinheiro.com/2026/colunistas/rodolfo-amstalden-falcao-no-topo-da-montanha-ccgg/",
+  "quando": "16/12 20:00",
+  "fonte": "Seu Dinheiro"
+ },
  {
   "t": "Trabuco quer recuperar grau de investimento como meta econômica em 2027",
   "link": "https://www.estadao.com.br/economia/celso-ming/o-grau-de-investimento-para-os-titulos-de-divida-do-brasil-e-o-alvo-de-trabuco/",
@@ -55,21 +67,9 @@ window.NOTICIAS = [
   "fonte": "InfoMoney"
  },
  {
-  "t": "PIB argentino recua 1,6% e país entra em recessão técnica; investimento despenca 4,1%",
-  "link": "https://valor.globo.com/mundo/noticia/2026/12/16/argentina-confirma-recesso-tcnica-aps-pib-cair-16-pontos-percentuais-no-terceiro-tri.ghtml",
-  "quando": "16/12 16:33",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "MDB fecha apoio a Alcolumbre na disputa pela presidência do Senado em fevereiro",
-  "link": "https://timesbrasil.com.br/brasil/mdb-anuncia-apoio-a-reeleicao-de-alcolumbre-como-presidente-do-senado/",
-  "quando": "16/12 19:31",
-  "fonte": "Times Brasil"
- },
- {
-  "t": "Galpões logísticos buscam selo LEED com vacância em 5% e sem prêmio de preço ainda",
-  "link": "https://forbes.com.br/forbes-money/forbes-real-estate/2026/12/galpoes-logisticos-certificacao-leed/",
-  "quando": "16/12 19:31",
-  "fonte": "Forbes Brasil"
+  "t": "Deputados argentinos suspendem primárias eleitorais em vitória de Milei",
+  "link": "https://www.infomoney.com.br/mundo/congresso-da-argentina-revoga-as-primarias-presidenciais-em-vitoria-para-milei/",
+  "quando": "16/12 20:06",
+  "fonte": "InfoMoney"
  }
 ];
