@@ -1,13 +1,43 @@
-/* coletado pela brapi.dev em 2026-12-16T09:20-03:00 */
+/* coletado pela brapi.dev em 2026-12-16T10:20-03:00 */
 window.NOTICIAS = [
  {
-  "t": "Ibovespa Futuro cai 0,37% com apreensão sobre IA e juros elevados em 2027",
+  "t": "Mercado prevê desaceleração em 2027 sem alívio proporcional na ociosidade",
+  "link": "https://valor.globo.com/financas/noticia/2026/12/16/analise-mercado-ve-economia-mais-fraca-mas-ociosidade-aumenta-pouco.ghtml",
+  "quando": "16/12 10:11",
+  "fonte": "Valor Econômico"
+ },
+ {
+  "t": "Reforma tributária deve acrescentar 0,4 ponto à inflação de 2027, aponta pré-Copom",
+  "link": "https://valor.globo.com/financas/noticia/2026/12/16/reforma-tributria-impactar-a-inflao-em-04-ponto-percentual-em-2027-dizem-instituies-ao-bc.ghtml",
+  "quando": "16/12 09:59",
+  "fonte": "Valor Econômico"
+ },
+ {
+  "t": "Taxas do Tesouro Direto sobem com ponta longa; RendA+ 2065 vai a IPCA + 7,22%",
+  "link": "https://investnews.com.br/investimentos/tesouro-direto-taxas-rendimento-hoje-alta-renda-longo-16122026/",
+  "quando": "16/12 09:43",
+  "fonte": "InvestNews"
+ },
+ {
+  "t": "Dólar fica perto de R$ 5,77 com DXY em alta de 0,57% e euro caindo 0,71%",
+  "link": "https://valor.globo.com/financas/noticia/2026/12/16/dolar-a-vista-opera-estavel-mesmo-com-valorizacao-global-da-moeda-americana.ghtml",
+  "quando": "16/12 09:40",
+  "fonte": "Valor Econômico"
+ },
+ {
+  "t": "Dólar sobe 0,44% e chega a R$ 5,797 na venda nesta quarta",
+  "link": "https://www.infomoney.com.br/mercados/dolar-hoje-abertura-fechamento-comercial-turismo-16122026/",
+  "quando": "16/12 09:22",
+  "fonte": "InfoMoney"
+ },
+ {
+  "t": "Ibovespa Futuro cede 0,37% com foco em IA e juros de 2027",
   "link": "https://www.infomoney.com.br/mercados/ibovespa-futuro-hoje-abertura-fechamento-16122026/",
   "quando": "16/12 09:14",
   "fonte": "InfoMoney"
  },
  {
-  "t": "Ibovespa opera perto da mínima desde janeiro; dólar acumula alta de 3,65% no mês",
+  "t": "Ibovespa cai a 162.466 pontos, menor nível desde 13 de janeiro",
   "link": "https://g1.globo.com/economia/noticia/2026/12/16/dolar-ibovespa.ghtml",
   "quando": "16/12 09:00",
   "fonte": "g1"
@@ -16,12 +46,6 @@ window.NOTICIAS = [
   "t": "Índice do dólar a 106,34 derruba ouro para US$ 3.655,9 por onça",
   "link": "https://valor.globo.com/financas/noticia/2026/12/16/ouro-cai-mais-de-1-pontos-percentuais-com-dlar-forte-e-apostas-em-aumento-de-juros-pelo-fed.ghtml",
   "quando": "16/12 08:36",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "Inflação de dezembro acelera para 0,76% e acumula 4,85% em 12 meses",
-  "link": "https://valor.globo.com/brasil/noticia/2026/12/16/ipc-s-sobe-076-pontos-percentuais-na-segunda-quadrissemana-de-dezembro.ghtml",
-  "quando": "16/12 08:20",
   "fonte": "Valor Econômico"
  },
  {
@@ -47,29 +71,5 @@ window.NOTICIAS = [
   "link": "https://www.moneytimes.com.br/rali-de-natal-ameacado-ibovespa-contraria-tradicao-de-dezembro-e-tem-cada-vez-menos-tempo-para-reagir-mlem/",
   "quando": "16/12 07:00",
   "fonte": "Money Times"
- },
- {
-  "t": "IPC britânico trava em 3,6% e mercado vê BoE parado na quinta",
-  "link": "https://valor.globo.com/mundo/noticia/2026/12/16/inflacao-do-reino-unido-fica-estavel-em-36percent-ao-ano-em-novembro-e-eleva-chance-de-pausa-nos-juros.ghtml",
-  "quando": "16/12 06:31",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "Banco da Indonésia sobe juros em 0,25 ponto e soma aperto de 150 pontos-base no ciclo",
-  "link": "https://valor.globo.com/financas/noticia/2026/12/16/bc-da-indonsia-sobe-juros-de-novo-com-presso-do-fed-e-do-dlar.ghtml",
-  "quando": "16/12 06:30",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "Bolsas asiáticas fecham mistas após nova queda das techs em Wall Street",
-  "link": "https://valor.globo.com/financas/noticia/2026/12/16/bolsas-da-asia-fecham-sem-direcao-unica-apos-queda-de-techs-nos-eua.ghtml",
-  "quando": "16/12 06:22",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "Itaú BBA mede alta de 11,3% do Ibovespa com Selic parada e juro longo em queda",
-  "link": "https://www.infomoney.com.br/mercados/queda-da-selic-garante-alta-da-bolsa-itau-bba-aponta-o-que-realmente-move-o-ibovespa/",
-  "quando": "16/12 06:00",
-  "fonte": "InfoMoney"
  }
 ];
