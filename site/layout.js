@@ -188,7 +188,7 @@
   var topo =
     (C.aviso ? '<div class="proto" role="note">' + C.aviso + '</div>' : '') +
     '<header class="top"><div class="w nav">' +
-      '<a class="logo" href="' + HOME + '"><img src="' + B + 'assets/logo-claro.svg" alt="euanaliso"></a>' +
+      '<a class="logo" href="' + HOME + '"><img src="' + B + 'assets/logo-claro.svg?v=2" alt="euanaliso"></a>' +
       '<nav id="menu">' +
         grande("", "Mercado") + grande("acoes", "Ações") + grande("fiis", "FIIs") + grande("etfs", "ETFs") +
         ferramentas() + a(ir("noticias"), "Notícias") + carteira() +
@@ -201,7 +201,7 @@
   function classeF(cl){ return APP === null ? HOME + "?aba=" + cl + "#comparar" : ir(cl); }
   var rodape =
     '<footer><div class="w"><div class="cols">' +
-      '<div><img src="' + B + 'assets/logo-escuro.svg" alt="euanaliso"><p style="max-width:300px;margin:0">Dados de mercado e ferramentas para quem investe por conta própria. O que importa para decidir.</p></div>' +
+      '<div><img src="' + B + 'assets/logo-escuro.svg?v=2" alt="euanaliso"><p style="max-width:300px;margin:0">Dados de mercado e ferramentas para quem investe por conta própria.</p></div>' +
       '<div><h6>Mercado</h6>' + col([["Ações", classeF("acoes")], ["FIIs", classeF("fiis")], ["ETFs", classeF("etfs")], APP === null ? ["Resumo do mercado", B + "mercado-hoje.html"] : ["BDRs", ir("bdrs")]]) + '</div>' +
       '<div><h6>Ferramentas</h6>' + col(APP === null ? [["Calculadoras", B + "calculadoras.html"], ["Glossário", B + "glossario.html"], ["Comparar", HOME + "#comparar"], ["Ferramentas", HOME + "#ferramentas"], ["Notícias", HOME + "#noticias"]] : [["Comparador", ir("comparador")], ["Calculadoras", ir("calculadoras")], ["Agenda de dividendos", ir("agenda-dividendos")], ["Carteira", ir("carteira")]]) + '</div>' +
       '<div><h6>euanaliso</h6>' + col([["Sobre", B + "sobre.html"], ["Contato", B + "contato.html"], ["Perguntas frequentes", B + "perguntas.html"]]) + '</div>' +
@@ -215,6 +215,8 @@
     '</nav></div></div></footer>';
   var t = document.getElementById("topo"), r = document.getElementById("rodape");
   if (t) t.innerHTML = topo;
+  /* a busca fecha depois de pesquisar */
+  if (document.getElementById("bsc")) document.getElementById("bsc").addEventListener("submit", function(){ setTimeout(function(){ document.getElementById("q").blur(); }, 0); });
   if (r) r.innerHTML = rodape;
 
   /* menu da conta: abre no clique, fecha fora dele e sai pela conta.js */
@@ -321,7 +323,7 @@
   var COMO_NA_HOME = /^(notícias em destaque|mercado hoje|perguntas frequentes|mais buscad|mais notícias|dúvidas comuns|ferramentas em destaque|sua carteira$|em breve|site em construção|por onde)/i;
   var MINUSCULA = /^(de|da|do|das|dos|e|em|a|o|as|os|na|no|nas|nos|por|para|pelo|pela|com|ao|aos|à|às|um|uma|ou|sem|sobre|contra|entre|até|que|se|mais|menos|neste|nesta|mês|meses|dia|dias|ano|anos|hoje|hora|horas|euanaliso|e-mail|x)$/;
   var SELETOR = "#topo a, #topo h5, #topo h6, #rodape a, #rodape h6";
-  var CORPO = ", #main h1, #main h2, #main h3, #main h4, #main h5, #main h6, main h1, main h2, main h3, .tile small, .kv dt, .kv span:first-child, #main .kp small:not(.mut), #main .fnav a, #main .ln > span.mut";
+  var CORPO = ", #main h1, #main h2, #main h3, #main h4, #main h5, #main h6, main h1, main h2, main h3, .tile small, .kv dt, .kv span:first-child, #main .kp small:not(.mut), #main .fnav a, #main .ln > span, #main .crumb, #main .crumb a, #main .tabs a, #main .chip.f, #main .tl, #main .tc b, #main .tb th, #main .tb th button, #main legend, main .tb th";
   var NOTICIA = ".dst,.ngr,.mat,.leia,.noti,#destaque";
 
   function nome(s) {

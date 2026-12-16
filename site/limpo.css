@@ -1,0 +1,80 @@
+/* VISUAL LIMPO (prévia): traço fino, letra leve, topo do quadro em cinza, busca cinza, setas na variação. Tudo preso a html.limpo */
+.limpo{--lb:#E1E4E8;--lf:#F3F4F6;--lg:#4A4C52;--ls:#7A7E87}
+/* peso: nada em negrito pesado fora do título e do número principal */
+.limpo .main h1,.limpo main.w h1{font-weight:600;letter-spacing:-.02em}
+.limpo .main .card>header h3,.limpo .main .nl-h2,.limpo main h2,.limpo .tres .cab h3,.limpo main.w h2{font-weight:600;letter-spacing:-.01em}
+.limpo .tres h3,.limpo .lis h3,.limpo .ter h3,.limpo .main h4{font-weight:500;color:var(--ls)}
+.limpo .main .atv b,.limpo .main .rowt b,.limpo .main .tb td b,.limpo .li,.limpo .du b,.limpo .tb .at{font-weight:500}
+.limpo .main .kv,.limpo .main .grp .ln>b,.limpo .main .rtb b,.limpo .nums b{font-weight:600}
+.limpo .main .vlg b,.limpo .main .fh .preco{font-weight:600;letter-spacing:-.025em}
+.limpo .main .mais,.limpo .vt{font-weight:500}
+/* quadro: canto menor, borda cinza e topo em faixa clara */
+.limpo .main .card,.limpo .jan,.limpo .painel4,.limpo .main .tile,.limpo .main .tc,.limpo .main .kps .kp,.limpo #ficha>.kps .kp,.limpo #fg>.kps .kp{border:1px solid var(--lb);border-radius:8px;box-shadow:none}
+.limpo .main .card:not(.fh){overflow:hidden}
+.limpo .main .card>header{background:var(--lf);border-bottom:1px solid var(--lb);padding:11px 16px;min-height:46px;align-items:center}
+.limpo .main .card>header+.cb{padding:14px 16px 16px}
+.limpo .main .card>header .mais{color:var(--lg)}.limpo .main .card>header .mais:hover{color:var(--p-verde)}
+.limpo .main .per button.on,.limpo .main .per b.on{background:#fff;box-shadow:inset 0 0 0 1px var(--lb)}
+.limpo .main .lin{border-bottom-color:#EEF0F2}
+.limpo .main .three .rot:not(.dst .rot),.limpo .main .cb>.rot.mut{background:none;color:var(--ls);padding:0;text-align:right;font-weight:500}
+.limpo .main .chip.f{border-color:var(--lb);border-radius:8px;padding:6px 12px;color:var(--lg)}
+/* botões e campos */
+.limpo .main .btn,.limpo .main .btn.sm{font-weight:500;border-radius:8px}
+.limpo .main .inp,.limpo .main input.inp,.limpo .main select.inp,.limpo .main .ft input,.limpo .main .ft select,.limpo .main .filtros input{background:var(--lf);border-color:#D9DCE1;font-weight:400}
+.limpo .main .ft input[type=search]{padding-left:36px;height:38px;max-width:230px;background:var(--lf) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237A7E87' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='m16 16 4.5 4.5'/%3E%3C/svg%3E") 11px 50%/18px no-repeat}
+.limpo .main .ft input:focus,.limpo .main .filtros input:focus,.limpo .main .inp:focus{background-color:#fff;border-color:var(--p-verde)}
+.limpo .main .ft{align-items:center;gap:10px;margin-bottom:14px}
+.bt-setor{display:none}
+.limpo .main .bt-setor{display:inline-flex;align-items:center;gap:7px;height:36px;border:0;border-radius:8px;background:none;color:var(--lg);padding:0 12px;font-size:13px;font-weight:500;cursor:pointer}
+.limpo .main .bt-setor svg{width:17px;height:17px}
+.limpo .main .bt-setor:hover{background:var(--lf)}
+.limpo .main .bt-setor[aria-pressed=true]{background:#E9F1ED;color:var(--p-verde)}
+.limpo .main .filtros fieldset{border:0;padding:0}.limpo .main .filtros legend{color:var(--lg);padding:0 0 5px;border:0}
+/* abas */
+.limpo .main .tabs a,.limpo .main .fnav a,.limpo .main .fnav.fixa a{font-weight:500;color:var(--lg)}
+.limpo .main .tabs a.on{color:var(--p-verde)}
+.limpo .main .fnav.fixa{border-radius:8px;border-color:var(--lb)}
+/* tabela */
+.limpo .main .tb th,.limpo main .tb th{font-weight:600;color:var(--ls);border-bottom:1px solid var(--lb);height:36px}
+.limpo .main .tb td,.limpo main .tb td{font-weight:400;border-bottom-color:#EEF0F2;color:var(--p-ink)}
+.limpo .main .tb th button{font-weight:600}
+.limpo .main .tb tbody tr:hover td{background:#FAFBFB}
+.limpo .main .tb-a th:not([aria-sort]) button::after{content:"";display:inline-block;width:7px;height:11px;margin-left:5px;vertical-align:-1px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 11' fill='%23B9BDC5'%3E%3Cpath d='M3.5 0 7 4.4H0zM3.5 11 0 6.6h7z'/%3E%3C/svg%3E") center/contain no-repeat}
+/* faixas por setor */
+.limpo .main .tb-g .gset td,.limpo .main .tb-g .gset:hover td{background:var(--lf);height:36px;padding-top:0;padding-bottom:0;border-bottom:1px solid var(--lb);font-weight:500}
+.limpo .main .tb-g .gset button{display:flex;align-items:center;gap:9px;border:0;background:none;padding:0 0 0 12px;height:34px;font-size:13px;font-weight:500;color:var(--p-ink);cursor:pointer;white-space:nowrap}
+.limpo .main .tb-g .gset button small{color:var(--ls);font-weight:400;font-size:12px}
+.limpo .main .tb-g .gset .sx{width:6px;height:6px;border:solid var(--ls);border-width:1.5px 0 0 1.5px;transform:translateY(2px) rotate(45deg);transition:transform .15s}
+.limpo .main .tb-g .gset button[aria-expanded=false] .sx{transform:translateY(-1px) rotate(225deg)}
+.limpo .main .tb-g th:first-child{padding-left:12px}
+.limpo .main .tb-g .itset td:first-child{padding-left:30px;background-image:linear-gradient(var(--cs),var(--cs));background-size:3px 100%;background-position:12px 0;background-repeat:no-repeat}
+.limpo .main .tb-g th:last-child,.limpo .main .tb-g td:last-child{padding-right:12px}
+/* variação: número em preto e a seta com a cor */
+.limpo .main .pc.pos:not(.fh .pc),.limpo .main .pc.neg:not(.fh .pc){color:var(--p-ink);font-weight:500;white-space:nowrap}
+.limpo .main .vlg .pc{font-weight:500}
+.limpo .main .pc.pos::after,.limpo .main .pc.neg::after,.limpo .li .d.up::after,.limpo .li .d.dn::after,.limpo .nums span.up::after,.limpo .fita span.up::after,.limpo .fita span.dn::after,.limpo .du small.up::after,.limpo .du small.dn::after,.limpo .nums span.dn::after,.limpo .set b.up::after,.limpo .set b.dn::after,.limpo main>section .tb td.up::after,.limpo main>section .tb td.dn::after{content:"";display:inline-block;width:9px;height:11px;margin-left:4px;vertical-align:-1px;background:#1A7D52;-webkit-mask:var(--seta) center/contain no-repeat;mask:var(--seta) center/contain no-repeat;--seta:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 11' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.500 10V1.200M1 4.600l3.500-3.500L8 4.600'/%3E%3C/svg%3E")}
+.limpo .main .pc.neg::after,.limpo .li .d.dn::after,.limpo .nums span.dn::after,.limpo .fita span.dn::after,.limpo .du small.dn::after,.limpo .set b.dn::after,.limpo main>section .tb td.dn::after{background:#C2412D;transform:rotate(180deg)}
+.limpo .li .d.up,.limpo .li .d.dn,.limpo .nums span.up,.limpo .fita span.up,.limpo .fita span.dn,.limpo .du small.up,.limpo .du small.dn,.limpo .nums span.dn,.limpo .set b.up,.limpo .set b.dn,.limpo main>section .tb td.up,.limpo main>section .tb td.dn{color:var(--p-ink);font-weight:500}
+.limpo .li .d{min-width:66px}
+.limpo .li .v,.limpo .du .r b{font-weight:400}
+/* abertura do ativo: branca, com a mesma borda */
+.limpo .main .card.fh{background:#fff;border:1px solid var(--lb);border-radius:8px;color:var(--p-ink);padding:20px 22px}
+.limpo .main .card.fh::after,.limpo .main .card.fh::before{display:none}
+.limpo .main .fh h1{color:var(--p-ink);font-weight:600}
+.limpo .main .fh .mut,.limpo .main .fh .fh-sub,.limpo .main .fh-dia{color:var(--ls)}
+.limpo .main .fh .av.lg,.limpo .main .fh .bd.lg{width:52px;height:52px;border-radius:10px;box-shadow:inset 0 0 0 1px var(--lb)}
+.limpo .main .fh .tk,.limpo .main .fh h1 .tk{background:var(--lf);color:var(--lg);font-weight:500}
+.limpo .main .fh .fh-dia .pc,.limpo .main .fh .preco+.pc{background:none;padding:0;font-weight:500;color:var(--p-ink);font-size:13px}
+.limpo .main .fh .acts{border-top-color:var(--lb);padding-top:14px}
+.limpo .main .fh .btn{background:#fff;border-color:var(--lb);color:var(--lg)}.limpo .main .fh .btn:hover{background:var(--lf);color:var(--p-ink);border-color:var(--lb)}
+.limpo .main .fh .btn.p{background:var(--p-verde);border-color:var(--p-verde);color:#fff}.limpo .main .fh .btn.p:hover{background:#244A3E;color:#fff}
+/* página inicial */
+.limpo .nums,.limpo .set{background:var(--lf)}
+.limpo .ter{background:var(--lf);border-radius:8px}
+.limpo .abre h1{font-weight:700}
+/* Mercado, Calculadoras e páginas de leitura */
+.limpo main.w .card,.limpo main.w .fx>div,.limpo main.w .fx>article,.limpo main.w .res>div,.limpo .main .grp .ln,.limpo .main .rtb>div,.limpo .main .classe,.limpo .main .empty{border-radius:8px!important;border-color:var(--lb)!important}
+.limpo main.w input:not([type=range]):not([type=checkbox]),.limpo main.w select{background-color:var(--lf);font-weight:400;border-color:#D9DCE1}
+.limpo main.w input:focus{background-color:#fff;border-color:var(--p-verde)}
+.limpo main.w .filtros button,.limpo main.w .pil button,.limpo main.w .pil a{border-radius:8px;font-weight:500}
+.limpo main.w .tb td b{font-weight:500}

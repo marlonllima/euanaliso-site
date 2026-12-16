@@ -148,7 +148,7 @@
     var dia = cartao("Altas e baixas do dia", '<div id="dia">' + diaLista("Altas") + '</div>', botoes("pd", ["Altas", "Baixas"], "Altas"));
     var rk = function (titulo, lista, valor, rota) { return cartao(titulo, lista.slice(0, 5).map(function (x) { return linha(x, '<span class="vl"><b>' + valor(x) + '</b></span>'); }).join(""), '<a class="mais" href="#/' + rota + '">Ver ranking</a>'); };
     var trio = '<div class="three">' + rk("Maiores dividend yield", por("dy", -1), function (x) { return F.pct(x.dy, false); }, "acoes/rankings/maiores-dividend-yield") +
-      rk("Maior valor de mercado", por("vm", -1), function (x) { return "R$ " + x.vm + " bi"; }, "acoes/rankings/maiores-valor-de-mercado") +
+      rk("Maior valor de mercado", por("vm", -1), function (x) { return "R$ " + um(x.vm) + " bi"; }, "acoes/rankings/maiores-valor-de-mercado") +
       rk("Menores P/L", por("pl", 1), function (x) { return um(x.pl); }, "acoes/rankings") + '</div>';
     var setores = ["Todos"].concat(A.map(function (x) { return x.s; }).filter(function (s, i, l) { return l.indexOf(s) === i; }).sort());
     var todas = cartao("Todas as ações", '<div class="ft"><input type="search" id="fb" placeholder="Filtrar por nome ou código" aria-label="Filtrar ações" value="' + est.busca.replace(/"/g, "&quot;") + '">' +

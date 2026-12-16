@@ -123,7 +123,7 @@
       var r = K.rnd(x.t + "i");
       var u = x.cl === "fiis" && V.ultimo(x.t), o = x.real && x.br;
       if (o && x.cl === "fiis") {
-        var d = [["Tipo", x.tipo], ["Segmento", o.segmento || x.s], ["Liquidez diária", x.liq == null ? "—" : "R$ " + K.num(x.liq, 1) + " mi"], ["Gestão", o.gestao || "—"], ["Administrador", o.adm ? K.esc(o.adm) : "—"], ["Vacância", o.imoveis && o.imoveis.vac != null ? K.num(o.imoveis.vac * 100, 1) + "%" : x.tipo === "Tijolo" ? "—" : "Não se aplica"]];
+        var d = [["Tipo", x.tipo], ["Segmento", o.segmento || x.s], ["Liquidez diária", x.liq == null ? "—" : "R$ " + K.num(x.liq, 1) + " mi"], ["Gestão", o.gestao || "—"], ["Administrador", o.adm ? K.esc(o.adm.toLowerCase().replace(/(^|\s)(?!(?:de|da|do|das|dos|e)\s)(\S)/g, function (m, e, l) { return e + l.toUpperCase(); }).replace(/S\.a\.?$/, "S.A.")) : "—"], ["Vacância", o.imoveis && o.imoveis.vac != null ? K.num(o.imoveis.vac * 100, 1) + "%" : x.tipo === "Tijolo" ? "—" : "Não se aplica"]];
         var topoI = u ? K.card("Números do fundo em " + V.mes(u.ref), K.kps([["Patrimônio líquido", "R$ " + K.num(u.pl / 1e9, 2) + " bi"], ["Valor patrimonial da cota", K.brl(u.vpc)], ["Cotistas", u.cotistas ? K.milhar(u.cotistas) : "—"], ["Dividend yield do mês", u.dy == null ? "—" : K.num(u.dy, 2) + "%", u.dy == null ? "não informado" : "sobre a cota patrimonial"]]))
           : K.card("Informações do fundo", K.kps([["Patrimônio", o.patr ? "R$ " + K.num(o.patr, 2) + " bi" : "—"], ["Valor patrimonial da cota", K.brl(o.vpc)], ["Cotistas", o.cotistas ? K.milhar(o.cotistas) : "—"]]));
         return topoI + K.card("Outras informações", K.kps(d));

@@ -95,7 +95,7 @@
       texto: function (r) { return r[0] + " " + r[1] + (r[7] ? " incentivada isenta" : ""); },
       grupo: function (r) { return IDX[r[2]] || "Outro"; },
       cols: [["Código", function (r) { return r[0]; }, function (r) { return "<b>" + r[0] + "</b>"; }],
-        ["Emissor", function (r) { return r[1]; }, function (r) { return K.esc(r[1]); }],
+        ["Emissor", function (r) { return r[1]; }, function (r) { return '<span class="txt">' + K.esc(r[1]) + '</span>'; }],
         ["Taxa na emissão", function (r) { return r[4] == null ? null : r[4]; }, taxa],
         ["Vencimento", function (r) { return r[6]; }, function (r) { return dataBR(r[6]); }],
         ["IR", function (r) { return r[7]; }, function (r) { return r[7] ? "Isenta (incentivada)" : "Tributada"; }],

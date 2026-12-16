@@ -1,0 +1,242 @@
+/* PADRÃO ÚNICO DO SITE (16/12/2026). Carregado por último em todas as telas.
+   Letras: página 26 · bloco e menu 16 · subtítulo 14 · texto 13 · apoio 12 · número 20 · preço 32 · leitura 15. Só Manrope.
+   Pesos: título 700 · nome 600 · número e texto 500.  Largura 1120. Quadro: fundo branco, borda fina, canto 14, sem sombra. */
+:root{--t-pag:26px;--t-bloco:16px;--t-sub:14px;--t-txt:13px;--t-apoio:12px;--t-num:20px;--t-preco:32px;--t-ler:15px;
+  --p-ink:#111214;--p-ink2:#2A2C31;--p-cinza:#6B7280;--p-fio:#E8EBEA;--p-linha:#F0F2F1;--p-borda:#DDE3E0;--p-verde:#2D5A4C;--p-claro:#EDF2F0;--p-sobe:#1A7D52;--p-cai:#C2412D;--p-f:Manrope,"Segoe UI",Arial,sans-serif}
+@media(max-width:860px){:root{--t-pag:22px;--t-num:18px;--t-preco:28px}}
+
+/* ---------- cabeçalho e rodapé ---------- */
+.proto{font-size:12px;padding:4px 12px}
+header.top .w{max-width:1120px}
+header.top .nav{height:62px;gap:22px}
+header.top .nav .logo img{height:26px}
+header.top .nav nav>a,header.top .nav nav>.mg>a{font-size:13px;font-weight:600;padding:8px 10px}
+header.top .nav .cta .btn{font-size:13px;font-weight:600;padding:8px 18px;border-radius:8px}
+header.top .mega{top:62px;border-radius:0 0 14px 14px}
+header.top .mega .bl h5,header.top .pn.cls h5,header.top .mega.fm .col h5{font-size:14px}
+header.top .mega .bl a,header.top .mega .pn.cls .mb a.row,header.top .drop a{font-size:13px}
+header.top .pn.cls .row .pill{font-size:12px;font-weight:600}
+@media(min-width:1081px){
+  header.top .nav{height:76px;gap:24px}
+  header.top .nav .logo img{height:34px}
+  /* menu do mesmo tamanho dos títulos de bloco */
+  header.top .nav nav>a,header.top .nav nav>.mg>a{font-size:var(--t-bloco);letter-spacing:-.015em;padding:10px 9px}
+  /* busca das telas internas: lupa que abre ao clicar (o campo aberto não cabe ao lado do menu) */
+  header.top .bsc{width:40px;max-width:40px;height:40px;position:relative}
+  header.top .bsc input{position:absolute;right:0;top:0;width:40px;padding:0;color:transparent;cursor:pointer;transition:width .2s ease;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232A2C31' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='m16 16 4.5 4.5'/%3E%3C/svg%3E") 10px 50%/18px no-repeat}
+  header.top .bsc input::placeholder{color:transparent}
+  header.top .bsc input:hover{border-color:var(--p-verde)}
+  header.top .bsc input:focus{width:304px;padding:0 12px 0 38px;color:var(--p-ink);cursor:text;z-index:5}
+  header.top .bsc input:focus::placeholder{color:var(--p-cinza)}
+  header.top .nav .cta .btn{font-size:14px;padding:10px 22px}
+  header.top .mega{top:76px}
+  header.top .mega.mm.cl{grid-template-columns:minmax(0,1fr);width:560px}
+  header.top .mega.mm.cl>.lst{display:none}
+  header.top .mega.mm.cl>.pn.cls.on{padding:18px 8px;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+  header.top .mega.mm.cl>.pn.cls>div:first-child{padding-left:18px}
+  header.top .mega.mm.cl>.pn.cls>.ic{display:none}
+  header.top .mega.mm.cl .mb a.row:nth-of-type(n+7):not(.ver){display:none!important}
+  header.top .mg[data-g=mercado]{position:relative}
+  header.top .mg[data-g=mercado] .mega{left:0;transform:none;width:380px;top:100%;grid-template-columns:minmax(0,1fr)}
+  header.top .mg[data-g=mercado] .pn{display:none!important}
+  header.top .mg[data-g=mercado] .lst{display:grid;grid-template-columns:1fr 1fr;gap:2px;padding:10px;background:#fff;border:0}
+  header.top .mg[data-g=mercado] .lst a{font-size:13px;padding:8px 10px}
+  header.top .mg[data-g=mercado] .lst a:hover{background:var(--soft)}
+  header.top .mg[data-g=mercado] .lst a.on:not(:hover){background:none;color:var(--ink2)}
+  header.top .mg[data-g=mercado] .lst a[data-p=ideias]{display:none}
+  header.top .mg[data-g=mercado] .lst svg{width:16px;height:16px;color:var(--stone)}
+  header.top .mg[data-g=ferr] .mega.fm{width:680px;grid-template-columns:repeat(3,minmax(0,1fr));padding:20px 10px}
+  header.top .mega.fm>.col:nth-of-type(3),header.top .mega.fm>.col:nth-of-type(5){display:none}
+  header.top .mega.fm>.lst.dq{display:block!important;grid-column:auto!important;border:0!important;padding:0 18px!important;margin:0!important}
+  header.top .mega.fm>.lst.dq:before{content:"Principais";display:block;font-size:14px;font-weight:700;margin:0 0 8px}
+  header.top .mega.fm>.lst.dq a{display:flex!important;flex-direction:row!important;align-items:center;justify-content:flex-start;gap:9px;padding:5px 0!important;border:0!important;background:none!important;box-shadow:none!important;transform:none!important;font-size:13px;font-weight:500;text-align:left}
+  header.top .mega.fm>.lst.dq a:hover{text-decoration:underline}
+  header.top .mega.fm>.lst.dq small{display:none}
+  header.top .mega.fm>.lst.dq i{width:auto!important;height:auto!important;background:none!important;margin:0!important;color:var(--stone)}
+  header.top .mega.fm>.lst.dq svg{width:16px;height:16px}
+}
+@media(min-width:1081px) and (max-width:1130px){header.top .nav nav>a,header.top .nav nav>.mg>a{padding:10px 7px}}@media(max-width:480px){header.top .nav{gap:14px}}@media(max-width:359px){header.top .nav .logo img{height:24px}}
+/* menu no jeito do Gorila: peso médio, cinza-escuro, seta fina, sem caixa atrás; a seção aberta fica em verde */
+header.top{border-bottom-color:transparent}
+header.top .nav nav>a,header.top .nav nav>.mg>a{font-weight:500;color:#4A4C52;letter-spacing:0}
+header.top .nav nav>a:hover,header.top .nav nav>.mg:hover>a{background:none;color:var(--p-ink)}
+header.top .nav nav>.mg.aqui>a,header.top .nav nav>a.aqui{background:none;color:var(--p-verde)}
+header.top .nav nav .mg>a:after{width:5px;height:5px;margin-left:8px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:translateY(-3px) rotate(45deg)}
+@media(min-width:1200px){header.top .nav nav>a,header.top .nav nav>.mg>a{padding:10px 14px}}
+#rodape footer{background:#15161A;color:#9AA0AC;font:400 13px/1.5 var(--p-f);padding:54px 0 30px;margin-top:56px}
+#rodape .w{max-width:1120px;padding:0 24px}
+#rodape h6{font-size:13px;font-weight:700;margin:0 0 12px}
+#rodape .legal,#rodape .rod-fim{font-size:12px;color:#80869A}
+#rodape .legal{border-top-color:#2A2C33}
+
+/* ---------- área interna (app) ---------- */
+body:has(>.main){background:#fff;--bg:#fff;--ln:#E8EBEA;--tx:#111214;--t2:#2A2C31;--mut:#6B7280;--sobe:#1A7D52;--cai:#C2412D;--mono:Manrope,"Segoe UI",Arial,sans-serif;color:#111214;font:500 13px/1.45 var(--p-f)}
+.main{max-width:1120px;padding:28px 24px 8px}
+.main .crumb{font-size:12px;margin-bottom:8px}
+.main h1{font-size:var(--t-pag);font-weight:700;letter-spacing:-.025em;line-height:1.2}
+.main .ph{margin-bottom:20px}
+.main .sub,.main .sub.ex{font-size:13px;margin:4px 0 0}.main .sub.ex{margin-bottom:16px}
+.main .card{border:1px solid var(--p-borda);border-radius:14px;box-shadow:none;margin-bottom:16px}
+.main .card>header{padding:16px 20px 12px;border-bottom:0}
+.main .card>header h3,.main .nl-h2,.main .leia h4,.main .mdl-c header b{font-size:var(--t-bloco);font-weight:700;letter-spacing:-.015em;line-height:1.3}
+.main .card>header+.cb{padding-top:2px}
+.main h4,.main .grp h4,.main .roscas h4,.main .dst-u h4{font-size:var(--t-sub);font-weight:600;letter-spacing:0;color:var(--p-cinza)}
+.main .grp h4{border-left:0;padding-left:0}
+.main .two-c,.main .three,.main .painel-c,.main .cols3{gap:16px}
+.main .tiles,.main .gridc,.main .kps{gap:12px}
+.main .tiles,.main .gridc,.main .kps.topo,.main .kps.topo4,.main .kps.k4{margin-bottom:16px}
+.main .mais{font-size:13px;font-weight:600}
+.main .mais:hover{text-decoration:underline;text-underline-offset:3px}
+.main .aviso,.main .src,.main .foot,.main .leg,.main .leg2,.main .leg-g,.main .tgl,.main .rot:not(.dst .rot){font-size:12px}
+.main .rot:not(.dst .rot){font-weight:500}
+.main small,.main .kp small,.main .kp small:first-child,.main .wo small,.main .wn small,.main .rtb small,.main .rtb span,.main .faixa12 small,.main .atv small,.main .tile small,.main .mes small,.main .dupl small,.main .bars small,.main .meses small,.main .up small,.main .nl-card header small,.main .tb .ass small,.main small.mut{font-family:var(--p-f);font-size:12px;font-weight:500;letter-spacing:0;text-transform:none}
+/* quadrinhos de número */
+.main .tile,.main .tc,.main .kps .kp,.main .grp .ln,.main .rtb>div,.main .plano,.main .passos.grandes li,.main .empty{border-radius:14px}
+.main .tile,.main .tc,.main .kps .kp,#ficha>.kps .kp,#fg>.kps .kp{border:1px solid var(--p-borda);box-shadow:none;padding:14px 16px}
+.main .tc b{font-size:13px;font-weight:600}.main .tc span{font-size:12px}
+.main .kv,.main .tc.gv b,.main .rtb b,.main .grp .ln>b,.main .plano .preco{font-size:var(--t-num);font-weight:700;letter-spacing:-.02em}
+.main .tile.dest .cab b,.main .tile.dest .vv{font-size:14px;font-weight:700;letter-spacing:0}
+.main .grp .ln>span{font-size:12px;font-weight:500}
+.main .tile.dest .cab{margin:0}
+.main .vlg b,.main .res>b,.main .placar b,.main .fh .preco{font-size:var(--t-preco);font-weight:700;letter-spacing:-.03em}
+.main .vlg .pc{font-size:14px}
+/* tabelas */
+.main .tb{font-size:13px}
+.main .tb th,.main .tb.tb-res th{font:500 12px var(--p-f);color:var(--p-cinza);letter-spacing:0;text-transform:none;padding:8px 12px;border-bottom-color:var(--p-fio)}
+.main .tb td,.main .tb-a td,.main .tb-s td{font-family:var(--p-f);font-weight:500;height:40px;padding:6px 12px;border-bottom-color:var(--p-linha)}
+.main .tb-res th,.main .tb-res td,.main .tb-s.tb-res td{font-size:12px;padding:6px 4px}
+.main .tb-m th,.main .tb-m td{padding:6px 8px}.main .tb-r th,.main .tb-r td{padding:6px 7px}
+.main .tb td b,.main .tb a,.main .tb td:first-child>b,.main .tb-fin tr.forte td{font-weight:600}
+.main .tb-m td:first-child{font-weight:600}
+.main .tb .pc,.main .tb td .chip{font-weight:500}
+.main .atv{gap:10px}
+.main .atv b,.main .rowt b{font:600 13px/1.4 var(--p-f);color:var(--p-ink)}
+.main .lin,.main .li,.main .ln,.main .crit,.main .acs,.main .fx,.main .faq,.main .rosca li,.main .cx,.main .slots,.main .alert,.main .aloc-t{font-size:13px}
+.main .lin{border-bottom-color:var(--p-linha);min-height:46px}
+.main .vl b,.main .ln b,.main .acs b,.main .fx b,.main .rosca li b{font-weight:500}.main .grp .ln>b{font-weight:700}
+.main .vl .pc{font-weight:500}.main .pc{font-weight:600}
+.main .crit em{font-size:12px;font-weight:600}
+.main .dupl-l,.main .leg2{font-size:12px;font-weight:600}
+.main .bars b{font-size:12px;font-weight:600}.main .meses b{font-size:12px;font-weight:600}
+/* logos: quadrado de canto arredondado, como na inicial */
+.main .bd:not(.lg){width:30px;height:30px;border-radius:8px}
+.main .bd img{object-fit:cover}
+.main .cx .bd:not(.lg),.main .tb-c th .bd{width:22px;height:22px;border-radius:6px;font-size:8px}
+/* botões, abas, filtros e campos */
+.main .btn,.main .btn.sm,.main .fh .btn{height:34px;border-radius:8px;font:600 13px var(--p-f);padding:0 14px}
+.main .tabs{gap:4px;margin-bottom:16px;border-bottom-color:var(--p-fio)}
+.main .tabs a,.main .tabs.sm a{font-size:13px;font-weight:600;padding:8px 12px}
+.main .fnav a,.main .fnav.fixa a{font-size:13px;font-weight:600}
+.main .fnav.fixa{border-color:var(--p-borda);border-radius:14px;box-shadow:none;margin-bottom:16px;top:84px}
+.main .fnav.fixa a.on{background:var(--p-claro);color:var(--p-verde)}
+.main .per,.main .nl-per{background:none;padding:0;gap:2px}
+.main .per button,.main .per b,.main .nl-per button,.main .seg b{font:600 12px var(--p-f);padding:5px 9px;border-radius:6px;color:var(--p-cinza);border:0}
+.main .per button.on,.main .per b.on,.main .nl-per button.on,.main .seg b.on{background:var(--p-claro);color:var(--p-verde)}
+.main .seg{border:0;background:none;border-radius:0;gap:2px}
+.main .chip{font:600 12px var(--p-f);letter-spacing:0;text-transform:none}
+.main .chip.f{font-weight:500;padding:5px 12px}.main button.chip.f.on{font-weight:600}
+.main .form label,.main .filtros legend{font-size:12px;font-weight:500}
+.main .inp,.main input.inp,.main select.inp,.main .form .inp,.main .ft input,.main .ft select,.main .filtros input,.main .slots select.inp,.main .nl-fil select,.main .nl-fil input:not([type=date]),.main .nl-cal>button{height:38px;border:1px solid #D5DAD8;border-radius:8px;font:500 13px var(--p-f)}
+.main .nl-cal>button b{font-weight:500}.main .nl-cal.on>button{background:var(--p-verde);border-color:var(--p-verde)}
+.main .nl-fil .btn{height:38px}.main .inp.fl{line-height:36px}
+.main .wb,.main .wo,.main .wn b{font-size:13px}.main .wo b,.main .wn b{font-weight:600}
+.main .tl{font-size:13px}.main .num summary,.main details.faq summary{font-size:13px;font-weight:600}
+.main .breve b{font-size:12px;font-weight:600}.main .breve p{font-size:13px}
+.main .empty b,.main .passos.grandes b{font-size:14px;font-weight:600}.main .empty span{font-size:13px}
+.main .classe summary,.main .classe summary b,.main .noti b,.main .up b{font-size:13px}.main .up span{font-size:12px}
+.main .classe{border-radius:14px}
+.main .rosca .tot,.main .mdl-z span{font-size:13px}
+/* gráficos */
+.main .pl .gd text,.main .pl .ext{font:500 11px var(--p-f)}.main .pl .tag text{font:600 11px var(--p-f)}
+.main .dica{background:#15161A;border-radius:8px;font-size:12px;box-shadow:none}.main .dica b{font-size:13px;font-weight:600}.main .dica span{font-size:12px;color:#B4B9C3}
+/* abertura da ficha do ativo */
+.main .card.fh{border:0;border-radius:16px;padding:24px 28px;margin-bottom:16px}
+.main .fh h1{font-size:var(--t-pag);font-weight:700}
+.main .fh .mut,.main .fh .fh-sub{font-size:13px}.main .fh-dia,.main .fh .px small.mut{font-size:12px}
+.main .fh .tk,.main .fh h1 .tk{font:600 12px var(--p-f)}
+.main .fh .preco+.pc,.main .fh .fh-dia .pc{font-size:12px;font-weight:600}
+/* notícias */
+.main .dst-g h3,.main .nl-lista .nl-t{font-size:var(--t-bloco);font-weight:700;letter-spacing:-.015em;line-height:1.3}
+.main .dst-c b,.main .dst-p b,.main .ngr b,.main .nl-cartoes .nl-t{font-size:14px;font-weight:600}
+.main .dst-u a>span:last-child b{font-size:13px;font-weight:600}
+.main .dst-g p{font-size:13px}
+.main .dst .rot,.main .nl-tema,.main .mat .rot{font-size:12px;font-weight:600;color:var(--p-verde);background:none;padding:0}
+.main .nl-c{font-size:12px}.main .capa,.main .nl-v{border-radius:10px}.main .nl-v>b{font-weight:600}
+.main .mat h1{font-size:var(--t-pag);font-weight:700}
+.main .mat .olho{font-size:var(--t-ler)}.main .mat .ass,.main .mat figcaption{font-size:12px}.main .mat .ass{font-weight:600}
+.main .mat .txt{font-size:var(--t-ler)}.main .mat .txt h2,.main .mat .txt h3{font-size:18px;font-weight:700}
+.main .capa.casa b,.main .capa.sem b{font-size:var(--t-bloco);font-weight:700}.main .dst-u .capa b{font-size:0}
+@media(max-width:860px){
+  .main{padding:18px 16px 8px}
+  .main .card>header{padding:14px 16px 10px}.main .cb{padding:14px 16px}
+  .main .card.fh{padding:18px 16px}.main .fnav.fixa{top:66px}
+  .main .nl-lista .nl-t{font-size:14px;font-weight:600}
+  .main .grp .ln>b{font-size:var(--t-num)}
+}
+
+/* ---------- páginas públicas de texto, calculadoras, glossário e mercado ---------- */
+main.w{max-width:1120px;padding-top:28px;padding-bottom:8px}
+main.w h1{font-size:var(--t-pag);font-weight:700;letter-spacing:-.025em;line-height:1.2;margin:0 0 6px}
+main.w .lead{font-size:var(--t-sub);line-height:1.55;margin-bottom:24px}
+main.w h2,main.w h2.sec{font-size:var(--t-bloco);font-weight:700;letter-spacing:-.015em;line-height:1.3}
+main.w.tx h2{margin:30px 0 8px;font-size:18px}/* leitura: texto 15, título 18 */
+/* texto corrido: mesma largura da página, linha curta para ler bem */
+main.w.tx>*,main.w.gl>*,main.w.mc>*{max-width:772px}
+main.w.tx p:not(.lead):not(.nota),main.w.tx li{font-size:var(--t-ler);line-height:1.7}
+main.w .nota{font-size:12px;line-height:1.6}
+main.w a:not(.btn):not(.card){font-weight:600}
+main.w summary{font-size:14px;font-weight:600}
+main.w .card{border-color:var(--p-borda);border-radius:14px;padding:18px 20px;box-shadow:none}
+main.w label,main.w .ck,main.w .res{font-size:13px;font-weight:600}main.w .ck{font-weight:500}
+main.w input:not([type=checkbox]):not([type=radio]),main.w select{height:40px;border:1px solid #D5DAD8;border-radius:8px;font:500 14px var(--p-f)}
+main.w button.env,main.w .btn{height:40px;padding:0 20px;border-radius:8px;font:600 14px var(--p-f)}
+main.w .pil a,main.w .filtros button{font:500 13px var(--p-f);padding:7px 14px;border-color:var(--p-borda)}
+main.w .pil a[aria-current=page],main.w .filtros button[aria-pressed=true]{background:var(--p-claro);border-color:var(--p-claro);color:var(--p-verde);font-weight:600}
+main.w .sub{font-size:13px}
+main.w .res .card b,main.w .num .card b{font-size:var(--t-num);font-weight:700;margin:4px 0 2px}
+main.w .res .card span,main.w .num .card span{font-size:13px;font-weight:600}
+main.w .res .card small,main.w .num .card small{font-size:12px}
+main.w .bars b,main.w .bars small{font-size:12px}main.w .bars b{font-weight:600}main.w .fx b{font-weight:500}
+main.w.gl h2{margin:28px 0 8px}main.w.gl dt{font-size:14px;font-weight:600}main.w.gl dd{font-size:14px}
+main.w .tb{font-size:13px}
+main.w .tb th{font:500 12px var(--p-f);letter-spacing:0;text-transform:none;border-color:var(--p-fio)}
+main.w .tb td{height:40px;padding:6px 12px;font-weight:500;border-color:var(--p-linha)}main.w .tb td b{font-weight:600}
+main.w .tb td:first-child small{font-size:12px}
+main.w .graf text{font-family:var(--p-f);font-size:11px}main.w .dica{font-size:12px}
+main.w.p404{padding-top:72px;padding-bottom:40px}main.w.p404 p{font-size:14px}
+/* entrar */
+.caixa h1{font-size:var(--t-pag);font-weight:700;letter-spacing:-.025em}
+.caixa .sub,.caixa .volta{font-size:13px}.caixa label,.caixa .esq,.caixa .msg{font-size:13px}.caixa .aceite,.caixa .dica{font-size:12px}
+.caixa .volta{font-weight:600}
+.caixa input[type=text],.caixa input[type=email],.caixa input[type=password]{height:42px;border-radius:8px;font-size:14px}
+.caixa .btn-form,.caixa .btn-sec{height:44px;border-radius:8px;font:600 14px var(--p-f)}
+main.w.tx .cx,main.w.tx .cx b,main.w.tx .cx a{font-size:var(--t-ler)}main.w.tx .cx b{font-weight:600}
+.caixa .corpo{font-size:14px}
+main .dst-u small,main .ngr small{font-size:12px}
+
+/* tabelas: nome à esquerda, números à direita, como na inicial. Colunas de texto (emissor, comunicado, operação) ficam à esquerda */
+.main .tb :is(th,td):not(:first-child){text-align:right}
+.main .tb:has(.ass) :is(th,td):nth-child(2),.main .tb:has(tbody td:nth-child(2) .atv) :is(th,td):nth-child(2),.main .tb:has(tbody td:nth-child(3) .atv) :is(th,td):is(:nth-child(2),:nth-child(3)),.main .tb:has(tbody td:nth-child(2) .txt) :is(th,td):nth-child(2){text-align:left}
+.main .tb-r :is(th,td):not(:first-child){text-align:center}
+.main .tb:has(tbody td:nth-child(2) .atv) :is(th,td):first-child{min-width:0;width:44px;color:var(--p-cinza)}
+.main .tb .atv{text-align:left}
+.main .tb:not(.tb-r) :is(th,td):first-child{padding-left:0}.main .tb:not(.tb-r) :is(th,td):last-child{padding-right:0}
+.main .dst-u{border-left:0;padding-left:0}.main .dst{gap:32px}
+/* aviso ao lado do título começa com maiúscula */
+.main .card>header>.mut::first-letter,.main .cx>.mut::first-letter{text-transform:uppercase}
+/* textos longos dentro dos cartões quebram a linha em vez de vazar; filtro ocupa a largura no celular */
+.main .kp>*{overflow-wrap:break-word;min-width:0}.main .kp .kv.tx{font-size:14px;font-weight:600;letter-spacing:0;line-height:1.35}
+.main .fh .px .preco{line-height:1.15}@media (min-width:761px){.main .fh .px .preco{display:block;margin-bottom:6px}}
+@media (max-width:760px){.main select{padding-left:10px;padding-right:22px}.main .card input[type=search],.main .card input.filtro{width:100%;max-width:none}}
+
+/* ---------- distância única entre quadros nas telas internas (16/12/2026) ---------- */
+:root{--p-vao:20px}
+.main .card,.main .card.fh,.main .tiles,.main .gridc,.main .kps.topo,.main .kps.topo4,.main .kps.k4,.main .tabs,.main .fnav.fixa,.main #ficha>.kps,.main #fg>.kps,.main .two-c,.main .three,.main .painel-c{margin-bottom:var(--p-vao)}
+.main .two-c,.main .three,.main .painel-c,.main .tiles,.main .gridc,.main .kps,.main #ficha>.kps,.main #fg>.kps{gap:var(--p-vao)}
+.main .card .kps{gap:12px}
+.main :is(.two-c,.three,.painel-c) .card{margin-bottom:0}
+.main :is(.two-c,.painel-c)>div:not(.card){display:flex;flex-direction:column;gap:var(--p-vao)}
+@media(max-width:860px){:root{--p-vao:16px}.main .kps,.main .tiles,.main #ficha>.kps,.main #fg>.kps{gap:10px}}
+.main .filt,.main .slots{margin-bottom:var(--p-vao)}
+.main .vl .pc{min-width:74px}
+button,input,select,textarea{font-family:var(--p-f)}

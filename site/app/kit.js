@@ -38,7 +38,7 @@
   /* ---------- peças ---------- */
   K.card = function (t, corpo, dir, id) { return '<section class="card"' + (id ? ' id="' + id + '"' : '') + '><header><h3>' + t + '</h3><div>' + (dir || "") + '</div></header><div class="cb">' + corpo + '</div></section>'; };
   K.tb = function (cols, linhas, cls) { return '<div class="tw"><table class="tb tb-s ' + (cls || "") + '"><thead><tr>' + cols.map(function (c) { return '<th>' + c + '</th>'; }).join("") + '</tr></thead><tbody>' + linhas.map(function (l) { return '<tr>' + l.map(function (c) { return '<td>' + c + '</td>'; }).join("") + '</tr>'; }).join("") + '</tbody></table></div>'; };
-  K.kps = function (itens, cls) { return '<div class="kps ' + (cls || "") + '">' + itens.map(function (k) { return '<div class="kp"><small>' + k[0] + '</small><b class="kv">' + k[1] + '</b>' + (k[2] ? '<small class="mut">' + k[2] + '</small>' : '') + '</div>'; }).join("") + '</div>'; };
+  K.kps = function (itens, cls) { return '<div class="kps ' + (cls || "") + '">' + itens.map(function (k) { return '<div class="kp"><small>' + k[0] + '</small><b class="kv' + (/\d/.test(String(k[1]).replace(/<[^>]*>/g, "")) || String(k[1]).replace(/<[^>]*>/g, "").length < 11 ? "" : " tx") + '">' + k[1] + '</b>' + (k[2] ? '<small class="mut">' + k[2] + '</small>' : '') + '</div>'; }).join("") + '</div>'; };
   K.botoes = function (id, itens, on) { return '<div class="per" id="' + id + '">' + itens.map(function (x) { return '<button type="button" data-v="' + x + '"' + (x === on ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"') + '>' + x + '</button>'; }).join("") + '</div>'; };
   K.marcar = function (grupo, botao) { [].forEach.call(grupo.children, function (x) { x.classList.toggle("on", x === botao); x.setAttribute("aria-pressed", x === botao); }); };
   K.aoClicar = function (id, fn) { K.depois(function (m) { var g = m.querySelector("#" + id); if (g) g.onclick = function (e) { var b = e.target.closest("[data-v]"); if (!b) return; K.marcar(g, b); fn(b.getAttribute("data-v"), m); }; }); };
@@ -76,15 +76,33 @@
 
   /* tabela que ordena, filtra e mostra mais. cols: [rótulo, função do valor para ordenar, função do HTML] */
   K.grade = function (o) {
-    var id = K.id("gd"), est = { ordem: o.ordem == null ? -1 : o.ordem, sinal: o.sinal || -1, tudo: false, q: "", f: "" }, max = o.max || 12;
+    var id = K.id("gd"), est = { ordem: o.ordem == null ? -1 : o.ordem, sinal: o.sinal || -1, tudo: false, q: "", f: "", setor: true, fech: {} }, max = o.max || 12;
+    /* listas com categoria podem aparecer agrupadas (visual limpo): uma faixa por setor, com a média simples dos papéis */
+    var iCat = o.cols.map(function (c) { return c[0]; }).indexOf("Categoria"), MED = { "Dia": "d", "12 meses": "a", "Dividend yield": "dy", "DY": "dy" };
+    var podeSetor = function () { return iCat >= 0 && o.cols[0][0] !== "#" && o.itens().length >= 8 && document.documentElement.classList.contains("limpo"); };
+    function media(l, k) { var v = l.map(function (x) { return x[k]; }).filter(function (n) { return n != null && isFinite(n); }); return v.length ? v.reduce(function (a, b) { return a + b; }, 0) / v.length : null; }
+    function porSetor(l) {
+      var gs = {}, ordem = []; l.forEach(function (x) { var k = x.s || "Outros"; if (!gs[k]) { gs[k] = []; ordem.push(k); } gs[k].push(x); });
+      /* a ordem dos setores segue a coluna escolhida: pela média quando ela é percentual, pelo primeiro papel nas outras */
+      var m = est.ordem >= 0 && MED[o.cols[est.ordem][0]];
+      if (m) ordem.sort(function (a, b) { var x = media(gs[a], m), y = media(gs[b], m); return x == null ? 1 : y == null ? -1 : est.sinal * (x - y); });
+      var cols = o.cols.filter(function (c, i) { return i !== iCat; }), n = 0, tr = "", falta = false;
+      ordem.forEach(function (k, gi) {
+        if (!est.tudo && n >= max) { falta = true; return; }
+        var g = gs[k], fech = est.fech[k]; n += g.length;
+        tr += '<tr class="gset"><td><button type="button" data-g="' + K.esc(k) + '" aria-expanded="' + !fech + '"><i class="sx"></i>' + K.esc(k) + '<small>' + g.length + '</small></button></td>' + cols.slice(1).map(function (c) { var f = MED[c[0]]; if (!f) return "<td></td>"; var y = {}; y[f] = media(g, f); return '<td title="Média do setor">' + (y[f] == null ? "" : c[2](y)) + '</td>'; }).join("") + '</tr>';
+        if (!fech) tr += g.map(function (x) { return '<tr class="itset" style="--cs:' + TONS[gi % 8] + '">' + cols.map(function (c) { return '<td>' + c[2](x) + '</td>'; }).join("") + '</tr>'; }).join("");
+      });
+      return { tr: tr, falta: falta };
+    }
     function corpo() {
       var l = o.itens().filter(function (x) { return (!est.q || o.texto(x).toLowerCase().indexOf(est.q) >= 0) && (!est.f || o.grupo(x) === est.f); });
       if (est.ordem >= 0) { var val = o.cols[est.ordem][1]; l = l.slice().sort(function (a, b) { var x = val(a), y = val(b); if (x == null) return 1; if (y == null) return -1; return est.sinal * (typeof x === "string" ? x.localeCompare(y) : x - y); }); }
-      var v = est.tudo ? l : l.slice(0, max);
-      var th = o.cols.map(function (c, i) { if (!c[1]) return '<th>' + c[0] + '</th>'; var on = i === est.ordem; return '<th' + (on ? ' aria-sort="' + (est.sinal > 0 ? "ascending" : "descending") + '"' : '') + '><button type="button" data-o="' + i + '">' + c[0] + (on ? (est.sinal > 0 ? " ▲" : " ▼") : "") + '</button></th>'; }).join("");
-      var tr = v.map(function (x) { return '<tr>' + o.cols.map(function (c) { return '<td>' + c[2](x) + '</td>'; }).join("") + '</tr>'; }).join("");
-      return (l.length ? '<div class="tw"><table class="tb tb-a"><thead><tr>' + th + '</tr></thead><tbody>' + tr + '</tbody></table></div>' : '<p class="mut">Nada encontrado com esse filtro.</p>') +
-        (l.length > max ? '<div class="pe"><button type="button" class="btn o sm" data-tudo>' + (est.tudo ? "Mostrar menos" : "Mostrar tudo (" + l.length + ")") + '</button></div>' : '');
+      var v = est.tudo ? l : l.slice(0, max), agr = est.setor && l.length && podeSetor() ? porSetor(l) : null;
+      var th = o.cols.map(function (c, i) { if (agr && i === iCat) return ""; if (!c[1]) return '<th>' + c[0] + '</th>'; var on = i === est.ordem; return '<th' + (on ? ' aria-sort="' + (est.sinal > 0 ? "ascending" : "descending") + '"' : '') + '><button type="button" data-o="' + i + '">' + c[0] + (on ? (est.sinal > 0 ? " ▲" : " ▼") : "") + '</button></th>'; }).join("");
+      var tr = agr ? agr.tr : v.map(function (x) { return '<tr>' + o.cols.map(function (c) { return '<td>' + c[2](x) + '</td>'; }).join("") + '</tr>'; }).join("");
+      return (l.length ? '<div class="tw"><table class="tb tb-a' + (agr ? " tb-g" : "") + '"><thead><tr>' + th + '</tr></thead><tbody>' + tr + '</tbody></table></div>' : '<p class="mut">Nada encontrado com esse filtro.</p>') +
+        ((agr ? agr.falta || est.tudo && l.length > max : l.length > max) ? '<div class="pe"><button type="button" class="btn o sm" data-tudo>' + (est.tudo ? "Mostrar menos" : "Mostrar tudo (" + l.length + ")") + '</button></div>' : '');
     }
     K.depois(function (m) {
       var cx = m.querySelector("#" + id); if (!cx) return;
@@ -93,15 +111,18 @@
       var q = cx.querySelector("input[type=search]"), s = cx.querySelector("select");
       if (q) q.oninput = function () { est.q = q.value.trim().toLowerCase(); pintar(); };
       if (s) s.onchange = function () { est.f = s.value; pintar(); };
+      var bs = cx.querySelector(".bt-setor"); if (bs) bs.onclick = function () { est.setor = !est.setor; bs.setAttribute("aria-pressed", est.setor); pintar(); };
       alvo.onclick = function (e) {
         var b = e.target.closest("[data-o]");
         if (b) { var i = +b.getAttribute("data-o"); est.sinal = i === est.ordem ? -est.sinal : (typeof o.cols[i][1](o.itens()[0]) === "string" ? 1 : -1); est.ordem = i; pintar(); }
+        else if ((b = e.target.closest("[data-g]"))) { var k = b.getAttribute("data-g"); est.fech[k] = !est.fech[k]; pintar(); }
         else if (e.target.closest("[data-tudo]")) { est.tudo = !est.tudo; pintar(); }
       };
     });
     var filtros = "";
     if (o.texto) filtros += '<input type="search" placeholder="Filtrar por nome ou código" aria-label="Filtrar">';
     if (o.grupo) { var g = o.itens().map(o.grupo).filter(function (s, i, l) { return l.indexOf(s) === i; }).sort(); filtros += '<select aria-label="Categoria"><option value="">Todos</option>' + g.map(function (x) { return '<option>' + x + '</option>'; }).join("") + '</select>'; }
+    if (podeSetor()) filtros += '<button type="button" class="bt-setor" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4v14a2 2 0 0 0 2 2h3M5 10h5M13 7h7v5h-7zM13 17h7v4h-7z"/></svg>' + ({ acoes: "Por setor", fiis: "Por segmento" }[(o.itens()[0] || {}).cl] || "Por categoria") + '</button>';
     return '<div id="' + id + '">' + (filtros ? '<div class="ft">' + filtros + '</div>' : '') + '<div class="gd-c">' + corpo() + '</div></div>';
   };
 

@@ -15,7 +15,7 @@
   var bi = function (v) { return "R$ " + F.num(v, 1) + " bi"; };
   function card(t, corpo, dir, id) { return '<section class="card"' + (id ? ' id="' + id + '"' : '') + '><header><h3>' + t + '</h3><div>' + (dir || "") + '</div></header><div class="cb">' + corpo + '</div></section>'; }
   function tb(cols, linhas) { return '<div class="tw"><table class="tb tb-s"><thead><tr>' + cols.map(function (c) { return '<th>' + c + '</th>'; }).join("") + '</tr></thead><tbody>' + linhas.map(function (l) { return '<tr>' + l.map(function (c) { return '<td>' + c + '</td>'; }).join("") + '</tr>'; }).join("") + '</tbody></table></div>'; }
-  function kps(itens) { return '<div class="kps">' + itens.map(function (k) { return '<div class="kp"><small>' + k[0] + '</small><b class="kv">' + k[1] + '</b>' + (k[2] ? '<small class="mut">' + k[2] + '</small>' : '') + '</div>'; }).join("") + '</div>'; }
+  function kps(itens) { return '<div class="kps">' + itens.map(function (k) { return '<div class="kp"><small>' + k[0] + '</small><b class="kv' + (/\d/.test(String(k[1]).replace(/<[^>]*>/g, "")) || String(k[1]).replace(/<[^>]*>/g, "").length < 11 ? "" : " tx") + '">' + k[1] + '</b>' + (k[2] ? '<small class="mut">' + k[2] + '</small>' : '') + '</div>'; }).join("") + '</div>'; }
   function botoes(cls, itens, on) { return '<div class="per ' + cls + '">' + itens.map(function (x) { return '<button type="button" data-v="' + x + '"' + (x === on ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"') + '>' + x + '</button>'; }).join("") + '</div>'; }
 
   /* série de preço de exemplo que termina no preço atual e bate com a variação em 12 meses */

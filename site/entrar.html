@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="limpo">
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
@@ -27,7 +27,7 @@ body{margin:0;background:#fff}
 .dois{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:100vh}
 .form{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 22px}
 .caixa{width:100%;max-width:390px}
-.marca{display:block;margin:0 auto 30px;width:370px;max-width:94%}
+.marca{display:block;margin:0 auto 30px;width:300px;max-width:94%}
 h1{margin:0 0 8px;font-size:24px;letter-spacing:-.02em}
 .sub{margin:0 0 20px;color:var(--ink2);font-size:14.5px;line-height:1.5}
 .sub a,.link{color:var(--musgo);font-weight:700;cursor:pointer;background:none;border:0;padding:0;font:inherit;font-weight:700}
@@ -61,12 +61,14 @@ input:focus{outline:2px solid var(--musgo);outline-offset:-1px;background:#fff}
 .lado canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 @media(max-width:900px){.dois{grid-template-columns:minmax(0,1fr)}.lado{display:none}}
 </style>
+<link rel="stylesheet" href="padrao.css?v=8">
+<link rel="stylesheet" href="limpo.css?v=11">
 </head>
 <body>
 <div class="dois">
   <main class="form">
     <div class="caixa">
-      <a href="index.html"><img class="marca" src="assets/logo-claro.svg" alt="euanaliso"></a>
+      <a href="index.html"><img class="marca" src="assets/logo-claro.svg?v=2" alt="euanaliso"></a>
 
       <!-- Entrar -->
       <section id="v-entrar" hidden>
