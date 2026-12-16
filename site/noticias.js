@@ -1,5 +1,11 @@
-/* coletado pela brapi.dev em 2026-12-15T22:09-03:00 */
+/* coletado pela brapi.dev em 2026-12-15T23:09-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "Copom mantém Selic em 13,75% e análise propõe reforma previdenciária",
+  "link": "https://www.estadao.com.br/economia/o-risco-da-falencia-multipla-de-orgaos/",
+  "quando": "15/12 22:00",
+  "fonte": "Estadão"
+ },
  {
   "t": "Toffoli exalta credibilidade do STF em sessão marcada pela crise do caso Banco Master",
   "link": "https://timesbrasil.com.br/brasil/toffoli-diz-que-stf-e-modelo-para-o-mundo-e-tem-credibilidade-elevada/",
@@ -7,7 +13,7 @@ window.NOTICIAS = [
   "fonte": "Times Brasil"
  },
  {
-  "t": "Senado aprova por 42 a 30 punição a bancos que negarem conta a políticos",
+  "t": "Senado aprova por 42 a 30 punição a bancos que recusarem contas a políticos",
   "link": "https://www.estadao.com.br/politica/senado-aprova-punicao-a-bancos-por-discriminacao-de-politicos-mas-exclui-investigados-e-reus/",
   "quando": "15/12 21:16",
   "fonte": "Estadão"
@@ -65,11 +71,5 @@ window.NOTICIAS = [
   "link": "https://www.infomoney.com.br/mercados/taxas-dos-dis-caem-em-dia-de-ata-do-copom-e-recuo-dos-rendimentos-dos-treasuries/",
   "quando": "15/12 17:00",
   "fonte": "InfoMoney"
- },
- {
-  "t": "Preços na Argentina sobem 1,5% em novembro e inflação em 12 meses cai a 31,9%",
-  "link": "https://valor.globo.com/mundo/noticia/2026/12/15/inflao-na-argentina-desacelera-para-15-pontos-percentuais-e-iguala-menor-nvel-do-governo-milei.ghtml",
-  "quando": "15/12 16:55",
-  "fonte": "Valor Econômico"
  }
 ];
