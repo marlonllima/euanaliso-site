@@ -327,6 +327,7 @@
       var materia = EU_NEWS.artigo(decodeURIComponent(path.slice(9)), "#/noticias/");
       html = materia ? '<div class="crumb"><a href="#/">Início</a> › <a href="#/noticias">Notícias</a></div>' + materia + AVISO : naoAchei(); ativo = "noticias";
     }
+    else if (path.indexOf("artigos/") === 0 && window.EU_ARTIGO) { html = EU_ARTIGO(path.slice(8), AVISO) || naoAchei(); ativo = "artigos"; }
     else {
       var s = path.split("/");
       var certo = s.length === 2 && CL[s[0]] && window.EU_KIT && !EU_KIT.achar(s[0], s[1]) && EU_KIT.qualquer(s[1]);

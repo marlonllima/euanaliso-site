@@ -71,7 +71,7 @@
   P.grupo = function (p, a, b, api) {
     var g = GRUPOS[p.g];
     return api.cab(p) + sub_(g.itens.map(function (x) { return { t: x[0], real: !!((BR && BR.H[x[1]]) || K.REAL[x[1]]) }; })) + '<div class="gridc">' + g.itens.map(function (x) { var v = K.GV[x[1]]; var real = K.REAL[x[1]];
-      return '<a class="tc gv" href="#/' + p.g + '/' + x[1] + '"><span>' + x[0] + '</span><b>' + K.gv(x[1]) + '</b>' + (real && v[3] === "%" ? '<span>' + real.curto + '</span><span class="mut">número oficial</span>' : '<span>' + K.pct(v[1]) + ' hoje · ' + K.pct(v[2]) + ' em 12 meses</span>' + K.mini(x[1], v[2], 180, 34)) + '</a>'; }).join("") + '</div>' + api.AVISO;
+      return '<a class="tc gv" href="#/' + p.g + '/' + x[1] + '"><span>' + x[0] + '</span><b>' + K.gv(x[1]) + '</b>' + (real && (v[3] === "%" || v[3] === "x") ? '<span>' + real.curto + '</span><span class="mut">' + (real.nota || "número oficial") + '</span>' : '<span>' + K.pct(v[1]) + ' hoje · ' + K.pct(v[2]) + ' em 12 meses</span>' + K.mini(x[1], v[2], 180, 34)) + '</a>'; }).join("") + '</div>' + api.AVISO;
   };
 
   /* ---------- fichas ---------- */

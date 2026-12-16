@@ -320,7 +320,7 @@
   var MINUSCULA = /^(de|da|do|das|dos|e|em|a|o|as|os|na|no|nas|nos|por|para|pelo|pela|com|ao|aos|à|às|um|uma|ou|sem|sobre|contra|entre|até|que|se|mais|menos|neste|nesta|mês|meses|dia|dias|ano|anos|hoje|hora|horas|euanaliso|e-mail|x)$/;
   var SELETOR = "#topo a, #topo h5, #topo h6, #rodape a, #rodape h6";
   var CORPO = ", #main h1, #main h2, #main h3, #main h4, #main h5, #main h6, main h1, main h2, main h3, .tile small, .kv dt, .kv span:first-child, #main .kp small:not(.mut), #main .fnav a, #main .ln > span, #main .crumb, #main .crumb a, #main .tabs a, #main .chip.f, #main .tl, #main .tc b, #main .tb th, #main .tb th button, #main legend, main .tb th";
-  var NOTICIA = ".dst,.ngr,.mat,.leia,.noti,#destaque";
+  var NOTICIA = ".dst,.ngr,.mat,.leia,.noti,#destaque,.arts,.artigo,.frase";
 
   function nome(s) {
     var t = s.trim();

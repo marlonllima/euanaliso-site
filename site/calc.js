@@ -40,8 +40,8 @@ window.EU_CALC = function (H) {
         nota += "A conta compara só o rendimento: data de resgate, emissor e cobertura do FGC também contam.";
         if (dias < 30) nota += " Resgate de CDB antes de 30 dias paga IOF, que não está na conta.";
         if (dias < 180) nota += " LCI e LCA têm prazo mínimo para resgate: confira o do título.";
-        /* PL 6.155/2026: conferido em 14/12/2026. Atualizar esta frase quando sair a sanção ou o veto. */
-        nota += " Mudança à vista: o Congresso aprovou em 11/12/2026 imposto de 5% sobre LCI e LCA emitidas a partir de 2027 (falta a sanção). As emitidas e pagas até 31/12/2026 seguem sem imposto. Para uma de 2027, digite 5,0 no campo do imposto.";
+        /* Lei 15.588, de 15/12/2026, arts. 36 e 38: conferida no Planalto em 16/12/2026. */
+        nota += " LCI e LCA emitidas a partir de 2027 pagam 5% de imposto (Lei 15.588, de 2026). As emitidas e pagas até 31/12/2026 seguem sem imposto. Para uma de 2027, digite 5,0 no campo do imposto.";
         if (cdi) nota += " O CDI começa na taxa de hoje e você pode trocar.";
         return { k: [["CDB no fim", H.brl(v.v + gc), "já sem " + H.pc(ir, 1) + " de imposto"], ["LCI ou LCA no fim", H.brl(v.v + gl), v.irl > 0 ? "já sem " + H.pc(v.irl, 1) + " de imposto" : "sem imposto"], ["CDB que empata", H.pc(empata, 1) + " do CDI", "com essa LCI ou LCA e esse prazo"]], nota: nota };
       }

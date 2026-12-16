@@ -473,3 +473,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .mdl-ok{margin:0 0 6px;padding:8px 10px;background:var(--acbg);border-radius:6px;font-size:13px;color:var(--ac)}
 .mdl-q{display:grid;gap:8px;background:#FDF1F0;border:1px solid #F1C9C5;border-radius:8px;padding:10px;font-size:13px}
 .btn.dg{color:#B3261E;border-color:#E3B5B1}
+/* artigos */
+.arts{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}.arts .tc b{font-size:15px;line-height:1.35;margin:6px 0}.arts .tc p{color:var(--t2);font-size:13.5px;margin:0 0 10px}.card .arts{margin-bottom:0!important}
+.artigo{padding:26px 28px}.artigo>:is(p,ul,h2){max-width:720px}.artigo h1{margin:6px 0 8px}.artigo .lide{font-size:17px;color:var(--t2);margin:0 0 20px}.artigo p,.artigo li{font-size:15.5px;line-height:1.65}.artigo h2{font-size:18px;margin:24px 0 6px}.artigo ul{margin:6px 0 0;padding-left:20px}.artigo li{margin:0 0 8px}.artigo .tw{max-width:720px;margin:10px 0}
+.leitura{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;align-items:start}.leitura aside .gridl{grid-template-columns:1fr}@media(max-width:900px){.leitura{grid-template-columns:minmax(0,1fr)}}@media(max-width:600px){.artigo{padding:20px 16px}}

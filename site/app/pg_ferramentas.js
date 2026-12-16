@@ -52,7 +52,8 @@
     "maiores-altas-24-meses": ["Alta em 24 meses", function (x) { return varia(x, "24M", x.a * 1.9); }, function (v) { return K.pct(v); }],
     "maior-liquidez": ["Liquidez diária (mi)", function (x) { return x.liq; }, function (v) { return K.num(v, 1); }],
     
-    "mais-negociadas-24h": ["Volume em 24h (bi)", function (x) { return x.real ? (x.br.vol ? x.br.vol / 1e9 : null) : x.vm * rz(x, "v1", 0.01, 0.1); }, function (v) { return K.num(v, 1); }], 
+    "mais-negociadas-30d": ["Volume em 30 dias (bi)", function (x) { return x.v30 || null; }, function (v) { return K.num(v, 1); }], "mais-negociadas-90d": ["Volume em 90 dias (bi)", function (x) { return x.v90 || null; }, function (v) { return K.num(v, 1); }],
+    "mais-negociadas-24h": ["Volume em 24h (bi)", function (x) { return x.v24 ? x.v24 : x.real ? (x.br.vol ? x.br.vol / 1e9 : null) : x.vm * rz(x, "v1", 0.01, 0.1); }, function (v) { return K.num(v, 1); }], 
   };
   var SETOR = { financeiro: ["Bancos", "Serviços financeiros", "Financeiro"], "energia-eletrica": ["Energia elétrica"], saude: ["Saúde"], "materiais-basicos": ["Materiais básicos", "Mineração", "Siderurgia"], energia: ["Energia"], tecnologia: ["Tecnologia"], logistico: ["Logística"], hibrido: ["Híbrido", "Lajes e logística"], nacionais: ["Nacionais"], americanos: ["Americanos"], irlandeses: ["Outros países"], tijolo: ["Tijolo"], papel: ["Papel"], fiagros: ["Fiagro"], "fundos-de-fundos": ["Fundo de fundos"], "renda-fixa": ["Renda fixa"] };
   function itensDe(cl, slug) {
@@ -63,13 +64,21 @@
     if (SETOR[slug]) return l.filter(function (x) { return SETOR[slug].indexOf(slug === "tijolo" || slug === "papel" || slug === "fiagros" || slug === "hibrido" || slug === "fundos-de-fundos" ? x.tipo || x.s : x.s) >= 0 || (slug === "hibrido" && x.tipo === "Híbrido"); });
     var r = REGRA[slug]; return r && r[4] ? l.filter(r[4]) : l;
   }
+  /* enquanto não há contagem de visitas, a tela mostra os mais negociados, com o nome certo */
+  function maisNegociados(cl) {
+    var T = window.EU_ATIVOS, vol = cl === "criptomoedas" ? ["Volume em 24h (bi)", function (x) { return x.v24; }, function (x) { return K.num(x.v24, 1); }] : COL.liq;
+    var l = (U[cl] || []).filter(function (x) { return vol[1](x); }); if (!l.length) return "";
+    if (T && cl === "acoes") l = T.umaPorEmpresa(l);
+    l = l.slice().sort(function (a, b) { return vol[1](b) - vol[1](a); });
+    return K.card(cl === "criptomoedas" ? "Mais negociadas em 24 horas" : "Mais negociados agora", K.grade({ itens: function () { return l; }, cols: [["#", null, function (x) { return l.indexOf(x) + 1; }], base()[0], vol].concat(base().slice(1)).concat(colsDe(cl).filter(function (c) { return c !== COL.liq; })), texto: function (x) { return x.t + " " + x.n; }, max: 15 }));
+  }
   P.ranking = function (p, q, b, api) {
     var cl = p.cl || "acoes", slug = p.r.split("/").pop(), r = REGRA[slug];
     if (p.r === "fundos") return api.cab(p) + breve("Fundos de investimento", "Cotas, rentabilidade e taxas dos fundos entram em uma próxima etapa.") + api.AVISO;
     if (p.r === "reits") return api.cab(p) + K.hub(p.r) + api.AVISO;
     if (p.r === "small-caps") return api.cab(p) + nota(U.acoes) + K.card("Small caps (valor de mercado até R$ 50 bilhões)", K.grade({ itens: function () { return U.acoes.filter(function (x) { return x.vm != null && x.vm <= 50; }); }, cols: base().concat(colsDe("acoes")), ordem: 8, texto: function (x) { return x.t + " " + x.n; }, grupo: function (x) { return x.s; }, max: 15 })) + api.AVISO;
     if (p.r === "acoes/indice-basileia") return api.cab(p) + breve("Índice de Basileia", "Vai comparar quanto capital cada banco guarda em relação ao risco que assume.") + api.AVISO;
-    if (/^(mais-queridas|mais-buscados|mais-negociadas-30d|mais-negociadas-90d)$/.test(slug)) return api.cab(p) + breve(p.t, "Este ranking entra quando tivermos a contagem de verdade.") + api.AVISO;
+    if (/^(mais-queridas|mais-buscados)$/.test(slug)) return api.cab(p) + breve(p.t, "Este ranking entra quando tivermos a contagem de visitas de cada ativo.") + maisNegociados(cl) + api.AVISO;
     if (!U[cl]) return null;
     var cols = [["#", null, null]], lista = itensDe(cl, slug), fora = cl === "etfs" && (slug === "americanos" || slug === "irlandeses");
     /* nos rankings entram papéis com negócio todo dia; nos que medem a empresa inteira, um papel por empresa */
@@ -85,6 +94,8 @@
     /* a brapi manda zero no valor de mercado das criptos: explicar em vez de mostrar lista vazia */
     if (cl === "criptomoedas" && r && r[1] === tam && !lista.some(function (x) { return x.vm; }))
       return api.cab(p) + subDe(cl) + K.abas(irm, slug) + breve(p.t, 'Este ranking entra quando tivermos o valor de mercado das criptomoedas. <a class="mais" href="#/criptomoedas/rankings/mais-negociadas-24h">Ver as mais negociadas em 24 horas</a>') + api.AVISO;
+    if (cl === "criptomoedas" && /^mais-negociadas-[39]0d$/.test(slug) && !ordenada.length)
+      return api.cab(p) + subDe(cl) + K.abas(irm, slug) + breve(p.t, "Este ranking entra quando tivermos o volume de todos os dias do período.") + maisNegociados(cl) + api.AVISO;
     /* ETFs de fora têm lista própria: a nota fala deles, não dos nacionais */
     var aviso = fora ? nota(lista) : subDe(cl);
     return api.cab(p) + aviso + ((r || SETOR[slug]) && irm.length ? K.abas(irm, slug) : "") + K.card(p.t, K.grade({ itens: function () { return ordenada; }, cols: cols, texto: function (x) { return x.t + " " + x.n; }, max: fora ? 25 : 15, grupo: fora ? function (x) { return x.s; } : null }), '<span class="mut">clique no título para ordenar</span>') +
