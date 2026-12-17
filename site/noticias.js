@@ -1,13 +1,25 @@
-/* coletado pela brapi.dev em 2026-12-16T21:20-03:00 */
+/* coletado pela brapi.dev em 2026-12-16T22:20-03:00 */
 window.NOTICIAS = [
  {
-  "t": "Orçamento de 2027 em SP prevê R$ 411,2 bilhões e R$ 40 bilhões para investimentos",
+  "t": "Exportações colombianas de US$ 2,1 bilhões ficam isentas de tarifa de 12,5% nos EUA",
+  "link": "https://www.infomoney.com.br/mundo/eua-e-colombia-fecham-acordo-comercial-que-reduz-tarifas-sobre-exportacoes/",
+  "quando": "16/12 21:34",
+  "fonte": "InfoMoney"
+ },
+ {
+  "t": "Citi prevê retomada de IPOs no Brasil só com juros mais baixos e cenário estável",
+  "link": "https://timesbrasil.com.br/programas-semanais/retomada-dos-ipos-depende-de-juros-menores-diz-andre-cury/",
+  "quando": "16/12 21:32",
+  "fonte": "Times Brasil"
+ },
+ {
+  "t": "Orçamento de 2027 de SP vai a sanção com R$ 411,2 bilhões e R$ 40 bilhões para investimentos",
   "link": "https://valor.globo.com/politica/noticia/2026/12/16/assembleia-de-sp-aprova-oramento-de-2027-com-previso-de-alta-de-75-pontos-percentuais-na-receita.ghtml",
   "quando": "16/12 21:07",
   "fonte": "Valor Econômico"
  },
  {
-  "t": "Petróleo cru segue com 12% de imposto até o fim de dezembro, decide Gecex",
+  "t": "Gecex mantém imposto de 12% sobre petróleo exportado até fevereiro de 2027",
   "link": "https://g1.globo.com/economia/noticia/2026/12/16/camex-prorroga-por-mais-dois-meses-imposto-de-12percent-de-exportacao-para-petroleo.ghtml",
   "quando": "16/12 20:12",
   "fonte": "g1"
@@ -59,17 +71,5 @@ window.NOTICIAS = [
   "link": "https://www.estadao.com.br/economia/inflacao-alta-e-muito-emprego-compoem-o-quadro-economico-no-final-de-ano/",
   "quando": "16/12 17:55",
   "fonte": "Estadão"
- },
- {
-  "t": "Estudo do Banco Mundial liga boom de commodities a gasto maior por cinco anos",
-  "link": "https://www.estadao.com.br/economia/fernando-dantas/exportadores-de-commodities-e-o-aumento-sorrateiro-dos-gastos/",
-  "quando": "16/12 17:49",
-  "fonte": "Estadão"
- },
- {
-  "t": "Dólar ronda a estabilidade a R$ 5,7773 com alta de 0,07% e Ibovespa sobe 0,7%",
-  "link": "https://www.moneytimes.com.br/dolar-fecha-em-leve-alta-de-009-com-avanco-global-da-moeda-e-expectativa-de-aperto-monetario-nos-eua-davs/",
-  "quando": "16/12 17:20",
-  "fonte": "Money Times"
  }
 ];
