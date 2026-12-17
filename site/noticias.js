@@ -1,10 +1,22 @@
-/* coletado pela brapi.dev em 2026-12-16T20:20-03:00 */
+/* coletado pela brapi.dev em 2026-12-16T21:20-03:00 */
 window.NOTICIAS = [
  {
-  "t": "Camex mantém por mais 60 dias imposto de 12% sobre exportação de petróleo bruto",
+  "t": "Orçamento de 2027 em SP prevê R$ 411,2 bilhões e R$ 40 bilhões para investimentos",
+  "link": "https://valor.globo.com/politica/noticia/2026/12/16/assembleia-de-sp-aprova-oramento-de-2027-com-previso-de-alta-de-75-pontos-percentuais-na-receita.ghtml",
+  "quando": "16/12 21:07",
+  "fonte": "Valor Econômico"
+ },
+ {
+  "t": "Petróleo cru segue com 12% de imposto até o fim de dezembro, decide Gecex",
   "link": "https://g1.globo.com/economia/noticia/2026/12/16/camex-prorroga-por-mais-dois-meses-imposto-de-12percent-de-exportacao-para-petroleo.ghtml",
   "quando": "16/12 20:12",
   "fonte": "g1"
+ },
+ {
+  "t": "ANTT leva quase 10 mil km de ferrovias devolvidas ao mercado",
+  "link": "https://timesbrasil.com.br/empresas-e-negocios/infraestrutura/gargalo-do-brasil-e-logistico-nao-produtivo/",
+  "quando": "16/12 20:02",
+  "fonte": "Times Brasil"
  },
  {
   "t": "Colunista vê Galípolo como hawkish e dúvida sobre quem fará o ajuste: fiscal ou juros",
@@ -31,7 +43,7 @@ window.NOTICIAS = [
   "fonte": "Times Brasil"
  },
  {
-  "t": "Bancos sustentam 2ª alta de dezembro e Ibovespa recupera 163,6 mil pontos",
+  "t": "Bancos e NY levam Ibovespa a subir 0,70% e voltar aos 163,6 mil",
   "link": "https://valor.globo.com/financas/noticia/2026/12/16/ibovespa-fecha-em-alta-forte-em-pregao-marcado-por-vencimento-de-opcoes.ghtml",
   "quando": "16/12 18:23",
   "fonte": "Valor Econômico"
@@ -59,17 +71,5 @@ window.NOTICIAS = [
   "link": "https://www.moneytimes.com.br/dolar-fecha-em-leve-alta-de-009-com-avanco-global-da-moeda-e-expectativa-de-aperto-monetario-nos-eua-davs/",
   "quando": "16/12 17:20",
   "fonte": "Money Times"
- },
- {
-  "t": "JPMorgan aponta 81% de chance de El Niño forte e risco de inflação de alimentos",
-  "link": "https://www.infomoney.com.br/mercados/jpmorgan-ve-risco-subestimado-do-el-nino-e-aponta-acoes-brasileiras-afetadas/",
-  "quando": "16/12 16:49",
-  "fonte": "InfoMoney"
- },
- {
-  "t": "Deputados argentinos suspendem primárias eleitorais em vitória de Milei",
-  "link": "https://www.infomoney.com.br/mundo/congresso-da-argentina-revoga-as-primarias-presidenciais-em-vitoria-para-milei/",
-  "quando": "16/12 20:06",
-  "fonte": "InfoMoney"
  }
 ];
