@@ -1,5 +1,53 @@
-/* coletado pela brapi.dev em 2026-12-17T07:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-17T09:40-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "BC projeta Selic parada em 13,75% até pelo menos agosto de 2027",
+  "link": "https://www.infomoney.com.br/mercados/bc-considera-cenario-de-selic-mantida-em-1375-pelo-menos-ate-agosto-de-2027/",
+  "quando": "17/12 09:27",
+  "fonte": "InfoMoney"
+ },
+ {
+  "t": "Dólar cai 0,92% a R$ 5,723 com exterior e corte de projeção do PIB pelo BC",
+  "link": "https://www.infomoney.com.br/mercados/dolar-hoje-abertura-fechamento-comercial-turismo-17122026/",
+  "quando": "17/12 09:22",
+  "fonte": "InfoMoney"
+ },
+ {
+  "t": "Juros do Reino Unido ficam em 4,0% após votação apertada de 5 a 4",
+  "link": "https://www.infomoney.com.br/economia/banco-da-inglaterra-surpreende-mercado-e-mantem-juros-mas-pode-agir-em-fevereiro/",
+  "quando": "17/12 09:21",
+  "fonte": "InfoMoney"
+ },
+ {
+  "t": "BC corta projeção de PIB de 2027 para 0,7% e futuro do Ibovespa avança 0,68%",
+  "link": "https://www.infomoney.com.br/mercados/ibovespa-futuro-sobe-com-relatorio-de-politica-monetaria-galipolo-e-durigan-no-radar/",
+  "quando": "17/12 09:13",
+  "fonte": "InfoMoney"
+ },
+ {
+  "t": "Dólar recua 0,33% no exterior antes das decisões do BCE e do BoE",
+  "link": "https://valor.globo.com/financas/noticia/2026/12/17/dlar-ensaia-correo-aps-alcanar-maior-nvel-em-21-meses-no-exterior.ghtml",
+  "quando": "17/12 08:50",
+  "fonte": "Valor Econômico"
+ },
+ {
+  "t": "Inflação da zona do euro desacelera a 3,7% em novembro, acima da meta do BCE",
+  "link": "https://www.infomoney.com.br/economia/inflacao-anual-do-consumidor-na-zona-do-euro-desacelera-para-37-em-novembro/",
+  "quando": "17/12 08:26",
+  "fonte": "InfoMoney"
+ },
+ {
+  "t": "Crédito deve avançar 7,5% em 2026, aponta relatório do Banco Central",
+  "link": "https://www.infomoney.com.br/economia/bc-reduz-estimativa-de-expansao-do-credito-em-2026-a-75-ve-desaceleracao-em-2027/",
+  "quando": "17/12 08:24",
+  "fonte": "InfoMoney"
+ },
+ {
+  "t": "PIB de 2027 fica em 0,7% e IPCA projetado supera o teto da meta em 67% de chance",
+  "link": "https://g1.globo.com/economia/noticia/2026/12/17/banco-central-corta-projecao-de-crescimento-do-pib-para-07percent-em-2027-pior-resultado-em-sete-anos-e-preve-mais-inflacao.ghtml",
+  "quando": "17/12 08:01",
+  "fonte": "g1"
+ },
  {
   "t": "Minidólar recua 0,41% e sinaliza risco de correção mais forte no curto prazo",
   "link": "https://www.infomoney.com.br/mercados/minidolar-hoje-futuro-do-dolar-wdof27-17122026/",
@@ -22,54 +70,6 @@ window.NOTICIAS = [
   "t": "Samsung planeja investir US$ 133 bi em chips; futuros dos EUA sobem",
   "link": "https://www.infomoney.com.br/mercados/dow-jones-futuro-avanca-com-anuncios-bilionarios-de-samsung-apple-e-anthropic/",
   "quando": "17/12 05:52",
-  "fonte": "InfoMoney"
- },
- {
-  "t": "Bolsas asiáticas fecham em alta puxadas por tecnologia; petróleo sobe 2%",
-  "link": "https://valor.globo.com/financas/noticia/2026/12/17/bolsas-da-asia-encerram-em-alta-lideradas-por-acoes-de-tecnologia.ghtml",
-  "quando": "17/12 05:45",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "STF fixa parâmetros para valor de pedidos em reclamações trabalhistas na ADI 6002",
-  "link": "https://valor.globo.com/legislacao/coluna/stf-coloca-previsibilidade-no-centro-do-debate-trabalhista.ghtml",
-  "quando": "17/12 05:00",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "Fundos de ações no exterior rendem 25,27% ao ano em três anos de gestão ativa",
-  "link": "https://valor.globo.com/guia-de-fundos/fundos-de-investimento/noticia/2026/12/17/desempenho-dos-fundos-de-investimento-em-tres-anos-poe-a-prova-a-gestao-ativa.ghtml",
-  "quando": "17/12 05:00",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "Renda fixa domina 46% dos fundos com Selic projetada a 13% para 2027",
-  "link": "https://valor.globo.com/guia-de-fundos/fundos-de-investimento/noticia/2026/12/17/cautela-permanece-e-garante-o-protagonismo-da-renda-fixa-nos-fundos-em-2027.ghtml",
-  "quando": "17/12 05:00",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "Câmara aprova multa a bancos que negarem contas ou crédito a políticos",
-  "link": "https://valor.globo.com/politica/noticia/2026/12/17/camara-aprova-multa-a-banco-que-negar-servico-a-politico.ghtml",
-  "quando": "17/12 05:00",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "Gestores veem espaço para fundos prefixados em 2027, com Selic a 13%",
-  "link": "https://valor.globo.com/guia-de-fundos/fundos-de-investimento/noticia/2026/12/17/prefixado-volta-ao-radar-mas-exige-tolerancia-ao-risco.ghtml",
-  "quando": "17/12 05:00",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "Mdic quer fundo da 2ª etapa do ajuste fiscal junto com defesa comercial",
-  "link": "https://valor.globo.com/brasil/noticia/2026/12/17/novo-fundo-deve-ser-aliado-a-defesa-comercial-diz-mdic.ghtml",
-  "quando": "17/12 05:00",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "Licitações terão margem de preferência para bens reciclados e remanufaturados",
-  "link": "https://www.infomoney.com.br/politica/senado-aprova-politica-nacional-de-economia-circular-texto-vai-a-sancao/",
-  "quando": "16/12 23:55",
   "fonte": "InfoMoney"
  }
 ];
