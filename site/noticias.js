@@ -1,9 +1,27 @@
-/* coletado pela brapi.dev em 2026-12-17T14:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-17T15:40-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "Superávit de até 2% do PIB até 2030 é cenário visto com Trabuco na Fazenda",
+  "link": "https://www.estadao.com.br/economia/fernando-dantas/os-incentivos-de-lula-para-sustentar-trabuco/",
+  "quando": "17/12 14:31",
+  "fonte": "Estadão"
+ },
  {
   "t": "Dólar pode despencar mais rápido que em 2000 se lucros de IA frustrarem, alerta Deutsche Bank",
   "link": "https://timesbrasil.com.br/mundo/dolar/dolar-queda-acoes-inteligencia-artificial-deutsche-bank/",
   "quando": "17/12 14:00",
+  "fonte": "Times Brasil"
+ },
+ {
+  "t": "Galípolo diz que BC pode enviar 3ª carta de inflação em fevereiro de 2027",
+  "link": "https://valor.globo.com/financas/noticia/2026/12/17/cenario-de-eventual-descumprimento-da-meta-de-inflacao-e-diferente-dos-anteriores-diz-presidente-do-bc.ghtml",
+  "quando": "17/12 13:32",
+  "fonte": "Valor Econômico"
+ },
+ {
+  "t": "Superávit primário em 2027 e teto de 1,8% para gastos entram na agenda fiscal de Trabuco",
+  "link": "https://timesbrasil.com.br/brasil/durigan-diz-que-trabuco-levara-novas-medidas-de-ajuste-fiscal-a-lula/",
+  "quando": "17/12 13:19",
   "fonte": "Times Brasil"
  },
  {
@@ -13,10 +31,10 @@ window.NOTICIAS = [
   "fonte": "Seu Dinheiro"
  },
  {
-  "t": "Durigan tira R$ 24 bi do balanço do BRB e deixa a dívida com o GDF",
-  "link": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/plano-para-brb-preve-repasse-de-divida-de-r-24-bi-ao-distrito-federal",
-  "quando": "17/12 12:51",
-  "fonte": "Agência Brasil"
+  "t": "Diretoria do BC segue com dois nomes até 2027 e Copom mantém composição atual",
+  "link": "https://valor.globo.com/financas/noticia/2026/12/17/galpolo-aquino-e-david-ficaro-amarrados-na-diretoria-do-bc-enquanto-no-houver-sucessores.ghtml",
+  "quando": "17/12 13:00",
+  "fonte": "Valor Econômico"
  },
  {
   "t": "Ataques com IA expõem 12,5 mil servidores e pressionam bancos a reforçar defesas",
@@ -53,23 +71,5 @@ window.NOTICIAS = [
   "link": "https://timesbrasil.com.br/empresas-e-negocios/agro/fertilizantes-importados-brasil-dolar-conflitos-2027/",
   "quando": "17/12 11:20",
   "fonte": "Times Brasil"
- },
- {
-  "t": "Galípolo aprova ajuste fiscal, mas cita 90% das despesas obrigatórias",
-  "link": "https://g1.globo.com/economia/noticia/2026/12/17/presidente-do-banco-central-diz-desafio-de-reequilibrar-contas-publicas-e-dificil-mas-aponta-melhora-com-os-pacotes-fiscais.ghtml",
-  "quando": "17/12 10:55",
-  "fonte": "g1"
- },
- {
-  "t": "Tesouro IPCA+ longo cai para 7,09% ao ano após BC projetar Selic em 13,75%",
-  "link": "https://www.infomoney.com.br/onde-investir/tesouro-direto-abertura-fechamento-17122026/",
-  "quando": "17/12 10:50",
-  "fonte": "InfoMoney"
- },
- {
-  "t": "AZ Quest projeta Selic a 12% no fim de 2027, sem corte antes do 2º trimestre",
-  "link": "https://www.suno.com.br/noticias/azquest-cortes-selic-segundo-trimestre-2027-fs/",
-  "quando": "17/12 10:42",
-  "fonte": "Suno Notícias"
  }
 ];
