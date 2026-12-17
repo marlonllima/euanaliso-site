@@ -276,3 +276,9 @@ html .faixa .dst a:hover b,html .faixa .dst a:hover h3{color:#9ADBBE}
 .faixa a:focus-visible{outline-color:#fff}
 @media(min-width:981px){html .faixa .dst-u{background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.13);border-radius:8px;padding:14px 18px 6px}}
 html .faixa .dst-u a:nth-of-type(5){border-bottom:0}
+/* abertura com o mesmo fundo das notícias (aprovado 16/12) */
+section.fx{background:radial-gradient(circle at 86% 30%,rgba(111,166,143,.42),transparent 46%),radial-gradient(circle at 8% 100%,rgba(45,90,76,.6),transparent 48%),#15161A;padding-top:28px!important;padding-bottom:36px!important}
+section.fx .abre h1{color:#fff}
+section.fx .abre h1 em{color:#9ADBBE}
+section.fx .cena .ondas circle{stroke:rgba(255,255,255,.2)}
+section.fx .sb input{box-shadow:0 10px 28px rgba(0,0,0,.35);border-color:transparent}
