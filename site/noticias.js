@@ -1,10 +1,22 @@
-/* coletado pela brapi.dev em 2026-12-17T16:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-17T17:40-03:00 */
 window.NOTICIAS = [
  {
-  "t": "Brasília: proposta de 30,07% garante concessão à Inframerica com R$ 2,1 bi em investimentos",
-  "link": "https://www.infomoney.com.br/business/inframerica-vence-sozinha-leilao-de-repactuacao-de-aeroporto-de-brasilia/",
-  "quando": "17/12 16:17",
-  "fonte": "InfoMoney"
+  "t": "86% dos gestores esperam que imposto a títulos bancários ajude fundos de infra",
+  "link": "https://valor.globo.com/financas/noticia/2026/12/17/para-gestores-tributacao-de-titulos-bancarios-deve-beneficiar-fundos-de-infra-aponta-pesquisa.ghtml",
+  "quando": "17/12 16:54",
+  "fonte": "Valor Econômico"
+ },
+ {
+  "t": "Abras prevê guerra por funcionários com fim da jornada 6x1 nos supermercados",
+  "link": "https://www.estadao.com.br/economia/fim-6x1-supermercados-guerra-contratacao-pessoas-abras/",
+  "quando": "17/12 16:07",
+  "fonte": "Estadão"
+ },
+ {
+  "t": "Dólar mais fraco leva ouro a subir 2,63% e recuperar perdas da véspera",
+  "link": "https://valor.globo.com/financas/noticia/2026/12/17/ouro-recupera-parte-das-perdas-da-vespera-com-precos-descontados-e-recuo-do-dolar.ghtml",
+  "quando": "17/12 16:05",
+  "fonte": "Valor Econômico"
  },
  {
   "t": "Furlanetti, da Ancord, é nomeado especialista em grupo do CNJ sobre impacto fiscal de ações judiciais",
@@ -37,39 +49,27 @@ window.NOTICIAS = [
   "fonte": "Seu Dinheiro"
  },
  {
-  "t": "Diretoria do BC segue com dois nomes até 2027 e Copom mantém composição atual",
-  "link": "https://valor.globo.com/financas/noticia/2026/12/17/galpolo-aquino-e-david-ficaro-amarrados-na-diretoria-do-bc-enquanto-no-houver-sucessores.ghtml",
-  "quando": "17/12 13:00",
+  "t": "Embrapii e MCTI destinam até R$ 60 mi a centro de pesquisa em minerais críticos",
+  "link": "https://www.infomoney.com.br/mercados/transicao-energetica-brasil-investira-ate-r-60-mi-em-pesquisa-de-minerais-criticos/",
+  "quando": "17/12 17:33",
+  "fonte": "InfoMoney"
+ },
+ {
+  "t": "Brent salta 4% a US$ 89,66 com novos ataques a navios no Estreito de Ormuz",
+  "link": "https://valor.globo.com/financas/noticia/2026/12/17/petroleo-sobe-4percent-com-tensoes-no-oriente-medio.ghtml",
+  "quando": "17/12 17:29",
   "fonte": "Valor Econômico"
  },
  {
-  "t": "Ataques com IA expõem 12,5 mil servidores e pressionam bancos a reforçar defesas",
-  "link": "https://neofeed.com.br/inovacao/a-corrida-dos-bancos-para-erguer-um-novo-escudo-digital-na-era-da-ia/",
-  "quando": "17/12 12:45",
-  "fonte": "NeoFeed"
- },
- {
-  "t": "Diretor do BC não descarta recessão com dois trimestres de queda do PIB",
-  "link": "https://g1.globo.com/economia/noticia/2026/12/17/banco-central-nao-descarta-risco-de-recessao-na-economia.ghtml",
-  "quando": "17/12 12:09",
-  "fonte": "g1"
- },
- {
-  "t": "IRPF de até 20% sobre rendas altas pode bancar R$ 50 bilhões do Simples",
-  "link": "https://valor.globo.com/politica/noticia/2026/12/17/lider-do-pt-quer-tributar-grandes-rendimentos-para-compensar-ampliacao-do-simples.ghtml",
-  "quando": "17/12 16:27",
+  "t": "FGTS reduz juro do Minha Casa, Minha Vida e eleva teto para R$ 290 mil",
+  "link": "https://valor.globo.com/brasil/noticia/2026/12/17/conselho-do-fgts-aprova-reducao-de-juros-e-aumento-dos-limites-em-faixas-do-minha-casa-minha-vida.ghtml",
+  "quando": "17/12 17:06",
   "fonte": "Valor Econômico"
  },
  {
-  "t": "Durigan quer teto extra de 20% para indenizatórias de servidores dos Três Poderes",
-  "link": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/fazenda-defende-limitar-verbas-indenizatorias-20-acima-do-teto",
-  "quando": "17/12 16:07",
-  "fonte": "Agência Brasil"
- },
- {
-  "t": "Ouro avança 2,63% e devolve parte da perda da véspera",
-  "link": "https://valor.globo.com/financas/noticia/2026/12/17/ouro-recupera-parte-das-perdas-da-vespera-com-precos-descontados-e-recuo-do-dolar.ghtml",
-  "quando": "17/12 16:05",
+  "t": "Rússia inclui Mar Negro em tréguas de 48 horas e promete retaliar",
+  "link": "https://valor.globo.com/mundo/noticia/2026/12/17/rssia-diz-que-cessar-fogo-com-ucrnia-no-fim-de-ano-vai-se-estender-ao-mar-negro.ghtml",
+  "quando": "17/12 17:00",
   "fonte": "Valor Econômico"
  }
 ];
