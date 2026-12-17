@@ -479,3 +479,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .leitura{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;align-items:start}.leitura aside .gridl{grid-template-columns:1fr}@media(max-width:900px){.leitura{grid-template-columns:minmax(0,1fr)}}@media(max-width:600px){.artigo{padding:20px 16px}}
 /* rankings e setores: título comprido quebra em duas linhas para a tabela caber na página */
 @media(min-width:861px){.tb.tb-a th,.tb.tb-a th button{white-space:normal}.tb.tb-a th button{text-align:inherit}.tb.tb-a th{vertical-align:bottom}.tb.tb-a :is(th,td){padding-left:9px;padding-right:9px}}
+
+/* ---------- imposto de renda da carteira ---------- */
+.chip.ir-v{background:#FBEAE7;color:#A8382A;font:700 10.5px Manrope,sans-serif;text-transform:none;letter-spacing:0}
+.ir-c .fx .tr i{background:var(--cai)}
+.ir-d{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin:14px 0;align-items:start}
+.ir-b{display:flex;gap:8px;flex-wrap:wrap}
+.ir-t .btn[aria-pressed=true]{background:var(--acbg);border-color:var(--ac);color:var(--ac)}
+@media(max-width:700px){.ir-d{grid-template-columns:minmax(0,1fr);gap:12px}}

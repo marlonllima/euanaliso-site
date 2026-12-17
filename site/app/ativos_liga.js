@@ -108,6 +108,7 @@
     var s = path.split("/"), l = [];
     if (s.length === 2 && TODAS.indexOf(s[0]) >= 0) l.push(K.achar(s[0], s[1]));
     if (path === "comparador") { var c = TODAS.indexOf(q.get("c")) >= 0 ? q.get("c") : "acoes"; if (q.get("t")) l.push(K.achar(c, q.get("t"))); l = l.concat(K.U[c].slice(0, 2)); }
+    if (/^carteira(\/|$)/.test(path) && window.EU_CARTEIRA_ATIVOS) l = l.concat(EU_CARTEIRA_ATIVOS()); /* a carteira usa o histórico de tudo que a pessoa já lançou */
     return l.filter(function (x) { return x && x.leve && !x.falhou; });
   };
   R.falhou = function (path) { var s = path.split("/"), x = s.length === 2 && TODAS.indexOf(s[0]) >= 0 && K.achar(s[0], s[1]); return !!(x && x.leve && x.falhou && (x.falhou = false, true)); };

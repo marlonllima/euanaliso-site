@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap">
 <link rel="icon" type="image/svg+xml" href="../assets/icone-app-escuro.svg">
 <link rel="apple-touch-icon" href="../assets/favicon.png">
-<link rel="stylesheet" href="p.css?v=3">
+<link rel="stylesheet" href="p.css?v=4">
 <link rel="stylesheet" href="../topo.css?v=8">
 <link rel="stylesheet" href="../materias.css">
 <link rel="stylesheet" href="../padrao.css?v=9">
@@ -29,7 +29,7 @@
 <body>
 <div id="topo"></div><main class="main" id="main"></main><div id="rodape"></div>
 <script>window.EU_CFG = { base: "../", home: "index.html", app: "", aviso: "Site em construção · alguns números ainda são <b>exemplo</b>" };</script>
-<script src="../conta.js"></script>
+<script src="../conta.js?v=2"></script>
 <script src="../mercado.js"></script>
 <script src="../dados.js"></script>
 <script src="../layout.js?v=14"></script>
@@ -52,7 +52,7 @@
 <script src="../ativos/lista.js"></script>
 <script src="../fora/lista.js"></script>
 <script src="../eua/lista.js"></script>
-<script src="ativos_liga.js?v=11"></script>
+<script src="ativos_liga.js?v=12"></script>
 <script src="../docs/lista.js"></script>
 <script src="docs_ui.js?v=1"></script>
 <script src="../longo/lista.js"></script>
@@ -64,7 +64,9 @@
 <script src="pg_mercado.js?v=13"></script>
 <script src="../calc.js"></script>
 <script src="pg_ferramentas.js?v=13"></script>
-<script src="pg_carteira.js"></script>
+<script src="series.js?v=1"></script>
+<script src="motor.js?v=1"></script>
+<script src="pg_carteira.js?v=2"></script>
 <script src="pg_mais.js?v=9"></script>
 <script src="../fundos_br.js"></script>
 <script src="fundos_brapi.js?v=8"></script>
@@ -73,7 +75,7 @@
 <script>
 /* a área interna só abre depois de conferir a sessão e trazer a carteira da conta */
 (function () {
-  var fila = ["app.js?v=10", "../glossario.js", "dicas.js"];
+  var fila = ["app.js?v=11", "../glossario.js", "dicas.js"];
   function proximo() {
     var f = fila.shift(); if (!f) return;
     var e = document.createElement("script"); e.src = f; e.async = false; e.onload = proximo; document.body.appendChild(e);

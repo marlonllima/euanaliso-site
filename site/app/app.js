@@ -153,7 +153,7 @@
       (EXEMPLO ? "" : '<button class="wo add" type="button" data-c="gerenciar">Gerenciar carteiras</button>') + '</div>';
   }
   /* janela "Gerenciar carteiras": renomear, excluir e apagar tudo (só na carteira da pessoa, nunca no exemplo) */
-  var CHAVES_CART = ["eu_lanc", "eu_cart", "eu_fav", "eu_meta", "eu_metas_cl", "eu_alvos"];
+  var CHAVES_CART = ["eu_lanc", "eu_cart", "eu_fav", "eu_meta", "eu_metas_cl", "eu_alvos", "eu_ir"];
   function lancsSalvos() { try { return JSON.parse(localStorage.getItem("eu_lanc") || "[]") || []; } catch (e) { return []; } }
   function gerenciar() {
     if (EXEMPLO || document.querySelector(".mdl")) return;
@@ -211,9 +211,9 @@
   var CABAS = [["carteira", "Resumo"], ["carteira/rentabilidade", "Rentabilidade"], ["carteira/patrimonio", "Patrimônio"], ["carteira/lancamentos", "Lançamentos"], ["carteira/proventos", "Proventos"], ["carteira/rebalanceamento", "Rebalanceamento"], ["carteira/metas", "Metas"], ["carteira/imposto-de-renda", "Imposto de renda"], ["carteira/integracao-b3", "Integração B3"], ["carteira/favoritos", "Favoritos"]];
   function cartTop(r) {
     var c = atual(), x;
-    if (!c) x = (CARTS.length > 1 ? '<div class="cx"><span class="mut">consolidado de ' + CARTS.length + ' carteiras</span></div><div class="alert">A visão consolidada soma todas as carteiras. Se o mesmo ativo está em duas delas (por exemplo, na carteira sincronizada com a B3 e também lançado à mão), a posição aparece somada e marcada com ⚠ para você conferir a duplicidade. O imposto de renda é sempre apurado por CPF, portanto consolidado.</div>' : "");
-    else x = '<div class="cx">' + (c.o === "B3" ? '<span class="chip free">B3 · somente leitura</span><span class="mut">Posição pode ter até 4 dias úteis de atraso. Renda fixa bancária, CRI/CRA, debêntures, termo, aluguel e cripto não vêm da B3.</span>' : '<span class="chip dep">Manual</span><span class="mut">Você lança, importa planilha ou nota de corretagem.</span>') + '</div>';
-    return '<div class="ws top-ws" id="ws"></div>' + (EXEMPLO ? '<p class="demo"><span class="chip dep">Exemplo</span> <span class="mut">Números fictícios, só para conhecer a ferramenta.</span> <a href="#" data-exemplo="0">Voltar para a minha carteira</a></p>' : "") + x + '<div class="tabs">' + CABAS.map(function (t) { return '<a class="' + (t[0] === r ? "on" : "") + '" href="#/' + t[0] + '">' + t[1] + '</a>'; }).join("") + '</div>';
+    if (!c) x = (CARTS.length > 1 ? '<div class="cx"><span class="mut">consolidado de ' + CARTS.length + ' carteiras</span></div><div class="alert">Ativo com ⚠ está em mais de uma carteira. Confira se não foi lançado duas vezes.</div>' : "");
+    else x = '<div class="cx">' + (c.o === "B3" ? '<span class="chip free">B3 · somente leitura</span><span class="mut">Posição pode ter até 4 dias úteis de atraso. Renda fixa bancária, CRI/CRA, debêntures, termo, aluguel e cripto não vêm da B3.</span>' : '<span class="chip dep">Manual</span><span class="mut">Você lança as compras e as vendas.</span>') + '</div>';
+    return '<div class="ws top-ws" id="ws"></div>' + (EXEMPLO ? '<p class="demo"><span class="chip dep">Exemplo</span> <span class="mut">Compras e vendas inventadas, com preços reais.</span> <a href="#" data-exemplo="0">Voltar para a minha carteira</a></p>' : "") + x + '<div class="tabs">' + CABAS.map(function (t) { return '<a class="' + (t[0] === r ? "on" : "") + '" href="#/' + t[0] + '">' + t[1] + '</a>'; }).join("") + '</div>';
   }
   function barras() {
     var s = ""; [60, 72, 68, 80, 76, 90, 84, 96, 92, 100, 104, 110].forEach(function (h, i) { s += '<rect x="' + (14 + i * 48) + '" y="' + (190 - h) + '" width="32" height="' + h * 0.62 + '" fill="#E3E5EA"/><rect x="' + (14 + i * 48) + '" y="' + (190 - h * 0.38) + '" width="32" height="' + h * 0.38 + '" fill="#F0F1F4"/>'; });
@@ -318,7 +318,7 @@
     /* ativo da lista completa: traz o histórico e os balanços antes de desenhar */
     var AT = window.EU_ATIVOS, falta = AT ? AT.precisa(path, q) : [];
     if (falta.length) {
-      $("#main").innerHTML = '<p class="sub" role="status">Carregando ' + falta.map(function (x) { return x.t; }).join(" e ") + '…</p>'; window.scrollTo(0, 0);
+      $("#main").innerHTML = '<p class="sub" role="status">Carregando ' + (path.indexOf("carteira") === 0 ? "sua carteira" : falta.map(function (x) { return x.t; }).join(" e ")) + '…</p>'; window.scrollTo(0, 0);
       var aqui = location.hash; AT.garantir(falta, function () { if (location.hash === aqui) rota(); }); return;
     }
     if (AT && AT.falhou(path)) { $("#main").innerHTML = card("Não deu para carregar este ativo", '<p>Confira a sua internet e tente de novo.</p><a class="btn p" href="' + esc(location.hash) + '" onclick="setTimeout(function () { window.dispatchEvent(new Event(\'hashchange\')); }, 0)">Tentar de novo</a>'); return; }

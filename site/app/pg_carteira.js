@@ -1,120 +1,160 @@
-/* Minha carteira: resumo e abas. A carteira da pessoa nasce vazia; o exemplo (números fictícios) só aparece se ela pedir e nunca grava nada. */
+/* Minha carteira: resumo e abas. Tudo sai dos lançamentos, com preços e proventos reais; as contas ficam em motor.js.
+   A carteira da pessoa nasce vazia; o exemplo (lançamentos inventados) só aparece se ela pedir e nunca grava nada. */
 (function () {
-  var K = window.EU_KIT, P = window.EU_PAGES;
+  var K = window.EU_KIT, P = window.EU_PAGES, M = window.EU_MOTOR, BR = window.EU_BR || { H: {} };
   var EXEMPLO = false; try { EXEMPLO = sessionStorage.getItem("eu_exemplo") === "1"; } catch (e) { }
   var guardar = function (k, v) { if (EXEMPLO) return; try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } };
   var ler = function (k, padrao) { try { return JSON.parse(localStorage.getItem(k)) || padrao; } catch (e) { return padrao; } };
   var CLASSE = { acoes: "Ações", fiis: "FIIs", etfs: "ETFs", bdrs: "BDRs", stocks: "Stocks", reits: "REITs", criptomoedas: "Criptomoedas", rf: "Renda fixa" };
   var qtd = function (v) { return Number(v).toLocaleString("pt-BR", { maximumFractionDigits: 8 }); }; /* cripto tem fração */
-  /* carteira, código, quantidade, preço médio */
-  var BASE = EXEMPLO ? {
-    b3: [["PETR4", 400, 29.33], ["VALE3", 200, 54.87], ["ITUB4", 500, 25.28], ["WEGE3", 150, 34.31], ["HGLG11", 120, 136.05], ["KNCR11", 200, 87.29], ["IVVB11", 40, 333.68]],
-    man: [["BBAS3", 300, 23.39], ["MXRF11", 1500, 8.64], ["BOVA11", 80, 121.52], ["AAPL34", 120, 52.46]],
-    out: [["TAEE11", 250, 29.76], ["XPML11", 90, 95.80], ["rf:CDB 110% do CDI", 1, 25000], ["rf:Tesouro IPCA+ 2035", 1, 18000]]
-  } : {};
-  var lanc = function () { return EXEMPLO ? [] : ler("eu_lanc", []); };
-
-  var quando = function (d) { var m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(d || ""); return m ? m[3] * 10000 + m[2] * 100 + +m[1] : 0; };
-  /* operações de uma carteira na ordem em que aconteceram: as do exemplo e depois as lançadas, por data.
-     A lista guardada tem a mais nova primeiro, por isso é invertida antes de ordenar. */
-  function linhasDe(id, meus) {
-    return (BASE[id] || []).map(function (l) { return { t: l[0], q: l[1], pm: l[2], cart: id, op: "Compra" }; }).concat(meus.filter(function (l) { return l.cart === id; }).reverse().sort(function (a, b) { return quando(a.data) - quando(b.data); }));
+  /* ---------- preços, dólar e grupo de imposto de cada ativo ---------- */
+  var hoje = function () { return M.isoDe(new Date()); };
+  /* último valor até o dia; null quando ainda não havia */
+  function ate(h, d) { var a = 0, b = h.length; while (a < b) { var m = (a + b) >> 1; if (h[m][0] <= d) a = m + 1; else b = m; } return a ? h[a - 1][1] : null; }
+  var SER = window.EU_SERIES || { dolar: [], selic: [] }, serieDolar;
+  var dolarEm = function (d) {
+    if (!serieDolar) { var novo = BR.H.dolar || []; serieDolar = SER.dolar.filter(function (x) { return !novo.length || x[0] < novo[0][0]; }).concat(novo); }
+    return ate(serieDolar, d);
+  };
+  var histDe = function (x) { return x.hist && x.hist.length ? x.hist : BR.H[x.t] || []; };
+  var agora = function (x) { return x.p == null ? null : x.p * (x.cur === "US$" ? K.GV.dolar[0] : 1); }; /* ativo em dólar entra em reais pelo PTAX */
+  var precoEm = function (x, d) { var p = ate(histDe(x), d), f = x.cur === "US$" ? dolarEm(d) : 1; return p == null || f == null ? null : p * f; };
+  var provDe = function (t) {
+    var x = K.qualquer(t);
+    return (x && x.prov || []).map(function (y) { var f = x.cur === "US$" ? dolarEm(y[1]) || K.GV.dolar[0] : 1; return [y[0], y[1], y[2], y[3] * f]; });
+  };
+  function grupo(t) {
+    var x = K.qualquer(t); if (!x) return "comum";
+    if (x.cl === "stocks" || x.cl === "reits" || x.fora) return "ext";
+    if (x.cl === "criptomoedas") return "cripto";
+    if (x.cl === "fiis") return x.tipo === "FI-Infra" ? "livre" : "fii";
+    if (x.cl === "etfs" && x.s === "Renda fixa") return "fonte";
+    return x.cl === "acoes" ? "acoes" : "comum";
   }
-  /* quanto das vendas de um ativo passou do que havia na carteira naquele momento */
+
+  /* ---------- lançamentos ---------- */
+  /* exemplo: quantidades e datas inventadas, com o preço que o ativo tinha no dia. [carteira, operação, código, data, quantidade, ajuste do preço] */
+  var EX = [["b3", "Compra", "PETR4", "12/03/2025", 1000], ["b3", "Compra", "ITUB4", "12/03/2025", 500], ["b3", "Compra", "HGLG11", "10/04/2025", 120], ["man", "Compra", "BBAS3", "15/04/2025", 400], ["man", "Compra", "MXRF11", "15/05/2025", 1500], ["out", "Compra", "TAEE11", "20/06/2025", 250],
+    ["b3", "Compra", "VALE3", "16/07/2025", 300], ["b3", "Compra", "WEGE3", "20/08/2025", 250], ["b3", "Compra", "KNCR11", "15/10/2025", 200], ["man", "Compra", "BOVA11", "19/11/2025", 80], ["man", "Venda", "BBAS3", "10/12/2025", 100], ["b3", "Compra", "IVVB11", "14/01/2026", 40], ["man", "Compra", "AAPL34", "11/02/2026", 120],
+    ["out", "Compra", "XPML11", "18/03/2026", 90], ["b3", "Venda", "PETR4", "12/08/2026", 600], ["b3", "Venda", "VALE3", "14/10/2026", 100], ["man", "Compra", "WEGE3", "11/11/2026", 300], ["man", "Venda", "WEGE3", "11/11/2026", 300, 1.02], ["b3", "Venda", "HGLG11", "18/11/2026", 20], ["b3", "Venda", "ITUB4", "09/12/2026", 100]];
+  var exemplo;
+  function lanc() {
+    if (!EXEMPLO) return ler("eu_lanc", []);
+    return exemplo || (exemplo = EX.map(function (l) { var x = K.qualquer(l[2]); return { cart: l[0], op: l[1], t: l[2], data: l[3], q: l[4], pm: M.cent((precoEm(x, M.iso(l[3])) || x.p) * (l[5] || 1)), c: 0 }; }).reverse());
+  }
+  window.EU_CARTEIRA_ATIVOS = function () {
+    var v = {}; return (EXEMPLO ? EX.map(function (l) { return l[2]; }) : lanc().map(function (l) { return l.t; })).filter(function (t) { return v[t] ? false : (v[t] = true); }).map(K.qualquer).filter(Boolean);
+  };
+  var daCarteira = function (c) { return c ? lanc().filter(function (l) { return l.cart === c.id; }) : lanc(); };
+  /* quanto das saídas de um ativo passou do que havia na carteira naquele momento */
   function excesso(id, meus, t) {
     var q = 0, e = 0;
-    linhasDe(id, meus).forEach(function (l) { if (l.t !== t) return; if (l.op === "Venda") { e += Math.max(0, l.q - q); q = Math.max(0, q - l.q); } else q += l.q; });
+    M.ordenar(meus.filter(function (l) { return l.cart === id && l.t === t; })).forEach(function (x) { var l = x.o; if (l.op === "Venda" || l.op === "Grupamento") { e += Math.max(0, l.q - q); q = Math.max(0, q - l.q); } else q += l.q; });
     return e;
   }
 
   function posicoes(c) {
-    var ids = c ? [c.id] : Object.keys(BASE).concat(lanc().map(function (l) { return l.cart; })), mapa = {}, vistos = {};
-    ids.forEach(function (id) {
-      if (vistos[id]) return; vistos[id] = 1;
-      linhasDe(id, lanc()).forEach(function (l) {
-        var p = mapa[l.t] || (mapa[l.t] = { t: l.t, q: 0, custo: 0, carts: {} });
-        var tem = p.carts[id] || 0;
-        if (l.op === "Venda") { var pm = p.q ? p.custo / p.q : 0, q = Math.min(l.q, tem); p.q = Math.round((p.q - q) * 1e8) / 1e8; p.custo = p.q ? p.custo - pm * q : 0; p.carts[id] = Math.round((tem - q) * 1e8) / 1e8; }
-        else { p.q += l.q; p.custo += l.q * l.pm; p.carts[id] = tem + l.q; }
-      });
-    });
-    return Object.keys(mapa).map(function (t) {
-      var p = mapa[t]; if (!p.q) return null;
-      var x = t.indexOf("rf:") === 0 ? null : K.qualquer(t);
-      var nomeRf = t.slice(3), preco = x ? x.p * (x.cur === "US$" ? K.GV.dolar[0] : 1) /* ativo em dólar entra em reais pelo PTAX */ : p.custo / p.q * (nomeRf.indexOf("CDB") === 0 ? 1.098 : 1.072);
-      p.x = x; p.cl = x ? x.cl : "rf"; p.nome = x ? x.t : nomeRf; p.preco = preco; p.valor = p.q * preco; p.lucro = p.valor - p.custo; p.rent = p.custo ? p.lucro / p.custo * 100 : 0;
-      p.prov = x && x.dy ? p.valor * x.dy / 100 : 0; p.dup = Object.keys(p.carts).filter(function (k) { return p.carts[k] > 0; }).length > 1;
+    var ops = daCarteira(c), mapa = M.posicoes(ops, hoje(), grupo);
+    var l = Object.keys(mapa).map(function (t) {
+      var p = mapa[t], x = K.qualquer(t); if (!x) return null;
+      var preco = agora(x); if (preco == null) preco = p.custo / p.q;
+      p.t = t; p.x = x; p.cl = x.cl; p.nome = x.t; p.preco = preco; p.valor = p.q * preco; p.lucro = p.valor - p.custo; p.rent = p.custo ? p.lucro / p.custo * 100 : 0;
+      p.prov = x.dy ? p.valor * x.dy / 100 : 0; /* o que a posição de hoje teria pago nos últimos 12 meses */
+      p.dup = Object.keys(p.carts).filter(function (k) { return p.carts[k] > 0; }).length > 1;
       return p;
     }).filter(Boolean);
+    l.ops = ops; return l;
   }
   var soma = function (l, f) { return l.reduce(function (s, p) { return s + p[f]; }, 0); };
   function porClasse(pos) { var g = {}; pos.forEach(function (p) { (g[p.cl] = g[p.cl] || []).push(p); }); return Object.keys(g).map(function (k) { return { cl: k, l: g[k], valor: soma(g[k], "valor"), custo: soma(g[k], "custo"), prov: soma(g[k], "prov") }; }).sort(function (a, b) { return b.valor - a.valor; }); }
-  var nomePos = function (p) { return (p.x ? K.nome(p.x) : '<span class="atv">' + window.logo("RF") + '<span><b>' + K.esc(p.nome) + '</b><small>Renda fixa</small></span></span>') + (p.dup ? ' <span class="chip dep" title="Está em mais de uma carteira">⚠</span>' : ''); };
+  var nomePos = function (p) { return K.nome(p.x) + (p.dup ? ' <span class="chip dep" title="Está em mais de uma carteira">⚠</span>' : ''); };
   var MESES = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"];
-  /* ---------- histórico de exemplo da carteira ----------
-     Um só cálculo alimenta gráficos e tabela: 30 meses de dias úteis, com aportes e proventos simulados,
-     terminando exatamente no patrimônio e no valor aplicado de hoje. Com lançamentos reais, troca-se só esta função. */
-  var UTEIS = 630, guardado = {};
+  /* ---------- histórico da carteira ----------
+     Fechamentos reais de cada ativo vezes a quantidade que a pessoa tinha no dia: um por semana até um ano atrás, depois todo dia. */
+  var feitos = {}, MS = 864e5, num = function (iso) { return Date.parse(iso + "T12:00:00"); };
   function historico(pos) {
-    var v = soma(pos, "valor"), cu = soma(pos, "custo"), pr = soma(pos, "prov"), chave = v.toFixed(2) + "|" + cu.toFixed(2);
-    if (guardado[chave]) return guardado[chave];
-    var dias = [], d = new Date(K.HOJE), i;
-    while (dias.length < UTEIS) { if (d.getDay() % 6) dias.unshift(new Date(d)); d.setDate(d.getDate() - 1); }
-    var r = K.rnd("historico131"), ruido = [], c = [], div = [], inv = [];
-    for (i = 0; i < UTEIS; i++) ruido.push(Math.sqrt(-2 * Math.log(r(1e-9, 1))) * Math.cos(2 * Math.PI * r(0, 1)) * 0.0062);
-    var media = ruido.reduce(function (s, x) { return s + x; }, 0) / UTEIS; ruido = ruido.map(function (x) { return x - media; });
-    for (i = 0; i < UTEIS; i++) { c.push(i && i % 21 === 0 ? r(0.3, 1.7) : 0); div.push(i % 21 === 10 ? r(0.5, 1.5) : 0); }
-    var pesos = c.reduce(function (s, x) { return s + x; }, 0), ap = 0;
-    c = c.map(function (x, k) { return k ? x / pesos * cu * 0.45 : cu * 0.55; });
-    c.forEach(function (x) { ap += x; inv.push(ap); });
-    div = div.map(function (x, k) { return x * pr / 12 * (inv[k] / cu); });
-    var ano = div.slice(-252).reduce(function (s, x) { return s + x; }, 0) || 1;
-    div = div.map(function (x, k) { return k >= UTEIS - 252 ? x * pr / ano : x; });
-    var roda = function (media) { var V = [], x = 0, k; for (k = 0; k < UTEIS; k++) { x = k ? (x + c[k]) * (1 + ruido[k] + media) - div[k] : c[0]; V.push(x); } return V; };
-    var lo = -0.01, hi = 0.01;
-    for (i = 0; i < 60; i++) { var meio = (lo + hi) / 2; if (roda(meio)[UTEIS - 1] > v) hi = meio; else lo = meio; }
-    return (guardado[chave] = { dias: dias, V: roda(lo), inv: inv, c: c, div: div, ret: ruido.map(function (x, k) { return k ? x + lo : 0; }) });
+    var ops = pos.ops, chave = JSON.stringify(ops) + hoje(); if (feitos[chave]) return feitos[chave];
+    var l = M.ordenar(ops), ini = l[0].d, fim = hoje(), x = {}, ib = BR.H.ibov || [];
+    var dias = ib.map(function (v) { return v[0]; }).filter(function (d) { return d >= ini && d <= fim; });
+    if (dias.length && dias[0] !== ini && ini >= ib[0][0]) dias.unshift(ini);
+    if (!dias.length || l.some(function (o) { return o.d > dias[dias.length - 1] && o.d <= fim; })) dias.push(fim);
+    var ult = dias.length - 1;
+    var h = M.historico(ops, { dias: dias, prov: provDe, preco: function (t, i, d) { var a = x[t] || (x[t] = K.qualquer(t) || { hist: [] }); return i === ult && a.p != null ? agora(a) : precoEm(a, d); } });
+    h.datas = dias.map(function (d) { return new Date(num(d)); });
+    h.cdi = dias.map(function (d, i) { return i ? Math.pow(1 + cdiEm(dias[i - 1]) / 100, (num(d) - num(dias[i - 1])) / MS / 365.25) - 1 : 0; });
+    h.ibov = dias.map(function (d, i) { var a = i ? ate(ib, dias[i - 1]) : null, b = ate(ib, d); return a && b ? b / a - 1 : 0; });
+    return (feitos[chave] = h);
+  }
+  /* CDI do dia: a meta da Selic em vigor menos 0,10 ponto, como no mercado */
+  var copom;
+  function cdiEm(d) {
+    if (!copom) { var pb = (window.PUBLICOS || { selic: { hist: [] } }).selic.hist.map(function (s) { return [M.iso(s[0]), s[1]]; }); copom = SER.selic.filter(function (s) { return !pb.length || s[0] < pb[0][0]; }).concat(pb); }
+    var v = ate(copom, d); return v == null ? K.GV.cdi[0] : v - 0.1;
   }
   var PERS = ["Mês", "6 meses", "Ano", "12 meses", "24 meses", "Início"];
-  /* posição, no histórico, do dia que serve de base para o período */
+  /* posição, no histórico, do dia que serve de base para o período; -1 é antes do primeiro lançamento */
   function base(h, per) {
-    var n = h.dias.length, i = n - 1;
-    if (per === "Mês") { while (i > 0 && h.dias[i].getMonth() === h.dias[n - 1].getMonth()) i--; return i; }
-    if (per === "Ano") { while (i > 0 && h.dias[i].getFullYear() === h.dias[n - 1].getFullYear()) i--; return i; }
-    var q = { "6 meses": 126, "6M": 126, "12 meses": 252, "1A": 252, "24 meses": 504 }[per];
-    return q ? Math.max(0, n - 1 - q) : 0;
+    var f = h.dias[h.dias.length - 1], lim, n = { "6 meses": 6, "6M": 6, "12 meses": 12, "1A": 12, "24 meses": 24 }[per], i = h.dias.length - 1;
+    if (per === "Mês") lim = f.slice(0, 7) + "-00";
+    else if (per === "Ano") lim = f.slice(0, 4) + "-00-00";
+    else if (n) { var d = new Date(+f.slice(0, 4), +f.slice(5, 7) - 1 - n, 1), fimMes = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate(); d.setDate(Math.min(+f.slice(8), fimMes)); lim = M.isoDe(d); }
+    else return -1;
+    while (i >= 0 && h.dias[i] > lim) i--;
+    return i;
   }
-  var cdiAno = function () { return K.GV.cdi[0] / 100; };
   function medidas(h, a) {
-    var b = h.dias.length - 1, n = b - a, prod = 1, s = 0, s2 = 0, ap = 0, pv = 0, i;
-    for (i = a + 1; i <= b; i++) { var x = h.ret[i]; prod *= 1 + x; s += x; s2 += x * x; ap += h.c[i]; pv += h.div[i]; }
-    var cdi = Math.pow(1 + cdiAno(), n / 252) - 1, curto = n < 40, vol = Math.sqrt(Math.max(0, s2 / n - s / n * s / n) * 252);
-    return { rent: (prod - 1) * 100, retorno: h.V[b] - h.V[a] - ap + pv, cdi: cdi * 100, doCdi: !curto && prod > 1 && cdi > 0 ? (prod - 1) / cdi * 100 : null,
-      vol: curto ? null : vol * 100, sharpe: curto || !vol ? null : (Math.pow(prod, 252 / n) - 1 - cdiAno()) / vol };
+    var b = h.dias.length - 1, n = b - a, prod = 1, cdi = 1, s = 0, s2 = 0, ap = 0, pv = 0, i;
+    for (i = a + 1; i <= b; i++) { var x = h.ret[i]; prod *= 1 + x; cdi *= 1 + h.cdi[i]; s += x; s2 += x * x; ap += h.ap[i]; pv += h.div[i]; }
+    cdi = (cdi - 1) * 100;
+    var anos = (num(h.dias[b]) - num(h.dias[Math.max(a, 0)])) / MS / 365.25, curto = anos < 0.16;
+    var vol = curto ? null : Math.sqrt(Math.max(0, s2 - s * s / n) / anos), aoAno = function (v) { return Math.pow(v, 1 / anos) - 1; };
+    return { rent: (prod - 1) * 100, retorno: h.V[b] - (a < 0 ? 0 : h.V[a]) - ap + pv, cdi: cdi, doCdi: !curto && prod > 1 && cdi > 0 ? (prod - 1) / cdi * 10000 : null,
+      vol: curto ? null : vol * 100, sharpe: curto || !vol ? null : (aoAno(prod) - aoAno(1 + cdi / 100)) / vol };
   }
-  function acumulado(h, a, fator) { var l = [], x = 1, i; for (i = a; i < h.dias.length; i++) { if (i > a) x *= 1 + fator(i); l.push({ d: h.dias[i], v: (x - 1) * 100 }); } return l; }
-  var cdiDia = function () { return Math.pow(1 + cdiAno(), 1 / 252) - 1; };
-  var trecho = function (h, a, l) { return l.slice(a).map(function (v, i) { return { d: h.dias[a + i], v: v }; }); };
-  var emReais = function (y, cheio) { return cheio ? K.brl(y) : "R$ " + K.num(y / 1000, 0) + " mil"; };
-  var SIMULADO = "Exemplo: a evolução dia a dia é simulada. Posições e preços de hoje vêm da carteira.";
+  /* pontos do gráfico: em período longo, um por semana, para a distância no desenho ser a distância no tempo */
+  function pontos(h, a, v) {
+    var n = h.dias.length, i0 = Math.max(a, 0), longo = num(h.dias[n - 1]) - num(h.dias[i0]) > 400 * MS, l = [], sem = function (i) { return Math.floor((num(h.dias[i]) / MS + 3) / 7); };
+    for (var i = i0; i < n; i++) if (!longo || i === i0 || i === n - 1 || sem(i) !== sem(i + 1)) l.push({ d: h.datas[i], v: v[i] });
+    return l;
+  }
+  function acumulado(h, a, r) { var x = 1, v = []; for (var i = Math.max(a, 0); i < h.dias.length; i++) { if (i > a) x *= 1 + r[i]; v[i] = (x - 1) * 100; } return pontos(h, a, v); }
+  var emReais = function (y, cheio) { return cheio ? K.brl(y) : "R$ " + K.num(y / 1000, Math.abs(y) < 1e4 ? 1 : 0) + " mil"; };
   function evolucao(pos) {
     var h = historico(pos);
-    return K.grafico("Evolução do patrimônio", { periodos: ["6M", "1A", "Início"], per: "1A", fmt: emReais, legenda: K.legenda([["Patrimônio", "#17805E"], ["Valor aplicado", "#B4662A"]]), nota: SIMULADO,
-      series: function (per) { var a = base(h, per); return [{ n: "Patrimônio", c: "#17805E", p: trecho(h, a, h.V) }, { n: "Aplicado", c: "#B4662A", p: trecho(h, a, h.inv) }]; } });
+    return K.grafico("Evolução do patrimônio", { periodos: ["6M", "1A", "Início"], per: "1A", fmt: emReais, legenda: K.legenda([["Patrimônio", "#17805E"], ["Valor aplicado", "#B4662A"]]),
+      series: function (per) { var a = base(h, per); return [{ n: "Patrimônio", c: "#17805E", p: pontos(h, a, h.V) }, { n: "Aplicado", c: "#B4662A", p: pontos(h, a, h.inv) }]; } });
   }
   function classes(pos) {
     var t = soma(pos, "valor");
     return porClasse(pos).map(function (g) {
-      return '<details class="classe"' + (g.cl === "acoes" ? " open" : "") + '><summary><b>' + CLASSE[g.cl] + '</b><span>' + g.l.length + ' ativos</span><span>' + K.brl(g.valor) + '</span>' + K.pct((g.valor / g.custo - 1) * 100) + '<span>' + K.pc(g.valor / t * 100, 1) + '</span></summary>' +
-        K.tb(["Ativo", "Quantidade", "Preço médio", "Preço atual", "Rentabilidade", "Valor total", "% da carteira"], g.l.sort(function (a, b) { return b.valor - a.valor; }).map(function (p) { return [nomePos(p), p.cl === "rf" ? "—" : qtd(p.q), K.brl(p.custo / p.q), K.brl(p.preco), K.pct(p.rent), K.brl(p.valor), K.pc(p.valor / t * 100, 1)]; })) + '</details>';
+      return '<details class="classe"' + (g.cl === "acoes" ? " open" : "") + '><summary><b>' + CLASSE[g.cl] + '</b><span>' + g.l.length + (g.l.length === 1 ? ' ativo' : ' ativos') + '</span><span>' + K.brl(g.valor) + '</span>' + K.pct(g.custo ? (g.valor / g.custo - 1) * 100 : 0) + '<span>' + K.pc(g.valor / t * 100, 1) + '</span></summary>' +
+        K.tb(["Ativo", "Quantidade", "Preço médio", "Preço atual", "Rentabilidade", "Valor total", "% da carteira"], g.l.sort(function (a, b) { return b.valor - a.valor; }).map(function (p) { return [nomePos(p), qtd(p.q), K.brl(p.custo / p.q), K.brl(p.preco), K.pct(p.rent), K.brl(p.valor), K.pc(p.valor / t * 100, 1)]; })) + '</details>';
     }).join("");
   }
-  function provMes(pos) { var ano = soma(pos, "prov"), r = K.rnd("prov"); return MESES.map(function (m, i) { return [m, ano / 12 * r(0.5, 1.6)]; }); }
+  /* ---------- proventos: os que a pessoa tinha direito, pela quantidade na data com ---------- */
+  var feitosP = {};
+  function proventos(pos) {
+    var chave = JSON.stringify(pos.ops) + hoje(), r = feitosP[chave]; if (r) return r;
+    var d = new Date(), h = hoje(), um = M.isoDe(new Date(d.getFullYear() - 1, d.getMonth(), d.getDate()));
+    var l = M.proventos(pos.ops, provDe).map(function (p) { p.dia = p.pag || p.com; return p; });
+    r = { doze: l.filter(function (p) { return p.dia <= h && p.dia > um; }), vem: l.filter(function (p) { return p.dia > h; }).sort(function (a, b) { return a.dia < b.dia ? -1 : 1; }) };
+    r.total = soma(r.doze, "valor"); r.aReceber = soma(r.vem, "valor");
+    return (feitosP[chave] = r);
+  }
+  /* os 12 últimos meses, do mais antigo ao atual: [["Jan/26", valor]] */
+  function porMes(l, dia, valor) {
+    var d = new Date(), o = [], m = {};
+    l.forEach(function (x) { var k = dia(x).slice(0, 7); m[k] = (m[k] || 0) + valor(x); });
+    for (var i = 11; i >= 0; i--) { var y = new Date(d.getFullYear(), d.getMonth() - i, 1), k = M.isoDe(y).slice(0, 7); o.push([MESES[y.getMonth()] + "/" + k.slice(2, 4), m[k] || 0]); }
+    return o;
+  }
+  var provMes = function (pos) { return porMes(proventos(pos).doze, function (p) { return p.dia; }, function (p) { return p.valor; }); };
   var curto = function (v) { return v >= 1000 ? K.num(v / 1000, 1) + " mil" : K.num(v, 0); };
   var vazia = '<div class="empty"><b>Sua carteira ainda está vazia</b><span>Adicione o seu primeiro lançamento para ver patrimônio, rentabilidade e proventos.</span><div><a class="btn p" href="#/carteira/lancamentos">Adicionar lançamento</a><a class="btn o" href="#" data-exemplo="1">Ver uma carteira de exemplo</a><a class="btn o dis">Importar planilha (em breve)</a></div></div>';
   /* legenda embaixo do gráfico, com o mesmo traço da linha */
   var leg = function (l) { return '<div class="leg-g">' + l.map(function (x) { return '<span><i style="border-top:2px ' + (x[2] ? "dashed " : "solid ") + x[1] + '"></i>' + x[0] + '</span>'; }).join("") + '</div>'; };
-  var CARTEIRAS = { b3: "Carteira B3", man: "Carteira manual", out: "Outra corretora" };
+  var CARTEIRAS = {};
+  var nomes = function (api) { CARTEIRAS = {}; api.carts().forEach(function (c) { CARTEIRAS[c.id] = c.n; }); };
   function alocacao(pos, por) {
     var itens;
     if (por === "Ativo") {
@@ -123,28 +163,29 @@
       if (o.length > 7) itens.push(["Outros " + (o.length - 7), soma(o.slice(7), "valor")]);
     } else if (por === "Carteira") {
       var g = {}; pos.forEach(function (p) { Object.keys(p.carts).forEach(function (k) { if (p.carts[k] > 0) g[k] = (g[k] || 0) + p.carts[k] * p.preco; }); });
-      itens = Object.keys(g).map(function (k) { return [CARTEIRAS[k] || "Nova carteira", g[k]]; }).sort(function (a, b) { return b[1] - a[1]; });
+      itens = Object.keys(g).map(function (k) { return [K.esc(CARTEIRAS[k] || "Outra carteira"), g[k]]; }).sort(function (a, b) { return b[1] - a[1]; });
     } else itens = porClasse(pos).map(function (g) { return [CLASSE[g.cl], g.valor]; });
     var t = soma(pos, "valor");
     return K.rosca(itens) + '<p class="aloc-t"><span>Total</span><b>' + K.brl(t) + '</b></p>';
   }
   function tabela(h, per) {
-    var cols = [["Período", base(h, per)], ["Mês", base(h, "Mês")], ["Ano", base(h, "Ano")], ["12 meses", base(h, "12 meses")], ["24 meses", base(h, "24 meses")], ["Início", 0]];
-    var m = cols.map(function (c) { return medidas(h, c[1]); });
+    var cols = [["Período", base(h, per)], ["Mês", base(h, "Mês")], ["Ano", base(h, "Ano")], ["12 meses", base(h, "12 meses")], ["24 meses", base(h, "24 meses")], ["Início", -1]];
+    /* carteira mais nova que a janela: a coluna fica com "—", e o número dela está em "Início" */
+    var m = cols.map(function (c) { return c[1] < 0 && / meses$/.test(c[0]) ? null : medidas(h, c[1]); });
     var cor = function (v, txt) { return '<span class="pc ' + (v > 0 ? "pos" : v < 0 ? "neg" : "") + '">' + txt + '</span>'; };
     var ou = function (v, f) { return v == null ? "—" : f(v); };
     var linhas = [["Rentabilidade", function (x) { return cor(x.rent, K.pc(x.rent)); }], ["Retorno (R$)", function (x) { return cor(x.retorno, K.num(x.retorno)); }],
       ["CDI", function (x) { return K.pc(x.cdi); }], ["% do CDI", function (x) { return ou(x.doCdi, function (v) { return K.num(v, 0) + "%"; }); }],
       ["Volatilidade", function (x) { return ou(x.vol, K.pc); }], ["Sharpe", function (x) { return ou(x.sharpe, K.num); }]];
-    return K.tb([""].concat(cols.map(function (c) { return c[0]; })), linhas.map(function (l) { return ["<b>" + l[0] + "</b>"].concat(m.map(l[1])); }), "tb-res");
+    return K.tb([""].concat(cols.map(function (c) { return c[0]; })), linhas.map(function (l) { return ["<b>" + l[0] + "</b>"].concat(m.map(function (x) { return x ? l[1](x) : "—"; })); }), "tb-res");
   }
   function painel(pos) {
     var h = historico(pos), per = "12 meses", idP = K.id("pp"), idR = K.id("pr"), idE = K.id("pe"), idT = K.id("pt");
     function desenha(m) {
       var a = base(h, per), r = m.querySelector("#" + idR), e = m.querySelector("#" + idE);
       if (!r || !e) return;
-      window.EU_FICHA.linhas(r, [{ n: "Carteira", c: "#17805E", p: acumulado(h, a, function (i) { return h.ret[i]; }) }, { n: "CDI", c: "#3B6FB6", tr: true, p: acumulado(h, a, cdiDia) }], function (y) { return K.num(y, 1) + "%"; }, "Rentabilidade da carteira e do CDI");
-      window.EU_FICHA.linhas(e, [{ n: "Carteira", c: "#17805E", p: trecho(h, a, h.V) }, { n: "Valor investido", c: "#B4662A", p: trecho(h, a, h.inv) }], emReais, "Evolução patrimonial");
+      window.EU_FICHA.linhas(r, [{ n: "Carteira", c: "#17805E", p: acumulado(h, a, h.ret) }, { n: "CDI", c: "#3B6FB6", tr: true, p: acumulado(h, a, h.cdi) }], function (y) { return K.num(y, 1) + "%"; }, "Rentabilidade da carteira e do CDI");
+      window.EU_FICHA.linhas(e, [{ n: "Carteira", c: "#17805E", p: pontos(h, a, h.V) }, { n: "Valor investido", c: "#B4662A", p: pontos(h, a, h.inv) }], emReais, "Evolução patrimonial");
       m.querySelector("#" + idT).innerHTML = tabela(h, per);
     }
     K.aoClicar(idP, function (v, m) { per = v; desenha(m); });
@@ -153,12 +194,12 @@
       K.card("Rentabilidade", '<div id="' + idR + '"></div>' + leg([["Carteira", "#17805E"], ["CDI", "#3B6FB6", 1]])) +
       K.card("Resumo da carteira", '<div id="' + idT + '"></div>') + '</div><div>' +
       K.troca("Alocação patrimonial", ["Classe", "Ativo", "Carteira"], function (v) { return alocacao(pos, v); }) +
-      K.card("Evolução patrimonial (R$)", '<div id="' + idE + '"></div>' + leg([["Carteira", "#17805E"], ["Valor investido", "#B4662A"]])) + '</div></div><p class="aviso painel-n">' + SIMULADO + '</p>';
+      K.card("Evolução patrimonial (R$)", '<div id="' + idE + '"></div>' + leg([["Carteira", "#17805E"], ["Valor investido", "#B4662A"]])) + '</div></div>';
   }
   function resumo(c) {
-    var pos = posicoes(c), v = soma(pos, "valor"), cu = soma(pos, "custo"), pr = soma(pos, "prov");
+    var pos = posicoes(c), v = soma(pos, "valor"), cu = soma(pos, "custo"), pr;
     if (!pos.length) return vazia;
-    var h = historico(pos), tudo = medidas(h, 0);
+    var h = historico(pos), tudo = medidas(h, -1); pr = proventos(pos).total;
     var k = K.kps([["Patrimônio total", K.brl(v), "aplicado: " + K.brl(cu)], ["Lucro total", K.brl(tudo.retorno), "preço e proventos, desde o início"], ["Proventos em 12 meses", K.brl(pr), "média de " + K.brl(pr / 12) + " por mês"], ["Rentabilidade", K.pct(tudo.rent), "desde o início" + (tudo.doCdi == null ? "" : " · " + K.num(tudo.doCdi, 0) + "% do CDI")]], "topo4");
     return k + painel(pos) +
       K.card("Meus ativos", classes(pos), '<a class="btn o sm" href="#/carteira/lancamentos">Lançar</a>') +
@@ -166,6 +207,7 @@
   }
   function topo(api, titulo, r) { var c = api.atual(); return '<div class="crumb"><a href="#/">Início</a> › Minha carteira</div><div class="ph"><div><h1>' + titulo + '</h1></div></div>' + api.cartTop(r); }
   P.carteira = function (p, a, b, api) {
+    nomes(api);
     var c = api.atual();
     return topo(api, "Resumo", "carteira") + resumo(c) + api.AVISO;
   };
@@ -173,26 +215,30 @@
   var ABA = {
     rentabilidade: function (pos) {
       var h = historico(pos), ano = medidas(h, base(h, "12 meses"));
-      var rib = K.rnd("ibov"), ib = h.dias.map(function () { return (rib(-1, 1) + rib(-1, 1) + rib(-1, 1)) * 0.0105 + 0.0003; });
-      var g = K.grafico("Sua carteira contra os índices", { periodos: ["6M", "1A", "Início"], per: "1A", fmt: function (y) { return K.num(y, 1) + "%"; }, legenda: K.legenda([["Carteira", "#17805E"], ["CDI", "#3B6FB6"], ["Ibovespa", "#B4662A"]]), nota: SIMULADO,
-        series: function (per) { var a = base(h, per); return [{ n: "Carteira", c: "#17805E", p: acumulado(h, a, function (i) { return h.ret[i]; }) }, { n: "CDI", c: "#3B6FB6", tr: true, p: acumulado(h, a, cdiDia) }, { n: "Ibovespa", c: "#B4662A", p: acumulado(h, a, function (i) { return ib[i]; }) }]; } });
+      var g = K.grafico("Sua carteira contra os índices", { periodos: ["6M", "1A", "Início"], per: "1A", fmt: function (y) { return K.num(y, 1) + "%"; }, legenda: K.legenda([["Carteira", "#17805E"], ["CDI", "#3B6FB6"], ["Ibovespa", "#B4662A"]]),
+        series: function (per) { var a = base(h, per); return [{ n: "Carteira", c: "#17805E", p: acumulado(h, a, h.ret) }, { n: "CDI", c: "#3B6FB6", tr: true, p: acumulado(h, a, h.cdi) }, { n: "Ibovespa", c: "#B4662A", p: acumulado(h, a, h.ibov) }]; } });
       var meses = {}, pico = 1, x = 1, queda = 0;
-      h.ret.forEach(function (r, i) { var d = h.dias[i], k = d.getFullYear() + "-" + d.getMonth(); if (i) meses[k] = (1 + (meses[k] || 0)) * (1 + r) - 1; x *= 1 + r; pico = Math.max(pico, x); queda = Math.min(queda, x / pico - 1); });
-      var anos = h.dias.map(function (d) { return d.getFullYear(); }).filter(function (a, i, l) { return l.indexOf(a) === i; }).reverse();
+      h.ret.forEach(function (r, i) { var d = h.datas[i], k = d.getFullYear() + "-" + d.getMonth(); meses[k] = (1 + (meses[k] || 0)) * (1 + r) - 1; x *= 1 + r; pico = Math.max(pico, x); queda = Math.min(queda, x / pico - 1); });
+      var anos = h.datas.map(function (d) { return d.getFullYear(); }).filter(function (a, i, l) { return l.indexOf(a) === i; }).reverse();
       var mm = K.tb(["Ano"].concat(MESES).concat(["No ano"]), anos.map(function (a) { var t = 1, l = MESES.map(function (m, i) { var r = meses[a + "-" + i]; if (r == null) return "—"; t *= 1 + r; return K.pct(r * 100); }); return [a].concat(l).concat([K.pct((t - 1) * 100)]); }), "tb-m");
       var doze = Object.keys(meses).slice(-12);
       return g + K.card("Mês a mês", mm) + K.card("Risco", K.kps([["Volatilidade em 12 meses", K.pc(ano.vol)], ["Índice de Sharpe", K.num(ano.sharpe)], ["Maior queda (drawdown)", K.pct(queda * 100)], ["Meses positivos", doze.filter(function (k) { return meses[k] > 0; }).length + " de " + doze.length]]));
     },
     patrimonio: function (pos) {
-      var t = soma(pos, "valor");
-      return evolucao(pos) + '<div class="two-c">' + K.card("Por classe", K.rosca(porClasse(pos).map(function (g) { return [CLASSE[g.cl], g.valor]; }))) + K.card("Por corretora", K.rosca([["Corretora A", t * 0.62], ["Corretora B", t * 0.24], ["Lançado à mão", t * 0.14]])) + '</div>' +
+      var t = soma(pos, "valor"), prazos = [["Na hora", "criptomoedas", function (p) { return p.cl === "criptomoedas"; }], ["1 dia útil", "bolsas de fora", function (p) { return p.x.cur === "US$"; }], ["2 dias úteis", "B3", function (p) { return p.cl !== "criptomoedas" && p.x.cur !== "US$"; }]];
+      return evolucao(pos) + '<div class="two-c">' + K.card("Por classe", K.rosca(porClasse(pos).map(function (g) { return [CLASSE[g.cl], g.valor]; }))) + K.card("Por carteira", alocacao(pos, "Carteira")) + '</div>' +
         K.card("Maiores posições", K.faixas(pos.slice().sort(function (a, b) { return b.valor - a.valor; }).slice(0, 8).map(function (p) { return [K.esc(p.nome), p.valor / t * 100]; }))) +
-        K.card("Liquidez", K.tb(["Prazo para virar dinheiro", "Valor", "% do total"], [["2 dias úteis (bolsa)", K.brl(t - soma(pos.filter(function (p) { return p.cl === "rf"; }), "valor")), K.pc((1 - soma(pos.filter(function (p) { return p.cl === "rf"; }), "valor") / t) * 100, 1)], ["No vencimento (renda fixa)", K.brl(soma(pos.filter(function (p) { return p.cl === "rf"; }), "valor")), K.pc(soma(pos.filter(function (p) { return p.cl === "rf"; }), "valor") / t * 100, 1)]]));
+        K.card("Liquidez", K.tb(["Prazo para virar dinheiro", "Valor", "% do total"], prazos.map(function (z) { var v = soma(pos.filter(z[2]), "valor"); return v ? [z[0] + " (" + z[1] + ")", K.brl(v), K.pc(v / t * 100, 1)] : null; }).filter(Boolean)));
     },
     proventos: function (pos) {
-      var pr = soma(pos, "prov"), l = pos.filter(function (p) { return p.prov > 0; }).sort(function (a, b) { return b.prov - a.prov; });
-      return K.kps([["Recebidos em 12 meses", K.brl(pr)], ["Média por mês", K.brl(pr / 12)], ["A receber neste mês", K.brl(pr / 14)], ["Dividend yield da carteira", K.pc(pr / soma(pos, "valor") * 100)]], "topo4") +
-        K.card("Por mês", K.barras(provMes(pos), curto)) + '<div class="two-c">' + K.card("Por ativo, em 12 meses", K.tb(["Ativo", "Recebido", "Sobre o que você pagou"], l.map(function (p) { return [nomePos(p), K.brl(p.prov), K.pc(p.prov / p.custo * 100)]; }))) + K.card("Por classe", K.rosca(porClasse(l).map(function (g) { return [CLASSE[g.cl], g.prov]; }))) + '</div>';
+      var pr = proventos(pos), v = soma(pos, "valor"), porT = {}, porC = {}, custo = {};
+      pr.doze.forEach(function (p) { porT[p.t] = (porT[p.t] || 0) + p.valor; var cl = K.qualquer(p.t).cl; porC[cl] = (porC[cl] || 0) + p.valor; });
+      pos.forEach(function (p) { custo[p.t] = p.custo; });
+      var ord = function (o) { return Object.keys(o).sort(function (a, b) { return o[b] - o[a]; }); }, l = ord(porT);
+      return K.kps([["Recebidos em 12 meses", K.brl(pr.total)], ["Média por mês", K.brl(pr.total / 12)], ["A receber", K.brl(pr.aReceber), pr.vem.length ? "já anunciados" : "nada anunciado"], ["Dividend yield da carteira", K.pc(soma(pos, "prov") / v * 100), "pelo que os ativos pagaram em 12 meses"]], "topo4") +
+        K.card("Por mês", K.barras(provMes(pos), curto)) +
+        (pr.vem.length ? K.card("Próximos pagamentos", K.tb(["Pagamento", "Ativo", "Tipo", "Valor bruto"], pr.vem.slice(0, 10).map(function (p) { return [M.br(p.dia), K.nome(K.qualquer(p.t)), K.esc(p.tipo), K.brl(p.valor)]; })) + (pr.vem.length > 10 ? '<p class="mut">Depois de ' + M.br(pr.vem[9].dia) + ", mais " + K.brl(soma(pr.vem.slice(10), "valor")) + " já anunciados.</p>" : "")) : "") +
+        (l.length ? '<div class="two-c">' + K.card("Por ativo, em 12 meses", K.tb(["Ativo", "Recebido", "Sobre o que você pagou"], l.map(function (t) { return [K.nome(K.qualquer(t)), K.brl(porT[t]), custo[t] ? K.pc(porT[t] / custo[t] * 100) : "—"]; }))) + K.card("Por classe", K.rosca(ord(porC).map(function (c) { return [CLASSE[c], porC[c]]; }))) + '</div>' : "");
     },
     rebalanceamento: function (pos) {
       var t = soma(pos, "valor"), g = porClasse(pos), metas = ler("eu_metas_cl", { acoes: 40, fiis: 25, rf: 25, etfs: 7, bdrs: 3 }), id = K.id("rb");
@@ -214,12 +260,7 @@
       K.depois(function (m) { m.querySelector("#" + id).oninput = function (e) { m0[e.target.getAttribute("data-c")] = K.lerNum(e.target.value) || 0; guardar("eu_meta", m0); m.querySelector("#" + id + "r").innerHTML = sai(); }; });
       return K.card("Suas metas", '<div class="form" id="' + id + '">' + [["alvo", "Patrimônio que quer ter (R$)"], ["renda", "Renda por mês que quer (R$)"], ["ap", "Aporte por mês (R$)"]].map(function (c) { return '<label>' + c[1] + '<input class="inp" inputmode="decimal" data-c="' + c[0] + '" value="' + K.num(m0[c[0]]) + '"></label>'; }).join("") + '</div>') + K.card("Onde você está", '<div id="' + id + 'r">' + sai() + '</div>');
     },
-    "imposto-de-renda": function (pos) {
-      var vend = 12400;
-      return K.card("Isenção de ações neste mês", K.faixas([["Vendido", vend / 20000 * 100]]) + '<p>' + K.brl(vend) + ' de ' + K.brl(20000) + '. Até esse limite de vendas no mês, o lucro em operação comum com ações é isento.</p>') +
-        K.card("Imposto por mês (DARF)", K.tb(["Mês", "Vendas de ações", "Lucro tributável", "Imposto", "Situação"], [["Nov/26", K.brl(34200), K.brl(1850), K.brl(277.5), "Pago"], ["Out/26", K.brl(8100), K.brl(0), K.brl(0), "Isento"], ["Set/26", K.brl(26500), K.brl(920), K.brl(138), "Pago"], ["Ago/26", K.brl(0), K.brl(0), K.brl(0), "Sem vendas"]])) +
-        K.card("Posição em 31/12 para a declaração", K.tb(["Ativo", "Quantidade", "Custo total"], pos.map(function (p) { return [nomePos(p), p.cl === "rf" ? "—" : qtd(p.q), K.brl(p.custo)]; }))) + '<p class="aviso">Exemplo de como fica. A apuração de verdade precisa de todos os lançamentos e da lei vigente.</p>';
-    },
+    "imposto-de-renda": function () { return imposto(); },
     "integracao-b3": function () {
       return K.card("Trazer da B3 sozinho", '<ol class="passos"><li><b>Autorizar na Área do Investidor da B3.</b> Você libera o euanaliso só para leitura.</li><li><b>Sincronizar.</b> Posições e proventos entram na carteira "Carteira B3".</li><li><b>Conferir.</b> A informação pode ter até 4 dias úteis de atraso.</li></ol><a class="btn p dis">Conectar à B3 (em breve)</a>') +
         K.card("O que não vem da B3", '<p>Renda fixa bancária, CRI e CRA, debêntures, termo, aluguel e criptomoedas. Esses você lança à mão.</p>');
@@ -235,37 +276,136 @@
       return K.card("Acompanhar um ativo", '<div class="form" id="' + id + '"><label>Código<input class="inp" placeholder="Ex.: VALE3"></label><button type="button" class="btn p">Adicionar</button></div>') + K.card("Meus favoritos", '<div id="' + id + 'l">' + lista() + '</div>');
     }
   };
+  /* ---------- imposto de renda: sempre por CPF, com todas as carteiras juntas ---------- */
+  var IR = null, NOMES = { comum: "Ações, ETFs e BDRs", dt: "Day trade", fii: "FIIs e Fiagros" }, SICALC = "https://sicalc.receita.fazenda.gov.br/sicalc/principal";
+  var mesAno = function (ym) { return MESES[+ym.slice(5) - 1] + "/" + ym.slice(2, 4); };
+  var ultimoDia = function (ym) { return M.isoDe(new Date(+ym.slice(0, 4), +ym.slice(5), 0)); };
+  var SIT = {
+    aberto: function () { return ["dep", "Mês em andamento"]; }, pago: function () { return ["free", "Pago"]; },
+    pagar: function (x) { return ["pro", "Pagar até " + M.br(x.vence)]; }, vencido: function (x) { return ["ir-v", "Venceu em " + M.br(x.vence)]; },
+    soma: function () { return ["dep", "Menos de R$ 10,00, soma no próximo"]; }, isento: function () { return ["free", "Isento"]; },
+    prejuizo: function () { return ["dep", "Prejuízo guardado"]; }, zero: function () { return ["dep", "Sem imposto"]; }, nada: function () { return ["dep", "Sem vendas"]; }
+  };
+  function imposto() {
+    var ops = lanc(), id = K.id("ir"), st = { mes: "", ano: "", pos: "" };
+    IR = IR || (EXEMPLO ? { pagos: { "2026-08": true } } : ler("eu_ir", {}));
+    ["pre", "ret", "pagos"].forEach(function (k) { IR[k] = IR[k] || {}; });
+    if (!ops.length) return vazia;
+    var apura = function () { return M.imposto(ops, { grupo: grupo, hoje: hoje(), pre: IR.pre, ret: IR.ret, pagos: IR.pagos }); };
+    var chip = function (x) { var s = SIT[x.situacao](x); return '<span class="chip ' + s[0] + '">' + s[1] + '</span>'; };
+    var sinal = function (v) { return '<span class="pc ' + (v > 0 ? "pos" : v < 0 ? "neg" : "") + '">' + K.brl(v) + '</span>'; };
+    var campo = function (rot, attr, v) { return '<label>' + rot + '<input class="inp" inputmode="decimal" ' + attr + ' placeholder="0,00" value="' + (v ? K.num(v) : "") + '"></label>'; };
+    function detalhe(x) {
+      var m = x.mes, vendas = { comum: m.vAcoes + m.vComum, dt: m.vDt, fii: m.vFii }, l = [], contas = [["Imposto do mês", x.imposto + x.impCripto]];
+      ["comum", "dt", "fii"].forEach(function (k) { var y = x.tipos[k]; if (vendas[k]) l.push([NOMES[k], K.brl(vendas[k]), sinal(k === "comum" ? M.cent(m.rAcoes + m.rComum) : y.res), K.brl(y.usado), K.brl(y.base), y.aliq + "%", K.brl(y.imp)]); });
+      if (m.vCripto) l.push(["Criptomoedas", K.brl(m.vCripto), sinal(M.cent(m.gCripto)), "—", K.brl(x.impCripto ? M.cent(m.gCripto) : 0), "15%", K.brl(x.impCripto)]);
+      if (m.vFonte) l.push(["ETFs de renda fixa", K.brl(m.vFonte), "—", "—", "—", "na fonte", K.brl(0)]);
+      if (m.vLivre) l.push(["FI-Infra", K.brl(m.vLivre), "—", "—", "—", "isento", K.brl(0)]);
+      if (x.retido) contas.push(["Retido na fonte", -x.retido]);
+      if (x.veio) contas.push(["Veio de meses anteriores", x.veio]);
+      contas.push(["Total", x.total + x.totalCripto]);
+      var devo = x.darf || x.darfCripto, aberto = x.situacao === "aberto";
+      return (l.length ? K.tb(["Tipo", "Vendas", "Resultado", "Prejuízo usado", "Lucro tributado", "Alíquota", "Imposto"], l) : '<p class="mut">Nenhuma venda neste mês.</p>') +
+        (x.isento ? '<p>Vendas de ações até ' + K.brl(M.TETO) + ' no mês: lucro de ' + K.brl(x.isento) + ' isento.</p>' : "") +
+        '<div class="ir-d"><div>' + contas.map(function (c) { return '<div class="lin"><span>' + c[0] + '</span><b>' + K.brl(c[1]) + '</b></div>'; }).join("") + '</div>' +
+        '<div class="form">' + campo("Imposto já retido na fonte no mês (R$)", 'data-ret="' + x.ym + '"', IR.ret[x.ym]) + '</div></div>' +
+        (devo && !aberto ? '<p>' + (x.darf ? 'DARF de <b>' + K.brl(x.darf) + '</b>, código <b>6015</b>, período de apuração ' + M.br(ultimoDia(x.ym)) + ', vencimento <b>' + M.br(x.vence) + '</b>.' : "") + (x.darfCripto ? ' Criptomoedas: DARF de <b>' + K.brl(x.darfCripto) + '</b>, código <b>4600</b>, vencimento <b>' + M.br(x.vence) + '</b>.' : "") + (x.situacao === "vencido" ? " Depois do vencimento, o Sicalc soma multa e juros." : "") + '</p>' +
+          '<div class="ir-b"><a class="btn p" href="' + SICALC + '" target="_blank" rel="noopener">Emitir no site da Receita</a> <button type="button" class="btn o" data-pago="' + x.ym + '">' + (x.pago ? "Desfazer pagamento" : "Marcar como pago") + '</button></div>' : "") +
+        (devo && aberto ? '<p class="mut">O valor fecha no último dia do mês e vence em ' + M.br(x.vence) + '.</p>' : "");
+    }
+    function desenho() {
+      var r = apura(), at = r.atual, v = at.mes.vAcoes, perdas = r.saldo.comum + r.saldo.dt + r.saldo.fii;
+      var dev = r.meses.filter(function (x) { return x.situacao === "pagar" || x.situacao === "vencido"; }), venc = dev.filter(function (x) { return x.situacao === "vencido"; }), prox = dev.filter(function (x) { return x.situacao === "pagar"; })[0];
+      var deve = dev.reduce(function (s, x) { return s + x.darf + x.darfCripto; }, 0);
+      var l = r.meses.filter(function (x) { return x.vendas || x.total || x.ym === at.ym; }).reverse();
+      var anos = l.map(function (x) { return x.ym.slice(0, 4); }).filter(function (a, i, t) { return t.indexOf(a) === i; });
+      if (anos.indexOf(st.ano) < 0) { var abre = prox || venc[venc.length - 1]; st.ano = abre ? abre.ym.slice(0, 4) : anos[0]; } /* abre no mês que pede atenção */
+      var doAno = l.filter(function (x) { return x.ym.slice(0, 4) === st.ano; });
+      var acha = function (f) { return doAno.filter(f)[0]; };
+      var sel = acha(function (x) { return x.ym === st.mes; }) || acha(function (x) { return x.situacao === "pagar"; }) || acha(function (x) { return x.situacao === "vencido"; }) || acha(function (x) { return x.vendas; }) || doAno[0];
+      var prim = +M.ordenar(ops)[0].d.slice(0, 4), este = +hoje().slice(0, 4), op = []; for (var a = este; a >= prim; a--) op.push(String(a));
+      if (op.indexOf(st.pos) < 0) st.pos = op[1] || op[0];
+      var ps = M.posicoes(ops, st.pos + "-12-31", grupo), antes = M.posicoes(ops, (+st.pos - 1) + "-12-31", grupo), ts = Object.keys(ps).sort();
+      return (r.falta.length ? '<div class="alert">Falta lançar compra de ' + r.falta.map(K.esc).join(", ") + '. Sem ela, o imposto dessas vendas sai incompleto.</div>' : "") +
+        K.kps([["Imposto a pagar", K.brl(deve), prox ? "próximo vencimento em " + M.br(prox.vence) : venc.length ? "já vencido" : "nada pendente"],
+          ["Vendas de ações em " + mesAno(at.ym), K.brl(v), v > M.TETO ? "passou de " + K.brl(M.TETO) : "faltam " + K.brl(M.TETO - v) + " para o limite"],
+          ["Imposto em " + mesAno(at.ym), K.brl(at.total + at.totalCripto), at.total + at.totalCripto ? "até agora, vence em " + M.br(at.vence) : "até agora"], ["Prejuízo a compensar", K.brl(perdas), "abate lucros futuros"]], "topo4") +
+        K.card("Isenção de ações em " + mesAno(at.ym), '<div class="' + (v > M.TETO ? "ir-c" : "") + '">' + K.faixas([["Vendido", v / M.TETO * 100]]) + '</div><p>' + (v > M.TETO ? "As vendas passaram de " + K.brl(M.TETO) + ". O lucro com ações neste mês paga 15%." : "Vendendo até " + K.brl(M.TETO) + " em ações no mês, o lucro é isento. ETFs, BDRs, FIIs e day trade pagam sobre qualquer valor.") + '</p>') +
+        K.card("Imposto por mês", (venc.length > 1 ? '<div class="alert">' + venc.length + ' meses vencidos. Se já pagou, <button type="button" class="btn o sm" data-todos="1">Marcar todos como pagos</button></div>' : "") +
+          K.tb(["Mês", "Vendas", "Resultado", "Prejuízo usado", "Imposto", "Situação", ""], doAno.map(function (x) { return ["<b>" + mesAno(x.ym) + "</b>", K.brl(x.vendas), sinal(M.cent(x.resultado + x.mes.gCripto)), K.brl(x.usado), K.brl(x.total + x.totalCripto), chip(x), '<button type="button" class="btn o sm" data-mes="' + x.ym + '"' + (x === sel ? ' aria-pressed="true"' : "") + '>Ver conta</button>']; }), "ir-t"), anos.length > 1 ? K.botoes(id + "a", anos, st.ano) : "") +
+        K.card("Conta de " + mesAno(sel.ym), detalhe(sel), chip(sel), id + "d") +
+        (r.exterior.length ? K.card("Ativos no exterior", K.tb(["Ano", "Vendas", "Resultado", "Prejuízo usado", "Imposto (15%)"], r.exterior.slice().reverse().map(function (y) { return [y.ano, K.brl(y.vendas), sinal(y.res), K.brl(y.usado), K.brl(y.imposto)]; })) + '<p>Entra na declaração anual, sem DARF por mês. Os dividendos de fora também entram nela.</p>') : "") +
+        K.card("Prejuízos de antes", '<p>Tinha prejuízo a compensar antes do primeiro lançamento? Informe aqui.</p><div class="form">' + ["comum", "dt", "fii"].map(function (k) { return campo(NOMES[k] + " (R$)", 'data-pre="' + k + '"', IR.pre[k]); }).join("") + '</div><p class="mut">Saldo hoje: ' + ["comum", "dt", "fii"].map(function (k) { return NOMES[k] + ", " + K.brl(r.saldo[k]); }).join("; ") + '.</p>') +
+        K.card("Bens para a declaração", (ts.length ? K.tb(["Ativo", "Quantidade", "Preço médio", "Custo em 31/12/" + (+st.pos - 1), "Custo em " + (+st.pos === este ? M.br(hoje()) : "31/12/" + st.pos)], ts.map(function (t) { var p = ps[t], x = K.qualquer(t); return [x ? K.nome(x) : K.esc(t), qtd(p.q), K.brl(p.custo / p.q), K.brl(antes[t] ? antes[t].custo : 0), K.brl(p.custo)]; })) : '<p class="mut">Nenhum ativo nesta data.</p>') + '<p class="mut">A declaração usa o custo, não o preço de mercado.</p>', op.length > 1 ? K.botoes(id + "p", op, st.pos) : "");
+    }
+    K.depois(function (m) {
+      var b = m.querySelector("#" + id); if (!b) return;
+      var refaz = function (grava) { if (grava) guardar("eu_ir", IR); b.innerHTML = desenho(); };
+      b.onclick = function (e) {
+        var y = e.target.closest("button"); if (!y) return;
+        var g = function (n) { return y.getAttribute("data-" + n); }, dono = y.parentNode.id;
+        if (g("mes")) { st.mes = g("mes"); refaz(); b.querySelector("#" + id + "d").scrollIntoView({ block: "nearest" }); }
+        else if (g("pago")) { st.mes = g("pago"); if (IR.pagos[st.mes]) delete IR.pagos[st.mes]; else IR.pagos[st.mes] = true; refaz(true); }
+        else if (g("todos")) { apura().meses.forEach(function (x) { if (x.situacao === "vencido") IR.pagos[x.ym] = true; }); refaz(true); }
+        else if (dono === id + "a") { st.ano = g("v"); st.mes = ""; refaz(); }
+        else if (dono === id + "p") { st.pos = g("v"); refaz(); }
+      };
+      b.onchange = function (e) {
+        var t = e.target, v = Math.max(0, K.lerNum(t.value) || 0), k = t.getAttribute("data-pre"), n = t.getAttribute("data-ret");
+        if (k) IR.pre[k] = v; else if (n) { if (v) IR.ret[n] = v; else delete IR.ret[n]; st.mes = n; } else return;
+        refaz(true);
+      };
+    });
+    return '<div id="' + id + '">' + desenho() + '</div><p class="aviso">Conta feita com o que você lançou, somando todas as suas carteiras. Opções, termo e aluguel não entram.</p>';
+  }
+
+  /* o que cada operação pede: [rótulo da quantidade, rótulo do preço ou "", tem custos, "salva" ou "salvo"] */
+  var OPS = { "Compra": ["Quantidade", "Preço unitário (R$)", 1, "salva"], "Venda": ["Quantidade", "Preço unitário (R$)", 1, "salva"], "Bonificação": ["Quantidade recebida", "Custo por ação (R$)", 0, "salva"], "Desdobramento": ["Quantidade que entrou", "", 0, "salvo"], "Grupamento": ["Quantidade que saiu", "", 0, "salvo"] };
   function lancamentos(api, ativo) {
     var c = api.atual(), cart = c ? c.id : ((api.carts().filter(function (x) { return x.o !== "B3"; })[0] || {}).id || "man"), id = K.id("ln"), b3 = c && c.o === "B3";
     var lista = function () {
-      var meus = lanc().map(function (l, i) { return { l: l, i: i }; }).filter(function (o) { return !c || o.l.cart === c.id; });
-      var base = Object.keys(BASE).filter(function (k) { return !c || k === c.id; }).reduce(function (a, k) { return a.concat(BASE[k].map(function (x, j) { return { l: { t: x[0], q: x[1], pm: x[2], op: "Compra", data: K.dois(3 + j * 3) + "/0" + (2 + j % 7) + "/2026" } }; })); }, []);
-      return K.tb(["Data", "Operação", "Ativo", "Quantidade", "Preço", "Total", ""], meus.concat(base).map(function (o) { var l = o.l; return [K.esc(l.data), l.op, K.esc(l.t.replace("rf:", "")), qtd(l.q), K.brl(l.pm), K.brl(l.q * l.pm), o.i != null ? '<button type="button" class="btn o sm" data-x="' + o.i + '">Apagar</button>' : '<span class="mut">exemplo</span>']; }));
+      var l = lanc().map(function (l, i) { return { l: l, i: i, d: M.iso(l.data) }; }).filter(function (o) { return !c || o.l.cart === c.id; }).sort(function (a, b) { return a.d < b.d ? 1 : a.d > b.d ? -1 : a.i - b.i; });
+      if (!l.length) return '<p class="mut">Nenhum lançamento ainda.</p>';
+      return K.tb(["Data", "Operação", "Ativo", "Quantidade", "Preço", "Custos", "Total", ""], l.map(function (o) {
+        var l = o.l, v = l.q * (l.pm || 0), k = l.c || 0;
+        return [K.esc(l.data), K.esc(l.op), K.esc(l.t), qtd(l.q), l.pm ? K.brl(l.pm) : "—", k ? K.brl(k) : "—", v ? K.brl(l.op === "Venda" ? v - k : v + k) : "—", EXEMPLO ? '<span class="mut">exemplo</span>' : '<button type="button" class="btn o sm" data-x="' + o.i + '">Apagar</button>'];
+      }));
     };
+    var compras = function () { return K.barras(porMes(daCarteira(c).filter(function (l) { return l.op === "Compra"; }), function (l) { return M.iso(l.data); }, function (l) { return l.q * l.pm + (l.c || 0); }), curto); };
     var form = b3 ? '<p class="mut">A carteira sincronizada com a B3 é somente leitura. Escolha outra carteira para lançar.</p>' :
-      '<div class="form" id="' + id + '"><label>Operação<select class="inp" data-f="op"><option>Compra</option><option>Venda</option></select></label><label>Ativo<input class="inp" data-f="t" placeholder="Ex.: PETR4" value="' + K.esc(ativo || "") + '"></label><label>Data<input class="inp" data-f="data" value="' + new Date().toLocaleDateString("pt-BR") + '"></label><label>Quantidade<input class="inp" data-f="q" inputmode="decimal" placeholder="0"></label><label>Preço unitário (R$)<input class="inp" data-f="pm" inputmode="decimal" placeholder="0,00"></label><button type="button" class="btn p">Salvar lançamento</button></div><p class="aviso" id="' + id + 'm">Fica guardado na sua conta, em qualquer aparelho.</p>';
+      '<div class="form" id="' + id + '"><label>Operação<select class="inp" data-f="op">' + Object.keys(OPS).map(function (o) { return '<option>' + o + '</option>'; }).join("") + '</select></label><label>Ativo<input class="inp" data-f="t" placeholder="Ex.: PETR4" value="' + K.esc(ativo || "") + '"></label><label>Data<input class="inp" data-f="data" value="' + new Date().toLocaleDateString("pt-BR") + '"></label>' +
+      '<label><span data-r="q">Quantidade</span><input class="inp" data-f="q" inputmode="decimal" placeholder="0"></label><label data-l="pm"><span data-r="pm">Preço unitário (R$)</span><input class="inp" data-f="pm" inputmode="decimal" placeholder="0,00"></label><label data-l="c">Corretagem e taxas (R$)<input class="inp" data-f="c" inputmode="decimal" placeholder="0,00"></label><button type="button" class="btn p">Salvar lançamento</button></div><p class="aviso" id="' + id + 'm">Fica guardado na sua conta, em qualquer aparelho.</p>';
     K.depois(function (m) {
-      var f = m.querySelector("#" + id), l = m.querySelector("#" + id + "l"), msg = m.querySelector("#" + id + "m");
-      if (f) f.querySelector("button").onclick = function () {
-        var g = function (n) { return f.querySelector("[data-f=" + n + "]").value.trim(); }, x = K.qualquer(g("t")), q = K.lerNum(g("q")), pm = K.lerNum(g("pm"));
-        if (EXEMPLO) { msg.textContent = "Esta é uma carteira de exemplo e não grava lançamentos. Volte para a sua carteira para lançar."; return; }
-        if (!x || !(q > 0) || !(pm > 0)) { msg.textContent = "Informe um código da lista, a quantidade e o preço."; return; }
-        if (!quando(g("data"))) { msg.textContent = "Escreva a data assim: 05/12/2026."; return; }
-        var todos = lanc(), antes = excesso(cart, todos, x.t); todos.unshift({ cart: cart, op: g("op"), t: x.t, data: g("data"), q: q, pm: pm });
-        if (excesso(cart, todos, x.t) > antes + 1e-9) { msg.textContent = "Nesta carteira não havia " + qtd(q) + " de " + x.t + " nessa data. Confira a quantidade, a data e a carteira escolhida."; return; }
-        guardar("eu_lanc", todos); l.innerHTML = lista(); msg.textContent = g("op") + " de " + x.t + " salva."; f.querySelector("[data-f=q]").value = ""; f.querySelector("[data-f=pm]").value = "";
-      };
-      if (l) l.onclick = function (e) { var bt = e.target.closest("[data-x]"); if (bt) { var t = lanc(); t.splice(+bt.getAttribute("data-x"), 1); guardar("eu_lanc", t); l.innerHTML = lista(); } };
+      var f = m.querySelector("#" + id), l = m.querySelector("#" + id + "l"), msg = m.querySelector("#" + id + "m"), bar = m.querySelector("#" + id + "b");
+      var refaz = function () { l.innerHTML = lista(); bar.innerHTML = compras(); };
+      if (f) {
+        var campo = function (n) { return f.querySelector("[data-f=" + n + "]"); }, g = function (n) { return campo(n).value.trim(); };
+        campo("op").onchange = function () {
+          var o = OPS[g("op")]; f.querySelector("[data-r=q]").textContent = o[0]; if (o[1]) f.querySelector("[data-r=pm]").textContent = o[1];
+          f.querySelector("[data-l=pm]").style.display = o[1] ? "" : "none"; f.querySelector("[data-l=c]").style.display = o[2] ? "" : "none";
+        };
+        f.querySelector("button").onclick = function () {
+          var o = OPS[g("op")], x = K.qualquer(g("t")), q = K.lerNum(g("q")), pm = o[1] ? K.lerNum(g("pm")) : 0, cu = o[2] ? K.lerNum(g("c")) || 0 : 0, dia = M.iso(g("data"));
+          if (EXEMPLO) { msg.textContent = "Esta é uma carteira de exemplo e não grava lançamentos. Volte para a sua carteira para lançar."; return; }
+          if (!x || !(q > 0) || (o[1] && !(pm > 0))) { msg.textContent = "Informe um código da lista, a quantidade" + (o[1] ? " e o preço." : "."); return; }
+          if (!dia) { msg.textContent = "Escreva a data assim: 05/12/2026."; return; }
+          if (dia > hoje()) { msg.textContent = "Essa data ainda não chegou."; return; }
+          if (cu < 0) { msg.textContent = "Corretagem e taxas não podem ser negativas."; return; }
+          var todos = lanc(), antes = excesso(cart, todos, x.t), novo = { cart: cart, op: g("op"), t: x.t, data: M.br(dia), q: q, pm: pm }; if (cu) novo.c = cu; todos.unshift(novo);
+          if (excesso(cart, todos, x.t) > antes + 1e-9) { msg.textContent = "Nesta carteira não havia " + qtd(q) + " de " + x.t + " nessa data. Confira a quantidade, a data e a carteira escolhida."; return; }
+          guardar("eu_lanc", todos); refaz(); msg.textContent = novo.op + " de " + x.t + " " + o[3] + "."; ["q", "pm", "c"].forEach(function (n) { campo(n).value = ""; });
+        };
+      }
+      if (l) l.onclick = function (e) { var bt = e.target.closest("[data-x]"); if (bt) { var t = lanc(); t.splice(+bt.getAttribute("data-x"), 1); guardar("eu_lanc", t); refaz(); } };
     });
-    var r = K.rnd("aporte");
-    return K.card("Novo lançamento" + (c ? " em " + K.esc(c.n) : ""), form) + K.card("Aportes por mês", K.barras(MESES.map(function (m) { return [m, r(800, 6500)]; }), curto)) + K.card("Lançamentos", '<div id="' + id + 'l">' + lista() + '</div>');
+    return K.card("Novo lançamento" + (c ? " em " + K.esc(c.n) : ""), form) + K.card("Compras por mês", '<div id="' + id + 'b">' + compras() + '</div>') + K.card("Lançamentos", '<div id="' + id + 'l">' + lista() + '</div>');
   }
   P.carteiraSub = function (p, a, b, api) {
-    var k = p.r.split("/")[1], c = api.atual(), corpo;
+    var k = p.r.split("/")[1], c = api.atual(), corpo; nomes(api);
     if (k === "lancamentos") corpo = lancamentos(api, a && a.get ? a.get("t") : "");
     else {
       var pos = posicoes(c);
-      if (!pos.length && k !== "integracao-b3" && k !== "favoritos") corpo = vazia;
+      if (!pos.length && k !== "integracao-b3" && k !== "favoritos" && k !== "imposto-de-renda") corpo = vazia;
       else if (ABA[k]) corpo = ABA[k](pos);
       else return null;
     }
