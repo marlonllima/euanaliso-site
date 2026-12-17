@@ -1,5 +1,11 @@
-/* coletado pela brapi.dev em 2026-12-17T20:01-03:00 */
+/* coletado pela brapi.dev em 2026-12-17T20:40-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "Congresso derruba veto e safrista mantém Bolsa Família mesmo com salário de colheita",
+  "link": "https://valor.globo.com/politica/noticia/2026/12/17/congresso-mantem-regra-de-concessao-do-bolsa-familia-a-trabalhadores-safristas.ghtml",
+  "quando": "17/12 20:26",
+  "fonte": "Valor Econômico"
+ },
  {
   "t": "CMN veta escritório virtual como sede e fixa 12 meses para início das operações",
   "link": "https://valor.globo.com/financas/noticia/2026/12/17/cmn-probe-escritrios-virtuais-como-sede-de-instituies-financeiras.ghtml",
@@ -65,11 +71,5 @@ window.NOTICIAS = [
   "link": "https://www.infomoney.com.br/advisor/presidente-da-ancord-integra-grupo-de-trabalho-do-cnj-sobre-risco-fiscal/",
   "quando": "17/12 15:43",
   "fonte": "InfoMoney"
- },
- {
-  "t": "Trump condiciona salvaguardas de IA à China e defende restrição a chips avançados",
-  "link": "https://timesbrasil.com.br/mundo/trump-afirma-que-eua-nao-adotarao-salvaguardas-para-ia-se-china-nao-fizer-o-mesmo/",
-  "quando": "17/12 19:29",
-  "fonte": "Times Brasil"
  }
 ];
