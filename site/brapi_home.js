@@ -39,6 +39,9 @@
   if (B3) { AT = completa("acoes", A); FT = completa("fiis", FI); completa("etfs", {}); completa("bdrs", {}); }
   /* ETFs americanos e irlandeses: só na busca */
   if (window.EU_FORA) window.EU_FORA.etfs.forEach(function (v) { ONDE[v[0]] = ["etfs", v[1]]; });
+  /* ações americanas: os quadros vêm prontos em eua/topo.js; a lista inteira só é baixada quando a pessoa vai buscar */
+  var TE = window.EU_EUA_TOPO, LG = window.EU_LOGO = window.EU_LOGO || {};
+  function quadroEUA(k, formato) { return TE[k].map(function (v) { ONDE[v[0]] = ["stocks", v[1]]; LG[v[0]] = v[3] || ""; return [v[0], v[1], formato(v[2])]; }); }
   /* valor de mercado e receita são da empresa: ela aparece uma vez, com o papel mais negociado */
   function empresas(o) {
     var m = {}; Object.keys(o).forEach(function (t) { var k = t.slice(0, 4); if (!m[k] || (o[t].giro || 0) > (o[m[k]].giro || 0)) m[k] = t; });
@@ -62,6 +65,10 @@
   var negociado = function (o) { return o.vol > 0 ? o.vol / 1e9 : null; };
 
   var H = window.HB = { quando: quando, acoes: AT, onde: ONDE };
+  H.eua = function (E) {
+    var i = {}; E.cols.forEach(function (c, n) { i[c] = n; });
+    E.l.forEach(function (v) { ONDE[v[0]] = [v[i.reit] ? "reits" : "stocks", v[i.n]]; LG[v[0]] = v[i.logo] || ""; });
+  };
   H.rank = {
     acoes: [["Maior Valor de Mercado", topo(empresas(AT), function (o) { return o.vm; }, -1, function (v) { return grande(v, "R$"); })],
             ["Maior Dividend Yield", topo(AT, porDy, -1, dyTxt)],
@@ -69,7 +76,7 @@
     fiis: [["Maior Patrimônio", topo(FT, function (o) { return o.patr; }, -1, function (v) { return grande(v, "R$"); })],
            ["Maior Dividend Yield", topo(FT, porDy, -1, dyTxt)],
            ["Menor P/VP", topo(FT, function (o) { return o.pvp > 0 ? o.pvp : null; }, 1, function (v) { return n(v, 2); })]],
-    ext: [["Maior Valor de Mercado", topo(S, function (o) { return o.vm; }, -1, function (v) { return grande(v, "US$"); })],
+    ext: TE ? [["Maior Valor de Mercado", quadroEUA("vm", function (v) { return grande(v, "US$"); })], ["Maior Alta em 12 meses", quadroEUA("a", pctS)], ["Maior Dividend Yield", quadroEUA("dy", dyTxt)]] : [["Maior Valor de Mercado", topo(S, function (o) { return o.vm; }, -1, function (v) { return grande(v, "US$"); })],
           ["Maior Alta em 12 meses", topo(S, function (o) { return o.a; }, -1, pctS)],
           ["Maior Dividend Yield", topo(S, porDy, -1, dyTxt)]],
     /* a brapi não entrega o valor de mercado das criptomoedas: a primeira coluna é a variação em 12 meses */

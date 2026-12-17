@@ -4,9 +4,11 @@
 (function () {
   var L = window.EU_B3, K = window.EU_KIT, BR = window.EU_BR;
   if (!L || !K || !BR) return;
-  var CLS = ["acoes", "fiis", "etfs", "bdrs"], TRACO = {}, PASTA = ((window.EU_CFG || {}).base || "../") + "ativos/", espera = {};
+  var CLS = ["acoes", "fiis", "etfs", "bdrs"], TODAS = CLS.concat(["stocks", "reits"]), TRACO = {}, PASTA = ((window.EU_CFG || {}).base || "../") + "ativos/", espera = {};
   var R = window.EU_ATIVOS = {};
 
+  /* os meses em que o ativo costuma pagar vêm num número só, um bit por mês */
+  function mesesDe(n) { var l = []; for (var m = 0; m < 12; m++) if ((n || 0) >> m & 1) l.push(m); return l; }
   CLS.forEach(function (cl) {
     var tem = {}, cols = L.cols[cl];
     K.U[cl].forEach(function (x) { tem[x.t] = x; });
@@ -18,7 +20,7 @@
       x = { cl: cl, cur: "R$", real: true, leve: true, hist: [], prov: (L.prov[o.t] || []), br: { receita: o.rec == null ? null : o.rec * 1e9, ml: o.ml } };
       ["t", "n", "s", "p", "d", "a", "dy", "pl", "pvp", "roe", "vm", "liq", "emp", "tipo", "ult", "patr", "dy5", "np"].forEach(function (c) { x[c] = o[c] === undefined ? null : o[c]; });
       x.vari = { "1M": o.v1, "6M": o.v6, "1A": o.a, "24M": o.v24 };
-      x.meses = []; for (var m = 0; m < 12; m++) if ((o.meses || 0) >> m & 1) x.meses.push(m);
+      x.meses = mesesDe(o.meses);
       if (cl === "acoes") x.teto = x.dy ? x.p * x.dy / 100 / 0.06 : null;
       if (cl === "fiis") x.vm = x.patr;
       K.U[cl].push(x);
@@ -33,7 +35,22 @@
       var o = {}; F.cols.forEach(function (c, i) { o[c] = v[i] == null ? null : v[i]; });
       if (o.traco) TRACO[o.t] = o.traco;
       K.FORA.push({ cl: "etfs", cur: "US$", fora: o.dom, real: true, leve: true, hist: [], prov: [], br: {}, t: o.t, n: o.n, s: o.s, p: o.p, d: o.d, a: o.a, liq: o.liq, renda: o.renda,
-        dy: null, pl: null, pvp: null, roe: null, vm: null, vari: { "1M": o.v1, "6M": o.v6, "1A": o.a, "24M": o.v24 }, meses: [] });
+        dy: o.dy, pl: null, pvp: null, roe: null, vm: null, vari: { "1M": o.v1, "6M": o.v6, "1A": o.a, "24M": o.v24 }, meses: mesesDe(o.meses) });
+    });
+  }
+
+  /* ações americanas e REITs (eua/lista.js), com o arquivo de cada empresa em eua/<CÓDIGO>.js */
+  var E = window.EU_EUA, PASTAE = PASTA.replace(/ativos\/$/, "eua/"), LOGO = window.EU_LOGO = window.EU_LOGO || {};
+  if (E) {
+    K.U.stocks.length = K.U.reits.length = 0;
+    E.l.forEach(function (v) {
+      var o = {}; E.cols.forEach(function (c, i) { o[c] = v[i] == null ? null : v[i]; });
+      var cl = o.reit ? "reits" : "stocks";
+      if (o.traco) TRACO[o.t] = o.traco;
+      LOGO[o.t] = o.logo || ""; delete BR.H[o.t];
+      K.U[cl].push({ cl: cl, cur: "US$", eua: true, real: true, leve: true, hist: [], prov: ((E.prov || {})[o.t] || []).map(function (p) { return ["Dividendo", p[0], "", p[1]]; }),
+        br: { receita: o.rec == null ? null : o.rec * 1e9, ml: o.ml }, t: o.t, n: o.n, s: o.s, p: o.p, d: o.d, a: o.a, dy: o.dy, pl: o.pl, pvp: o.pvp, roe: o.roe, vm: o.vm, liq: o.liq, emp: o.emp, b3: o.b3,
+        vari: { "1M": o.v1, "6M": o.v6, "1A": o.a, "24M": o.v24 }, meses: mesesDe(o.meses) });
     });
   }
 
@@ -60,11 +77,12 @@
   K.precos = function (x, per) { return x.leve ? [{ d: new Date(), v: x.p }, { d: new Date(), v: x.p }] : precos0(x, per); };
 
   /* ---------- arquivo de cada ativo ---------- */
+  var fonte = function (x) { return x.eua ? [E, PASTAE] : x.fora ? [F, PASTAF] : [L, PASTA]; };
   window.EU_ATIVO = function (t, o) {
-    CLS.forEach(function (cl) {
+    TODAS.forEach(function (cl) {
       K.todos(cl).forEach(function (x) {
         if (x.t !== t || !x.leve) return;
-        var h = o.hist || [], u = h[h.length - 1], dia = x.fora ? F.dia : L.dia;
+        var h = o.hist || [], u = h[h.length - 1], dia = fonte(x)[0].dia;
         /* o arquivo é do fim do dia; o preço de agora vem da lista */
         if (u && x.p != null) { if (dia > u[0]) h.push([dia, x.p]); else if (dia === u[0]) u[1] = x.p; }
         x.br = o; x.hist = h; x.prov = o.prov || []; x.leve = false; x.falhou = false;
@@ -76,7 +94,7 @@
     if (espera[x.t]) return espera[x.t].push(fim);
     espera[x.t] = [fim];
     var s = document.createElement("script"), pronto = function (ruim) { if (x.leve) x.falhou = true; var l = espera[x.t]; delete espera[x.t]; s.remove(); l.forEach(function (f) { f(); }); };
-    s.src = x.fora ? PASTAF + x.t + ".js?d=" + F.lote : PASTA + x.t + ".js?d=" + L.lote; s.onload = pronto; s.onerror = pronto;
+    s.src = fonte(x)[1] + x.t + ".js?d=" + fonte(x)[0].lote; s.onload = pronto; s.onerror = pronto;
     document.head.appendChild(s);
   }
   /* traz o que falta de cada ativo da lista e chama fim(); sem nada a trazer, chama na hora */
@@ -88,9 +106,9 @@
   /* o que a tela deste endereço precisa antes de abrir */
   R.precisa = function (path, q) {
     var s = path.split("/"), l = [];
-    if (s.length === 2 && CLS.indexOf(s[0]) >= 0) l.push(K.achar(s[0], s[1]));
-    if (path === "comparador") { var c = CLS.indexOf(q.get("c")) >= 0 ? q.get("c") : "acoes"; if (q.get("t")) l.push(K.achar(c, q.get("t"))); l = l.concat(K.U[c].slice(0, 2)); }
+    if (s.length === 2 && TODAS.indexOf(s[0]) >= 0) l.push(K.achar(s[0], s[1]));
+    if (path === "comparador") { var c = TODAS.indexOf(q.get("c")) >= 0 ? q.get("c") : "acoes"; if (q.get("t")) l.push(K.achar(c, q.get("t"))); l = l.concat(K.U[c].slice(0, 2)); }
     return l.filter(function (x) { return x && x.leve && !x.falhou; });
   };
-  R.falhou = function (path) { var s = path.split("/"), x = s.length === 2 && CLS.indexOf(s[0]) >= 0 && K.achar(s[0], s[1]); return !!(x && x.leve && x.falhou && (x.falhou = false, true)); };
+  R.falhou = function (path) { var s = path.split("/"), x = s.length === 2 && TODAS.indexOf(s[0]) >= 0 && K.achar(s[0], s[1]); return !!(x && x.leve && x.falhou && (x.falhou = false, true)); };
 })();

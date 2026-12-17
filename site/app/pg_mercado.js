@@ -14,7 +14,7 @@
   K.rendaEtf = function (x) { return x.renda === 1 ? "Paga" : x.renda === 0 ? "Reinveste" : "—"; };
   var CFG = {
     etfs: { idx: ["ibov", "Ibovespa"], grupo: "Categoria", destaque: ["Maior em 12 meses", "a"], rank: [["Maior patrimônio", "vm", -1, bi], ["Maiores altas em 12 meses", "a", -1, function (x) { return K.pct(x.a); }], ["Maiores altas do dia", "d", -1, function (x) { return K.pct(x.d); }]], o: ["O que é um ETF", "É um fundo negociado na bolsa que segue um índice. Com uma cota você compra, de uma vez, uma cesta de ativos. Há ETFs de ações do Brasil, do exterior, de renda fixa, de ouro e de cripto."] },
-    stocks: { idx: ["spx", "S&P 500"], grupo: "Setor", destaque: ["Maior dividend yield", "dy"], rank: [["Maior valor de mercado", "vm", -1, bi], ["Maiores dividend yield", "dy", -1, function (x) { return K.pc(x.dy); }], ["Menores P/L", "pl", 1, function (x) { return K.num(x.pl, 1); }]], o: ["O que são stocks", "São ações de empresas listadas nos Estados Unidos, negociadas em dólar. Para comprar é preciso conta em corretora no exterior, e o imposto segue regras próprias."] },
+    stocks: { idx: ["spx", "S&P 500"], grupo: "Setor", destaque: ["Maior em 12 meses", "a"], rank: [["Maior valor de mercado", "vm", -1, bi], ["Maiores dividend yield", "dy", -1, function (x) { return K.pc(x.dy); }], ["Maiores altas em 12 meses", "a", -1, function (x) { return K.pct(x.a); }]], o: ["O que são stocks", "São ações de empresas listadas nos Estados Unidos, negociadas em dólar. Para comprar é preciso conta em corretora no exterior, e o imposto segue regras próprias."] },
     bdrs: { idx: ["spx", "S&P 500"], grupo: "Setor", destaque: ["Maior em 12 meses", "a"], rank: [["Maior valor de mercado", "vm", -1, function (x) { return x.vm == null ? "—" : "US$ " + K.num(x.vm, 0) + " bi"; }], ["Maiores dividend yield", "dy", -1, function (x) { return K.pc(x.dy); }], ["Maiores altas em 12 meses", "a", -1, function (x) { return K.pct(x.a); }]], o: ["O que é um BDR", "É um recibo negociado na B3, em reais, que representa uma ação de fora. O preço acompanha a ação lá fora e o câmbio."] },
     criptomoedas: { idx: ["dolar", "Dólar"], grupo: "Tipo", destaque: ["Maior em 12 meses", "a"], rank: [["Maior capitalização", "vm", -1, bi], ["Maiores altas em 24 horas", "d", -1, function (x) { return K.pct(x.d); }], ["Maiores altas em 12 meses", "a", -1, function (x) { return K.pct(x.a); }]], o: ["O que são criptomoedas", "São ativos digitais registrados em redes próprias. Negociam 24 horas por dia e costumam variar muito mais que ações."] },
     reits: { idx: ["spx", "S&P 500"], grupo: "Segmento", destaque: ["Maior dividend yield", "dy"], rank: [["Maior valor de mercado", "vm", -1, bi], ["Maiores dividend yield", "dy", -1, function (x) { return K.pc(x.dy); }], ["Maiores altas em 12 meses", "a", -1, function (x) { return K.pct(x.a); }]], o: ["O que é um REIT", "É o equivalente americano do fundo imobiliário: uma empresa que vive de imóveis e distribui a maior parte do lucro."] },
@@ -41,7 +41,7 @@
     var semCap = cl === "criptomoedas" && !l.some(function (x) { return x.vm; });
     var vol = function (x) { return x.vol == null ? "—" : x.vol >= 1e9 ? "R$ " + K.num(x.vol / 1e9, 1) + " bi" : "R$ " + K.num(x.vol / 1e6, 0) + " mi"; };
     var rank = semCap ? [["Mais negociadas em 24 horas", "vol", -1, vol]].concat(c.rank.slice(1)) : c.rank;
-    var trio = '<div class="three">' + rank.map(function (r) { return K.card(r[0], por(l, r[1], r[2]).slice(0, 5).map(function (x) { return K.linha(x, '<b>' + r[3](x) + '</b>'); }).join("")); }).join("") + '</div>';
+    var trio = '<div class="three">' + rank.map(function (r) { return K.card(r[0], por(cl === "stocks" && window.EU_ATIVOS ? window.EU_ATIVOS.umaPorEmpresa(l) : l, r[1], r[2]).slice(0, 5).map(function (x) { return K.linha(x, '<b>' + r[3](x) + '</b>'); }).join("")); }).join("") + '</div>';
     var conv = cl === "criptomoedas" ? conversor() : "";
     if (cl === "etfs" && K.FORA.some(function (x) { return x.fora; })) conv = '<div class="two-c">' + [["ETFs americanos mais negociados", "EUA", "americanos"], ["ETFs irlandeses mais negociados", "IRL", "irlandeses"]].map(function (g) {
       var lf = K.FORA.filter(function (x) { return x.fora === g[1]; });
@@ -53,7 +53,7 @@
     cols.push([cl === "criptomoedas" ? "Capitalização" : cl === "stocks" || cl === "bdrs" || cl === "reits" ? "Valor de mercado" : "Patrimônio", function (x) { return x.vm; }, cl === "bdrs" ? bi0 : bi]);
     if (semCap) cols[cols.length - 1] = ["Volume 24h", function (x) { return x.vol; }, vol];
     cols.push(["Categoria", function (x) { return x.s; }, function (x) { return x.s; }], ["Últimos 12 meses", null, function (x) { return K.mini(x.t, x.a); }]);
-    var tabela = K.card("Lista completa (" + l.length + ")", K.grade({ itens: function () { return l; }, cols: cols, ordem: cols.length - 3, texto: function (x) { return x.t + " " + x.n; }, grupo: function (x) { return x.s; } }), '<span class="mut">clique no título para ordenar</span>');
+    var tabela = K.card("Lista completa (" + l.length + ")", K.grade({ itens: function () { return l; }, cols: cols, ordem: cols.length - 3, texto: function (x) { return x.t + " " + x.n; }, grupo: function (x) { return x.s; }, curto: cl === "stocks" ? 5 : cl === "reits" ? 4 : 0 }), '<span class="mut">clique no título para ordenar</span>');
     return sub_(l) + (atalhos ? '<div class="filt">' + atalhos.map(function (x) { return '<a class="chip f" href="#/' + x[1] + '">' + x[0] + '</a>'; }).join("") + '</div>' : '') + tiles + '<div class="two-c">' + graf + dia + '</div>' + trio + conv + tabela + K.card(c.o[0], '<p>' + c.o[1] + '</p>');
   }
   K.hub = hub;
@@ -78,10 +78,10 @@
   var BLOCO_EXTRA = {};
   var SECOES = {
     fiis: ["Cotação", "Rentabilidade", "Informações", "Histórico", "Índices", "Comparação", "Critérios", "Carteira", "Dividendos", "Dividend yield", "Renda", "Sobre", "Documentos"],
-    stocks: ["Cotação", "Rentabilidade", "Indicadores", "Histórico", "Critérios", "Dividendos", "Comparação", "Índices", "Sobre"],
+    stocks: ["Cotação", "Rentabilidade", "Indicadores", "Resultados", "Histórico", "Critérios", "Dividendos", "Comparação", "Índices", "Sobre"],
     bdrs: ["Cotação", "Rentabilidade", "Indicadores", "Histórico", "Critérios", "Dividendos", "Comparação", "Índices", "Sobre"],
-    reits: ["Cotação", "Rentabilidade", "Indicadores", "Dividendos", "Comparação", "Sobre"],
-    etfs: ["Cotação", "Rentabilidade", "Índices", "Comparação", "P/L do índice", "Composição", "Estrutura", "Opções", "Mês a mês", "Sobre", "Documentos"],
+    reits: ["Cotação", "Rentabilidade", "Indicadores", "Resultados", "Histórico", "Dividendos", "Comparação", "Índices", "Sobre"],
+    etfs: ["Cotação", "Rentabilidade", "Índices", "Comparação", "P/L do índice", "Composição", "Estrutura", "Dividendos", "Opções", "Mês a mês", "Sobre", "Documentos"],
     criptomoedas: ["Cotação", "Rentabilidade", "Informações", "Conversor", "Comparação", "Índices", "Sobre"],
     fundos: ["Cotação", "Rentabilidade", "Estrutura", "Mês a mês", "Sobre"]
   };
@@ -140,10 +140,18 @@
     "Indicadores": function (x) {
       if (x.real) {
         var o = x.br, g0 = function (t, l) { return '<div><h4>' + t + '</h4>' + ln(l) + '</div>'; }, pc = function (v) { return K.pc(v, 1); };
-        return K.card("Indicadores", '<div class="grp">' + g0("Valuation", [["P/L", K.num(x.pl, 1)], ["P/VP", K.num(x.pvp, 1)], ["EV/EBITDA", K.num(o.evEbitda, 1)]]) + g0("Eficiência", [["Margem bruta", pc(o.mb)], ["Margem EBITDA", pc(o.me)], ["Margem líquida", pc(o.ml)]]) + g0("Rentabilidade", [["ROE", pc(x.roe)], ["ROA", pc(o.roa)]]) + g0("Dividendos", [["Dividend yield", K.pc(x.dy)], ["Payout", x.dy && x.pl ? K.pc(x.dy * x.pl, 0) : "—"]]) + g0("Endividamento", [["Liquidez corrente", K.num(o.liqc, 1)]]) + '</div><p class="aviso">Indicadores calculados a partir do BDR da empresa na B3. “—” é número não disponível.</p>');
+        return K.card("Indicadores", '<div class="grp">' + g0("Valuation", [["P/L", K.num(x.pl, 1)], ["P/VP", K.num(x.pvp, 1)], ["EV/EBITDA", K.num(o.evEbitda, 1)]]) + g0("Eficiência", [["Margem bruta", pc(o.mb)], ["Margem EBITDA", pc(o.me)], ["Margem líquida", pc(o.ml)]]) + g0("Rentabilidade", [["ROE", pc(x.roe)], ["ROA", pc(o.roa)]]) + g0("Dividendos", [["Dividend yield", K.pc(x.dy)], ["Payout", x.dy && x.pl ? K.pc(x.dy * x.pl, 0) : "—"]]) + g0("Endividamento", [["Liquidez corrente", K.num(o.liqc, 1)]].concat(o.divEbitda == null ? [] : [["Dív. líquida / EBITDA", K.num(o.divEbitda, 1)]])) + '</div>');
       }
       var r = K.rnd(x.t + "ind"), g = function (t, l) { return '<div><h4>' + t + '</h4>' + ln(l) + '</div>'; };
       return K.card("Indicadores", '<div class="grp">' + g("Valuation", [["P/L", K.num(x.pl, 1)], ["P/VP", K.num(x.pvp, 1)], ["EV/EBITDA", K.num(r(5, 24), 1)], ["P/Receita", K.num(r(1, 9), 1)]]) + g("Eficiência", [["Margem bruta", K.pc(r(30, 70), 1)], ["Margem EBITDA", K.pc(r(18, 48), 1)], ["Margem líquida", K.pc(r(8, 34), 1)]]) + g("Rentabilidade", [["ROE", K.pc(x.roe, 1)], ["ROA", K.pc(r(4, 22), 1)], ["ROIC", K.pc(r(8, 35), 1)]]) + g("Dividendos", [["Dividend yield", K.pc(x.dy)], ["Payout", x.dy ? K.pc(r(15, 70), 0) : "—"]]) + g("Endividamento", [["Dív. líquida / EBITDA", K.num(r(-0.4, 2.6), 1)], ["Liquidez corrente", K.num(r(0.8, 2.6), 1)]]) + g("Crescimento", [["Receita, 5 anos", K.pc(r(3, 24), 1)], ["Lucro, 5 anos", K.pc(r(-2, 30), 1)]]) + '</div>');
+    },
+    /* balanços anuais da empresa, em dólar */
+    "Resultados": function (x) {
+      var l = (x.br && x.br.anos || []).filter(function (a) { return a[1] != null || a[2] != null; }); if (!l.length) return "";
+      var din = function (v) { var m = v == null ? 0 : Math.abs(v); return v == null ? "—" : (v < 0 ? "−" : "") + "US$ " + (m >= 1e9 ? K.num(m / 1e9, m >= 1e11 ? 0 : 1) + " bi" : K.num(m / 1e6, 0) + " mi"); }, ordem = l.slice().reverse();
+      var barras = function (i) { return K.barras(ordem.filter(function (a) { return a[i] != null; }).map(function (a) { return [String(a[0]), a[i]]; }), din); };
+      return '<div class="two-c">' + K.card("Receita por ano", barras(1)) + K.card("Lucro por ano", barras(2)) + '</div>' +
+        K.card("Resultados por ano", K.tb(["Ano", "Receita", "Lucro", "Margem líquida", "Patrimônio"], l.map(function (a) { return [a[0], din(a[1]), din(a[2]), a[1] > 0 && a[2] != null ? K.pc(a[2] / a[1] * 100, 1) : "—", din(a[3])]; })));
     },
     "Histórico": function (x) {
       var r = K.rnd(x.t + "h"), anos = [2026, 2025, 2024, 2023, 2022];
@@ -159,8 +167,8 @@
     },
     "Índices": function (x) { return comparaIndice(x); },
     "Comparação": function (x) {
-      var par = (x.fora ? K.FORA : U[x.cl]).filter(function (y) { return y.t !== x.t && y.fora === x.fora; }).sort(function (a, b) { return (b.s === x.s) - (a.s === x.s) || (x.fora ? b.liq - a.liq : b.vm - a.vm); }).slice(0, 4);
-      var cols = x.cl === "fiis" ? [["P/VP", function (y) { return K.num(y.pvp); }], ["DY", function (y) { return K.pc(y.dy); }], ["Segmento", function (y) { return y.s; }]] : x.cl === "stocks" || x.cl === "bdrs" ? [["P/L", function (y) { return K.num(y.pl, 1); }], ["DY", function (y) { return K.pc(y.dy); }], ["ROE", function (y) { return K.pc(y.roe, 1); }]] : [["Categoria", function (y) { return y.s; }]];
+      var par = (x.fora ? K.FORA : U[x.cl]).filter(function (y) { return y.t !== x.t && y.fora === x.fora && !(x.emp && y.emp === x.emp && x.eua); }).sort(function (a, b) { return (b.s === x.s) - (a.s === x.s) || (x.fora ? b.liq - a.liq : b.vm - a.vm); }).slice(0, 4);
+      var cols = x.cl === "fiis" ? [["P/VP", function (y) { return K.num(y.pvp); }], ["DY", function (y) { return K.pc(y.dy); }], ["Segmento", function (y) { return y.s; }]] : x.cl === "stocks" || x.cl === "bdrs" ? [["P/L", function (y) { return K.num(y.pl, 1); }], ["DY", function (y) { return K.pc(y.dy); }], ["ROE", function (y) { return K.pc(y.roe, 1); }]] : x.cl === "reits" ? [["P/VP", function (y) { return K.num(y.pvp, 1); }], ["DY", function (y) { return K.pc(y.dy); }], ["Segmento", function (y) { return y.s; }]] : [["Categoria", function (y) { return y.s; }]];
       return K.card("Comparação com semelhantes", K.tb(["Ativo", "Preço", "Dia", "12 meses"].concat(cols.map(function (c) { return c[0]; })), [x].concat(par).map(function (y) { return [K.nome(y), K.din(y), K.pct(y.d), K.pct(y.a)].concat(cols.map(function (c) { return c[1](y); })); })), '<a class="mais" href="#/comparador?c=' + x.cl + '">Abrir comparador</a>');
     },
     "Critérios": function (x) {
@@ -182,8 +190,8 @@
     "Dividendos": function (x) {
       if (x.real) {
         var y0 = new Date().getFullYear(), anosR = [y0 - 4, y0 - 3, y0 - 2, y0 - 1, y0].map(function (a) { return [String(a), BR.pagos(x.prov, a)]; }), un = x.cl === "fiis" || x.cl === "etfs" ? "cota" : x.cl === "bdrs" ? "BDR" : "ação";
-        if (!x.prov.length) return x.cur === "US$" ? "" : K.card("Dividendos", '<p class="mut">Sem distribuições registradas.</p>');
-        return '<div class="two-c">' + K.card("Distribuído por ano, por " + un, K.barras(anosR, function (v) { return K.din(x, v); })) + K.card("Pagamentos", '<div class="rola">' + K.tb(["Tipo", "Data com", "Pagamento", "Valor"], x.prov.slice(0, 16).map(function (p) { return [p[0], BR.curta(p[1]), BR.curta(p[2]), K.din(x, p[3])]; })) + '</div><p class="aviso">' + (x.cl === "stocks" || x.cl === "reits" ? " Valor bruto por ação, pelo registro do BDR; a data com é a do BDR." : "") + '</p>') + '</div>';
+        if (!x.prov.length) return x.cur === "US$" || x.cl === "etfs" ? "" : K.card("Dividendos", '<p class="mut">Sem distribuições registradas.</p>');
+        return '<div class="two-c">' + K.card("Distribuído por ano, por " + un, K.barras(anosR, function (v) { return K.din(x, v); })) + K.card("Pagamentos", '<div class="rola">' + (x.cur === "US$" ? K.tb(["Data com", "Valor", "% do preço de hoje"], x.prov.slice(0, 24).map(function (p) { return [BR.curta(p[1]), K.din(x, p[3]), K.pc(p[3] / x.p * 100)]; })) : K.tb(["Tipo", "Data com", "Pagamento", "Valor"], x.prov.slice(0, 16).map(function (p) { return [p[0], BR.curta(p[1]), BR.curta(p[2]), K.din(x, p[3])]; }))) + '</div>') + '</div>';
       }
       if (!x.dy) return K.card("Dividendos", '<p class="mut">Sem distribuições nos últimos 12 meses (exemplo).</p>');
       var r = K.rnd(x.t + "div"), mensal = x.cl === "fiis", anual = x.p * x.dy / 100, datas = mensal ? ["12/12/26", "13/11/26", "14/10/26", "12/09/26", "14/08/26", "14/07/26", "13/06/26", "14/05/26", "12/04/26", "14/03/26", "14/02/26", "14/01/26"] : ["15/12/26", "15/09/26", "15/06/26", "15/03/26"];
@@ -208,7 +216,7 @@
       }
       return "";
     },
-    "Estrutura": function (x) { if (x.fora) return K.card("Estrutura", K.kps([["Sede do fundo", x.fora === "IRL" ? "Irlanda" : "Estados Unidos"], ["Negociação", x.fora === "IRL" ? "Bolsa de Londres" : "Bolsas dos EUA"], ["Moeda", "Dólar"], ["Liquidez diária", liqUS(x)]].concat(x.renda == null ? [] : [["Dividendos", x.renda ? "Paga ao cotista" : "Reinveste no fundo"]]))); if (x.real) { var o = x.br; return K.card("Estrutura e custos", K.kps([["Patrimônio", o.patr ? "R$ " + K.num(o.patr, 2) + " bi" : "—"], ["Liquidez diária", x.liq ? (x.cur || "R$") + " " + K.num(x.liq, 1) + " mi" : "—"], ["Cotistas", o.cotistas ? K.milhar(o.cotistas) : "—"], ["Valor patrimonial da cota", o.vpc ? K.brl(o.vpc) : "—"], ["Negociação", "Na B3"]])); } return ""; },
+    "Estrutura": function (x) { if (x.fora) return K.card("Estrutura", K.kps([["Dividend yield", x.renda === 0 ? "Reinveste" : K.pc(x.dy)], ["Sede do fundo", x.fora === "IRL" ? "Irlanda" : "Estados Unidos"], ["Negociação", x.fora === "IRL" ? "Bolsa de Londres" : "Bolsas dos EUA"], ["Moeda", "Dólar"], ["Liquidez diária", liqUS(x)]].concat(x.renda == null ? [] : [["Dividendos", x.renda ? "Paga ao cotista" : "Reinveste no fundo"]]))); if (x.real) { var o = x.br; return K.card("Estrutura e custos", K.kps([["Patrimônio", o.patr ? "R$ " + K.num(o.patr, 2) + " bi" : "—"], ["Liquidez diária", x.liq ? (x.cur || "R$") + " " + K.num(x.liq, 1) + " mi" : "—"], ["Cotistas", o.cotistas ? K.milhar(o.cotistas) : "—"], ["Valor patrimonial da cota", o.vpc ? K.brl(o.vpc) : "—"], ["Negociação", "Na B3"]])); } return ""; },
     "Mês a mês": function (x) { return K.card("Rentabilidade mês a mês", mesames(x.t)); },
     "Conversor": function (x) {
       var idq = K.id("cq"), ido = K.id("co");
@@ -218,7 +226,7 @@
     "Sobre": function (x) {
       var o = x.br || {};
       var onde = x.fora === "IRL" ? "Bolsa de Londres" : x.cur === "US$" ? "Bolsas dos EUA" : x.cl === "criptomoedas" ? "Corretoras de cripto, 24h" : "B3";
-      var linhas = [["Nome", o.nome && K.esc(o.nome)], ["Código", x.t], ["Categoria", x.s], ["Gestão", o.gestao && K.esc(o.gestao)], ["Administrador", o.adm && K.esc(o.adm)], ["CNPJ", o.cnpj && K.esc(o.cnpj)], ["Cotas emitidas", o.cotas && K.milhar(o.cotas)], ["Negociado em", onde]];
+      var linhas = [["Nome", o.nome && K.esc(o.nome)], ["Código", x.t], ["Categoria", x.s], ["Gestão", o.gestao && K.esc(o.gestao)], ["Administrador", o.adm && K.esc(o.adm)], ["CNPJ", o.cnpj && K.esc(o.cnpj)], ["Cotas emitidas", o.cotas && K.milhar(o.cotas)], ["Negociado em", onde], ["BDR na B3", x.b3 && (K.achar("bdrs", x.b3) ? '<a class="mais" href="#/bdrs/' + x.b3.toLowerCase() + '">' + x.b3 + '</a>' : x.b3)], ["Ação nos EUA", x.cl === "bdrs" && U.stocks.concat(U.reits).filter(function (y) { return y.b3 === x.t; }).map(function (y) { return '<a class="mais" href="' + K.href(y) + '">' + y.t + '</a>'; })[0]]];
       return K.card("Sobre " + x.n, ln(linhas.filter(function (l) { return l[1]; })));
     }
   };

@@ -32,7 +32,7 @@ h4{font-size:12px;font-weight:700;margin:0 0 8px;color:var(--t2)}
 .card{background:var(--card);border:1px solid var(--ln);border-radius:var(--r);margin-bottom:12px}
 .card>header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 16px;border-bottom:1px solid var(--ln)}
 .cb{padding:14px 16px}
-.mais{font-size:12px;color:var(--ac);font-weight:700}
+.mais{font-size:12px;color:var(--ac);font-weight:700}button.mais{border:0;background:none;padding:4px 0;cursor:pointer;font-family:inherit}
 /* esqueleto (shimmer) */
 .sh{display:block;height:8px;border-radius:4px;background:linear-gradient(90deg,#EDEEF1 25%,#F6F7F9 50%,#EDEEF1 75%);background-size:200% 100%;animation:sh 1.6s infinite linear;margin:6px 0}
 @keyframes sh{to{background-position:-200% 0}}
@@ -477,3 +477,5 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .arts{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}.arts .tc b{font-size:15px;line-height:1.35;margin:6px 0}.arts .tc p{color:var(--t2);font-size:13.5px;margin:0 0 10px}.card .arts{margin-bottom:0!important}
 .artigo{padding:26px 28px}.artigo>:is(p,ul,h2){max-width:720px}.artigo h1{margin:6px 0 8px}.artigo .lide{font-size:17px;color:var(--t2);margin:0 0 20px}.artigo p,.artigo li{font-size:15.5px;line-height:1.65}.artigo h2{font-size:18px;margin:24px 0 6px}.artigo ul{margin:6px 0 0;padding-left:20px}.artigo li{margin:0 0 8px}.artigo .tw{max-width:720px;margin:10px 0}
 .leitura{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;align-items:start}.leitura aside .gridl{grid-template-columns:1fr}@media(max-width:900px){.leitura{grid-template-columns:minmax(0,1fr)}}@media(max-width:600px){.artigo{padding:20px 16px}}
+/* rankings e setores: título comprido quebra em duas linhas para a tabela caber na página */
+@media(min-width:861px){.tb.tb-a th,.tb.tb-a th button{white-space:normal}.tb.tb-a th button{text-align:inherit}.tb.tb-a th{vertical-align:bottom}.tb.tb-a :is(th,td){padding-left:9px;padding-right:9px}}

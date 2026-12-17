@@ -39,9 +39,10 @@ window.logo = function(t, cls){
   var CORES = ["#2D5A4C","#3E6C8F","#8A5A44","#5B4B8A","#7A6A2F","#9A4455","#2F6F6A","#4A4F5C"];
   var BDR = {NVDA:"NVDC34", GOOGL:"GOGL34", AMZN:"AMZO34", KO:"COCA34", PG:"PGCO34"};
   var CRIPTO = ["BTC","ETH","USDT","BNB","SOL"];
+  var EU = window.EU_LOGO || {}, tem = !(t in EU) || EU[t]; if (EU[t]) BDR[t] = EU[t];
   var s = 0; for (var i = 0; i < t.length; i++) s += t.charCodeAt(i) * (i + 1);
   var src = CRIPTO.indexOf(t) > -1 ? "https://cdn.jsdelivr.net/npm/cryptocurrency-icons@0.18.1/svg/color/" + t.toLowerCase() + ".svg"
                                    : "https://icons.brapi.dev/icons/" + (BDR[t] || t) + ".svg";
-  return '<span class="bd ' + (cls || "") + '" style="background:' + CORES[s % CORES.length] + '">' + t.slice(0, 2) +
-    '<img src="' + src + '" alt="" loading="lazy" onerror="this.remove()" onload="this.parentNode.classList.add(\'ok\')"></span>';
+  return '<span class="bd ' + (cls || "") + '" style="background:' + CORES[s % CORES.length] + '">' + t.slice(0, 2) + (!tem ? '</span>' :
+    '<img src="' + src + '" alt="" loading="lazy" onerror="this.remove()" onload="this.parentNode.classList.add(\'ok\')"></span>');
 };

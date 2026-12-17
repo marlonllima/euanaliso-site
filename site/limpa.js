@@ -197,16 +197,22 @@
     if (s) TIPOS.forEach(function (c) { Object.keys(B[c[0]] || {}).forEach(function (t) { if (t.indexOf(s) === 0) r.push(item(t, c[1])); }); });
     /* todos os ativos da B3: pelo código e, quando sobra espaço, pelo nome ("sabesp", "itau") */
     if (s && H.onde) {
-      var limpo = function (x) { return x.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase(); }, ja = r.join(""), cod = [], nom = [], TP = { acoes: "Ação", fiis: "FII", etfs: "ETF", bdrs: "BDR" };
-      Object.keys(H.onde).forEach(function (t) { var o = H.onde[t]; if (ja.indexOf("<b>" + t + "</b>") >= 0) return; if (t.indexOf(s) === 0) cod.push(item(t, TP[o[0]])); else if (s.length > 2 && limpo(o[1]).indexOf(limpo(s)) >= 0) nom.push(item(t, TP[o[0]])); });
-      r = r.concat(cod, nom);
+      var limpo = function (x) { return x.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase(); }, ja = r.join(""), cod = [], ini = [], nom = [], TP = { acoes: "Ação", fiis: "FII", etfs: "ETF", bdrs: "BDR", stocks: "Stock", reits: "REIT" };
+      Object.keys(H.onde).forEach(function (t) { var o = H.onde[t]; if (ja.indexOf("<b>" + t + "</b>") >= 0) return; if (t.indexOf(s) === 0) cod.push(item(t, TP[o[0]])); else if (s.length > 2) { var onde = limpo(o[1]).indexOf(limpo(s)); if (onde >= 0) (onde ? nom : ini).push(item(t, TP[o[0]])); } });
+      r = r.concat(cod, ini, nom); /* nome que começa com o que foi digitado vem antes */
       /* o código digitado por inteiro vem na frente: "IVV" não é o IVVB11 */
       var exato = r.filter(function (x) { return x.indexOf("<b>" + s + "</b>") >= 0; }); r = exato.concat(r.filter(function (x) { return exato.indexOf(x) < 0; }));
     }
     res.innerHTML = s ? r.slice(0, 7).join("") || "<p>Nenhum ativo com esse código ou nome. Tente PETR4 ou HGLG11.</p>" : "<p>Mais buscados</p>" + [["PETR4", "Ação"], ["VALE3", "Ação"], ["ITUB4", "Ação"], ["HGLG11", "FII"], ["KNCR11", "FII"], ["IVVB11", "ETF"]].map(function (x) { return item(x[0], x[1]); }).join("");
     res.style.display = "block";
   }
-  q.onfocus = q.oninput = busca;
+  /* as americanas entram na busca no primeiro toque no campo */
+  var pediu = false;
+  function americanas() {
+    if (pediu || !H.eua) return; pediu = true;
+    var e = document.createElement("script"); e.src = "eua/lista.js"; e.onload = function () { H.eua(window.EU_EUA); if (document.activeElement === q) busca(); }; document.head.appendChild(e);
+  }
+  q.onfocus = function () { americanas(); busca(); }; q.oninput = busca;
   q.onkeydown = function (e) { if (e.key === "Escape") { res.style.display = "none"; q.blur(); } if (e.key === "Enter" && q.value.trim()) { var a = res.querySelector("a"); if (a) location.href = a.href; } };
   document.addEventListener("pointerdown", function (e) { if (!e.target.closest(".sb")) res.style.display = "none"; });
 })();

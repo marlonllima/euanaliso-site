@@ -20,8 +20,8 @@ var CL = {
     rank: [["Maiores dividendos", "maior-dividend-yield"], ["Mais buscados", "mais-buscados"], ["Maior valor patrimonial", "maior-valor-patrimonial"], ["Maior liquidez", "maior-liquidez"]],
     ferr: [["Rastreador de FIIs", "rastreador?c=fiis"], ["Comparador de FIIs", "comparador?c=fiis"], ["Agenda de dividendos", "agenda-dividendos?c=fiis"], ["Fatos relevantes", "fatos-relevantes?c=fiis"], ["Meu preço-alvo", "preco-alvo"]] },
   stocks: { n: "Stocks (EUA)", bus: ["AAPL", "MSFT", "GOOGL", "GOOG", "NVDA", "AMZN", "TSM", "SPCX", "META", "TSLA"],
-    lst: [["Financeiro", "setores/financeiro"], ["Energia", "setores/energia"], ["Tecnologia", "setores/tecnologia"], ["Saúde", "setores/saude"]],
-    rank: [["Maiores dividendos", "maiores-dividend-yield"], ["Maior valor de mercado", "maiores-valor-de-mercado"], ["Preço ÷ conta de Graham", "mais-baratas-graham"], ["Maiores margens líquidas", "maiores-margens-liquidas"]],
+    lst: [["Tecnologia", "setores/tecnologia"], ["Financeiro", "setores/financeiro"], ["Saúde", "setores/saude"], ["Consumo", "setores/consumo"], ["Comunicação", "setores/comunicacao"], ["Indústria", "setores/industria"], ["Energia", "setores/energia"], ["Materiais básicos", "setores/materiais-basicos"], ["Utilidade pública", "setores/utilidade-publica"], ["Transporte", "setores/transporte"]],
+    rank: [["Maiores dividendos", "maiores-dividend-yield"], ["Maior valor de mercado", "maiores-valor-de-mercado"], ["Maiores altas do dia", "maiores-altas"], ["Maiores altas em 12 meses", "maiores-altas-12m"], ["Maiores lucros", "maiores-lucros"], ["Maiores receitas", "maiores-receitas"], ["Maiores margens líquidas", "maiores-margens-liquidas"], ["Preço ÷ conta de Graham", "mais-baratas-graham"]],
     ferr: [["Rastreador de stocks", "rastreador?c=stocks"], ["Comparador de stocks", "comparador?c=stocks"], ["Agenda de dividendos", "agenda-dividendos?c=stocks"], ["Radar de dividendos", "radar-dividendos?c=stocks"], ["Meu preço-alvo", "preco-alvo"]] },
   etfs: { n: "ETFs", bus: ["IVVB11", "GOLD11", "BOVA11", "NASD11", "WRLD11", "DIVO11", "HASH11", "SPYI11", "LFTB11", "SPXB11"],
     lst: [["ETFs nacionais", "categoria/nacionais"], ["ETFs americanos", "categoria/americanos"], ["ETFs irlandeses", "categoria/irlandeses"], ["ETFs de renda fixa", "categoria/renda-fixa"]],
@@ -85,10 +85,10 @@ function pg(r, t, sec, tipo, plano, fonte, extra) { var o = { r: r, t: t, sec: s
   Object.keys(GRUPOS).forEach(function (g) { pg(g, GRUPOS[g].n, "Mercado", "grupo", "free", g === "moedas" ? "BCB" : "Brapi, B3, BCB", { g: g }); });
   pg("renda-fixa", "Renda fixa", "Mercado", "rendafixa", "depois", "Anbima, emissores");
   pg("tesouro-direto", "Tesouro Direto", "Mercado", "tesouro", "free", "brapi.dev");
-  pg("rastreador", "Rastreador de ativos", "Ferramentas", "rastreador", "pro", "Brapi", { abas: ["acoes", "fiis", "stocks", "bdrs"] });
-  pg("comparador", "Comparador de ativos", "Ferramentas", "comparador", "free", "Brapi", { abas: ["acoes", "fiis", "stocks", "bdrs"] });
+  pg("rastreador", "Rastreador de ativos", "Ferramentas", "rastreador", "pro", "Brapi", { abas: ["acoes", "fiis", "stocks", "reits", "bdrs"] });
+  pg("comparador", "Comparador de ativos", "Ferramentas", "comparador", "free", "Brapi", { abas: ["acoes", "fiis", "stocks", "reits", "etfs", "bdrs"] });
   pg("agenda-dividendos", "Agenda de dividendos", "Ferramentas", "agenda", "free", "Brapi, B3", { abas: ["acoes", "fiis", "bdrs", "etfs", "stocks"] });
-  pg("radar-dividendos", "Radar de dividendos inteligente", "Ferramentas", "radar", "pro", "Calculado do histórico de proventos", { abas: ["acoes", "stocks", "etfs"] });
+  pg("radar-dividendos", "Radar de dividendos inteligente", "Ferramentas", "radar", "pro", "Calculado do histórico de proventos", { abas: ["acoes", "stocks", "reits", "etfs"] });
   pg("agenda-resultados", "Agenda de resultados", "Ferramentas", "resultados", "free", "B3, CVM");
   pg("fatos-relevantes", "Fatos relevantes e comunicados", "Ferramentas", "fatos", "free", "CVM", { abas: ["acoes", "fiis", "etfs"] });
   pg("small-caps", "Listas de small caps", "Ferramentas", "ranking", "free", "Brapi, B3", { cl: "acoes" });
