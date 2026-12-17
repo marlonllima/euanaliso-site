@@ -1,5 +1,11 @@
-/* coletado pela brapi.dev em 2026-12-17T13:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-17T14:40-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "Dólar pode despencar mais rápido que em 2000 se lucros de IA frustrarem, alerta Deutsche Bank",
+  "link": "https://timesbrasil.com.br/mundo/dolar/dolar-queda-acoes-inteligencia-artificial-deutsche-bank/",
+  "quando": "17/12 14:00",
+  "fonte": "Times Brasil"
+ },
  {
   "t": "Juro real 2 pontos menor pode render 30% a título IPCA+ de 15 anos",
   "link": "https://www.seudinheiro.com/2026/renda-fixa/tesouro-ipca-pode-valorizar-ate-30-se-as-taxas-cairem-veja-os-calculos-da-fgv-mlim/",
@@ -7,16 +13,16 @@ window.NOTICIAS = [
   "fonte": "Seu Dinheiro"
  },
  {
+  "t": "Durigan tira R$ 24 bi do balanço do BRB e deixa a dívida com o GDF",
+  "link": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/plano-para-brb-preve-repasse-de-divida-de-r-24-bi-ao-distrito-federal",
+  "quando": "17/12 12:51",
+  "fonte": "Agência Brasil"
+ },
+ {
   "t": "Ataques com IA expõem 12,5 mil servidores e pressionam bancos a reforçar defesas",
   "link": "https://neofeed.com.br/inovacao/a-corrida-dos-bancos-para-erguer-um-novo-escudo-digital-na-era-da-ia/",
   "quando": "17/12 12:45",
   "fonte": "NeoFeed"
- },
- {
-  "t": "Subsídios a combustíveis de R$ 60 bilhões levam déficit a 0,4% do PIB em 2026",
-  "link": "https://g1.globo.com/economia/noticia/2026/12/17/governo-deve-fechar-2026-com-deficit-de-ate-r-60-bilhoes-estima-durigan.ghtml",
-  "quando": "17/12 12:25",
-  "fonte": "g1"
  },
  {
   "t": "Diretor do BC não descarta recessão com dois trimestres de queda do PIB",
@@ -65,11 +71,5 @@ window.NOTICIAS = [
   "link": "https://www.suno.com.br/noticias/azquest-cortes-selic-segundo-trimestre-2027-fs/",
   "quando": "17/12 10:42",
   "fonte": "Suno Notícias"
- },
- {
-  "t": "Fed deve subir juros mais algumas vezes em 2027, projeta Hammack",
-  "link": "https://www.infomoney.com.br/economia/hammack-diz-que-sao-necessarios-mais-alguns-aumentos-de-juros-pelo-fed/",
-  "quando": "17/12 10:34",
-  "fonte": "InfoMoney"
  }
 ];
