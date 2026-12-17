@@ -1,13 +1,43 @@
-/* coletado pela brapi.dev em 2026-12-17T11:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-17T12:40-03:00 */
 window.NOTICIAS = [
  {
-  "t": "BC vê 33% de chance de recessão no Brasil em 2027 e corta projeção de PIB para 0,7%",
+  "t": "Durigan prevê déficit primário de até R$ 60 bilhões em 2026, cerca de 0,4% do PIB",
+  "link": "https://g1.globo.com/economia/noticia/2026/12/17/governo-deve-fechar-2026-com-deficit-de-ate-r-60-bilhoes-estima-durigan.ghtml",
+  "quando": "17/12 12:25",
+  "fonte": "g1"
+ },
+ {
+  "t": "Diretor do BC não descarta recessão com dois trimestres de queda do PIB",
+  "link": "https://g1.globo.com/economia/noticia/2026/12/17/banco-central-nao-descarta-risco-de-recessao-na-economia.ghtml",
+  "quando": "17/12 12:09",
+  "fonte": "g1"
+ },
+ {
+  "t": "Dólar acima de R$ 5,70 e juro alto nos EUA sustentam busca por renda em moeda forte",
+  "link": "https://www.moneytimes.com.br/renda-em-dolar-veja-como-se-beneficiar-de-cenario-com-juros-altos-nos-eua-lbrdbb122/",
+  "quando": "17/12 11:45",
+  "fonte": "Money Times"
+ },
+ {
+  "t": "Comunicado do Copom move 14 pontos-base no DI de 2 anos, diz XP",
+  "link": "https://www.infomoney.com.br/onde-investir/galipolo-ou-copom-xp-mede-o-que-mais-movimenta-os-juros-futuros/",
+  "quando": "17/12 11:34",
+  "fonte": "InfoMoney"
+ },
+ {
+  "t": "Um terço do Pré-Copom vê contração em 2027; BC corta PIB para 0,7%",
   "link": "https://valor.globo.com/brasil/noticia/2026/12/17/um-terco-dos-participantes-do-questionario-pre-copom-do-bc-ve-risco-de-contracao-da-economia-em-2027.ghtml",
   "quando": "17/12 11:21",
   "fonte": "Valor Econômico"
  },
  {
-  "t": "Galípolo vê ajuste fiscal difícil com 90% de despesas obrigatórias",
+  "t": "Brasil importa mais de 80% dos fertilizantes e safra 2027 depende do câmbio",
+  "link": "https://timesbrasil.com.br/empresas-e-negocios/agro/fertilizantes-importados-brasil-dolar-conflitos-2027/",
+  "quando": "17/12 11:20",
+  "fonte": "Times Brasil"
+ },
+ {
+  "t": "Galípolo vê ajuste fiscal na direção correta e cita 90% de despesas obrigatórias",
   "link": "https://g1.globo.com/economia/noticia/2026/12/17/presidente-do-banco-central-diz-desafio-de-reequilibrar-contas-publicas-e-dificil-mas-aponta-melhora-com-os-pacotes-fiscais.ghtml",
   "quando": "17/12 10:55",
   "fonte": "g1"
@@ -25,6 +55,12 @@ window.NOTICIAS = [
   "fonte": "Suno Notícias"
  },
  {
+  "t": "Fed deve subir juros mais algumas vezes em 2027, projeta Hammack",
+  "link": "https://www.infomoney.com.br/economia/hammack-diz-que-sao-necessarios-mais-alguns-aumentos-de-juros-pelo-fed/",
+  "quando": "17/12 10:34",
+  "fonte": "InfoMoney"
+ },
+ {
   "t": "Famílias atingem 50,1% de endividamento em agosto, recorde histórico",
   "link": "https://valor.globo.com/brasil/noticia/2026/12/17/endividamento-das-familias-mantem-se-elevado-desde-2021-e-atingiu-recorde-501percent-em-agosto-afirma-bc.ghtml",
   "quando": "17/12 10:24",
@@ -34,42 +70,6 @@ window.NOTICIAS = [
   "t": "Petrobras e Vale puxam alta de 1,15% e Ibovespa volta aos 165 mil pontos",
   "link": "https://www.infomoney.com.br/mercados/ibovespa-hoje-bolsa-de-valores-ao-vivo-17122026/",
   "quando": "17/12 10:11",
-  "fonte": "InfoMoney"
- },
- {
-  "t": "Inflação e juros altos preocupam 69% dos eleitores, aponta pesquisa PoderData",
-  "link": "https://timesbrasil.com.br/brasil/inflacao-e-juros-altos-sao-a-maior-preocupacao-economica-de-quase-7-em-cada-10-brasileiros/",
-  "quando": "17/12 10:06",
-  "fonte": "Times Brasil"
- },
- {
-  "t": "BC vê nova cesta do IPCA cortar até 0,06 ponto da inflação de 2027",
-  "link": "https://www.infomoney.com.br/economia/nova-cesta-de-referencia-do-ipca-tera-pouco-efeito-na-inflacao-projetada-para-2027/",
-  "quando": "17/12 10:02",
-  "fonte": "InfoMoney"
- },
- {
-  "t": "Focus mantém Selic em 13% para 2027 e vê IPCA acima da meta",
-  "link": "https://www.suno.com.br/noticias/selic-em-2027-projecoes-mercado/",
-  "quando": "17/12 10:00",
-  "fonte": "Suno Notícias"
- },
- {
-  "t": "Gestores da Itaú Asset elegem quatro ações para 2027",
-  "link": "https://www.suno.com.br/noticias/onde-investir-em-2027-acoes-setores-bolsa/",
-  "quando": "17/12 10:00",
-  "fonte": "Suno Notícias"
- },
- {
-  "t": "Juros futuros caem à espera de Galípolo; DI para 2028 vai a 13,605%",
-  "link": "https://valor.globo.com/financas/noticia/2026/12/17/juros-futuros-operam-em-queda-em-dia-de-entrevista-de-galipolo.ghtml",
-  "quando": "17/12 09:43",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "Brasil leva à OMC sobretaxas dos EUA que chegam a 37,5% e seguem valendo",
-  "link": "https://www.infomoney.com.br/mundo/painel-da-omc-examinara-tarifas-adicionais-dos-eua-sobre-produtos-brasileiros/",
-  "quando": "17/12 09:40",
   "fonte": "InfoMoney"
  }
 ];
