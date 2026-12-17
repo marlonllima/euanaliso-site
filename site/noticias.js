@@ -1,5 +1,47 @@
-/* coletado pela brapi.dev em 2026-12-17T17:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-17T20:01-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "CMN veta escritório virtual como sede e fixa 12 meses para início das operações",
+  "link": "https://valor.globo.com/financas/noticia/2026/12/17/cmn-probe-escritrios-virtuais-como-sede-de-instituies-financeiras.ghtml",
+  "quando": "17/12 19:05",
+  "fonte": "Valor Econômico"
+ },
+ {
+  "t": "Real se valoriza e derruba dólar para R$ 5,67",
+  "link": "https://www.infomoney.com.br/mercados/moedas-globais-dolar-cai-com-apetite-por-risco-nos-eua-euro-sobe-apos-bce/",
+  "quando": "17/12 18:53",
+  "fonte": "InfoMoney"
+ },
+ {
+  "t": "Congresso flexibiliza corte de 30% e gatilhos do pacote fiscal na LDO de 2027",
+  "link": "https://www.estadao.com.br/economia/orcamento-2027-congresso-usa-ldo-para-flexibilizar-gatilhos-do-pacote-de-ajuste-fiscal/",
+  "quando": "17/12 18:40",
+  "fonte": "Estadão"
+ },
+ {
+  "t": "Ibovespa fecha em alta de 0,87% e recupera os 165 mil pontos com Petrobras",
+  "link": "https://bpmoney.com.br/mercado/ibovespa-sobe-087-fecha-165-mil-pontos-dolar-recua/",
+  "quando": "17/12 18:18",
+  "fonte": "BP Money"
+ },
+ {
+  "t": "Orçamento de 2027 reserva R$ 4,9 bi da Cide-Digital para investimentos",
+  "link": "https://timesbrasil.com.br/brasil/congresso-preve-r-49-bilhoes-em-recursos-das-big-techs-para-investimentos-saude-e-seguranca-em-2027/",
+  "quando": "17/12 17:58",
+  "fonte": "Times Brasil"
+ },
+ {
+  "t": "Trump diz estar decepcionado com Warsh e defende juros mais baixos nos EUA",
+  "link": "https://valor.globo.com/financas/noticia/2026/12/17/trump-se-diz-decepcionado-com-warsh-no-fed-e-afirma-que-cortes-nos-juros-poderiam-ajudar-a-pagar-dvida.ghtml",
+  "quando": "17/12 17:53",
+  "fonte": "Valor Econômico"
+ },
+ {
+  "t": "Juros do Minha Casa, Minha Vida caem a 7,5% e teto sobe para R$ 290 mil",
+  "link": "https://valor.globo.com/brasil/noticia/2026/12/17/conselho-do-fgts-aprova-reducao-de-juros-e-aumento-dos-limites-em-faixas-do-minha-casa-minha-vida.ghtml",
+  "quando": "17/12 17:06",
+  "fonte": "Valor Econômico"
+ },
  {
   "t": "86% dos gestores esperam que imposto a títulos bancários ajude fundos de infra",
   "link": "https://valor.globo.com/financas/noticia/2026/12/17/para-gestores-tributacao-de-titulos-bancarios-deve-beneficiar-fundos-de-infra-aponta-pesquisa.ghtml",
@@ -25,51 +67,9 @@ window.NOTICIAS = [
   "fonte": "InfoMoney"
  },
  {
-  "t": "Superávit de até 2% do PIB até 2030 é cenário visto com Trabuco na Fazenda",
-  "link": "https://www.estadao.com.br/economia/fernando-dantas/os-incentivos-de-lula-para-sustentar-trabuco/",
-  "quando": "17/12 14:31",
-  "fonte": "Estadão"
- },
- {
-  "t": "Dólar pode despencar mais rápido que em 2000 se lucros de IA frustrarem, alerta Deutsche Bank",
-  "link": "https://timesbrasil.com.br/mundo/dolar/dolar-queda-acoes-inteligencia-artificial-deutsche-bank/",
-  "quando": "17/12 14:00",
+  "t": "Trump condiciona salvaguardas de IA à China e defende restrição a chips avançados",
+  "link": "https://timesbrasil.com.br/mundo/trump-afirma-que-eua-nao-adotarao-salvaguardas-para-ia-se-china-nao-fizer-o-mesmo/",
+  "quando": "17/12 19:29",
   "fonte": "Times Brasil"
- },
- {
-  "t": "Galípolo diz que BC pode enviar 3ª carta de inflação em fevereiro de 2027",
-  "link": "https://valor.globo.com/financas/noticia/2026/12/17/cenario-de-eventual-descumprimento-da-meta-de-inflacao-e-diferente-dos-anteriores-diz-presidente-do-bc.ghtml",
-  "quando": "17/12 13:32",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "Juro real 2 pontos menor pode render 30% a título IPCA+ de 15 anos",
-  "link": "https://www.seudinheiro.com/2026/renda-fixa/tesouro-ipca-pode-valorizar-ate-30-se-as-taxas-cairem-veja-os-calculos-da-fgv-mlim/",
-  "quando": "17/12 13:10",
-  "fonte": "Seu Dinheiro"
- },
- {
-  "t": "Embrapii e MCTI destinam até R$ 60 mi a centro de pesquisa em minerais críticos",
-  "link": "https://www.infomoney.com.br/mercados/transicao-energetica-brasil-investira-ate-r-60-mi-em-pesquisa-de-minerais-criticos/",
-  "quando": "17/12 17:33",
-  "fonte": "InfoMoney"
- },
- {
-  "t": "Brent salta 4% a US$ 89,66 com novos ataques a navios no Estreito de Ormuz",
-  "link": "https://valor.globo.com/financas/noticia/2026/12/17/petroleo-sobe-4percent-com-tensoes-no-oriente-medio.ghtml",
-  "quando": "17/12 17:29",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "FGTS reduz juro do Minha Casa, Minha Vida e eleva teto para R$ 290 mil",
-  "link": "https://valor.globo.com/brasil/noticia/2026/12/17/conselho-do-fgts-aprova-reducao-de-juros-e-aumento-dos-limites-em-faixas-do-minha-casa-minha-vida.ghtml",
-  "quando": "17/12 17:06",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "Rússia inclui Mar Negro em tréguas de 48 horas e promete retaliar",
-  "link": "https://valor.globo.com/mundo/noticia/2026/12/17/rssia-diz-que-cessar-fogo-com-ucrnia-no-fim-de-ano-vai-se-estender-ao-mar-negro.ghtml",
-  "quando": "17/12 17:00",
-  "fonte": "Valor Econômico"
  }
 ];
