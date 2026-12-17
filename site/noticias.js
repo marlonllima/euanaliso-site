@@ -1,75 +1,75 @@
-/* coletado pela brapi.dev em 2026-12-17T00:20-03:00 */
+/* coletado pela brapi.dev em 2026-12-17T07:40-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "Minidólar recua 0,41% e sinaliza risco de correção mais forte no curto prazo",
+  "link": "https://www.infomoney.com.br/mercados/minidolar-hoje-futuro-do-dolar-wdof27-17122026/",
+  "quando": "17/12 07:13",
+  "fonte": "InfoMoney"
+ },
+ {
+  "t": "BC divulga RPM do 4º trimestre com Selic a 13,75% e Congresso vota Orçamento de 2027",
+  "link": "https://www.infomoney.com.br/mercados/relatorio-politica-monetaria-orcamento-2027-bce-boj-agenda-17122026/",
+  "quando": "17/12 06:15",
+  "fonte": "InfoMoney"
+ },
+ {
+  "t": "Pix passa de 7 bilhões de transações por mês e abre caminho para pagamentos por agentes de IA",
+  "link": "https://valor.globo.com/inovacao/noticia/2026/12/17/do-pix-aos-pagamentos-agenticos-quando-a-ia-paga-mas-o-cliente-manda.ghtml",
+  "quando": "17/12 06:00",
+  "fonte": "Valor Econômico"
+ },
+ {
+  "t": "Samsung planeja investir US$ 133 bi em chips; futuros dos EUA sobem",
+  "link": "https://www.infomoney.com.br/mercados/dow-jones-futuro-avanca-com-anuncios-bilionarios-de-samsung-apple-e-anthropic/",
+  "quando": "17/12 05:52",
+  "fonte": "InfoMoney"
+ },
+ {
+  "t": "Bolsas asiáticas fecham em alta puxadas por tecnologia; petróleo sobe 2%",
+  "link": "https://valor.globo.com/financas/noticia/2026/12/17/bolsas-da-asia-encerram-em-alta-lideradas-por-acoes-de-tecnologia.ghtml",
+  "quando": "17/12 05:45",
+  "fonte": "Valor Econômico"
+ },
+ {
+  "t": "STF fixa parâmetros para valor de pedidos em reclamações trabalhistas na ADI 6002",
+  "link": "https://valor.globo.com/legislacao/coluna/stf-coloca-previsibilidade-no-centro-do-debate-trabalhista.ghtml",
+  "quando": "17/12 05:00",
+  "fonte": "Valor Econômico"
+ },
+ {
+  "t": "Fundos de ações no exterior rendem 25,27% ao ano em três anos de gestão ativa",
+  "link": "https://valor.globo.com/guia-de-fundos/fundos-de-investimento/noticia/2026/12/17/desempenho-dos-fundos-de-investimento-em-tres-anos-poe-a-prova-a-gestao-ativa.ghtml",
+  "quando": "17/12 05:00",
+  "fonte": "Valor Econômico"
+ },
+ {
+  "t": "Renda fixa domina 46% dos fundos com Selic projetada a 13% para 2027",
+  "link": "https://valor.globo.com/guia-de-fundos/fundos-de-investimento/noticia/2026/12/17/cautela-permanece-e-garante-o-protagonismo-da-renda-fixa-nos-fundos-em-2027.ghtml",
+  "quando": "17/12 05:00",
+  "fonte": "Valor Econômico"
+ },
+ {
+  "t": "Câmara aprova multa a bancos que negarem contas ou crédito a políticos",
+  "link": "https://valor.globo.com/politica/noticia/2026/12/17/camara-aprova-multa-a-banco-que-negar-servico-a-politico.ghtml",
+  "quando": "17/12 05:00",
+  "fonte": "Valor Econômico"
+ },
+ {
+  "t": "Gestores veem espaço para fundos prefixados em 2027, com Selic a 13%",
+  "link": "https://valor.globo.com/guia-de-fundos/fundos-de-investimento/noticia/2026/12/17/prefixado-volta-ao-radar-mas-exige-tolerancia-ao-risco.ghtml",
+  "quando": "17/12 05:00",
+  "fonte": "Valor Econômico"
+ },
+ {
+  "t": "Mdic quer fundo da 2ª etapa do ajuste fiscal junto com defesa comercial",
+  "link": "https://valor.globo.com/brasil/noticia/2026/12/17/novo-fundo-deve-ser-aliado-a-defesa-comercial-diz-mdic.ghtml",
+  "quando": "17/12 05:00",
+  "fonte": "Valor Econômico"
+ },
  {
   "t": "Licitações terão margem de preferência para bens reciclados e remanufaturados",
   "link": "https://www.infomoney.com.br/politica/senado-aprova-politica-nacional-de-economia-circular-texto-vai-a-sancao/",
   "quando": "16/12 23:55",
   "fonte": "InfoMoney"
- },
- {
-  "t": "São Paulo renegocia R$ 70 bi em dívidas com 66 mil contribuintes",
-  "link": "https://www.estadao.com.br/economia/coluna-da-broad/governo-de-sp-chega-a-r-70-bi-em-dividas-renegociadas/",
-  "quando": "16/12 21:59",
-  "fonte": "Estadão"
- },
- {
-  "t": "Exportações colombianas de US$ 2,1 bilhões ficam isentas de tarifa de 12,5% nos EUA",
-  "link": "https://www.infomoney.com.br/mundo/eua-e-colombia-fecham-acordo-comercial-que-reduz-tarifas-sobre-exportacoes/",
-  "quando": "16/12 21:34",
-  "fonte": "InfoMoney"
- },
- {
-  "t": "Citi prevê retomada de IPOs no Brasil só com juros mais baixos e cenário estável",
-  "link": "https://timesbrasil.com.br/programas-semanais/retomada-dos-ipos-depende-de-juros-menores-diz-andre-cury/",
-  "quando": "16/12 21:32",
-  "fonte": "Times Brasil"
- },
- {
-  "t": "Orçamento de 2027 de SP vai a sanção com R$ 411,2 bilhões e R$ 40 bilhões para investimentos",
-  "link": "https://valor.globo.com/politica/noticia/2026/12/16/assembleia-de-sp-aprova-oramento-de-2027-com-previso-de-alta-de-75-pontos-percentuais-na-receita.ghtml",
-  "quando": "16/12 21:07",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "Gecex mantém imposto de 12% sobre petróleo exportado até fevereiro de 2027",
-  "link": "https://g1.globo.com/economia/noticia/2026/12/16/camex-prorroga-por-mais-dois-meses-imposto-de-12percent-de-exportacao-para-petroleo.ghtml",
-  "quando": "16/12 20:12",
-  "fonte": "g1"
- },
- {
-  "t": "ANTT leva quase 10 mil km de ferrovias devolvidas ao mercado",
-  "link": "https://timesbrasil.com.br/empresas-e-negocios/infraestrutura/gargalo-do-brasil-e-logistico-nao-produtivo/",
-  "quando": "16/12 20:02",
-  "fonte": "Times Brasil"
- },
- {
-  "t": "Colunista vê Galípolo como hawkish e dúvida sobre quem fará o ajuste: fiscal ou juros",
-  "link": "https://www.seudinheiro.com/2026/colunistas/rodolfo-amstalden-falcao-no-topo-da-montanha-ccgg/",
-  "quando": "16/12 20:00",
-  "fonte": "Seu Dinheiro"
- },
- {
-  "t": "Trabuco quer recuperar grau de investimento como meta econômica em 2027",
-  "link": "https://www.estadao.com.br/economia/celso-ming/o-grau-de-investimento-para-os-titulos-de-divida-do-brasil-e-o-alvo-de-trabuco/",
-  "quando": "16/12 19:20",
-  "fonte": "Estadão"
- },
- {
-  "t": "Dólar sobe 0,85% ante moedas fortes e bate máxima desde fevereiro de 2025",
-  "link": "https://www.infomoney.com.br/mercados/dolar-sobe-com-visao-de-fed-duro-enquanto-peso-resiste-a-recessao-tecnica-argentina/",
-  "quando": "16/12 19:00",
-  "fonte": "InfoMoney"
- },
- {
-  "t": "ANTF prevê investimento privado em ferrovias acima de R$ 16 bi em 2026",
-  "link": "https://timesbrasil.com.br/empresas-e-negocios/infraestrutura/investimento-privado-em-ferrovias-deve-superar-recorde-de-2025/",
-  "quando": "16/12 18:42",
-  "fonte": "Times Brasil"
- },
- {
-  "t": "Bancos e NY levam Ibovespa a subir 0,70% e voltar aos 163,6 mil",
-  "link": "https://valor.globo.com/financas/noticia/2026/12/16/ibovespa-fecha-em-alta-forte-em-pregao-marcado-por-vencimento-de-opcoes.ghtml",
-  "quando": "16/12 18:23",
-  "fonte": "Valor Econômico"
  }
 ];
