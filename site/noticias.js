@@ -1,5 +1,11 @@
-/* coletado pela brapi.dev em 2026-12-16T22:20-03:00 */
+/* coletado pela brapi.dev em 2026-12-16T23:20-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "São Paulo renegocia R$ 70 bi em dívidas com 66 mil contribuintes",
+  "link": "https://www.estadao.com.br/economia/coluna-da-broad/governo-de-sp-chega-a-r-70-bi-em-dividas-renegociadas/",
+  "quando": "16/12 21:59",
+  "fonte": "Estadão"
+ },
  {
   "t": "Exportações colombianas de US$ 2,1 bilhões ficam isentas de tarifa de 12,5% nos EUA",
   "link": "https://www.infomoney.com.br/mundo/eua-e-colombia-fecham-acordo-comercial-que-reduz-tarifas-sobre-exportacoes/",
@@ -65,11 +71,5 @@ window.NOTICIAS = [
   "link": "https://www.moneytimes.com.br/trabuco-nao-foi-fazer-turismo-em-brasilia-por-que-ainda-e-cedo-para-decretar-2027-um-ano-perdido-jcav/",
   "quando": "16/12 18:10",
   "fonte": "Money Times"
- },
- {
-  "t": "Inflação de 4,82% em 12 meses supera teto da meta e indústria encolhe",
-  "link": "https://www.estadao.com.br/economia/inflacao-alta-e-muito-emprego-compoem-o-quadro-economico-no-final-de-ano/",
-  "quando": "16/12 17:55",
-  "fonte": "Estadão"
  }
 ];
