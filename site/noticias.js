@@ -1,7 +1,19 @@
-/* coletado pela brapi.dev em 2026-12-17T12:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-17T13:40-03:00 */
 window.NOTICIAS = [
  {
-  "t": "Durigan prevê déficit primário de até R$ 60 bilhões em 2026, cerca de 0,4% do PIB",
+  "t": "Juro real 2 pontos menor pode render 30% a título IPCA+ de 15 anos",
+  "link": "https://www.seudinheiro.com/2026/renda-fixa/tesouro-ipca-pode-valorizar-ate-30-se-as-taxas-cairem-veja-os-calculos-da-fgv-mlim/",
+  "quando": "17/12 13:10",
+  "fonte": "Seu Dinheiro"
+ },
+ {
+  "t": "Ataques com IA expõem 12,5 mil servidores e pressionam bancos a reforçar defesas",
+  "link": "https://neofeed.com.br/inovacao/a-corrida-dos-bancos-para-erguer-um-novo-escudo-digital-na-era-da-ia/",
+  "quando": "17/12 12:45",
+  "fonte": "NeoFeed"
+ },
+ {
+  "t": "Subsídios a combustíveis de R$ 60 bilhões levam déficit a 0,4% do PIB em 2026",
   "link": "https://g1.globo.com/economia/noticia/2026/12/17/governo-deve-fechar-2026-com-deficit-de-ate-r-60-bilhoes-estima-durigan.ghtml",
   "quando": "17/12 12:25",
   "fonte": "g1"
@@ -37,7 +49,7 @@ window.NOTICIAS = [
   "fonte": "Times Brasil"
  },
  {
-  "t": "Galípolo vê ajuste fiscal na direção correta e cita 90% de despesas obrigatórias",
+  "t": "Galípolo aprova ajuste fiscal, mas cita 90% das despesas obrigatórias",
   "link": "https://g1.globo.com/economia/noticia/2026/12/17/presidente-do-banco-central-diz-desafio-de-reequilibrar-contas-publicas-e-dificil-mas-aponta-melhora-com-os-pacotes-fiscais.ghtml",
   "quando": "17/12 10:55",
   "fonte": "g1"
@@ -58,18 +70,6 @@ window.NOTICIAS = [
   "t": "Fed deve subir juros mais algumas vezes em 2027, projeta Hammack",
   "link": "https://www.infomoney.com.br/economia/hammack-diz-que-sao-necessarios-mais-alguns-aumentos-de-juros-pelo-fed/",
   "quando": "17/12 10:34",
-  "fonte": "InfoMoney"
- },
- {
-  "t": "Famílias atingem 50,1% de endividamento em agosto, recorde histórico",
-  "link": "https://valor.globo.com/brasil/noticia/2026/12/17/endividamento-das-familias-mantem-se-elevado-desde-2021-e-atingiu-recorde-501percent-em-agosto-afirma-bc.ghtml",
-  "quando": "17/12 10:24",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "Petrobras e Vale puxam alta de 1,15% e Ibovespa volta aos 165 mil pontos",
-  "link": "https://www.infomoney.com.br/mercados/ibovespa-hoje-bolsa-de-valores-ao-vivo-17122026/",
-  "quando": "17/12 10:11",
   "fonte": "InfoMoney"
  }
 ];
