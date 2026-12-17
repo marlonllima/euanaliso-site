@@ -1,5 +1,17 @@
-/* coletado pela brapi.dev em 2026-12-17T15:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-17T16:40-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "Brasília: proposta de 30,07% garante concessão à Inframerica com R$ 2,1 bi em investimentos",
+  "link": "https://www.infomoney.com.br/business/inframerica-vence-sozinha-leilao-de-repactuacao-de-aeroporto-de-brasilia/",
+  "quando": "17/12 16:17",
+  "fonte": "InfoMoney"
+ },
+ {
+  "t": "Furlanetti, da Ancord, é nomeado especialista em grupo do CNJ sobre impacto fiscal de ações judiciais",
+  "link": "https://www.infomoney.com.br/advisor/presidente-da-ancord-integra-grupo-de-trabalho-do-cnj-sobre-risco-fiscal/",
+  "quando": "17/12 15:43",
+  "fonte": "InfoMoney"
+ },
  {
   "t": "Superávit de até 2% do PIB até 2030 é cenário visto com Trabuco na Fazenda",
   "link": "https://www.estadao.com.br/economia/fernando-dantas/os-incentivos-de-lula-para-sustentar-trabuco/",
@@ -17,12 +29,6 @@ window.NOTICIAS = [
   "link": "https://valor.globo.com/financas/noticia/2026/12/17/cenario-de-eventual-descumprimento-da-meta-de-inflacao-e-diferente-dos-anteriores-diz-presidente-do-bc.ghtml",
   "quando": "17/12 13:32",
   "fonte": "Valor Econômico"
- },
- {
-  "t": "Superávit primário em 2027 e teto de 1,8% para gastos entram na agenda fiscal de Trabuco",
-  "link": "https://timesbrasil.com.br/brasil/durigan-diz-que-trabuco-levara-novas-medidas-de-ajuste-fiscal-a-lula/",
-  "quando": "17/12 13:19",
-  "fonte": "Times Brasil"
  },
  {
   "t": "Juro real 2 pontos menor pode render 30% a título IPCA+ de 15 anos",
@@ -49,27 +55,21 @@ window.NOTICIAS = [
   "fonte": "g1"
  },
  {
-  "t": "Dólar acima de R$ 5,70 e juro alto nos EUA sustentam busca por renda em moeda forte",
-  "link": "https://www.moneytimes.com.br/renda-em-dolar-veja-como-se-beneficiar-de-cenario-com-juros-altos-nos-eua-lbrdbb122/",
-  "quando": "17/12 11:45",
-  "fonte": "Money Times"
- },
- {
-  "t": "Comunicado do Copom move 14 pontos-base no DI de 2 anos, diz XP",
-  "link": "https://www.infomoney.com.br/onde-investir/galipolo-ou-copom-xp-mede-o-que-mais-movimenta-os-juros-futuros/",
-  "quando": "17/12 11:34",
-  "fonte": "InfoMoney"
- },
- {
-  "t": "Um terço do Pré-Copom vê contração em 2027; BC corta PIB para 0,7%",
-  "link": "https://valor.globo.com/brasil/noticia/2026/12/17/um-terco-dos-participantes-do-questionario-pre-copom-do-bc-ve-risco-de-contracao-da-economia-em-2027.ghtml",
-  "quando": "17/12 11:21",
+  "t": "IRPF de até 20% sobre rendas altas pode bancar R$ 50 bilhões do Simples",
+  "link": "https://valor.globo.com/politica/noticia/2026/12/17/lider-do-pt-quer-tributar-grandes-rendimentos-para-compensar-ampliacao-do-simples.ghtml",
+  "quando": "17/12 16:27",
   "fonte": "Valor Econômico"
  },
  {
-  "t": "Brasil importa mais de 80% dos fertilizantes e safra 2027 depende do câmbio",
-  "link": "https://timesbrasil.com.br/empresas-e-negocios/agro/fertilizantes-importados-brasil-dolar-conflitos-2027/",
-  "quando": "17/12 11:20",
-  "fonte": "Times Brasil"
+  "t": "Durigan quer teto extra de 20% para indenizatórias de servidores dos Três Poderes",
+  "link": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/fazenda-defende-limitar-verbas-indenizatorias-20-acima-do-teto",
+  "quando": "17/12 16:07",
+  "fonte": "Agência Brasil"
+ },
+ {
+  "t": "Ouro avança 2,63% e devolve parte da perda da véspera",
+  "link": "https://valor.globo.com/financas/noticia/2026/12/17/ouro-recupera-parte-das-perdas-da-vespera-com-precos-descontados-e-recuo-do-dolar.ghtml",
+  "quando": "17/12 16:05",
+  "fonte": "Valor Econômico"
  }
 ];
