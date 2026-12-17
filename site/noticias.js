@@ -1,5 +1,11 @@
-/* coletado pela brapi.dev em 2026-12-16T23:20-03:00 */
+/* coletado pela brapi.dev em 2026-12-17T00:20-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "Licitações terão margem de preferência para bens reciclados e remanufaturados",
+  "link": "https://www.infomoney.com.br/politica/senado-aprova-politica-nacional-de-economia-circular-texto-vai-a-sancao/",
+  "quando": "16/12 23:55",
+  "fonte": "InfoMoney"
+ },
  {
   "t": "São Paulo renegocia R$ 70 bi em dívidas com 66 mil contribuintes",
   "link": "https://www.estadao.com.br/economia/coluna-da-broad/governo-de-sp-chega-a-r-70-bi-em-dividas-renegociadas/",
@@ -65,11 +71,5 @@ window.NOTICIAS = [
   "link": "https://valor.globo.com/financas/noticia/2026/12/16/ibovespa-fecha-em-alta-forte-em-pregao-marcado-por-vencimento-de-opcoes.ghtml",
   "quando": "16/12 18:23",
   "fonte": "Valor Econômico"
- },
- {
-  "t": "Empiricus vê ajuste fiscal de Trabuco como sinal e projeta Selic a 10% em 2027",
-  "link": "https://www.moneytimes.com.br/trabuco-nao-foi-fazer-turismo-em-brasilia-por-que-ainda-e-cedo-para-decretar-2027-um-ano-perdido-jcav/",
-  "quando": "16/12 18:10",
-  "fonte": "Money Times"
  }
 ];
