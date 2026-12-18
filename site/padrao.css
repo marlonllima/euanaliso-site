@@ -252,3 +252,147 @@ button,input,select,textarea{font-family:var(--p-f)}
 @media(max-width:760px){.main .tb.op :is(th,td):is(:nth-child(1),:nth-child(7)):not([colspan]){display:none}.main .tb.op tr>:is(th,td){padding-left:4px!important;padding-right:4px!important}.main .tb.op tbody th{padding:6px 8px}}
 .main .docs .tb :is(th,td):first-child{min-width:0;width:110px}
 @media(max-width:760px){.main .docs .tb :is(th,td):first-child{width:72px}.main .docs .tb .ass{min-width:0}.main .card>header .per button{padding-left:6px;padding-right:6px}}
+
+/* cabeçalho escuro: mesma cor da barra da carteira */
+.proto{background:#0E1215;color:#9FB0BA;border-bottom:1px solid #1E272D}.proto b{color:#fff}
+header.top{background:rgba(21,25,28,.97);border-bottom:1px solid #263038}
+header.top .nav nav>a,header.top .nav nav>.mg>a{color:#D7DEE3}
+header.top .nav nav>a:hover,header.top .nav nav>.mg:hover>a{background:rgba(255,255,255,.08);color:#fff}
+header.top .nav nav .mg>a:after{border-top-color:#8FA0AA}
+header.top .nav nav>.mg.aqui>a,header.top .nav nav>a.aqui,header.top .nav nav>a.on{background:rgba(111,166,143,.2);color:#A9DBC5}
+@media(min-width:861px){header.top .bsc input{background-color:#222A2F;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23D7DEE3' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='m16 16 4.5 4.5'/%3E%3C/svg%3E");border-color:#38434B}header.top .bsc input:hover,header.top .bsc input:focus{border-color:#6FA68F}header.top .bsc input:focus{color:#fff}header.top .bsc input:focus::placeholder{color:#8FA0AA}}
+@media(max-width:860px){header.top .bsc input{background-color:#222A2F;border-color:#38434B;color:#fff}}
+header.top .hamb{background:#222A2F;border-color:#38434B}header.top .hamb i{background:#D7DEE3}
+header.top .nav>.cta .btn.o{background:#222A2F;border-color:#38434B;color:#fff}
+header.top .avt{box-shadow:0 0 0 1px #38434B}
+@media(max-width:860px){header.top .nav.aberto nav{background:#15191C;border-bottom:1px solid #263038}header.top .nav.aberto nav .drop a{color:#D7DEE3}}
+@media(max-width:860px){header.top .nav.aberto nav a,header.top .nav.aberto nav .mega a,header.top .nav.aberto nav .mega .lst a,header.top .nav.aberto nav .mega .row,header.top .nav.aberto nav .mega .ferr a{color:#D7DEE3}header.top .nav.aberto nav .mega h5,header.top .nav.aberto nav h5{color:#fff}header.top .nav.aberto nav .mega .row{border-color:#263038}header.top .nav.aberto nav .mega .cat a{background:#222A2F;color:#D7DEE3}header.top .nav.aberto nav a:hover{color:#fff}}
+
+/* topo e hero como um bloco só: mesma base escura, sem linhas entre eles */
+.proto{background:#15161A;border-bottom:0;color:#A7B3BB}
+header.top{background:#15161A;border-bottom:0}
+@media(max-width:860px){header.top .nav.aberto nav{background:#15161A;border-bottom:1px solid #263038}}
+
+/* topo com o mesmo tom do bloco "Transforme informação em convicção" */
+.proto,header.top{background:radial-gradient(circle at 86% 30%,rgba(111,166,143,.42),transparent 46%),radial-gradient(circle at 8% 100%,rgba(45,90,76,.6),transparent 48%),#15161A}
+@media(max-width:860px){header.top .nav.aberto nav{background:#1A2220}}
+header.top .avt{background:#3F7A66}
+/* topo no verde escuro do bloco inicial, tom único */
+.proto,header.top{background:#1A2626}
+@media(max-width:860px){header.top .nav.aberto nav{background:#1A2626}}
+
+/* prévia: página larga em todo o site (liga com ?largo=1) */
+html.largo{--w:1680px}
+html.largo header.top .w,html.largo #rodape .w,html.largo main.w,html.largo .main,html.largo .w{max-width:1680px}
+html.largo .main{padding-left:40px;padding-right:40px}
+html.largo header.top .w,html.largo #rodape .w,html.largo main.w{padding-left:40px;padding-right:40px}
+html.largo .w{padding-left:40px;padding-right:40px}
+html.largo .fx{--meia:min(800px,50vw - 40px);--sai:0px}html.largo .abre{gap:80px}
+
+/* página larga: mercado em painel (gráfico à esquerda, mapa à direita, moedas embaixo) */
+@media(min-width:1280px){
+  html.largo #mercado .w{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px;align-items:stretch}
+  html.largo #mercado .w>.tres.solto{grid-column:1/-1;margin-top:8px}
+  html.largo #mercado .jan{display:flex;flex-direction:column}
+  html.largo #mercado .jan .corpo{flex:1}
+  html.largo #mapa{margin-top:0;display:flex;flex-direction:column;background:#fff;border:1px solid #DDE3E0;border-radius:14px;padding:14px 16px;box-shadow:0 26px 60px -38px rgba(17,18,20,.4)}
+  html.largo #mapa .cab{margin-bottom:10px}
+  html.largo #mapa .mm-caixa{flex:1;display:flex;flex-direction:column;border:0;padding:0;background:transparent}
+  html.largo #mapa #mm_mapa{flex:1;height:auto;min-height:430px}
+}
+
+/* página larga, bloco de mercado mais enxuto */
+@media(min-width:1280px){
+  html.largo{--vao:40px}
+  html.largo .lis #altas>*:nth-child(n+5),html.largo .lis #baixas>*:nth-child(n+5){display:none}
+  html.largo #mapa #mm_mapa{min-height:380px}
+  html.largo #mercado .w>.tres.solto{grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin-top:4px}
+  html.largo .li{height:32px}
+  html.largo .col-set .set{display:block;border:0;padding:0;background:transparent}
+  html.largo .col-set .set div{height:32px;align-items:center;padding:0;font-size:13px}
+  html.largo .col-set .set div+div{border-top:1px solid #F0F2F1}
+}
+
+/* página larga: as quatro colunas de baixo seguem a mesma grade das de cima (nome e valor perto, sem vão entre colunas) */
+#rkacoes>div:nth-child(4),#rkfiis>div:nth-child(4){display:none}
+@media(min-width:1280px){
+  html.largo #mercado .w>.tres.solto{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.4fr);gap:32px;justify-content:normal}
+  html.largo #rkacoes,html.largo #rkfiis{grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;justify-content:normal}
+  html.largo #rkacoes>div:nth-child(4),html.largo #rkfiis>div:nth-child(4){display:block}
+  html.largo .col-set .set{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(4,32px);column-gap:32px}
+  html.largo .col-set .set div,html.largo .col-set .set div+div{border-top:0;border-bottom:1px solid #F0F2F1}
+  html.largo .col-set .set div:nth-child(4n){border-bottom:0}
+  html.largo #tbacoes tr:nth-child(n+9),html.largo #tbfiis tr:nth-child(n+9){display:table-row}
+}
+#tbacoes tr:nth-child(n+9),#tbfiis tr:nth-child(n+9){display:none}
+
+/* tabela de ações: colunas a mais (EV/EBITDA, dívida, margem, 12 meses). Só aparecem na tela larga (?largo=1), de 1360px para cima */
+.a12{display:inline-flex;align-items:center;gap:8px;justify-content:flex-end}
+.a12 b{font-weight:500;min-width:48px;text-align:right}
+.a12 .spk{display:inline-block}.a12 .spk path{stroke:#2D5A4C}
+main .tb .ex{display:none}
+@media(min-width:1360px){
+  html.largo main .tb .ex{display:table-cell}
+  html.largo main #tbacoes{table-layout:fixed;width:100%}
+  html.largo main #tbacoes th:nth-child(1){width:17%}html.largo main #tbacoes th:nth-child(2){width:8%}
+  html.largo main #tbacoes th:nth-child(3),html.largo main #tbacoes th:nth-child(4),html.largo main #tbacoes th:nth-child(5),html.largo main #tbacoes th:nth-child(6),html.largo main #tbacoes th:nth-child(7){width:6.4%}
+  html.largo main #tbacoes th:nth-child(8),html.largo main #tbacoes th:nth-child(9){width:8.4%}html.largo main #tbacoes th:nth-child(10){width:7.4%}
+  html.largo main #tbacoes th:nth-child(11){width:12.6%}html.largo main #tbacoes th:nth-child(12){width:9.6%}
+  html.largo main #tbacoes th:nth-child(n+2),html.largo main #tbacoes td:nth-child(n+2){text-align:right}
+}
+.a12 .spk path{fill:none;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.a12 b.dn+.spk path{stroke:#B4432F}
+
+/* página larga: tabela de FIIs com as colunas a mais (último rendimento, DY 5 anos, patrimônio) e mini gráfico */
+.a12 .spk{display:none}
+@media(min-width:1360px){
+  html.largo .a12 .spk{display:inline-block}
+  html.largo main #tbfiis{table-layout:fixed;width:100%}
+  html.largo main #tbfiis th:nth-child(1){width:17%}html.largo main #tbfiis th:nth-child(2){width:8%}
+  html.largo main #tbfiis th:nth-child(3),html.largo main #tbfiis th:nth-child(4){width:7%}
+  html.largo main #tbfiis th:nth-child(5),html.largo main #tbfiis th:nth-child(6){width:8%}
+  html.largo main #tbfiis th:nth-child(7){width:6%}html.largo main #tbfiis th:nth-child(8){width:9%}html.largo main #tbfiis th:nth-child(9){width:8%}
+  html.largo main #tbfiis th:nth-child(10){width:13%}html.largo main #tbfiis th:nth-child(11){width:9%}
+  html.largo main #tbfiis th:nth-child(n+2),html.largo main #tbfiis td:nth-child(n+2){text-align:right}
+}
+
+/* página larga: o resto da página na mesma grade das colunas (três iguais e a quarta um pouco maior) */
+@media(min-width:1280px){
+  html.largo main .dst{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.4fr);gap:32px}
+  html.largo main .dst-a{grid-column:span 2;display:flex}
+  html.largo main .dst-a .dst-g{display:flex;flex-direction:column;flex:1;min-width:0}
+  html.largo main .dst-a .dst-g .capa{aspect-ratio:auto!important;flex:1!important;min-height:260px}
+  html.largo #exte{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.4fr);gap:32px}
+  html.largo #exte>div:nth-child(8){order:1}
+  html.largo #exte>div:nth-child(n+4):nth-child(-n+7){order:2;display:block}
+  html.largo .painel4{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.4fr)}
+  html.largo .ter{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,2.4fr);gap:32px}
+  html.largo .fer{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.4fr);gap:6px 32px}
+}
+
+#exte>div:nth-child(6),#exte>div:nth-child(7){display:none}
+
+/* notícias na tela larga: mais cartões e mais manchetes em "Últimas" */
+main .dst-b .so-largo,main .dst-u .so-largo{display:none}
+@media(min-width:1280px){
+  html.largo main .dst-u a:nth-of-type(n+6),html.largo main .dst-u .so-largo{display:block}
+  html.largo main .dst-b .so-largo{display:grid;grid-template-columns:116px minmax(0,1fr);column-gap:14px;row-gap:3px;align-items:start;align-content:start}
+  html.largo main .dst-u a:nth-of-type(n+11){display:none}
+  html.largo main .dst-b{display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+  
+}
+@media(min-width:1280px){
+  html.largo main .dst-b .dst-c .capa{aspect-ratio:5/2!important;height:auto!important}
+  html.largo main .dst-b .dst-c .capa img{height:100%;object-fit:cover}
+}
+
+/* capa própria (notícia sem foto que combine com o assunto) */
+.capa.sem{background:linear-gradient(135deg,#143D30 0%,#1F5B47 100%)}
+.capa.sem::before{content:"";position:absolute;right:-34px;top:-34px;width:150px;height:150px;border-radius:50%;border:22px solid rgba(143,214,180,.16)}
+
+@media(min-width:1280px){
+  html.largo main .dst-b .so-largo .capa{grid-row:1 / span 2;grid-column:1;aspect-ratio:4/3!important;border-radius:8px}
+  html.largo main .dst-b .so-largo .rot{grid-column:2;grid-row:1;align-self:end}
+  html.largo main .dst-b .so-largo b{grid-column:2;grid-row:2}
+  html.largo main .dst-b .so-largo .capa i,html.largo main .dst-b .so-largo .capa.sem b{display:none}
+}

@@ -310,11 +310,33 @@ function cap1(x) { x = String(x || ""); return x.charAt(0).toUpperCase() + x.sli
       location.hash = "#/" + cl + "/" + encodeURIComponent(achado ? achado.t.toLowerCase() : t); $("#q").value = "";
     };
   }
+  function limpaBarra() {
+    var ap = document.getElementById("apbar"), topo = document.getElementById("topo");
+    if (!ap) return;
+    var cta = ap.querySelector(".cta"), nav = topo && topo.querySelector(".nav");
+    if (cta && nav) nav.insertBefore(cta, nav.querySelector(".hamb"));
+    ap.innerHTML = "";
+  }
+  /* ambiente da carteira: barra escura própria (logo, carteira, conta) e abas numa faixa branca, no lugar do menu do site */
+  function ambiente(on) {
+    var topo = document.getElementById("topo"), ap = document.getElementById("apbar");
+    limpaBarra();
+    document.body.classList.toggle("painel", !!on);
+    if (!on || !topo) return;
+    if (!ap) { ap = document.createElement("div"); ap.id = "apbar"; document.body.insertBefore(ap, topo); }
+    var B = (window.EU_CFG && EU_CFG.base) || "../", HOME = B + ((window.EU_CFG && EU_CFG.home) || "index.html");
+    ap.innerHTML = '<div class="ab-1"><a class="ab-logo" href="' + HOME + '" title="Voltar ao site"><img src="' + B + 'assets/logo-escuro.svg?v=2" alt="euanaliso"></a><div class="ab-ws"></div><span class="ab-sp"></span><a class="ab-v" href="' + HOME + '">Voltar ao site</a><div class="ab-c"></div></div>' +
+      '<div class="ab-2"><div class="ab-t"></div><a class="btn p sm ab-add" href="#/carteira/lancamentos"><b>+</b><span> Adicionar lançamento</span></a></div>';
+    var ws = $("#ws"), tabs = $("#main .tabs"), c = topo.querySelector(".cta");
+    if (ws) ap.querySelector(".ab-ws").appendChild(ws);
+    if (tabs) ap.querySelector(".ab-t").appendChild(tabs);
+    if (c) ap.querySelector(".ab-c").appendChild(c);
+  }
   function rota() {
     var h = location.hash.replace(/^#\/?/, ""), i = h.indexOf("?"), path = (i < 0 ? h : h.slice(0, i)).replace(/\/$/, ""), q = new URLSearchParams(i < 0 ? "" : h.slice(i + 1));
     var p = PAGES.filter(function (x) { return x.r === path; })[0], html, ativo = path;
     if (/^carteira(\/|$)/.test(path) && window.EU_CONTA && !EU_CONTA.guarda()) {
-      $("#main").innerHTML = EU_CONTA.telaBloqueada(); EU_MARCAR("carteira"); window.scrollTo(0, 0); document.title = "Euanaliso | Gerenciador de carteira"; return;
+      $("#main").innerHTML = EU_CONTA.telaBloqueada(); ambiente(false); EU_MARCAR("carteira"); window.scrollTo(0, 0); document.title = "Euanaliso | Gerenciador de carteira"; return;
     }
     /* ativo da lista completa: traz o histórico e os balanços antes de desenhar */
     var AT = window.EU_ATIVOS, falta = AT ? AT.precisa(path, q) : [];
@@ -339,12 +361,15 @@ function cap1(x) { x = String(x || ""); return x.charAt(0).toUpperCase() + x.sli
       else html = path === "assistente" ? R.generic({ t: "Assistente euanaliso", sec: "", plano: "depois", fonte: "-", desc: "Pergunte sobre o mercado e sobre a sua carteira. Entra depois das ferramentas principais." }) : naoAchei();
     }
     if (html.indexOf('class="sh"') >= 0 || html.indexOf(" sh\"") >= 0) html = naoAchei();
+    limpaBarra();
     $("#main").innerHTML = html;
+
     if (window.EU_KIT) EU_KIT.rodar($("#main"));
     if (path === "acoes" && window.EU_ACOES) EU_ACOES.ligar($("#main"));
     if (path === "fiis" && window.EU_FIIS) EU_FIIS.ligar($("#main"));
     if (path.indexOf("acoes/") === 0 && window.EU_FICHA) EU_FICHA.ligar($("#main"));
     if ($("#ws")) ligaWs();
+    ambiente(/^carteira(\/|$)/.test(path)); /* a carteira é um ambiente à parte: barra própria e largura toda */
     EU_MARCAR(ativo);
     [].forEach.call(document.querySelectorAll("[data-go]"), function (a) { a.onclick = function () { var e = document.getElementById(a.getAttribute("data-go")); if (e) e.scrollIntoView({ behavior: "smooth", block: "start" }); }; });
     [].forEach.call(document.querySelectorAll("[data-tg]"), function (a) { a.onclick = function () { var e = document.getElementById(a.getAttribute("data-tg")); if (e) { e.classList.toggle("hid"); if (!e.classList.contains("hid")) e.scrollIntoView({ behavior: "smooth", block: "start" }); } }; });

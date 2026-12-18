@@ -30,6 +30,37 @@ def da_agencia_brasil():
     return itens
 
 
+# Veiculos de mercado que a brapi traz pouco (ou nunca): so titulo, hora e link para a materia original.
+# (nome, feed, filtrar por assunto de mercado?)
+VEICULOS = [("InfoMoney", "https://www.infomoney.com.br/feed/", False),
+            ("Money Times", "https://www.moneytimes.com.br/feed/", False),
+            ("Seu Dinheiro", "https://www.seudinheiro.com/feed/", False),
+            ("Bloomberg Línea", "https://www.bloomberglinea.com.br/arc/outboundfeeds/rss/?outputType=xml", False),
+            ("Exame", "https://exame.com/invest/feed/", True)]
+
+
+def dos_veiculos():
+    itens = []
+    for nome, url, filtrar in VEICULOS:
+        try:
+            xml = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; site-noticias/1.0)"}), timeout=25).read()
+            n = 0
+            for i in ET.fromstring(xml).iter("item"):
+                t, link = " ".join((i.findtext("title") or "").split()), (i.findtext("link") or "").strip()
+                if not t or not link.startswith("https://") or (filtrar and not re.search(MERCADO, t, re.I)):
+                    continue
+                d = i.findtext("pubDate") or ""
+                quando = parsedate_to_datetime(d) if "," in d else dt.datetime.fromisoformat(d).replace(tzinfo=dt.timezone.utc)
+                quando = quando.astimezone(P.HOJE.tzinfo)
+                itens.append({"t": t, "link": link, "quando": quando.strftime("%d/%m %H:%M"), "fonte": nome, "_ts": quando.timestamp()})
+                n += 1
+                if n >= 8:
+                    break
+        except Exception as e:
+            print(nome, "sem feed:", type(e).__name__)
+    return itens
+
+
 itens = []
 destino = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else pathlib.Path(__file__).with_name("noticias.js")
 if not P.CHAVE and P.da_brapi_recente(destino, 10):
@@ -38,12 +69,26 @@ if not P.CHAVE and P.da_brapi_recente(destino, 10):
 if P.CHAVE:
     try:
         itens = da_brapi()
+        itens += dos_veiculos()
     except Exception as e:
         print("brapi sem noticias:", type(e).__name__)
 itens = itens or da_agencia_brasil()
 if not itens:
     raise SystemExit("feed veio vazio; noticias.js mantido como estava")
-# primeiro o que mexe com mercado, depois o resto
+# sem repeticao (mesmo link ou mesmo titulo), da mais nova para a mais antiga
+def hora(x):
+    if "_ts" in x:
+        return x["_ts"]
+    d, h = x["quando"].split(" ")
+    return dt.datetime(P.HOJE.year, int(d[3:5]), int(d[:2]), int(h[:2]), int(h[3:5]), tzinfo=P.HOJE.tzinfo).timestamp()
+vistos, unicos = set(), []
+for x in sorted(itens, key=hora, reverse=True):
+    k = re.sub(r"\W+", "", x["t"].lower())[:60]
+    if x["link"] in vistos or k in vistos:
+        continue
+    vistos.update([x["link"], k]); x.pop("_ts", None); unicos.append(x)
+itens = unicos
+# primeiro o que mexe com mercado, depois o resto (a ordem por hora se mantem dentro de cada grupo)
 itens.sort(key=lambda x: 0 if re.search(MERCADO, x["t"], re.I) else 1)
-destino.write_text((P.marca() if itens[0]["fonte"] != "Agência Brasil" else "") + "window.NOTICIAS = " + json.dumps(itens[:12], ensure_ascii=False, indent=1) + ";\n", encoding="utf-8")
-print(len(itens[:12]), "manchetes de", sorted({x["fonte"] for x in itens[:12]}))
+destino.write_text((P.marca() if itens[0]["fonte"] != "Agência Brasil" else "") + "window.NOTICIAS = " + json.dumps(itens[:48], ensure_ascii=False, indent=1) + ";\n", encoding="utf-8")
+print(len(itens[:48]), "manchetes de", sorted({x["fonte"] for x in itens[:48]}))

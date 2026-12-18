@@ -5,6 +5,7 @@
   var EXEMPLO = false; try { EXEMPLO = sessionStorage.getItem("eu_exemplo") === "1"; } catch (e) { }
   var guardar = function (k, v) { if (EXEMPLO) return; try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } };
   var ler = function (k, padrao) { try { return JSON.parse(localStorage.getItem(k)) || padrao; } catch (e) { return padrao; } };
+  var ICONES = {acoes: "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 5v4\"/><rect width=\"4\" height=\"6\" x=\"7\" y=\"9\" rx=\"1\"/><path d=\"M9 15v2\"/><path d=\"M17 3v2\"/><rect width=\"4\" height=\"8\" x=\"15\" y=\"5\" rx=\"1\"/><path d=\"M17 13v3\"/><path d=\"M3 3v16a2 2 0 0 0 2 2h16\"/></svg>",fiis: "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M10 12h4\"/><path d=\"M10 8h4\"/><path d=\"M14 21v-3a2 2 0 0 0-4 0v3\"/><path d=\"M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2\"/><path d=\"M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16\"/></svg>",etfs: "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\"/><path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\"/><path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\"/></svg>",bdrs: "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20\"/><path d=\"M2 12h20\"/></svg>",stocks: "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528\"/></svg>",reits: "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\"/><path d=\"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/></svg>",criptomoedas: "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M11.767 19.089c4.924.868 6.14-6.025 1.216-6.894m-1.216 6.894L5.86 18.047m5.908 1.042-.347 1.97m1.563-8.864c4.924.869 6.14-6.025 1.215-6.893m-1.215 6.893-3.94-.694m5.155-6.2L8.29 4.26m5.908 1.042.348-1.97M7.48 20.364l3.126-17.727\"/></svg>",rf: "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M10 18v-7\"/><path d=\"M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z\"/><path d=\"M14 18v-7\"/><path d=\"M18 18v-7\"/><path d=\"M3 22h18\"/><path d=\"M6 18v-7\"/></svg>"};
   var CLASSE = { acoes: "Ações", fiis: "FIIs", etfs: "ETFs", bdrs: "BDRs", stocks: "Stocks", reits: "REITs", criptomoedas: "Criptomoedas", rf: "Renda fixa" };
   var qtd = function (v) { return Number(v).toLocaleString("pt-BR", { maximumFractionDigits: 8 }); }; /* cripto tem fração */
   /* ---------- preços, dólar e grupo de imposto de cada ativo ---------- */
@@ -135,9 +136,15 @@
       var raiz = m.querySelector("#" + idC); if (!raiz) return;
       raiz.onclick = function (e) { var b = e.target.closest("[data-pm]"); if (!b) return; var p = pos.filter(function (x) { return x.t === b.getAttribute("data-pm"); })[0]; if (p) editarPM(p, pos.cart); };
     });
-    return '<div id="' + idC + '">' + porClasse(pos).map(function (g) {
-      return '<details class="classe"' + (g.cl === "acoes" ? " open" : "") + '><summary><b>' + CLASSE[g.cl] + '</b><span>' + g.l.length + (g.l.length === 1 ? ' ativo' : ' ativos') + '</span><span>' + K.brl(g.valor) + '</span><span>' + K.pct(g.custo ? (g.valor / g.custo - 1) * 100 : 0) + '</span><span>' + K.pc(g.valor / t * 100, 1) + '</span></summary>' +
-        K.tb(["Ativo", "Quantidade", "Preço médio", "Preço atual", "Rentabilidade", "Valor total", "% da carteira"], g.l.sort(function (a, b) { return b.valor - a.valor; }).map(function (p) { return [nomePos(p), qtd(p.q), '<span class="pm-c">' + K.brl(p.custo / p.q) + (EXEMPLO ? "" : '<button type="button" class="pm-ed' + (p.manual ? " on" : "") + '" data-pm="' + K.esc(p.t) + '" title="' + (p.manual ? "Preço médio informado por você. " : "") + 'Editar preço médio" aria-label="Editar preço médio de ' + K.esc(p.nome) + '">' + LAPIS + '</button>') + '</span>', K.brl(p.preco), K.pct(p.rent), K.brl(p.valor), K.pc(p.valor / t * 100, 1)]; })) + '</details>';
+    var diaDe = function (l) { var x = 0, y = 0; l.forEach(function (p) { var d = p.x && p.x.d; if (d == null || !isFinite(d)) return; var ant = p.valor / (1 + d / 100); x += p.valor - ant; y += ant; }); return y ? x / y * 100 : null; };
+    var metasC = ler("eu_metas_cl", {}), /* ícones Lucide (licença ISC) */ ICO = ICONES;
+    return '<div id="' + idC + '" class="cx-l">' + porClasse(pos).map(function (g, gi) {
+      var cor = COR_CLASSE[g.cl] || "#8A8F99", ideal = metasC[g.cl];
+      return '<details class="classe cx"' + (gi === 0 ? " open" : "") + '><summary><span class="cx-t"><i style="--c:' + cor + '">' + (ICO[g.cl] || ICO.acoes) + '</i><b>' + CLASSE[g.cl] + '</b></span>' +
+        '<span><small>Ativos</small><b>' + g.l.length + '</b></span><span></span><span></span>' +
+        '<span><small>Variação</small>' + K.pct(diaDe(g.l)) + '</span><span><small>Rentabilidade</small>' + K.pct(g.custo ? (g.valor / g.custo - 1) * 100 : 0) + '</span>' +
+        '<span><small>Valor total</small><b>' + K.brl(g.valor) + '</b></span><span><small>% na carteira</small><b>' + K.num(g.valor / t * 100, 0) + '%</b>' + (temMeta(ideal) ? '<em> / ' + K.num(ideal, 0) + '%</em>' : '') + '</span></summary>' +
+        K.tb(["Ativo", "Quantidade", "Preço médio", "Preço atual", "Variação", "Rentabilidade", "Valor total", "% da carteira"], g.l.sort(function (a, b) { return b.valor - a.valor; }).map(function (p) { return [nomePos(p), qtd(p.q), '<span class="pm-c">' + K.brl(p.custo / p.q) + (EXEMPLO ? "" : '<button type="button" class="pm-ed' + (p.manual ? " on" : "") + '" data-pm="' + K.esc(p.t) + '" title="' + (p.manual ? "Preço médio informado por você. " : "") + 'Editar preço médio" aria-label="Editar preço médio de ' + K.esc(p.nome) + '">' + LAPIS + '</button>') + '</span>', K.brl(p.preco), K.pct(p.x && p.x.d), K.pct(p.rent), K.brl(p.valor), K.pc(p.valor / t * 100, 1)]; })) + '</details>';
     }).join("") + '</div>';
   }
   /* janela para trocar o preço médio de um ativo: automático (dos lançamentos) ou um valor da pessoa */
@@ -369,30 +376,55 @@
       ["Volatilidade", function (x) { return ou(x.vol, K.pc); }], ["Sharpe", function (x) { return ou(x.sharpe, K.num); }]];
     return K.tb([""].concat(cols.map(function (c) { return c[0]; })), linhas.map(function (l) { return ["<b>" + l[0] + "</b>"].concat(m.map(function (x) { return x ? l[1](x) : "—"; })); }), "tb-res");
   }
-  function painel(pos) {
-    var h = historico(pos), per = "12 meses", idP = K.id("pp"), idR = K.id("pr"), idE = K.id("pe"), idT = K.id("pt");
-    function desenha(m) {
-      var a = base(h, per), r = m.querySelector("#" + idR), e = m.querySelector("#" + idE);
-      if (!r || !e) return;
-      window.EU_FICHA.linhas(r, [{ n: "Carteira", c: "#17805E", p: acumulado(h, a, h.ret) }, { n: "CDI", c: "#3B6FB6", tr: true, p: acumulado(h, a, h.cdi) }], pct1, "Rentabilidade da carteira e do CDI");
-      window.EU_FICHA.linhas(e, [{ n: "Carteira", c: "#17805E", p: pontos(h, a, h.V) }, { n: "Valor investido", c: "#B4662A", p: pontos(h, a, h.inv) }], emReais, "Evolução patrimonial");
-      m.querySelector("#" + idT).innerHTML = tabela(h, per);
-    }
-    K.aoClicar(idP, function (v, m) { per = v; desenha(m); });
-    K.depois(function (m) { desenha(m); K.aoRedimensionar(function () { desenha(m); }); });
-    return '<div class="filtro-p"><span class="mut">Período</span>' + K.botoes(idP, PERS, per) + '</div><div class="painel-c"><div>' +
-      K.card("Rentabilidade", '<div id="' + idR + '"></div>' + leg([["Carteira", "#17805E"], ["CDI", "#3B6FB6", 1]])) + '</div><div>' +
-      K.card("Evolução patrimonial (R$)", '<div id="' + idE + '"></div>' + leg([["Carteira", "#17805E"], ["Valor investido", "#B4662A"]])) + '</div></div>' +
-      composicao(pos) + K.card("Resumo da carteira", '<div id="' + idT + '"></div>');
+  /* cartões do topo do Resumo: o número grande e, embaixo, as partes que o formam */
+  function kx(titulo, grande, subs) {
+    return '<section class="kx"><h3>' + titulo + '</h3><div class="kx-b">' + grande + '</div><div class="kx-s">' + subs.map(function (x) { return '<div><small>' + x[0] + '</small><b>' + x[1] + '</b></div>'; }).join("") + '</div></section>';
+  }
+  var sinal = function (n) { return (n > 0 ? "+" : n < 0 ? "−" : "") + K.brl(Math.abs(n)); };
+  var sp = function (n) { return (n > 0 ? "+" : n < 0 ? "−" : "") + K.pc(Math.abs(n)); };
+  var corN = function (n, txt) { return '<span class="kx-n ' + (n > 0 ? "pos" : n < 0 ? "neg" : "") + '">' + txt + '</span>'; };
+  /* rosca "Ativos na carteira": por classe, ou os ativos de uma classe escolhida */
+  function ativosCarteira(pos) {
+    var id = K.id("ac"), cl = porClasse(pos);
+    var dados = function (sel) {
+      if (sel === "Todos os tipos") return { un: cl.length === 1 ? "classe" : "classes", it: cl.map(function (g) { return { n: CLASSE[g.cl], v: g.valor, c: COR_CLASSE[g.cl] || "#8A8F99" }; }) };
+      var g = cl.filter(function (x) { return CLASSE[x.cl] === sel; })[0] || cl[0];
+      return { un: g.l.length === 1 ? "ativo" : "ativos", it: g.l.slice().sort(function (a, b) { return b.valor - a.valor; }).map(function (p, i) { return { n: p.nome, v: p.valor, c: TONS[i % TONS.length] }; }) };
+    };
+    var corpo = function (sel) {
+      var d = dados(sel), T = d.it.reduce(function (x, y) { return x + y.v; }, 0) || 1;
+      return '<div class="at-w">' + roscaG("at", d.it, T, d.un) + '<div class="at-l">' + d.it.map(function (x, k) { return '<div class="at-r" data-g="at" data-k="' + k + '"><i style="background:' + x.c + '"></i><span>' + K.esc(x.n) + '</span><b>' + K.num(x.v / T * 100, 1) + '%</b></div>'; }).join("") + '</div></div>';
+    };
+    K.depois(function (m) { var se = m.querySelector("#" + id + "s"), box = m.querySelector("#" + id); if (se && box) se.onchange = function () { box.innerHTML = corpo(se.value); }; });
+    var sel = cl.length > 1 ? '<select class="at-s" id="' + id + 's" aria-label="Tipo de ativo">' + ["Todos os tipos"].concat(cl.map(function (g) { return CLASSE[g.cl]; })).map(function (o) { return "<option>" + o + "</option>"; }).join("") + '</select>' : "";
+    return K.card("Ativos na carteira", '<div class="cm-v" id="' + id + '">' + corpo("Todos os tipos") + '</div>', sel);
+  }
+  /* carteira contra CDI e Ibovespa, com troca de período */
+  function grafRent(h) {
+    return K.grafico("Rentabilidade contra os índices", { periodos: ["6M", "1A", "Início"], per: "1A", fmt: pct1, legenda: K.legenda([["Carteira", "#17805E"], ["CDI", "#3B6FB6"], ["Ibovespa", "#B4662A"]]),
+      series: function (per) { var a = base(h, per); return [{ n: "Carteira", c: "#17805E", p: acumulado(h, a, h.ret) }, { n: "CDI", c: "#3B6FB6", tr: true, p: acumulado(h, a, h.cdi) }, { n: "Ibovespa", c: "#B4662A", p: acumulado(h, a, h.ibov) }]; } });
+  }
+  function altasBaixas(pos) {
+    return K.card("Maiores altas e baixas", pos.filter(function (p) { return p.x; }).sort(function (a, b) { return b.rent - a.rent; }).filter(function (p, i, l) { return i < 2 || i >= l.length - 2; }).map(function (p) { return K.linha(p.x, '<b>' + K.brl(p.lucro) + '</b>' + K.pct(p.rent)); }).join(""));
+  }
+  /* "Resumo da carteira": rentabilidade, retorno, CDI, volatilidade e Sharpe por período */
+  function resumoTabela(pos) {
+    var h = historico(pos), per = "12 meses", idT = K.id("rt"), idP = K.id("rp");
+    K.aoClicar(idP, function (v, m) { per = v; m.querySelector("#" + idT).innerHTML = tabela(h, per); });
+    return K.card("Resumo da carteira", '<div id="' + idT + '">' + tabela(h, per) + '</div>', K.botoes(idP, PERS, per));
   }
   function resumo(c) {
     var pos = posicoes(c), v = soma(pos, "valor"), cu = soma(pos, "custo"), pr;
     if (!pos.length) return vazia;
-    var h = historico(pos), tudo = medidas(h, -1); pr = proventos(pos).total;
-    var k = K.kps([["Patrimônio total", K.brl(v), "aplicado: " + K.brl(cu)], ["Lucro total", K.brl(tudo.retorno), "preço e proventos, desde o início"], ["Proventos em 12 meses", K.brl(pr), "média de " + K.brl(pr / 12) + " por mês"], ["Rentabilidade", K.pct(tudo.rent), "desde o início" + (tudo.doCdi == null ? "" : " · " + K.num(tudo.doCdi, 0) + "% do CDI")]], "topo4");
-    return k + painel(pos) +
-      K.card("Meus ativos", classes(pos), '<a class="btn o sm" href="#/carteira/lancamentos">Lançar</a>') +
-      '<div class="two-c">' + K.card("Proventos por mês", K.barras(provMes(pos), curto), '<a class="mais" href="#/carteira/proventos">Ver proventos</a>') + K.card("Maiores altas e baixas da carteira", pos.filter(function (p) { return p.x; }).sort(function (a, b) { return b.rent - a.rent; }).filter(function (p, i, l) { return i < 3 || i >= l.length - 3; }).map(function (p) { return K.linha(p.x, '<b>' + K.brl(p.lucro) + '</b>' + K.pct(p.rent)); }).join("")) + '</div>';
+    var h = historico(pos), tudo = medidas(h, -1), a12 = medidas(h, base(h, "12 meses")), pv = h.div.reduce(function (x, y) { return x + (y || 0); }, 0); pr = proventos(pos).total;
+    var k = '<div class="kx-g">' +
+      kx("Patrimônio total", K.brl(v) + (cu ? " " + K.pct((v / cu - 1) * 100) : ""), [["Valor investido", K.brl(cu)], ["Ativos na carteira", String(pos.length)]]) +
+      kx("Lucro total", corN(tudo.retorno, sinal(tudo.retorno)), [["Ganho de capital", sinal(tudo.retorno - pv)], ["Dividendos recebidos", K.brl(pv)]]) +
+      kx("Proventos recebidos (12 meses)", K.brl(pr), [["Média por mês", K.brl(pr / 12)], ["Total desde o início", K.brl(pv)]]) +
+      kx("Rentabilidade total", corN(tudo.rent, sp(tudo.rent)), [["Últimos 12 meses", corN(a12.rent, sp(a12.rent))], ["Do CDI", tudo.doCdi == null ? "—" : K.num(tudo.doCdi, 0) + "%"]]) + '</div>';
+    return k + '<div class="pn-2">' + evolucaoMensal(h) + ativosCarteira(pos) + '</div>' +
+      '<div class="pn-3">' + K.card("Proventos por mês", K.barras(provMes(pos), curto), '<a class="mais" href="#/carteira/proventos">Ver proventos</a>') + grafRent(h) + '</div>' +
+      '<div class="pn-h"><h2>Meus ativos <small>(' + pos.length + ')</small></h2><a class="btn o sm" href="#/carteira/lancamentos">Lançar</a></div>' + classes(pos);
   }
   function topo(api, titulo, r) {
     var c = api.atual(), t = api.cartTop(r);
@@ -406,6 +438,90 @@
     return topo(api, "Resumo", "carteira") + resumo(c) + api.AVISO;
   };
 
+
+  /* ---------- aba Patrimônio ----------
+     1) números do topo; 2) evolução mês a mês em colunas (aplicado + ganho, ou a perda); 3) consolidação com uma rosca só e quatro leituras;
+     4) liquidez. A rosca grande e a lista dividem g e k, então o mouse numa linha destaca a fatia (ver o mouseover de .cm-v acima). */
+  var COL_APL = "#2D5A4C", COL_GAN = "#8FD3B0", COL_PER = "#E9A59B";
+  function escala(mx) {
+    var raw = Math.max(mx, 1) * 1.04 / 4, mag = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10)), f = raw / mag;
+    var st = (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 4 ? 4 : f <= 5 ? 5 : 10) * mag, n = Math.max(2, Math.ceil(mx * 1.01 / st));
+    return { st: st, n: n, top: st * n };
+  }
+  var yR = function (y) { return y === 0 ? "R$ 0" : emReais(y); };
+  /* um ponto por mês: o último dia com dado de cada mês */
+  function mensalDe(h) {
+    var m = [];
+    h.dias.forEach(function (d, i) { var k = d.slice(0, 7); if (!m.length || m[m.length - 1].k !== k) m.push({ k: k }); m[m.length - 1].i = i; });
+    return m.map(function (o) { var V = h.V[o.i], inv = h.inv[o.i]; return { k: o.k, V: V, inv: inv, g: V - inv, rot: MESES[+o.k.slice(5) - 1] + "/" + o.k.slice(2, 4) }; });
+  }
+  function colunas(meses) {
+    var mx = Math.max.apply(null, meses.map(function (x) { return Math.max(x.V, x.inv); })), e = escala(mx), n = meses.length, pulo = Math.max(1, Math.ceil(n * 56 / Math.max(240, Math.min(window.innerWidth, 1100) - 130)));
+    var ticks = ""; for (var i = 0; i <= e.n; i++) ticks += '<div class="pt-g" style="bottom:' + (i / e.n * 100) + '%"><span>' + yR(i * e.st) + '</span></div>';
+    var cols = meses.map(function (x, i) {
+      var tot = Math.max(x.V, x.inv) || 1, base = Math.min(x.V, x.inv), ganho = Math.max(0, x.g), perda = Math.max(0, -x.g), lado = i < 2 && n > 4 ? " pt-ae" : i > n - 3 && n > 4 ? " pt-ad" : "";
+      var tip = '<div class="pt-tip"><b>' + x.rot + '</b><span><i style="background:' + COL_APL + '"></i>Aplicado<em>' + K.brl(x.inv) + '</em></span><span><i style="background:' + (x.g < 0 ? COL_PER : COL_GAN) + '"></i>' + (x.g < 0 ? "Perda" : "Ganho de capital") + '<em>' + K.brl(x.g) + '</em></span><span class="pt-tt">Patrimônio<em>' + K.brl(x.V) + '</em></span></div>';
+      return '<div class="pt-c' + lado + '" tabindex="0" aria-label="' + x.rot + ': patrimônio ' + K.brl(x.V) + ', aplicado ' + K.brl(x.inv) + '"><div class="pt-s" style="height:' + (tot / e.top * 100).toFixed(2) + '%"><i class="b" style="height:' + (base / tot * 100).toFixed(2) + '%"></i>' +
+        (ganho ? '<i class="g" style="height:' + Math.max(1.5, ganho / tot * 100).toFixed(2) + '%"></i>' : "") + (perda ? '<i class="p" style="height:' + Math.max(1.5, perda / tot * 100).toFixed(2) + '%"></i>' : "") + '</div>' + tip + '<small>' + (i % pulo === 0 || i === n - 1 ? x.rot : "") + '</small></div>';
+    }).join("");
+    return '<div class="pt-ch"><div class="pt-pl">' + ticks + '<div class="pt-cols">' + cols + '</div></div></div>';
+  }
+  function evolucaoMensal(h) {
+    var todos = mensalDe(h), id = K.id("pv"), pers = ["6 meses", "12 meses", "Início"], per = todos.length > 12 ? "12 meses" : "Início";
+    var corte = function (p) { return p === "Início" ? todos : todos.slice(-(p === "6 meses" ? 6 : 12)); };
+    K.aoClicar(id + "p", function (v, m) { per = v; m.querySelector("#" + id).innerHTML = colunas(corte(v)); });
+    var leg = '<div class="pt-lg"><span><i style="background:' + COL_APL + '"></i>Valor aplicado</span><span><i style="background:' + COL_GAN + '"></i>Ganho de capital</span><span><i style="background:' + COL_PER + '"></i>Perda</span></div>';
+    return K.card("Evolução do patrimônio", leg + '<div id="' + id + '">' + colunas(corte(per)) + '</div>', K.botoes(id + "p", pers, per));
+  }
+  function consolidacao(pos) {
+    var T = soma(pos, "valor") || 1, id = K.id("cs");
+    var ord = pos.slice().sort(function (a, b) { return b.valor - a.valor; }), cl = porClasse(pos), gs = gruposSetor(pos), gm = gruposMercado(pos);
+    var lista = [
+      ["Classe", cl.map(function (g) { return { n: CLASSE[g.cl], v: g.valor, c: COR_CLASSE[g.cl] || "#8A8F99", s: g.l.length + (g.l.length === 1 ? " ativo" : " ativos"), meta: ler("eu_metas_cl", {})[g.cl] }; }), cl.length === 1 ? "classe" : "classes", "#/carteira/rebalanceamento"],
+      ["Ativos", ord.map(function (p, i) { return { n: p.nome, v: p.valor, c: TONS[i % TONS.length], s: CLASSE[p.cl] || "", h: K.href(p.x) }; }), ord.length === 1 ? "ativo" : "ativos"],
+      ["Setor", gs.map(function (g) { return { n: g.n, v: g.v, c: g.c, s: g.t.join(", "), meta: metasSetor()[g.n] }; }), gs.length === 1 ? "setor" : "setores", "#/carteira"]
+    ];
+    var paises = gm.filter(function (y) { return !SEM_PAIS[y.n]; });
+    if (paises.length > 1) lista.push(["País", gm.map(function (y) { return { n: y.n, v: y.v, c: y.c, s: y.t.slice(0, 4).join(", ") + (y.t.length > 4 ? " e mais " + (y.t.length - 4) : "") }; }), gm.length === 1 ? "mercado" : "mercados"]);
+    var algumaMeta = lista.some(function (L) { return L[1].some(function (x) { return temMeta(x.meta); }); });
+    var painel = function (L, j) {
+      var g = "pt" + j, it = L[1], mx = Math.max.apply(null, it.map(function (x) { return x.v; })) || 1, tem = it.some(function (x) { return temMeta(x.meta); });
+      var linhas = it.map(function (x, k) {
+        var p = x.v / T * 100;
+        return '<div class="pt-r" data-g="' + g + '" data-k="' + k + '"><i class="d" style="background:' + x.c + '"></i><span class="pt-n">' + (x.h ? '<a href="' + x.h + '">' + K.esc(x.n) + '</a>' : K.esc(x.n)) + (x.s ? '<small title="' + K.esc(x.s) + '">' + K.esc(x.s) + '</small>' : "") + '</span>' +
+          '<span class="pt-bb"><i style="width:' + (x.v / mx * 100).toFixed(1) + '%;background:' + x.c + '"></i></span><em>' + K.brl(x.v) + '</em><b>' + K.num(p, 1) + '%</b>' +
+          '<span class="pt-id">' + (tem ? '<s>' + (temMeta(x.meta) ? K.num(x.meta, 1) + "%" : "—") + '</s>' + ajuste(x.meta, p) : "") + '</span></div>';
+      }).join("");
+      var cab = '<div class="pt-r pt-h"><span></span><span class="pt-n">' + L[0] + '</span><span class="pt-bb"></span><em>Valor</em><b>% da carteira</b><span class="pt-id">' + (tem ? '<s>Ideal</s>Ajuste' : "") + '</span></div>';
+      var rodape = tem ? "" : (L[3] ? '<p class="pt-def"><a href="' + L[3] + '">Definir a posição ideal</a> para comparar com o que você tem hoje.</p>' : "");
+      return '<div class="pt-p' + (j ? "" : " on") + '" data-p="' + L[0] + '"><div class="pt-d">' + roscaG(g, it.map(function (x) { return { n: x.n, v: x.v, c: x.c }; }), T, L[2]) + '</div><div class="pt-l">' + cab + '<div class="pt-rs">' + linhas + '</div>' + rodape + '</div></div>';
+    };
+    K.aoClicar(id + "t", function (v, m) {
+      [].forEach.call(m.querySelectorAll("#" + id + " .pt-p"), function (p) { p.classList.toggle("on", p.getAttribute("data-p") === v); });
+    });
+    K.depois(function (m) {
+      var sw = m.querySelector("#" + id + "i"), raiz = m.querySelector("#" + id); if (!sw || !raiz) return;
+      sw.onchange = function () { raiz.classList.toggle("ideal", sw.checked); };
+    });
+    var dir = K.botoes(id + "t", lista.map(function (L) { return L[0]; }), "Classe") + (algumaMeta ? '<label class="pt-sw"><input type="checkbox" id="' + id + 'i">Posição ideal</label>' : "");
+    return K.card("Consolidação do patrimônio", '<div class="cm-v pt-cons" id="' + id + '">' + lista.map(painel).join("") + '</div>', dir);
+  }
+  function liquidez(pos) {
+    var t = soma(pos, "valor") || 1, prazos = [["Na hora", "criptomoedas", function (p) { return p.cl === "criptomoedas"; }, "#2D5A4C"], ["1 dia útil", "bolsas de fora", function (p) { return p.x.cur === "US$"; }, "#3B6FB6"], ["2 dias úteis", "B3", function (p) { return p.cl !== "criptomoedas" && p.x.cur !== "US$"; }, "#B4662A"]];
+    var l = prazos.map(function (z) { return { n: z[0], d: z[1], v: soma(pos.filter(z[2]), "valor"), c: z[3] }; }).filter(function (z) { return z.v; });
+    return K.card("Liquidez", '<p class="pt-sub">Em quanto tempo cada parte da carteira vira dinheiro na conta.</p><div class="pt-lq">' + l.map(function (z) { return '<i style="width:' + (z.v / t * 100).toFixed(2) + '%;background:' + z.c + '" title="' + z.n + ": " + K.num(z.v / t * 100, 1) + '%"></i>'; }).join("") + '</div>' +
+      '<div class="pt-lr">' + l.map(function (z) { return '<div><i class="d" style="background:' + z.c + '"></i><span>' + z.n + '<small>' + z.d + '</small></span><em>' + K.brl(z.v) + '</em><b>' + K.num(z.v / t * 100, 1) + '%</b></div>'; }).join("") + '</div>');
+  }
+  function patrimonio(pos) {
+    var h = historico(pos), n = h.dias.length - 1, V = h.V[n], inv = h.inv[n], g = V - inv, maior = pos.slice().sort(function (a, b) { return b.valor - a.valor; })[0], t = soma(pos, "valor") || 1;
+    var pv = h.div.reduce(function (x, y) { return x + (y || 0); }, 0), maiorC = porClasse(pos).slice().sort(function (a, b) { return b.valor - a.valor; })[0];
+    return '<div class="kx-g">' +
+      kx("Patrimônio atual", K.brl(t), [["Valor aplicado", K.brl(inv)], ["Ativos na carteira", String(pos.length)]]) +
+      kx("Ganho de capital", corN(g, sinal(g)), [["Sobre o aplicado", inv ? corN(g, sp(g / inv * 100)) : "—"], ["Proventos recebidos", K.brl(pv)]]) +
+      kx("Maior posição", maior ? K.esc(maior.nome) : "—", [["Valor", maior ? K.brl(maior.valor) : "—"], ["% da carteira", maior ? K.num(maior.valor / t * 100, 1) + "%" : "—"]]) +
+      kx("Maior classe", maiorC ? CLASSE[maiorC.cl] : "—", [["Valor", maiorC ? K.brl(maiorC.valor) : "—"], ["% da carteira", maiorC ? K.num(maiorC.valor / t * 100, 1) + "%" : "—"]]) + '</div>' +
+      '<div class="pn-2">' + evolucaoMensal(h) + liquidez(pos) + '</div>' + consolidacao(pos);
+  }
   var ABA = {
     rentabilidade: function (pos) {
       var h = historico(pos), ano = medidas(h, base(h, "12 meses"));
@@ -416,14 +532,9 @@
       var anos = h.datas.map(function (d) { return d.getFullYear(); }).filter(function (a, i, l) { return l.indexOf(a) === i; }).reverse();
       var mm = K.tb(["Ano"].concat(MESES).concat(["No ano"]), anos.map(function (a) { var t = 1, l = MESES.map(function (m, i) { var r = meses[a + "-" + i]; if (r == null) return "—"; t *= 1 + r; return K.pct(r * 100); }); return [a].concat(l).concat([K.pct((t - 1) * 100)]); }), "tb-m");
       var doze = Object.keys(meses).slice(-12);
-      return g + K.card("Mês a mês", mm) + K.card("Risco", K.kps([["Volatilidade em 12 meses", K.pc(ano.vol)], ["Índice de Sharpe", K.num(ano.sharpe)], ["Maior queda (drawdown)", K.pct(queda * 100)], ["Meses positivos", doze.filter(function (k) { return meses[k] > 0; }).length + " de " + doze.length]]));
+      return g + resumoTabela(pos) + K.card("Mês a mês", mm) + K.card("Risco", K.kps([["Volatilidade em 12 meses", K.pc(ano.vol)], ["Índice de Sharpe", K.num(ano.sharpe)], ["Maior queda (drawdown)", K.pct(queda * 100)], ["Meses positivos", doze.filter(function (k) { return meses[k] > 0; }).length + " de " + doze.length]])) + altasBaixas(pos);
     },
-    patrimonio: function (pos) {
-      var t = soma(pos, "valor"), prazos = [["Na hora", "criptomoedas", function (p) { return p.cl === "criptomoedas"; }], ["1 dia útil", "bolsas de fora", function (p) { return p.x.cur === "US$"; }], ["2 dias úteis", "B3", function (p) { return p.cl !== "criptomoedas" && p.x.cur !== "US$"; }]];
-      return evolucao(pos) + composicao(pos, true) +
-        K.card("Maiores posições", K.faixas(pos.slice().sort(function (a, b) { return b.valor - a.valor; }).slice(0, 8).map(function (p) { return [K.esc(p.nome), p.valor / t * 100]; }))) +
-        K.card("Liquidez", K.tb(["Prazo para virar dinheiro", "Valor", "% do total"], prazos.map(function (z) { var v = soma(pos.filter(z[2]), "valor"); return v ? [z[0] + " (" + z[1] + ")", K.brl(v), K.pc(v / t * 100, 1)] : null; }).filter(Boolean)));
-    },
+    patrimonio: function (pos) { return patrimonio(pos); },
     proventos: function (pos) {
       var pr = proventos(pos), v = soma(pos, "valor"), porT = {}, porC = {}, custo = {};
       pr.doze.forEach(function (p) { porT[p.t] = (porT[p.t] || 0) + p.valor; var cl = K.qualquer(p.t).cl; porC[cl] = (porC[cl] || 0) + p.valor; });

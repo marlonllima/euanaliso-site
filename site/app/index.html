@@ -28,10 +28,10 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap">
 <link rel="icon" type="image/svg+xml" href="../assets/icone-app-escuro.svg">
 <link rel="apple-touch-icon" href="../assets/favicon.png">
-<link rel="stylesheet" href="p.css?v=23">
+<link rel="stylesheet" href="p.css?v=38">
 <link rel="stylesheet" href="../topo.css?v=8">
 <link rel="stylesheet" href="../materias.css">
-<link rel="stylesheet" href="../padrao.css?v=12">
+<link rel="stylesheet" href="../padrao.css?v=47">
 <link rel="stylesheet" href="../limpo.css?v=11">
 </head>
 <body>
@@ -40,15 +40,15 @@
 <script src="../conta.js?v=2"></script>
 <script src="../mercado.js"></script>
 <script src="../dados.js"></script>
-<script src="../layout.js?v=19"></script>
+<script src="../layout.js?v=22"></script>
 <script src="mapa.js?v=3"></script>
 <script src="acoes.js?v=9"></script>
 <script src="ficha.js?v=11"></script>
 <script src="fiis.js?v=9"></script>
 <script src="../noticias.js"></script>
 <script src="../materias.js"></script>
-<script src="../fotos.js"></script>
-<script src="../materias_ui.js"></script>
+<script src="../fotos.js?v=2"></script>
+<script src="../materias_ui.js?v=7"></script>
 <script src="../noticias_filtro.js"></script>
 <script src="../publicos.js"></script>
 <script src="cvm.js?v=2"></script>
@@ -74,7 +74,7 @@
 <script src="pg_ferramentas.js?v=13"></script>
 <script src="series.js?v=1"></script>
 <script src="motor.js?v=1"></script>
-<script src="pg_carteira.js?v=18"></script>
+<script src="pg_carteira.js?v=31"></script>
 <script src="pg_mais.js?v=9"></script>
 <script src="../fundos_br.js"></script>
 <script src="fundos_brapi.js?v=8"></script>
@@ -83,7 +83,7 @@
 <script>
 /* a área interna só abre depois de conferir a sessão e trazer a carteira da conta */
 (function () {
-  var fila = ["app.js?v=11", "../glossario.js", "dicas.js"];
+  var fila = ["app.js?v=13", "../glossario.js", "dicas.js"];
   function proximo() {
     var f = fila.shift(); if (!f) return;
     var e = document.createElement("script"); e.src = f; e.async = false; e.onload = proximo; document.body.appendChild(e);

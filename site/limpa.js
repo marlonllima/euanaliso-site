@@ -137,7 +137,16 @@
   $("rkfiis").innerHTML = tris(H.rank.fiis);
   poe("etfs", ["IVVB11", "BOVA11", "GOLD11", "NASD11", "DIVO11"].map(function (x) { return preco("etfs", x); }));
   poe("fiagros", H.fiagros.map(function (x) { return { t: x[0], s: "DY " + x[1], v: ((B.fiis || {})[x[0]] || {}).p ? "R$ " + n(B.fiis[x[0]].p, 2) : "—" }; }));
-  $("exte").innerHTML = tris(H.rank.ext.concat([["ETFs", H.etfsFora], ["BDRs", H.bdrs]])) + "<div><h3>Commodities, variação em 12 meses</h3>" + H.commod.slice(0, 5).map(function (c) { return li({ i: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9"/></svg>', n: c[0], v: c[1], d: c[2] }); }).join("") + "</div>";
+  /* tela larga: mais duas listas, com dados da lista da B3 (BDRs que mais subiram em 12 meses e ETFs com maior rendimento) */
+  function maisExterior() {
+    var L = window.EU_B3; if (!L) return [];
+    function linhas(k) { var c = L.cols[k]; return L[k].map(function (v) { var o = {}; c.forEach(function (q, i) { o[q] = v[i]; }); return o; }); }
+    var pt = function (v) { return (v > 0 ? "+" : "") + n(v, 1) + "%"; };
+    var bd = linhas("bdrs").filter(function (o) { return o.liq > 5 && o.a != null && o.p > 1; }).sort(function (a, b) { return b.a - a.a; }).slice(0, 5).map(function (o) { return [o.t, o.n.replace(/ (ON|PN|DRN?)$/, ""), pt(o.a)]; });
+    var et = linhas("etfs").filter(function (o) { return o.liq > 1 && o.dy > 0 && o.dy < 40; }).sort(function (a, b) { return b.dy - a.dy; }).slice(0, 5).map(function (o) { return [o.t, o.n, n(o.dy, 2) + "%"]; });
+    return [["BDRs com maior alta em 12 meses", bd], ["ETFs da B3 com maior dividend yield", et]];
+  }
+  $("exte").innerHTML = tris(H.rank.ext.concat([["ETFs", H.etfsFora], ["BDRs", H.bdrs]]).concat(maisExterior())) + "<div><h3>Commodities, variação em 12 meses</h3>" + H.commod.slice(0, 5).map(function (c) { return li({ i: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9"/></svg>', n: c[0], v: c[1], d: c[2] }); }).join("") + "</div>";
 
   window.EU_LISTA = { li: li, poe: poe, tris: tris, preco: preco, link: link, reais: reais, n: n, pc: pc, cor: cor };
 
@@ -153,16 +162,58 @@
   })();
 
   /* tabelas */
+  /* colunas a mais da tabela de ações: EV/EBITDA, dívida líquida/EBITDA, margem líquida e 12 meses saem da lista da B3 (ativos/lista.js) */
+  var IXB3 = {};
+  function linhaB3(t, k) {
+    var L = window.EU_B3; k = k || "acoes"; if (!L) return {};
+    if (!IXB3[k]) { IXB3[k] = {}; var c = L.cols[k]; L[k].forEach(function (v) { var o = {}; c.forEach(function (q, i) { o[q] = v[i]; }); IXB3[k][o.t] = o; }); }
+    return IXB3[k][t] || {};
+  }
+  function mini(s) {
+    if (!s) return "";
+    var w = 64, h = 22, d = ""; for (var i = 0; i < s.length; i++) d += (i ? "L" : "M") + (1 + i * (w - 2) / (s.length - 1 || 1)).toFixed(1) + " " + (h - 2 - (s.charCodeAt(i) - 48) / 70 * (h - 4)).toFixed(1);
+    return '<svg class="spk" width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + " " + h + '" aria-hidden="true"><path d="' + d + '"/></svg>';
+  }
   function tabela(id, k, cols, l) {
-    $(id).innerHTML = "<tr>" + cols.map(function (c) { return "<th>" + c + "</th>"; }).join("") + "</tr>" + l.map(function (a) {
+    $(id).innerHTML = "<tr>" + cols.map(function (c) { return c.charAt(0) === "~" ? '<th class="ex">' + c.slice(1) + "</th>" : "<th>" + c + "</th>"; }).join("") + "</tr>" + l.map(function (a) {
       var h = link(a.t), r = '<tr><td><span class="at">' + logo(a.t, "p") + (h ? '<a href="' + h + '">' + a.t + "</a>" : a.t) + '<small class="op">' + a.n + "</small></span></td><td>" + (a.p ? "R$ " + n(a.p, 2) : "—") + '</td><td class="' + cor(a.c) + '">' + pc(a.c) + "</td><td>" + (a.dy == null ? "—" : n(a.dy, 2) + "%") + "</td>";
-      if (k === "acoes") return r + "<td>" + n(a.pl, 1) + "</td><td>" + n(a.pvp, 1) + "</td><td>" + (a.roe == null ? "—" : n(a.roe, 1) + "%") + "</td><td>" + (a.vm ? "R$ " + a.vm : "—") + "</td></tr>";
-      var fx = H.fiix(a.t); return r + "<td>" + n(a.pvp, 2) + "</td><td>" + fx[0] + '</td><td class="' + cor(fx[1]) + '">' + pc(fx[1], 1) + "</td><td>" + a.s + "</td></tr>";
+      if (k === "acoes") {
+        var x = linhaB3(a.t), x1 = function (v, c) { return v == null ? "—" : n(v, c); };
+        return r + "<td>" + n(a.pl, 1) + "</td><td>" + n(a.pvp, 1) + "</td><td>" + (a.roe == null ? "—" : n(a.roe, 1) + "%") + "</td>" +
+          '<td class="ex">' + x1(x.ev, 1) + '</td><td class="ex">' + x1(x.dl, 1) + '</td><td class="ex">' + (x.ml == null ? "—" : n(x.ml, 1) + "%") + "</td>" +
+          '<td class="ex"><span class="a12"><b class="' + cor(x.a) + '">' + pc(x.a, 1) + "</b>" + mini(x.traco) + "</span></td>" +
+          "<td>" + (a.vm ? "R$ " + a.vm : "—") + "</td></tr>";
+      }
+      var fx = H.fiix(a.t), x = linhaB3(a.t, "fiis");
+      return r + '<td class="ex">' + (x.ult == null ? "—" : "R$ " + n(x.ult, 2)) + '</td><td class="ex">' + (x.dy5 == null ? "—" : n(x.dy5, 2) + "%") + "</td><td>" + n(a.pvp, 2) + '</td><td class="ex">' + (x.patr ? "R$ " + n(x.patr, x.patr < 10 ? 1 : 0) + " bi" : "—") + "</td><td>" + fx[0] + '</td><td><span class="a12"><b class="' + cor(fx[1]) + '">' + pc(fx[1], 1) + "</b>" + mini(x.traco) + "</span></td><td>" + a.s + "</td></tr>";
     }).join("");
   }
-  function lista(k) { return EX.ativos.filter(function (a) { return a.cl === k; }).concat(H.mais[k] || []).slice(0, 7); }
-  tabela("tbacoes", "acoes", ["Ativo", "Preço", "Dia", "DY 12m", "P/L", "P/VP", "ROE", "Valor de mercado"], lista("acoes"));
-  tabela("tbfiis", "fiis", ["Ativo", "Preço", "Dia", "DY 12m", "P/VP", "Liquidez", "12 meses", "Segmento"], lista("fiis"));
+  /* a tabela de ações tem 10 linhas (a tela normal mostra as 7 primeiras): depois das escolhidas, entram as maiores da B3 por valor de mercado, uma por empresa */
+  function maiores(base, q) {
+    var L = window.EU_B3; if (!L || q <= 0) return [];
+    var c = L.cols.acoes, tem = {}; base.forEach(function (a) { tem[a.t.slice(0, 4)] = 1; });
+    var r = L.acoes.map(function (v) { var o = {}; c.forEach(function (k, i) { o[k] = v[i]; }); return o; })
+      .filter(function (o) { return o.vm > 20 && o.p > 1 && o.liq > 20 && !tem[o.t.slice(0, 4)]; })
+      .sort(function (a, b) { return b.vm - a.vm; });
+    var out = [], visto = {};
+    r.forEach(function (o) { var e = o.t.slice(0, 4); if (visto[e] || out.length >= q) return; visto[e] = 1; out.push({ t: o.t, n: o.n, p: o.p, c: o.d, dy: o.dy, pl: o.pl, pvp: o.pvp, roe: o.roe, vm: n(o.vm, o.vm < 10 ? 1 : 0) + " bi" }); });
+    return out;
+  }
+  function maioresFii(base, q) {
+    var L = window.EU_B3; if (!L || q <= 0) return [];
+    var c = L.cols.fiis, tem = {}; base.forEach(function (a) { tem[a.t] = 1; });
+    return L.fiis.map(function (v) { var o = {}; c.forEach(function (k, i) { o[k] = v[i]; }); return o; })
+      .filter(function (o) { return o.patr > 1 && o.p > 1 && o.liq > 1 && o.dy > 0 && o.traco && !tem[o.t]; })
+      .sort(function (a, b) { return b.patr - a.patr; }).slice(0, q)
+      .map(function (o) { return { t: o.t, n: o.n, p: o.p, c: o.d, dy: o.dy, pvp: o.pvp, s: o.s }; });
+  }
+  function lista(k) {
+    var l = EX.ativos.filter(function (a) { return a.cl === k; }).concat(H.mais[k] || []);
+    if (k === "fiis") { var b = l.slice(0, 10); return b.concat(maioresFii(b, 10 - b.length)).slice(0, 10); }
+    return k === "acoes" ? l.slice(0, 10).concat(maiores(l.slice(0, 10), 10 - l.length)).slice(0, 10) : l.slice(0, 7);
+  }
+  tabela("tbacoes", "acoes", ["Ativo", "Preço", "Dia", "DY 12m", "P/L", "P/VP", "ROE", "~EV/EBITDA", "~Dív. líq./EBITDA", "~Margem líq.", "~12 meses", "Valor de mercado"], lista("acoes"));
+  tabela("tbfiis", "fiis", ["Ativo", "Preço", "Dia", "DY 12m", "~Último rend.", "~DY 5 anos", "P/VP", "~Patrimônio", "Liquidez", "12 meses", "Segmento"], lista("fiis"));
 
   $("destaque").innerHTML = EU_NEWS.destaque("app/index.html#/noticias/", true);
   $("agenda").innerHTML = H.agenda.slice(0, 5).map(function (d) { return li({ t: d[0], s: d[3], v: "R$ " + d[4] }); }).join("");

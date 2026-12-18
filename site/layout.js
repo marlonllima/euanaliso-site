@@ -1,3 +1,7 @@
+/* prévia da página larga: ?largo=1 liga, ?largo=0 desliga (fica na aba) */
+(function(){ try { var m = /[?&]largo=([01])/.exec(location.search); if (m) { if (m[1]==='1') sessionStorage.setItem('eu_largo','1'); else sessionStorage.removeItem('eu_largo'); } if (sessionStorage.getItem('eu_largo')==='1') document.documentElement.classList.add('largo'); } catch(e){} })();
+/* página larga: os setores saem do quadro do gráfico e viram a 4ª coluna de baixo */
+(function(){ try { if (!document.documentElement.classList.contains('largo')) return; var s=document.getElementById('setores'), t=document.querySelector('.tres.solto'); if (!s||!t||s.parentNode.className==='col-set') return; var d=document.createElement('div'); d.className='col-set'; d.innerHTML='<div class="cab"><h3>Setores</h3></div>'; d.appendChild(s); t.appendChild(d); } catch(e){} })();
 /* cabeçalho e rodapé: o mesmo nas páginas do site e na área interna (no site de verdade vira componente do framework) */
 (function(){
   var C = window.EU_CFG || { home: "index.html", app: "app/index.html", aviso: window.EU_AVISO }; /* paginas sem valores de exemplo trocam a faixa */
@@ -188,7 +192,7 @@
   var topo =
     (C.aviso ? '<div class="proto" role="note">' + C.aviso + '</div>' : '') +
     '<header class="top"><div class="w nav">' +
-      '<a class="logo" href="' + HOME + '"><img src="' + B + 'assets/logo-claro.svg?v=2" alt="euanaliso"></a>' +
+      '<a class="logo" href="' + HOME + '"><img src="' + B + 'assets/logo-escuro.svg?v=2" alt="euanaliso"></a>' +
       '<nav id="menu">' +
         grande("", "Mercado") + grande("acoes", "Ações") + grande("fiis", "FIIs") + grande("etfs", "ETFs") +
         ferramentas() + a(ir("noticias"), "Notícias") + carteira() +
