@@ -1,5 +1,41 @@
-/* coletado pela brapi.dev em 2026-12-18T10:11-03:00 */
+/* coletado pela brapi.dev em 2026-12-18T11:11-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "Alesp obriga bancos com contratos públicos a ter agência em todo município de SP",
+  "link": "https://valor.globo.com/financas/noticia/2026/12/18/alesp-aprova-lei-que-obriga-bancos-a-ter-agencias-em-todas-as-cidades-de-sp-febraban-critica.ghtml",
+  "quando": "18/12 11:02",
+  "fonte": "Valor Econômico"
+ },
+ {
+  "t": "Receita com impostos sobe 6,8% e chega a R$ 253,9 bi em novembro, maior nível em 32 anos",
+  "link": "https://g1.globo.com/economia/noticia/2026/12/18/arrecadacao-federal-sobe-para-r-2539-bilhoes-em-novembro-recorde-para-este-mes.ghtml",
+  "quando": "18/12 11:00",
+  "fonte": "g1"
+ },
+ {
+  "t": "Projeções para o dólar em 2027 variam de R$ 5,30 a R$ 5,70, com foco no fiscal",
+  "link": "https://www.infomoney.com.br/mercados/o-que-esperar-do-dolar-em-2027/",
+  "quando": "18/12 11:00",
+  "fonte": "InfoMoney"
+ },
+ {
+  "t": "Edital de duplicação da BR-262 no ES sai na terça, com investimento total de R$ 8,6 bi",
+  "link": "https://g1.globo.com/es/espirito-santo/noticia/2026/12/18/duplicacao-da-br-262-no-es-comeca-por-trecho-entre-marechal-floriano-e-pedra-azul-projeto-preve-viadutos-e-pontes.ghtml",
+  "quando": "18/12 10:55",
+  "fonte": "g1"
+ },
+ {
+  "t": "BCE sinaliza espaço para novo aumento de juros e vê inflação acima da meta até 2029",
+  "link": "https://forbes.com.br/forbes-money/2026/12/banco-central-europeu-avalia-possibilidade-de-nova-alta-dos-juros/",
+  "quando": "18/12 10:37",
+  "fonte": "Forbes Brasil"
+ },
+ {
+  "t": "Taxas do Tesouro Direto sobem nos prazos longos; RendA+ 2065 cai 1,19% no dia",
+  "link": "https://investnews.com.br/investimentos/tesouro-direto-taxas-rendimento-hoje-alta-longos-18122026/",
+  "quando": "18/12 09:52",
+  "fonte": "InvestNews"
+ },
  {
   "t": "Saldo estrangeiro na Bolsa cai a R$ 6,3 bi em 2026, menor nível desde janeiro",
   "link": "https://www.infomoney.com.br/mercados/estrangeiros-retiram-r-255-bi-da-bolsa-apos-eleicoes-e-jpmorgan-ve-2027-dificil/",
@@ -35,41 +71,5 @@ window.NOTICIAS = [
   "link": "https://www.estadao.com.br/economia/negocios/alta-na-produtividade-das-mpmes-pode-gerar-r-400-bi-adicionais-para-a-economia-brasileira/",
   "quando": "18/12 08:01",
   "fonte": "Estadão"
- },
- {
-  "t": "Inflação nuclear do Japão sobe 2,6% e antecede alta de juros do BC japonês",
-  "link": "https://www.infomoney.com.br/economia/nucleo-da-inflacao-ao-consumidor-do-japao-dispara-em-novembro/",
-  "quando": "18/12 07:56",
-  "fonte": "InfoMoney"
- },
- {
-  "t": "Minidólar recua 1,65% e mantém viés vendedor com suporte em 5.672 pontos",
-  "link": "https://www.infomoney.com.br/mercados/minidolar-hoje-futuro-do-dolar-wdof27-18122026/",
-  "quando": "18/12 07:11",
-  "fonte": "InfoMoney"
- },
- {
-  "t": "BCE e BoJ sobem juros e dão fôlego a euro e iene em dia de cautela com IA",
-  "link": "https://valor.globo.com/financas/noticia/2026/12/18/bolsas-globais-oscilam-com-temor-sobre-ia-euro-e-iene-tem-suporte.ghtml",
-  "quando": "18/12 07:01",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "Insolvência alcança 15,3 mil empresas no ano e dívidas passam de R$ 250 bi",
-  "link": "https://www.estadao.com.br/economia/negocios/brasil-recorde-empresas-recuperacao-falencia/",
-  "quando": "18/12 05:30",
-  "fonte": "Estadão"
- },
- {
-  "t": "Economistas defendem mudança de regime fiscal como base para retomar crescimento",
-  "link": "https://valor.globo.com/brasil/noticia/2026/12/18/equilibrio-das-contas-publicas-e-base-para-retomar-crescimento.ghtml",
-  "quando": "18/12 05:00",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "Morgan Stanley projeta saída de até US$ 30 bi da Bolsa e Ibovespa a 160 mil em 2027",
-  "link": "https://www.infomoney.com.br/mercados/morgan-stanley-ve-bolsa-brasileira-como-cubo-de-gelo-derretendo-e-preve-mais-saidas/",
-  "quando": "18/12 05:00",
-  "fonte": "InfoMoney"
  }
 ];
