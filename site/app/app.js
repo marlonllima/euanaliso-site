@@ -154,7 +154,7 @@ function cap1(x) { x = String(x || ""); return x.charAt(0).toUpperCase() + x.sli
       (EXEMPLO ? "" : '<button class="wo add" type="button" data-c="gerenciar">Gerenciar carteiras</button>') + '</div>';
   }
   /* janela "Gerenciar carteiras": renomear, excluir e apagar tudo (só na carteira da pessoa, nunca no exemplo) */
-  var CHAVES_CART = ["eu_lanc", "eu_cart", "eu_fav", "eu_meta", "eu_metas_cl", "eu_alvos", "eu_ir"];
+  var CHAVES_CART = ["eu_lanc", "eu_cart", "eu_fav", "eu_meta", "eu_metas_cl", "eu_metas_setor", "eu_alvos", "eu_ir"];
   function lancsSalvos() { try { return JSON.parse(localStorage.getItem("eu_lanc") || "[]") || []; } catch (e) { return []; } }
   function gerenciar() {
     if (EXEMPLO || document.querySelector(".mdl")) return;

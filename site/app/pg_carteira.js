@@ -118,6 +118,8 @@
     return l;
   }
   function acumulado(h, a, r) { var x = 1, v = []; for (var i = Math.max(a, 0); i < h.dias.length; i++) { if (i > a) x *= 1 + r[i]; v[i] = (x - 1) * 100; } return pontos(h, a, v); }
+  /* eixo dos gráficos em %: uma casa, sem "-0,0%" */
+  var pct1 = function (y) { var v = Math.round(y * 10) / 10; return K.num(v || 0, 1) + "%"; };
   var emReais = function (y, cheio) { return cheio ? K.brl(y) : "R$ " + K.num(y / 1000, Math.abs(y) < 1e4 ? 1 : 0) + " mil"; };
   function evolucao(pos) {
     var h = historico(pos);
@@ -155,18 +157,168 @@
   var leg = function (l) { return '<div class="leg-g">' + l.map(function (x) { return '<span><i style="border-top:2px ' + (x[2] ? "dashed " : "solid ") + x[1] + '"></i>' + x[0] + '</span>'; }).join("") + '</div>'; };
   var CARTEIRAS = {};
   var nomes = function (api) { CARTEIRAS = {}; api.carts().forEach(function (c) { CARTEIRAS[c.id] = c.n; }); };
-  function alocacao(pos, por) {
-    var itens;
-    if (por === "Ativo") {
-      var o = pos.slice().sort(function (a, b) { return b.valor - a.valor; });
-      itens = o.slice(0, 7).map(function (p) { return [K.esc(p.nome), p.valor]; });
-      if (o.length > 7) itens.push(["Outros " + (o.length - 7), soma(o.slice(7), "valor")]);
-    } else if (por === "Carteira") {
-      var g = {}; pos.forEach(function (p) { Object.keys(p.carts).forEach(function (k) { if (p.carts[k] > 0) g[k] = (g[k] || 0) + p.carts[k] * p.preco; }); });
-      itens = Object.keys(g).map(function (k) { return [K.esc(CARTEIRAS[k] || "Outra carteira"), g[k]]; }).sort(function (a, b) { return b[1] - a[1]; });
-    } else itens = porClasse(pos).map(function (g) { return [CLASSE[g.cl], g.valor]; });
-    var t = soma(pos, "valor");
-    return K.rosca(itens) + '<p class="aloc-t"><span>Total</span><b>' + K.brl(t) + '</b></p>';
+  /* ---------- composição: por ativo e por setor sempre; por classe e por carteira quando há mais de uma ---------- */
+  var PREF = { fiis: "FII: ", etfs: "ETF: ", reits: "REIT: " };
+  var setorDe = function (p) { return p.cl === "criptomoedas" || !p.x.s ? CLASSE[p.cl] : (PREF[p.cl] || "") + p.x.s; };
+  var tantos = function (n) { return n + (n === 1 ? " ativo" : " ativos"); };
+  function juntar(pos, chave) {
+    var g = {};
+    pos.slice().sort(function (a, b) { return b.valor - a.valor; }).forEach(function (p) { var k = chave(p), x = g[k] = g[k] || [K.esc(k), 0, []]; x[1] += p.valor; x[2].push(K.esc(p.nome)); });
+    /* embaixo do nome do setor, os ativos que estão nele */
+    return Object.keys(g).map(function (k) { return [g[k][0], g[k][1], g[k][2].join(", ")]; }).sort(function (a, b) { return b[1] - a[1]; });
+  }
+  function porCarteira(pos) {
+    var g = {}, n = {};
+    pos.forEach(function (p) { Object.keys(p.carts).forEach(function (k) { if (p.carts[k] > 0) { g[k] = (g[k] || 0) + p.carts[k] * p.preco; n[k] = (n[k] || 0) + 1; } }); });
+    return Object.keys(g).map(function (k) { return [K.esc(CARTEIRAS[k] || "Outra carteira"), g[k], tantos(n[k])]; }).sort(function (a, b) { return b[1] - a[1]; });
+  }
+  /* ---------- composição do resumo: setores com meta editável (a meta é de quem usa; sem meta, traço) e posições por ativo ---------- */
+  var TONS = ["#2D5A4C", "#3B6FB6", "#B4662A", "#6FA68F", "#7C5CA8", "#8A8F99", "#C2873E", "#2F7F8C", "#C2506B", "#5B6AD0", "#8A9A3A", "#4F8F9E"];
+  /* mercado de um ativo = onde está o que ele compra, não onde ele é negociado: um ETF de S&P 500 na B3 é EUA, um de Japão é Japão.
+     Ações, FIIs e renda fixa são Brasil; stocks e REITs são EUA; BDR não traz o país da empresa, então fica "Exterior (BDRs)".
+     ETF: o nome do fundo diz o país ou a região; sem isso vale a categoria (Índice dos EUA = EUA, Renda fixa e Nacionais da B3 = Brasil). */
+  var PAIS_ETF = [
+    [/hang seng/i, "China"], [/hong kong/i, "Hong Kong"], [/china|csi 300|a-shares/i, "China"], [/emerging|\bEM\b/i, "Mercados emergentes"],
+    [/latin america/i, "América Latina"], [/pacific/i, "Ásia-Pacífico"], [/europe|eurozone|euro stoxx/i, "Europa"],
+    [/south korea|korea/i, "Coreia do Sul"], [/taiwan/i, "Taiwan"], [/japan/i, "Japão"], [/india/i, "Índia"], [/brazil|brasil/i, "Brasil"],
+    [/canada/i, "Canadá"], [/mexico/i, "México"], [/australia/i, "Austrália"], [/germany/i, "Alemanha"], [/france/i, "França"], [/spain/i, "Espanha"],
+    [/italy/i, "Itália"], [/united kingdom/i, "Reino Unido"], [/switzerland/i, "Suíça"], [/singapore/i, "Singapura"], [/indonesia/i, "Indonésia"],
+    [/thailand/i, "Tailândia"], [/turkey/i, "Turquia"], [/argentina/i, "Argentina"], [/south africa/i, "África do Sul"],
+    [/ex[- ]?us\b|eafe|international|ftse developed markets/i, "Global ex-EUA"], [/world|global|all[- ]country|acwi|all cap/i, "Global"]
+  ];
+  var SEM_PAIS = { Cripto: 1, Commodities: 1, Câmbio: 1 };
+  function mercadoDe(p) {
+    var x = p.x || {}, cl = p.cl;
+    if (cl === "criptomoedas") return "Cripto";
+    if (cl === "stocks" || cl === "reits") return "EUA";
+    if (cl === "bdrs") return "Exterior (BDRs)";
+    if (cl !== "etfs") return "Brasil";
+    var nome = String(x.n || "").replace(/global x/i, ""), s = x.s || "", i;
+    if (s === "Cripto" || s === "Commodities" || s === "Câmbio") return s;
+    for (i = 0; i < PAIS_ETF.length; i++) if (PAIS_ETF[i][0].test(nome)) return PAIS_ETF[i][1];
+    if (x.t === "CASA11") return "EUA"; /* Buena Vista Real Estate High Income: carteira de imóveis dos EUA, sem país no nome */
+    if (/\bUS\b|U\.S\.|S&P|nasdaq|nyse|russell/i.test(nome) || s === "Índice dos EUA") return "EUA";
+    if (s === "Outros países" || s === "Global") return "Global";
+    return x.fora ? "EUA" : "Brasil";
+  }
+  window.EU_MERCADO = mercadoDe;
+  function gruposMercado(pos) {
+    var T = soma(pos, "valor") || 1, g = {};
+    pos.slice().sort(function (a, b) { return b.valor - a.valor; }).forEach(function (p) { var k = mercadoDe(p), y = g[k] = g[k] || { n: k, v: 0, t: [] }; y.v += p.valor; y.t.push(p.nome); });
+    var l = Object.keys(g).map(function (k) { return g[k]; }).sort(function (a, b) { return b.v - a.v; });
+    l.forEach(function (y, i) { y.c = TONS[i % TONS.length]; y.p = y.v / T * 100; });
+    return l;
+  }
+  function gruposSetor(pos) {
+    var T = soma(pos, "valor") || 1, g = {};
+    pos.slice().sort(function (a, b) { return b.valor - a.valor; }).forEach(function (p) { var k = setorDe(p), x = g[k] = g[k] || { n: k, v: 0, custo: 0, t: [], a: [] }; x.v += p.valor; x.custo += p.custo; x.t.push(p.nome); x.a.push(p); });
+    var l = Object.keys(g).map(function (k) { return g[k]; }).sort(function (a, b) { return b.v - a.v; });
+    l.forEach(function (x, i) { x.c = TONS[i % TONS.length]; x.p = x.v / T * 100; });
+    return l;
+  }
+  var metasSetor = function () { return ler("eu_metas_setor", {}); };
+  /* rosca grande: passar o mouse na fatia (ou na linha da lista, que leva o mesmo g e k) destaca a fatia e mostra o percentual, o nome e o valor no meio */
+  function roscaG(g, itens, T, un) {
+    var S = 230, R = 86, W = 38, C = 2 * Math.PI * R, o = 0, c = S / 2, s = '<circle cx="' + c + '" cy="' + c + '" r="' + R + '" fill="none" stroke="#EEF0F2" stroke-width="' + W + '"/>';
+    itens.forEach(function (it, k) {
+      var L = C * it.v / T, d = Math.max(0, L - 1.6);
+      s += '<circle data-g="' + g + '" data-k="' + k + '" data-n="' + K.esc(it.n) + '" data-p="' + K.num(it.v / T * 100, 1) + '%" data-r="' + K.brl(it.v) + '" cx="' + c + '" cy="' + c + '" r="' + R + '" fill="none" stroke="' + it.c + '" stroke-width="' + W + '" stroke-dasharray="' + d.toFixed(1) + " " + (C - d).toFixed(1) + '" stroke-dashoffset="' + (-o).toFixed(1) + '" transform="rotate(-90 ' + c + " " + c + ')"/>'; o += L;
+    });
+    var tx = function (t, y, cl, d) { return '<text class="' + cl + '" data-x="' + g + '" data-t="' + t + '" data-d="' + d + '" x="' + c + '" y="' + y + '" text-anchor="middle">' + d + '</text>'; };
+    return '<svg class="cm-d" viewBox="0 0 ' + S + " " + S + '" width="' + S + '" height="' + S + '" role="img" aria-label="Divisão em percentuais">' + s + tx("p", c + 2, "cm-tp", itens.length) + tx("n", c + 24, "cm-tn", un) + tx("r", c + 42, "cm-tr", "") + '</svg>';
+  }
+  if (!window.__cmRosca) {
+    window.__cmRosca = 1;
+    document.addEventListener("mouseover", function (e) {
+      var el = e.target.closest && e.target.closest(".cm-v [data-k]");
+      [].forEach.call(document.querySelectorAll(".cm-v [data-g]"), function (x) { x.style.opacity = ""; });
+      [].forEach.call(document.querySelectorAll(".cm-v [data-x]"), function (t) { t.textContent = t.getAttribute("data-d"); });
+      if (!el) return;
+      var g = el.getAttribute("data-g"), k = el.getAttribute("data-k"), v = el.closest(".cm-v"), a = v.querySelector('circle[data-g="' + g + '"][data-k="' + k + '"]'); if (!a) return;
+      [].forEach.call(v.querySelectorAll('[data-g="' + g + '"]'), function (x) { x.style.opacity = x.getAttribute("data-k") === k ? "" : (x.tagName === "circle" ? ".22" : ".5"); });
+      var n = a.getAttribute("data-n").replace(/&amp;/g, "&");
+      v.querySelector('[data-x="' + g + '"][data-t="p"]').textContent = a.getAttribute("data-p");
+      v.querySelector('[data-x="' + g + '"][data-t="n"]').textContent = n.length > 18 ? n.slice(0, 17) + "…" : n;
+      v.querySelector('[data-x="' + g + '"][data-t="r"]').textContent = a.getAttribute("data-r");
+    });
+  }
+  var temMeta = function (v) { return v != null && isFinite(v); };
+  function ajuste(v, p) { if (!temMeta(v)) return '<span class="mut">—</span>'; var d = v - p; return Math.abs(d) < 0.05 ? '<span class="mut">ok</span>' : '<span class="' + (d > 0 ? "cm-co" : "cm-re") + '">' + (d > 0 ? "comprar " : "reduzir ") + K.num(Math.abs(d), 1) + " pp</span>"; }
+  /* linhas de atual e meta, com a meta editável; id = raiz onde as linhas moram */
+  /* os setores aparecem agrupados por classe (ETFs, ações, FIIs...), com o total de cada classe no título do grupo;
+     o índice i de cada linha é o do setor em gs, e é por ele que a meta é lida e salva */
+  function linhasMeta(gs, metas, id, grupos) {
+    var mx = Math.max.apply(null, gs.map(function (g) { return g.p; })) * 1.25;
+    var linha = function (g, i, cor) {
+      var v = metas[g.n], nome = g.n.replace(/^(ETF|FII|REIT): /, "");
+      return '<div class="cm-r"><div class="cm-n"><i style="background:' + cor + '"></i><span>' + K.esc(nome) + '<small>' + g.t.map(K.esc).join(", ") + '</small></span></div>' +
+        '<div class="cm-b"><span><i style="width:' + Math.min(100, g.p / mx * 100).toFixed(1) + '%;background:' + cor + '"></i><u data-u="' + i + '"></u></span></div>' +
+        '<b>' + K.num(g.p, 1) + '%</b><label class="cm-m"><input type="text" inputmode="decimal" placeholder="—" value="' + (temMeta(v) ? String(v).replace(".", ",") : "") + '" data-s="' + i + '" aria-label="Meta de ' + K.esc(nome) + '"><s>%</s></label><em data-a="' + i + '"></em></div>';
+    };
+    return '<div class="cm-t" id="' + id + '"><div class="cm-r cm-h"><span>Setor</span><span>Atual</span><span>Meta</span><span>Ajuste</span></div>' + grupos.map(function (G) {
+      return '<div class="cm-cl"><span><i style="background:' + G.c + '"></i>' + K.esc(G.n) + '</span><b>' + K.num(G.p, 1) + '%</b></div>' + G.i.map(function (i) { return linha(gs[i], i, G.sc ? gs[i].c : G.c); }).join("");
+    }).join("") + '<div class="cm-so mut" data-so></div></div>';
+  }
+  /* legenda curta embaixo de cada rosca; a linha leva o mesmo g e k da fatia, então o mouse destaca as duas */
+  function legenda(g, itens) {
+    return '<div class="cm-lg">' + itens.slice(0, 8).map(function (it, k) { return '<div class="cm-li" data-g="' + g + '" data-k="' + k + '"><i style="background:' + it.c + '"></i><span>' + K.esc(it.n) + '</span><b>' + K.num(it.p, 1) + '%</b></div>'; }).join("") +
+      (itens.length > 8 ? '<div class="cm-li"><span class="mut">e mais ' + (itens.length - 8) + '</span></div>' : "") + '</div>';
+  }
+  var COR_CLASSE = { etfs: "#3B6FB6", acoes: "#2D5A4C", fiis: "#B4662A", bdrs: "#7C5CA8", stocks: "#2F7F8C", reits: "#C2873E", criptomoedas: "#C2506B", rf: "#8A8F99" };
+  function ligaMeta(m, id, gs, metas, mx) {
+    var raiz = m.querySelector("#" + id); if (!raiz) return;
+    var atual = function () {
+      var s = 0, algum = false;
+      gs.forEach(function (g, i) {
+        var v = metas[g.n], u = raiz.querySelector('[data-u="' + i + '"]'); if (temMeta(v)) { s += v; algum = true; }
+        raiz.querySelector('[data-a="' + i + '"]').innerHTML = ajuste(v, g.p);
+        u.style.display = temMeta(v) ? "block" : "none"; u.style.left = Math.min(100, (v || 0) / mx * 100) + "%";
+      });
+      var so = raiz.querySelector("[data-so]"); s = Math.round(s * 10) / 10;
+      so.innerHTML = !algum ? "Defina a meta de cada setor para ver quanto falta ou sobra." : s === 100 ? "Soma das metas: 100%" : '<span class="cm-re">As metas somam ' + K.num(s, 1) + '%. Ajuste para fechar 100%.</span>';
+    };
+    raiz.oninput = function (e) {
+      var t = e.target, k = t.getAttribute("data-s"); if (k == null) return;
+      var v = K.lerNum(t.value); if (v == null || String(t.value).trim() === "") delete metas[gs[+k].n]; else metas[gs[+k].n] = Math.max(0, v);
+      guardar("eu_metas_setor", metas); atual();
+    };
+    atual();
+  }
+  function comp1(pos) {
+    var gs = gruposSetor(pos), T = soma(pos, "valor") || 1, metas = metasSetor(), id = K.id("cm"), mx = Math.max.apply(null, gs.map(function (g) { return g.p; })) * 1.25;
+    var gm = gruposMercado(pos), br = 0, ext = 0, paises = 0;
+    gm.forEach(function (y) { if (y.n === "Brasil") br += y.p; else if (!SEM_PAIS[y.n]) ext += y.p; if (!SEM_PAIS[y.n]) paises++; });
+    var cl = porClasse(pos), cls = cl.map(function (g) { return CLASSE[g.cl] + " " + K.num(g.valor / T * 100, 0) + "%"; }).join(" · ");
+    /* a segunda rosca é por classe quando há mais de uma; com uma classe só, ela não diz nada e vira por setor.
+       Os ativos e a lista de metas levam a cor dessa segunda rosca, para as três se lerem juntas */
+    var porCl = cl.length > 1, ordem = cl.map(function (g) { return g.cl; });
+    var classes = cl.map(function (g) { return { n: CLASSE[g.cl], cl: g.cl, v: g.valor, p: g.valor / T * 100, c: COR_CLASSE[g.cl] || "#8A8F99" }; });
+    var corDe = function (p) { return porCl ? (COR_CLASSE[p.cl] || "#8A8F99") : gs.filter(function (g) { return g.a.indexOf(p) >= 0; })[0].c; };
+    var ativos = []; (porCl ? cl.reduce(function (l, g) { return l.concat(g.l.slice().sort(function (a, b) { return b.valor - a.valor; })); }, []) : gs.reduce(function (l, g) { return l.concat(g.a); }, [])).forEach(function (p) { ativos.push({ n: p.nome, v: p.valor, p: p.valor / T * 100, c: corDe(p) }); });
+    /* lista de metas: um grupo por classe, e dentro dele os setores daquela classe */
+    var grupos = classes.map(function (C) { var i = []; gs.forEach(function (g, k) { if (g.a[0].cl === C.cl) i.push(k); }); return { n: C.n, c: C.c, p: i.reduce(function (s, k) { return s + gs[k].p; }, 0), i: i, sc: !porCl }; }).filter(function (G) { return G.i.length; });
+    var segunda = porCl ? classes : gs, tres = paises > 1;
+    var cel = function (t, g, itens, un) { return '<div><h4>' + t + '</h4>' + roscaG(g, itens, T, un) + legenda(g, itens) + '</div>'; };
+    K.depois(function (m) { ligaMeta(m, id, gs, metas, mx); });
+    return K.card("Composição da carteira", '<div class="cm-v">' + K.kps([["Classe", cls], ["Brasil", K.num(br, 0) + "%"], ["Exterior", K.num(ext, 0) + "%"], ["Ativos e setores", pos.length + " e " + gs.length]], "topo4") +
+      '<div class="cm-3d ' + (tres ? "c3" : "c2") + '">' + (tres ? cel("Exposição geográfica", "cg", gm, "mercados") : "") +
+      cel(porCl ? "Por classe" : "Por setor", "cc", segunda, porCl ? (classes.length === 1 ? "classe" : "classes") : (gs.length === 1 ? "setor" : "setores")) +
+      cel("Por ativo", "ca", ativos, ativos.length === 1 ? "ativo" : "ativos") + '</div>' +
+      '<h4 class="cm-h4">Setores e metas</h4>' + linhasMeta(gs, metas, id, grupos) + '</div>', '<span class="comp-t"><span class="mut">Total</span><b>' + K.brl(T) + '</b></span>');
+  }
+  function composicao(pos, tudo) {
+    if (!tudo) return comp1(pos);
+    /* cada bloco leva a altura aproximada, para os menores irem para a coluna que estiver mais curta */
+    var bloco = function (t, itens, un, max) { return ['<div><h4>' + t + '</h4>' + K.rosca(itens, { un: un, max: max, rampa: !!max }) + '</div>', 60 + Math.max(150, Math.min(itens.length, max || 1e9) * (max ? 28 : 43))]; };
+    var ativos = pos.slice().sort(function (a, b) { return b.valor - a.valor; }).map(function (p) { return ['<a href="' + K.href(p.x) + '">' + K.esc(p.nome) + '</a>', p.valor]; });
+    var cls = porClasse(pos).map(function (g) { return [CLASSE[g.cl], g.valor, tantos(g.l.length)]; }), carts = porCarteira(pos);
+    var col = [[bloco("Por ativo", ativos, ["ativo", "ativos"], 20)], [bloco("Por setor", juntar(pos, setorDe), ["setor", "setores"])]];
+    var alt = function (c) { return c.reduce(function (t, x) { return t + x[1]; }, 0); };
+    var por = function (x) { col[alt(col[0]) < alt(col[1]) ? 0 : 1].push(x); };
+    if (tudo || cls.length > 1) por(bloco("Por classe", cls, ["classe", "classes"]));
+    if (tudo || carts.length > 1) por(bloco("Por carteira", carts, ["carteira", "carteiras"]));
+    return K.card("Composição da carteira", '<div class="comp">' + col.map(function (c) { return '<div>' + c.map(function (x) { return x[0]; }).join("") + '</div>'; }).join("") + '</div>',
+      '<span class="comp-t"><span class="mut">Total</span><b>' + K.brl(soma(pos, "valor")) + '</b></span>');
   }
   function tabela(h, per) {
     var cols = [["Período", base(h, per)], ["Mês", base(h, "Mês")], ["Ano", base(h, "Ano")], ["12 meses", base(h, "12 meses")], ["24 meses", base(h, "24 meses")], ["Início", -1]];
@@ -184,17 +336,16 @@
     function desenha(m) {
       var a = base(h, per), r = m.querySelector("#" + idR), e = m.querySelector("#" + idE);
       if (!r || !e) return;
-      window.EU_FICHA.linhas(r, [{ n: "Carteira", c: "#17805E", p: acumulado(h, a, h.ret) }, { n: "CDI", c: "#3B6FB6", tr: true, p: acumulado(h, a, h.cdi) }], function (y) { return K.num(y, 1) + "%"; }, "Rentabilidade da carteira e do CDI");
+      window.EU_FICHA.linhas(r, [{ n: "Carteira", c: "#17805E", p: acumulado(h, a, h.ret) }, { n: "CDI", c: "#3B6FB6", tr: true, p: acumulado(h, a, h.cdi) }], pct1, "Rentabilidade da carteira e do CDI");
       window.EU_FICHA.linhas(e, [{ n: "Carteira", c: "#17805E", p: pontos(h, a, h.V) }, { n: "Valor investido", c: "#B4662A", p: pontos(h, a, h.inv) }], emReais, "Evolução patrimonial");
       m.querySelector("#" + idT).innerHTML = tabela(h, per);
     }
     K.aoClicar(idP, function (v, m) { per = v; desenha(m); });
     K.depois(function (m) { desenha(m); K.aoRedimensionar(function () { desenha(m); }); });
     return '<div class="filtro-p"><span class="mut">Período</span>' + K.botoes(idP, PERS, per) + '</div><div class="painel-c"><div>' +
-      K.card("Rentabilidade", '<div id="' + idR + '"></div>' + leg([["Carteira", "#17805E"], ["CDI", "#3B6FB6", 1]])) +
-      K.card("Resumo da carteira", '<div id="' + idT + '"></div>') + '</div><div>' +
-      K.troca("Alocação patrimonial", ["Classe", "Ativo", "Carteira"], function (v) { return alocacao(pos, v); }) +
-      K.card("Evolução patrimonial (R$)", '<div id="' + idE + '"></div>' + leg([["Carteira", "#17805E"], ["Valor investido", "#B4662A"]])) + '</div></div>';
+      K.card("Rentabilidade", '<div id="' + idR + '"></div>' + leg([["Carteira", "#17805E"], ["CDI", "#3B6FB6", 1]])) + '</div><div>' +
+      K.card("Evolução patrimonial (R$)", '<div id="' + idE + '"></div>' + leg([["Carteira", "#17805E"], ["Valor investido", "#B4662A"]])) + '</div></div>' +
+      composicao(pos) + K.card("Resumo da carteira", '<div id="' + idT + '"></div>');
   }
   function resumo(c) {
     var pos = posicoes(c), v = soma(pos, "valor"), cu = soma(pos, "custo"), pr;
@@ -205,7 +356,12 @@
       K.card("Meus ativos", classes(pos), '<a class="btn o sm" href="#/carteira/lancamentos">Lançar</a>') +
       '<div class="two-c">' + K.card("Proventos por mês", K.barras(provMes(pos), curto), '<a class="mais" href="#/carteira/proventos">Ver proventos</a>') + K.card("Maiores altas e baixas da carteira", pos.filter(function (p) { return p.x; }).sort(function (a, b) { return b.rent - a.rent; }).filter(function (p, i, l) { return i < 3 || i >= l.length - 3; }).map(function (p) { return K.linha(p.x, '<b>' + K.brl(p.lucro) + '</b>' + K.pct(p.rent)); }).join("")) + '</div>';
   }
-  function topo(api, titulo, r) { var c = api.atual(); return '<div class="crumb"><a href="#/">Início</a> › Minha carteira</div><div class="ph"><div><h1>' + titulo + '</h1></div></div>' + api.cartTop(r); }
+  function topo(api, titulo, r) {
+    var c = api.atual(), t = api.cartTop(r);
+    /* o aviso de ativo repetido só aparece quando há algum */
+    if (!c && !posicoes(c).some(function (p) { return p.dup; })) t = t.replace(/<div class="alert">[^<]*<\/div>/, "");
+    return '<div class="crumb"><a href="#/">Início</a> › Minha carteira</div><div class="ph"><div><h1>' + titulo + '</h1></div></div>' + t;
+  }
   P.carteira = function (p, a, b, api) {
     nomes(api);
     var c = api.atual();
@@ -215,7 +371,7 @@
   var ABA = {
     rentabilidade: function (pos) {
       var h = historico(pos), ano = medidas(h, base(h, "12 meses"));
-      var g = K.grafico("Sua carteira contra os índices", { periodos: ["6M", "1A", "Início"], per: "1A", fmt: function (y) { return K.num(y, 1) + "%"; }, legenda: K.legenda([["Carteira", "#17805E"], ["CDI", "#3B6FB6"], ["Ibovespa", "#B4662A"]]),
+      var g = K.grafico("Sua carteira contra os índices", { periodos: ["6M", "1A", "Início"], per: "1A", fmt: pct1, legenda: K.legenda([["Carteira", "#17805E"], ["CDI", "#3B6FB6"], ["Ibovespa", "#B4662A"]]),
         series: function (per) { var a = base(h, per); return [{ n: "Carteira", c: "#17805E", p: acumulado(h, a, h.ret) }, { n: "CDI", c: "#3B6FB6", tr: true, p: acumulado(h, a, h.cdi) }, { n: "Ibovespa", c: "#B4662A", p: acumulado(h, a, h.ibov) }]; } });
       var meses = {}, pico = 1, x = 1, queda = 0;
       h.ret.forEach(function (r, i) { var d = h.datas[i], k = d.getFullYear() + "-" + d.getMonth(); meses[k] = (1 + (meses[k] || 0)) * (1 + r) - 1; x *= 1 + r; pico = Math.max(pico, x); queda = Math.min(queda, x / pico - 1); });
@@ -226,7 +382,7 @@
     },
     patrimonio: function (pos) {
       var t = soma(pos, "valor"), prazos = [["Na hora", "criptomoedas", function (p) { return p.cl === "criptomoedas"; }], ["1 dia útil", "bolsas de fora", function (p) { return p.x.cur === "US$"; }], ["2 dias úteis", "B3", function (p) { return p.cl !== "criptomoedas" && p.x.cur !== "US$"; }]];
-      return evolucao(pos) + '<div class="two-c">' + K.card("Por classe", K.rosca(porClasse(pos).map(function (g) { return [CLASSE[g.cl], g.valor]; }))) + K.card("Por carteira", alocacao(pos, "Carteira")) + '</div>' +
+      return evolucao(pos) + composicao(pos, true) +
         K.card("Maiores posições", K.faixas(pos.slice().sort(function (a, b) { return b.valor - a.valor; }).slice(0, 8).map(function (p) { return [K.esc(p.nome), p.valor / t * 100]; }))) +
         K.card("Liquidez", K.tb(["Prazo para virar dinheiro", "Valor", "% do total"], prazos.map(function (z) { var v = soma(pos.filter(z[2]), "valor"); return v ? [z[0] + " (" + z[1] + ")", K.brl(v), K.pc(v / t * 100, 1)] : null; }).filter(Boolean)));
     },

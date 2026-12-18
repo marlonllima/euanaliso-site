@@ -55,11 +55,53 @@
   };
   K.faixas = function (itens) { return itens.map(function (i) { return '<div class="fx"><span>' + i[0] + '</span><span class="tr"><i style="width:' + Math.min(100, i[1]) + '%"></i></span><b>' + K.num(i[1], 0) + '%</b></div>'; }).join(""); };
   var TONS = ["#2D5A4C", "#3B6FB6", "#B4662A", "#6FA68F", "#7C5CA8", "#8A8F99", "#C2873E", "#2F7F8C"];
-  K.rosca = function (itens) {
-    var tot = itens.reduce(function (s, i) { return s + i[1]; }, 0) || 1, a = 0, C = 2 * Math.PI * 42;
-    var arcos = itens.map(function (i, k) { var f = i[1] / tot, x = '<circle cx="60" cy="60" r="42" fill="none" stroke="' + TONS[k % 8] + '" stroke-width="18" stroke-dasharray="' + Math.max(0, f * C - 2).toFixed(1) + " " + C.toFixed(1) + '" stroke-dashoffset="' + (-a * C).toFixed(1) + '" transform="rotate(-90 60 60)"><title>' + i[0] + ": " + K.num(f * 100, 1) + '%</title></circle>'; a += f; return x; }).join("");
-    return '<div class="rosca"><svg viewBox="0 0 120 120" width="150" height="150" role="img" aria-label="Divisão em percentuais">' + arcos + '</svg><ul>' + itens.map(function (i, k) { return '<li><i style="background:' + TONS[k % 8] + '"></i><span>' + i[0] + '</span><b>' + K.num(i[1] / tot * 100, 1) + '%</b></li>'; }).join("") + '</ul></div>';
+  /* por ativo, ou com mais fatias que cores: um verde só, do escuro ao claro, na ordem do tamanho */
+  function tons(n, rampa) {
+    if (!rampa && n <= 8) return TONS;
+    if (n < 2) return [TONS[0]];
+    var a = [31, 74, 61], b = [178, 209, 195], l = [];
+    for (var i = 0; i < n; i++) l.push("rgb(" + a.map(function (v, j) { return Math.round(v + (b[j] - v) * i / (n - 1)); }).join(",") + ")");
+    return l;
+  }
+  /* itens: [nome, valor, linha pequena]. Com o segundo argumento ({un: ["ativo", "ativos"], max, rampa}) a lista mostra todos, com o valor em reais,
+     o meio da rosca conta os itens e passar o mouse numa linha destaca a fatia dela. */
+  K.rosca = function (itens, o) {
+    var tot = itens.reduce(function (s, i) { return s + i[1]; }, 0) || 1, a = 0, C = 2 * Math.PI * 42, T = o ? tons(itens.length, o.rampa) : TONS, max = o && o.max || 1e9;
+    var cor = function (k) { return T[k % T.length]; };
+    var arcos = itens.map(function (i, k) { var f = i[1] / tot, x = '<circle data-k="' + k + '" cx="60" cy="60" r="42" fill="none" stroke="' + cor(k) + '" stroke-width="18" stroke-dasharray="' + Math.max(0, f * C - (o ? 1.2 : 2)).toFixed(1) + " " + C.toFixed(1) + '" stroke-dashoffset="' + (-a * C).toFixed(1) + '" transform="rotate(-90 60 60)"><title>' + i[0] + ": " + K.num(f * 100, 1) + '%</title></circle>'; a += f; return x; }).join("");
+    if (!o) return '<div class="rosca"><svg viewBox="0 0 120 120" width="150" height="150" role="img" aria-label="Divisão em percentuais">' + arcos + '</svg><ul>' + itens.map(function (i, k) { return '<li><i style="background:' + cor(k) + '"></i><span>' + i[0] + '</span><b>' + K.num(i[1] / tot * 100, 1) + '%</b></li>'; }).join("") + '</ul></div>';
+    var un = itens.length === 1 ? o.un[0] : o.un[1];
+    var meio = '<text class="rc-n" x="60" y="62" text-anchor="middle" data-d="' + itens.length + '">' + itens.length + '</text><text class="rc-u" x="60" y="74" text-anchor="middle" data-d="' + un + '">' + un + '</text>';
+    var linhas = itens.map(function (i, k) {
+      var p = K.num(i[1] / tot * 100, 1) + "%";
+      return '<li data-k="' + k + '" data-p="' + p + '" data-n="' + String(i[0]).replace(/<[^>]*>/g, "") + '"' + ' class="' + (i[2] ? "d2" : "") + (k >= max ? " rx" : "") + '"><i style="background:' + cor(k) + '"></i><span>' + i[0] + (i[2] ? '<small title="' + i[2] + '">' + i[2] + '</small>' : '') + '</span><em>' + K.brl(i[1]) + '</em><b>' + p + '</b></li>';
+    }).join("");
+    return '<div class="rosca rc2"><svg viewBox="0 0 120 120" width="150" height="150" role="img" aria-label="Divisão em percentuais">' + arcos + meio + '</svg><div class="rc-l"><ul>' + linhas + '</ul>' +
+      (itens.length > max ? '<button type="button" class="rc-mais">Mostrar os outros ' + (itens.length - max) + '</button>' : '') + '</div></div>';
   };
+  /* rosca completa: o mouse (ou o toque) numa linha ou numa fatia destaca as duas e mostra o percentual no meio */
+  if (!K.roscaViva) {
+    K.roscaViva = true;
+    var soltar = function (r) {
+      r.classList.remove("foco"); [].forEach.call(r.querySelectorAll(".on"), function (x) { x.classList.remove("on"); });
+      [].forEach.call(r.querySelectorAll("text"), function (t) { t.textContent = t.getAttribute("data-d"); });
+    };
+    document.addEventListener("mouseover", function (e) {
+      var el = e.target.closest && e.target.closest(".rc2 [data-k]"), r = el && el.closest(".rc2");
+      [].forEach.call(document.querySelectorAll(".rc2.foco"), function (x) { if (x !== r || !el) soltar(x); });
+      if (!el) return;
+      var k = el.getAttribute("data-k"), li = r.querySelector('li[data-k="' + k + '"]'), nome = li.getAttribute("data-n");
+      [].forEach.call(r.querySelectorAll(".on"), function (x) { x.classList.remove("on"); });
+      [].forEach.call(r.querySelectorAll('[data-k="' + k + '"]'), function (x) { x.classList.add("on"); });
+      r.classList.add("foco");
+      r.querySelector(".rc-n").textContent = li.getAttribute("data-p");
+      r.querySelector(".rc-u").textContent = nome.length > 15 ? nome.slice(0, 14) + "…" : nome;
+    });
+    document.addEventListener("click", function (e) {
+      var b = e.target.closest && e.target.closest(".rc-mais"); if (!b) return;
+      b.parentNode.querySelector("ul").classList.add("tudo"); b.parentNode.removeChild(b);
+    });
+  }
   K.grafico = function (titulo, o) {
     var id = K.id("gr"), pers = o.periodos, atual = o.per || (pers && pers[Math.min(2, pers.length - 1)]) || "";
     K.depois(function (m) {

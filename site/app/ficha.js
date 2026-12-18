@@ -40,9 +40,17 @@
   function linhas(box, series, fmtY, nome) {
     var P = series[0].p, um = series.length === 1, W = Math.max(box.clientWidth, 280), H = W < 520 ? 230 : um ? 320 : 260, b = 24, topo = 14;
     if (!P.length) { box.innerHTML = '<p class="mut">Sem histórico para este período.</p>'; return; }
+    if (P.length < 2) { box.innerHTML = '<p class="mut">O gráfico aparece a partir do segundo dia.</p>'; return; }
     var todos = [].concat.apply([], series.map(function (s) { return s.p.map(function (p) { return p.v; }); }));
     var mn = Math.min.apply(null, todos), mx = Math.max.apply(null, todos), folga = (mx - mn) * 0.14 || Math.abs(mx) * 0.02 || 1;
     var alto = mx, baixo = mn; mn -= folga; mx += folga;
+    /* variação pequena demais para a escala: abre a faixa até cada linha do eixo ter um número diferente */
+    for (var t = 0; t < 12; t++) {
+      var visto = {}, repete = false;
+      for (var j5 = 0; j5 < 5; j5++) { var rot = fmtY(mn + (mx - mn) * (j5 + 0.5) / 5); if (visto[rot]) repete = true; visto[rot] = 1; }
+      if (!repete) break;
+      var meio = (mx + mn) / 2, faixa = mx - mn; mn = meio - faixa; mx = meio + faixa;
+    }
     /* uma série só: a cor diz se o período subiu ou caiu */
     var cor = function (s) { return um ? (P[P.length - 1].v >= P[0].v ? "#12805C" : "#C4412F") : s.c; };
     var e = Math.max(54, String(fmtY(mx)).length * 6.6 + 12), ultimo = fmtY(P[P.length - 1].v);
@@ -51,6 +59,9 @@
     var g = "", i;
     for (i = 0; i < 5; i++) { var v = mn + (mx - mn) * (i + 0.5) / 5; g += '<line x1="' + e + '" x2="' + (W - d) + '" y1="' + py(v) + '" y2="' + py(v) + '"/><text x="' + (e - 8) + '" y="' + (py(v) + 3.5) + '" text-anchor="end">' + fmtY(v) + '</text>'; }
     var marcas = W < 520 ? [0, 0.5, 1] : [0, 0.25, 0.5, 0.75, 1];
+    /* poucos dias: uma data por ponto, sem repetir */
+    var ks = []; marcas.forEach(function (f) { var k = Math.round(f * (P.length - 1)); if (ks.indexOf(k) < 0) ks.push(k); });
+    marcas = ks.map(function (k) { return k / (P.length - 1); });
     marcas.forEach(function (f, j) { var k = Math.round(f * (P.length - 1)); g += '<text x="' + px(k) + '" y="' + (H - 7) + '" text-anchor="' + (j === 0 ? "start" : j === marcas.length - 1 ? "end" : "middle") + '">' + data(P[k].d) + '</text>'; });
     var cam = series.map(function (s) { return s.p.map(function (p, k) { return (k ? "L" : "M") + px(k).toFixed(1) + " " + py(p.v).toFixed(1); }).join(""); });
     var id = "gd" + (++grad), extra = "", area = "";
