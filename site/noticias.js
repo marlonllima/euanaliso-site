@@ -1,7 +1,19 @@
-/* coletado pela brapi.dev em 2026-12-17T20:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-17T21:40-03:00 */
 window.NOTICIAS = [
  {
-  "t": "Congresso derruba veto e safrista mantém Bolsa Família mesmo com salário de colheita",
+  "t": "Motta adia votação do PLP que amplia o Simples Nacional por impasse sobre impacto fiscal",
+  "link": "https://valor.globo.com/politica/noticia/2026/12/17/hugo-motta-anuncia-adiamento-da-analise-do-plp-que-atualiza-o-simples-nacional.ghtml",
+  "quando": "17/12 21:21",
+  "fonte": "Valor Econômico"
+ },
+ {
+  "t": "90,5% das prefeituras ficam livres de certidão fiscal para receber repasses da União",
+  "link": "https://www.infomoney.com.br/politica/congresso-derruba-veto-que-impedia-municipios-receberem-recursos-com-contas-pendentes/",
+  "quando": "17/12 20:54",
+  "fonte": "InfoMoney"
+ },
+ {
+  "t": "Congresso derruba veto e salário de safrista deixa de barrar o Bolsa Família",
   "link": "https://valor.globo.com/politica/noticia/2026/12/17/congresso-mantem-regra-de-concessao-do-bolsa-familia-a-trabalhadores-safristas.ghtml",
   "quando": "17/12 20:26",
   "fonte": "Valor Econômico"
@@ -59,17 +71,5 @@ window.NOTICIAS = [
   "link": "https://www.estadao.com.br/economia/fim-6x1-supermercados-guerra-contratacao-pessoas-abras/",
   "quando": "17/12 16:07",
   "fonte": "Estadão"
- },
- {
-  "t": "Dólar mais fraco leva ouro a subir 2,63% e recuperar perdas da véspera",
-  "link": "https://valor.globo.com/financas/noticia/2026/12/17/ouro-recupera-parte-das-perdas-da-vespera-com-precos-descontados-e-recuo-do-dolar.ghtml",
-  "quando": "17/12 16:05",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "Furlanetti, da Ancord, é nomeado especialista em grupo do CNJ sobre impacto fiscal de ações judiciais",
-  "link": "https://www.infomoney.com.br/advisor/presidente-da-ancord-integra-grupo-de-trabalho-do-cnj-sobre-risco-fiscal/",
-  "quando": "17/12 15:43",
-  "fonte": "InfoMoney"
  }
 ];
