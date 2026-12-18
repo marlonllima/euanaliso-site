@@ -282,3 +282,6 @@ section.fx .abre h1{color:#fff}
 section.fx .abre h1 em{color:#9ADBBE}
 section.fx .cena .ondas circle{stroke:rgba(255,255,255,.2)}
 section.fx .sb input{box-shadow:0 10px 28px rgba(0,0,0,.35);border-color:transparent}
+
+/* Espaço entre a faixa escura e o quadro de mercado (18/12) */
+main section#mercado{padding-top:32px}
