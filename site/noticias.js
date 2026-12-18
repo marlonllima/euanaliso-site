@@ -1,10 +1,58 @@
-/* coletado pela brapi.dev em 2026-12-18T13:11-03:00 */
+/* coletado pela brapi.dev em 2026-12-18T15:11-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "Arrecadação de impostos no Brasil deve atingir R$ 4 trilhões em 22 de dezembro",
+  "link": "https://www.infomoney.com.br/economia/impostometro-brasil-4-trilhoes-tributos-2026/",
+  "quando": "18/12 15:00",
+  "fonte": "InfoMoney"
+ },
+ {
+  "t": "Tesouro projeta dívida pública de até R$ 11,5 trilhões no fim de 2027",
+  "link": "https://g1.globo.com/economia/noticia/2026/12/18/divida-publica-pode-chegar-a-r-115-trilhoes-em-2027-preve-tesouro-nacional.ghtml",
+  "quando": "18/12 14:57",
+  "fonte": "g1"
+ },
+ {
+  "t": "Dívida pública e emissão de títulos ficarão com Felipe Salto no Tesouro",
+  "link": "https://valor.globo.com/brasil/noticia/2026/12/18/felipe-salto-deve-ser-indicado-como-secretrio-do-tesouro-dizem-fontes.ghtml",
+  "quando": "18/12 14:18",
+  "fonte": "Valor Econômico"
+ },
+ {
+  "t": "Stoxx 600 sobe 1,23% com energia e tecnologia após alta de juros do BCE",
+  "link": "https://valor.globo.com/financas/noticia/2026/12/18/bolsas-europeias-fecham-em-alta-com-ganhos-em-energia-e-tecnologia-em-linha-com-wall-street.ghtml",
+  "quando": "18/12 14:16",
+  "fonte": "Valor Econômico"
+ },
+ {
+  "t": "PIB de 2027 fica em 0,3% e Selic só cai em junho, projeta Santander",
+  "link": "https://timesbrasil.com.br/brasil/santander-ve-economia-brasileira-perto-da-estagnacao-em-2027-e-corta-projecao-do-pib-para-03/",
+  "quando": "18/12 14:01",
+  "fonte": "Times Brasil"
+ },
+ {
+  "t": "Bancos cortam taxa de LCI e LCA em até 5 pontos antes do fim da isenção",
+  "link": "https://investnews.com.br/investimentos/bancos-aproveitam-corrida-da-isencao-para-cortar-a-rentabilidade-de-lcis-e-lcas-quem-perde-e-o-investidor/",
+  "quando": "18/12 13:55",
+  "fonte": "InvestNews"
+ },
+ {
+  "t": "Lula defende equilíbrio fiscal ao lado de Trabuco: gasto não pode superar receita",
+  "link": "https://g1.globo.com/politica/noticia/2026/12/18/ao-lado-de-trabuco-lula-diz-que-ninguem-pode-gastar-mais-do-que-ganha-se-errar-no-calculo-quem-paga-e-o-povo-brasileiro.ghtml",
+  "quando": "18/12 13:21",
+  "fonte": "g1"
+ },
  {
   "t": "Conta de luz sobe 9,3% em média em 2026 e supera projeção do IPCA",
   "link": "https://valor.globo.com/brasil/noticia/2026/12/18/tarifas-de-energia-eltrica-subiram-em-mdia-93-pontos-percentuais-em-2026-aponta-aneel.ghtml",
   "quando": "18/12 12:46",
   "fonte": "Valor Econômico"
+ },
+ {
+  "t": "Catadores de recicláveis ganham novos benefícios fiscais e R$ 274 milhões em investimentos",
+  "link": "https://g1.globo.com/politica/noticia/2026/12/18/lula-sanciona-projeto-de-lei-que-preve-isencao-de-impostos-para-catadores.ghtml",
+  "quando": "18/12 12:45",
+  "fonte": "g1"
  },
  {
   "t": "Receita arrecada R$ 7,4 bi com IR sobre dividendos até novembro",
@@ -23,53 +71,5 @@ window.NOTICIAS = [
   "link": "https://valor.globo.com/financas/noticia/2026/12/18/williams-do-fed-diz-que-inflao-impulsionada-pela-demanda-exige-juros-mais-altos.ghtml",
   "quando": "18/12 11:31",
   "fonte": "Valor Econômico"
- },
- {
-  "t": "Dirigente do BCE vê espaço para novo aumento de juros com inflação persistente",
-  "link": "https://valor.globo.com/financas/noticia/2026/12/18/bce-pode-precisar-elevar-ainda-mais-os-juros-diante-da-inflao-persistente-diz-dirigente.ghtml",
-  "quando": "18/12 11:07",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "Projeto 548/2026 exige agência em todo município de banco com contrato público",
-  "link": "https://valor.globo.com/financas/noticia/2026/12/18/alesp-aprova-lei-que-obriga-bancos-a-ter-agencias-em-todas-as-cidades-de-sp-febraban-critica.ghtml",
-  "quando": "18/12 11:02",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "Imposto do petróleo e IR puxam arrecadação a R$ 253,9 bilhões em novembro",
-  "link": "https://g1.globo.com/economia/noticia/2026/12/18/arrecadacao-federal-sobe-para-r-2539-bilhoes-em-novembro-recorde-para-este-mes.ghtml",
-  "quando": "18/12 11:00",
-  "fonte": "g1"
- },
- {
-  "t": "Edital de duplicação da BR-262 no ES sai na terça, com investimento total de R$ 8,6 bi",
-  "link": "https://g1.globo.com/es/espirito-santo/noticia/2026/12/18/duplicacao-da-br-262-no-es-comeca-por-trecho-entre-marechal-floriano-e-pedra-azul-projeto-preve-viadutos-e-pontes.ghtml",
-  "quando": "18/12 10:55",
-  "fonte": "g1"
- },
- {
-  "t": "BCE sinaliza espaço para novo aumento de juros e vê inflação acima da meta até 2029",
-  "link": "https://forbes.com.br/forbes-money/2026/12/banco-central-europeu-avalia-possibilidade-de-nova-alta-dos-juros/",
-  "quando": "18/12 10:37",
-  "fonte": "Forbes Brasil"
- },
- {
-  "t": "Taxas do Tesouro Direto sobem nos prazos longos; RendA+ 2065 cai 1,19% no dia",
-  "link": "https://investnews.com.br/investimentos/tesouro-direto-taxas-rendimento-hoje-alta-longos-18122026/",
-  "quando": "18/12 09:52",
-  "fonte": "InvestNews"
- },
- {
-  "t": "Dólar sobe 0,02% após Congresso aprovar Orçamento de 2027",
-  "link": "https://www.infomoney.com.br/mercados/dolar-hoje-abertura-fechamento-comercial-turismo-18122026/",
-  "quando": "18/12 09:27",
-  "fonte": "InfoMoney"
- },
- {
-  "t": "Ibovespa Futuro cede 0,13% enquanto mercado aguarda plano do Tesouro para 2027",
-  "link": "https://www.infomoney.com.br/mercados/ibovespa-futuro-fica-perto-da-estabilidade-com-foco-em-plano-do-tesouro-para-2027/",
-  "quando": "18/12 09:19",
-  "fonte": "InfoMoney"
  }
 ];
