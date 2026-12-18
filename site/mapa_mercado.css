@@ -1,0 +1,33 @@
+/* Mapa do mercado (home). Escopo: #mapa */
+#mapa{margin-top:var(--vao)}
+#mapa .mm-ctrl{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#mapa .mm-lista{position:relative}
+#mapa .mm-lb{display:flex;align-items:center;gap:6px;border:1px solid #DDE3E0;background:#fff;color:var(--ink);font:600 12px var(--f);padding:5px 10px;border-radius:7px;cursor:pointer}
+#mapa .mm-lb:hover{border-color:#B9C4BF}
+#mapa .mm-lb svg{width:10px;height:10px;opacity:.6}
+#mapa .mm-menu{position:absolute;right:0;top:calc(100% + 6px);z-index:30;background:#fff;border:1px solid #DDE3E0;border-radius:10px;box-shadow:0 14px 34px -14px rgba(17,18,20,.35);padding:6px;min-width:210px;max-height:380px;overflow:auto;display:none}
+#mapa .mm-menu.on{display:block}
+#mapa .mm-menu h4{margin:8px 8px 4px;font:700 10.5px var(--f);letter-spacing:.05em;text-transform:uppercase;color:var(--stone)}
+#mapa .mm-menu h4:first-child{margin-top:4px}
+#mapa .mm-menu button{display:block;width:100%;text-align:left;border:0;background:none;font:500 13px var(--f);color:var(--ink);padding:6px 8px;border-radius:6px;cursor:pointer}
+#mapa .mm-menu button:hover{background:#F3F6F5}
+#mapa .mm-menu button.on{background:#EDF2F0;color:var(--musgo);font-weight:700}
+#mapa .mm-caixa{background:#fff;border:1px solid #DDE3E0;border-radius:14px;padding:12px}
+#mapa #mm_mapa{position:relative;width:100%;height:520px;border-radius:8px;overflow:hidden;background:#fff}
+#mapa .bl,#mapa .sh{position:absolute;box-sizing:border-box}
+#mapa #mm_mapa.anim .bl,#mapa #mm_mapa.anim .sh{transition:left .6s,top .6s,width .6s,height .6s,background-color .6s}
+#mapa .bl{border:2px solid #fff;border-radius:5px;overflow:hidden;padding:6px 7px;cursor:pointer}
+#mapa .bl:hover{filter:brightness(.94);z-index:2;outline:2px solid var(--ink);outline-offset:-2px}
+#mapa .bl b{display:block;font-weight:700;letter-spacing:-.01em;line-height:1.05}
+#mapa .bl small{display:block;font:600 11px var(--f);margin-top:3px;opacity:.82}
+#mapa .sh{background:#EDF2F0;color:var(--musgo);font:700 10.5px var(--f);letter-spacing:.04em;text-transform:uppercase;padding:0 8px;display:flex;align-items:center;overflow:hidden;white-space:nowrap;border-radius:5px 5px 0 0;border:2px solid #fff;border-bottom:0}
+#mapa .mm-leg{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px;font-size:12px;color:var(--stone)}
+#mapa .mm-esc{display:flex;height:10px;width:240px;border-radius:5px;background:linear-gradient(90deg,#C9544D,#F1D3D0 45%,#EEF1F0 50%,#D2EADB 55%,#3E9B6C)}
+#mapa .mm-rod{margin-top:12px;display:flex;justify-content:flex-end}
+#mapa .dica{position:fixed;z-index:50;pointer-events:none;background:#111214;color:#fff;border-radius:10px;padding:11px 13px;font:600 12.5px/1.5 var(--f);min-width:210px;box-shadow:0 10px 30px rgba(0,0,0,.3);display:none}
+#mapa .dica b{font-size:14px}
+#mapa .dica .l{display:flex;justify-content:space-between;gap:18px;color:#C9CDD5}
+#mapa .dica .l i{font-style:normal;color:#fff}
+#mapa .pos{color:#4FD08E!important}#mapa .neg{color:#FF8F87!important}
+@media(max-width:700px){#mapa #mm_mapa{height:420px}#mapa .cab{flex-wrap:wrap;gap:10px}#mapa .mm-ctrl{width:100%;justify-content:space-between}#mapa .mm-esc{width:auto;flex:1;min-width:90px}#mapa .mm-menu{left:0;right:auto}}
+@media(prefers-reduced-motion:reduce){#mapa #mm_mapa.anim .bl,#mapa #mm_mapa.anim .sh{transition:none}}
