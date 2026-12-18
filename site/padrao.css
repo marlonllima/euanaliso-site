@@ -20,7 +20,8 @@ header.top .pn.cls .row .pill{font-size:12px;font-weight:600}
   header.top .nav{height:76px;gap:24px}
   header.top .nav .logo img{height:34px}
   /* menu do mesmo tamanho dos títulos de bloco */
-  header.top .nav nav>a,header.top .nav nav>.mg>a{font-size:var(--t-bloco);letter-spacing:-.015em;padding:10px 9px}
+  header.top .nav nav>a,header.top .nav nav>.mg>a{font-size:14px;letter-spacing:-.01em;padding:10px 7px}
+  header.top .nav nav{justify-content:center}
   /* busca das telas internas: lupa que abre ao clicar (o campo aberto não cabe ao lado do menu) */
   header.top .bsc{width:40px;max-width:40px;height:40px;position:relative}
   header.top .bsc input{position:absolute;right:0;top:0;width:40px;padding:0;color:transparent;cursor:pointer;transition:width .2s ease;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232A2C31' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='m16 16 4.5 4.5'/%3E%3C/svg%3E") 10px 50%/18px no-repeat}
