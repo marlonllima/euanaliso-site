@@ -1,7 +1,13 @@
-/* coletado pela brapi.dev em 2026-12-17T21:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-17T22:40-03:00 */
 window.NOTICIAS = [
  {
-  "t": "Motta adia votação do PLP que amplia o Simples Nacional por impasse sobre impacto fiscal",
+  "t": "Trabuco promete buscar grau de investimento, mas agenda no Senado ameaça ajuste",
+  "link": "https://www.estadao.com.br/economia/rogerio-werneck/lula-quer-manter-um-pe-na-canoa-do-ministro-da-fazenda-e-outro-na-de-davi-alcolumbre/",
+  "quando": "17/12 22:00",
+  "fonte": "Estadão"
+ },
+ {
+  "t": "Simples Nacional fica fora de 2026 e teto de R$ 4,8 milhões segue valendo",
   "link": "https://valor.globo.com/politica/noticia/2026/12/17/hugo-motta-anuncia-adiamento-da-analise-do-plp-que-atualiza-o-simples-nacional.ghtml",
   "quando": "17/12 21:21",
   "fonte": "Valor Econômico"
@@ -65,11 +71,5 @@ window.NOTICIAS = [
   "link": "https://valor.globo.com/financas/noticia/2026/12/17/para-gestores-tributacao-de-titulos-bancarios-deve-beneficiar-fundos-de-infra-aponta-pesquisa.ghtml",
   "quando": "17/12 16:54",
   "fonte": "Valor Econômico"
- },
- {
-  "t": "Abras prevê guerra por funcionários com fim da jornada 6x1 nos supermercados",
-  "link": "https://www.estadao.com.br/economia/fim-6x1-supermercados-guerra-contratacao-pessoas-abras/",
-  "quando": "17/12 16:07",
-  "fonte": "Estadão"
  }
 ];
