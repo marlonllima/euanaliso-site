@@ -1,5 +1,6 @@
 /* Esqueleto da plataforma euanaliso: roteador por # e um desenhista por tipo de página. Nenhum número real aqui: tudo é estrutura. */
 (function () {
+function cap1(x) { x = String(x || ""); return x.charAt(0).toUpperCase() + x.slice(1); }
   var $ = function (s, e) { return (e || document).querySelector(s); };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
   var PL = { free: ["Grátis", "free"], pro: ["Pro", "pro"], depois: ["Depois", "dep"] };
@@ -313,7 +314,7 @@
     var h = location.hash.replace(/^#\/?/, ""), i = h.indexOf("?"), path = (i < 0 ? h : h.slice(0, i)).replace(/\/$/, ""), q = new URLSearchParams(i < 0 ? "" : h.slice(i + 1));
     var p = PAGES.filter(function (x) { return x.r === path; })[0], html, ativo = path;
     if (/^carteira(\/|$)/.test(path) && window.EU_CONTA && !EU_CONTA.guarda()) {
-      $("#main").innerHTML = EU_CONTA.telaBloqueada(); EU_MARCAR("carteira"); window.scrollTo(0, 0); document.title = "euanaliso / Gerenciador de carteira"; return;
+      $("#main").innerHTML = EU_CONTA.telaBloqueada(); EU_MARCAR("carteira"); window.scrollTo(0, 0); document.title = "Euanaliso | Gerenciador de carteira"; return;
     }
     /* ativo da lista completa: traz o histórico e os balanços antes de desenhar */
     var AT = window.EU_ATIVOS, falta = AT ? AT.precisa(path, q) : [];
@@ -349,7 +350,7 @@
     [].forEach.call(document.querySelectorAll("[data-tg]"), function (a) { a.onclick = function () { var e = document.getElementById(a.getAttribute("data-tg")); if (e) { e.classList.toggle("hid"); if (!e.classList.contains("hid")) e.scrollIntoView({ behavior: "smooth", block: "start" }); } }; });
     [].forEach.call(document.querySelectorAll(".seg b"), function (b) { b.onclick = function () { [].forEach.call(b.parentNode.children, function (x) { x.classList.remove("on"); }); b.classList.add("on"); }; });
     window.scrollTo(0, 0);
-    document.title = "euanaliso / " + (p ? p.t : $("#main h1") && /^Não encontramos/.test($("#main h1").textContent) ? "Página não encontrada" : /^(acoes|fiis|etfs|stocks|bdrs|reits|criptomoedas)\/(?!conversor)/.test(path) ? decodeURIComponent(path.split("/")[1]).toUpperCase() : (($("#main h1") || {}).textContent || "Início").trim());
+    document.title = "Euanaliso | " + cap1(p ? p.t : $("#main h1") && /^Não encontramos/.test($("#main h1").textContent) ? "Página não encontrada" : /^(acoes|fiis|etfs|stocks|bdrs|reits|criptomoedas)\/(?!conversor)/.test(path) ? decodeURIComponent(path.split("/")[1]).toUpperCase() : (($("#main h1") || {}).textContent || "Início").trim());
   }
   /* páginas prontas (arquivos pg_*.js) entram no lugar do esqueleto; se devolverem null, fica o desenho antigo */
   var API = { cab: cab, AVISO: AVISO, chip: chip, atual: atual, cartTop: cartTop, carts: function () { return CARTS; } };

@@ -27,8 +27,8 @@ for pagina in sorted(SITE.rglob("*.html")):
     html = pagina.read_text(encoding="utf-8")
 
     titulo = re.search(r"<title>(.*?)</title>", html)
-    if not titulo or not titulo.group(1).startswith("euanaliso"):
-        erro(f"{rel}: título deve começar com 'euanaliso' (marca em minúsculas)")
+    if not titulo or not titulo.group(1).startswith("Euanaliso | "):
+        erro(f"{rel}: título deve começar com 'Euanaliso | ' (marca, barra vertical e inicial maiúscula)")
     for padrao, nome in [
         (r'<meta name="description" content="[^"]+">', "meta description"),
         (r'<meta name="viewport"', "meta viewport"),
