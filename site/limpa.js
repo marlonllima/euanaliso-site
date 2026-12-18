@@ -157,8 +157,36 @@
     var arcos = COR.map(function (c, i) { return '<path d="M' + pt(Z[i] + .8, 84) + " A84 84 0 0 1 " + pt(Z[i + 1] - .8, 84) + '" fill="none" stroke="' + c + '" stroke-width="13"/>'; }).join("");
     $("ponteiro").innerHTML = '<svg viewBox="0 0 200 112" role="img" aria-label="Termômetro em ' + n(v, 1) + '%">' + arcos + '<line x1="100" y1="100" x2="' + pt(v, 64).replace(" ", '" y2="') + '" stroke="#15161A" stroke-width="3.5" stroke-linecap="round"/><circle cx="100" cy="100" r="6.5" fill="#15161A"/></svg><b>' + n(v, 1) + "%</b><span>" + zona(v) + "</span>";
     $("tribar").innerHTML = [["IBOV", "Ibovespa"], ["SMLL", "Small Caps"], ["IBRA", "Mercado Geral"]].map(function (g) { var q = ult(termo(g[0])); return '<div class="ba"><p><span>' + g[1] + "</span><b>" + n(q, 1) + "%</b></p><i><u style=\"width:" + q + '%"></u></i></div>'; }).join("");
-    var h = termo("IBOV").slice(-252), W = 360, a = 150, X = function (i) { return (i / (h.length - 1) * (W - 34)).toFixed(1); }, Y = function (q) { return (6 + (100 - q) / 100 * (a - 26)).toFixed(1); };
-    $("tlinha").innerHTML = '<svg viewBox="0 0 ' + W + " " + a + '" role="img" aria-label="Termômetro do Ibovespa em 12 meses">' + [25, 80].map(function (q) { return '<line x1="0" x2="' + (W - 34) + '" y1="' + Y(q) + '" y2="' + Y(q) + '" stroke="#C5D2CC" stroke-dasharray="3 4"/><text x="' + W + '" y="' + (+Y(q) + 4) + '" text-anchor="end">' + q + "%</text>"; }).join("") + '<path d="' + h.map(function (p, i) { return (i ? "L" : "M") + X(i) + " " + Y(p[1]); }).join("") + '" fill="none" stroke="#2D5A4C" stroke-width="1.8" stroke-linejoin="round"/><circle cx="' + X(h.length - 1) + '" cy="' + Y(v) + '" r="3.5" fill="#2D5A4C"/>' + [20, 84, 147, 210].map(function (i) { return '<text x="' + X(i) + '" y="' + (a - 3) + '" text-anchor="middle">' + MES[+h[i][0].slice(5, 7) - 1] + "</text>"; }).join("") + "</svg>";
+    /* linha dupla: % de ações acima da média de 200 dias (eixo da esquerda) e o Ibovespa (eixo da direita), desenhada na largura real da coluna */
+    var h = []; T.datas.forEach(function (dt, i) { var a = T.IBOV.a[i], p = T.IBOV.p[i]; if (a != null && p != null) h.push([dt, a, p]); }); h = h.slice(-252);
+    function linha() {
+      var box = $("tlinha"), W = Math.max(220, Math.round(box.clientWidth || 360)), a = Math.min(250, Math.max(190, Math.round(W * .3))), E = 36, R = W < 420 ? 46 : 52, Tp = 8, Bt = 20, pw = W - E - R, ph = a - Tp - Bt, N = h.length;
+      var X = function (i) { return E + i / (N - 1) * pw; }, Y = function (q) { return Tp + (100 - q) / 100 * ph; }, g = "";
+      [0, 20, 40, 60, 80, 100].forEach(function (q) { g += '<line x1="' + E + '" x2="' + (W - R) + '" y1="' + Y(q).toFixed(1) + '" y2="' + Y(q).toFixed(1) + '" stroke="#D5DFDA"/><text x="' + (E - 6) + '" y="' + (Y(q) + 4).toFixed(1) + '" text-anchor="end">' + q + "%</text>"; });
+      [[15, "#C85A4A", ""], [25, "#C85A4A", "4 4"], [80, "#2D5A4C", "4 4"], [90, "#2D5A4C", ""]].forEach(function (l) { g += '<line x1="' + E + '" x2="' + (W - R) + '" y1="' + Y(l[0]).toFixed(1) + '" y2="' + Y(l[0]).toFixed(1) + '" stroke="' + l[1] + '" stroke-width="1" opacity=".55"' + (l[2] ? ' stroke-dasharray="' + l[2] + '"' : "") + "/>"; });
+      var ps = h.map(function (r) { return r[2]; }), lo = Math.min.apply(null, ps), hi = Math.max.apply(null, ps), YP = function (x) { return Tp + (1 - ((x - lo) / ((hi - lo) || 1) * .84 + .08)) * ph; };
+      [0, .5, 1].forEach(function (f) { var v = lo + (hi - lo) * f; g += '<text class="dir" x="' + (W - R + 6) + '" y="' + (YP(v) + 4).toFixed(1) + '">' + n(v / 1000, 0) + " mil</text>"; });
+      var u = -999;
+      h.forEach(function (r, i) { var m = +r[0].slice(5, 7); if ((!i || +h[i - 1][0].slice(5, 7) !== m) && (m - 1) % 2 === 0 && X(i) - u > 46 && X(i) < W - R - 10) { u = X(i); g += '<text x="' + X(i).toFixed(1) + '" y="' + (a - 4) + '" text-anchor="middle">' + MES[m - 1] + "</text>"; } });
+      g += '<path d="' + h.map(function (r, i) { return (i ? "L" : "M") + X(i).toFixed(1) + " " + YP(r[2]).toFixed(1); }).join("") + '" fill="none" stroke="#3B6FB6" stroke-width="1.4" stroke-linejoin="round"/>';
+      g += '<path d="' + h.map(function (r, i) { return (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(r[1]).toFixed(1); }).join("") + '" fill="none" stroke="#15382E" stroke-width="1.9" stroke-linejoin="round"/>';
+      g += '<circle cx="' + X(N - 1).toFixed(1) + '" cy="' + Y(h[N - 1][1]).toFixed(1) + '" r="3.5" fill="#15382E"/><line class="mira" y1="' + Tp + '" y2="' + (a - Bt) + '" stroke="#68716D" stroke-dasharray="3 3" visibility="hidden"/>';
+      box.innerHTML = '<div class="leg"><span><i style="background:#15382E"></i>Ações acima da MM200</span><span><i style="background:#3B6FB6"></i>Ibovespa</span></div><svg viewBox="0 0 ' + W + " " + a + '" role="img" aria-label="Ações acima da média de 200 dias e Ibovespa em 12 meses">' + g + '</svg><div class="tip" hidden></div>';
+      var svg = box.querySelector("svg"), tip = box.querySelector(".tip"), mira = box.querySelector(".mira");
+      function mostra(ev) {
+        var r = svg.getBoundingClientRect(), px = (ev.clientX - r.left) * W / r.width, i = Math.max(0, Math.min(N - 1, Math.round((px - E) / pw * (N - 1)))), k = h[i], x = X(i);
+        mira.setAttribute("x1", x); mira.setAttribute("x2", x); mira.setAttribute("visibility", "visible");
+        tip.innerHTML = "<b>" + k[0].slice(8, 10) + "/" + k[0].slice(5, 7) + "/" + k[0].slice(0, 4) + "</b><i>Ações acima da MM200</i>" + n(k[1], 1) + "% · " + zona(k[1]) + "<i>Ibovespa</i>" + n(k[2], 0);
+        tip.hidden = false;
+        var tx = svg.offsetLeft + x * r.width / W, w = tip.offsetWidth;
+        tip.style.left = Math.max(4, Math.min(box.clientWidth - w - 4, tx + 14)) + "px";
+      }
+      svg.addEventListener("pointermove", mostra); svg.addEventListener("pointerdown", mostra);
+      svg.addEventListener("pointerleave", function () { tip.hidden = true; mira.setAttribute("visibility", "hidden"); });
+    }
+    linha();
+    var ult_w = $("tlinha").clientWidth, tmr;
+    window.addEventListener("resize", function () { clearTimeout(tmr); tmr = setTimeout(function () { var w = $("tlinha").clientWidth; if (w && Math.abs(w - ult_w) > 4) { ult_w = w; linha(); } }, 150); });
   })();
 
   /* tabelas */
