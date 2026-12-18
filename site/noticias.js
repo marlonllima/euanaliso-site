@@ -1,10 +1,22 @@
-/* coletado pela brapi.dev em 2026-12-18T13:11-03:00 */
+/* coletado pela brapi.dev em 2026-12-18T14:11-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "Lula defende equilíbrio fiscal ao lado de Trabuco: gasto não pode superar receita",
+  "link": "https://g1.globo.com/politica/noticia/2026/12/18/ao-lado-de-trabuco-lula-diz-que-ninguem-pode-gastar-mais-do-que-ganha-se-errar-no-calculo-quem-paga-e-o-povo-brasileiro.ghtml",
+  "quando": "18/12 13:21",
+  "fonte": "g1"
+ },
  {
   "t": "Conta de luz sobe 9,3% em média em 2026 e supera projeção do IPCA",
   "link": "https://valor.globo.com/brasil/noticia/2026/12/18/tarifas-de-energia-eltrica-subiram-em-mdia-93-pontos-percentuais-em-2026-aponta-aneel.ghtml",
   "quando": "18/12 12:46",
   "fonte": "Valor Econômico"
+ },
+ {
+  "t": "Catadores de recicláveis ganham novos benefícios fiscais e R$ 274 milhões em investimentos",
+  "link": "https://g1.globo.com/politica/noticia/2026/12/18/lula-sanciona-projeto-de-lei-que-preve-isencao-de-impostos-para-catadores.ghtml",
+  "quando": "18/12 12:45",
+  "fonte": "g1"
  },
  {
   "t": "Receita arrecada R$ 7,4 bi com IR sobre dividendos até novembro",
@@ -59,17 +71,5 @@ window.NOTICIAS = [
   "link": "https://investnews.com.br/investimentos/tesouro-direto-taxas-rendimento-hoje-alta-longos-18122026/",
   "quando": "18/12 09:52",
   "fonte": "InvestNews"
- },
- {
-  "t": "Dólar sobe 0,02% após Congresso aprovar Orçamento de 2027",
-  "link": "https://www.infomoney.com.br/mercados/dolar-hoje-abertura-fechamento-comercial-turismo-18122026/",
-  "quando": "18/12 09:27",
-  "fonte": "InfoMoney"
- },
- {
-  "t": "Ibovespa Futuro cede 0,13% enquanto mercado aguarda plano do Tesouro para 2027",
-  "link": "https://www.infomoney.com.br/mercados/ibovespa-futuro-fica-perto-da-estabilidade-com-foco-em-plano-do-tesouro-para-2027/",
-  "quando": "18/12 09:19",
-  "fonte": "InfoMoney"
  }
 ];
