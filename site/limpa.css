@@ -292,3 +292,6 @@ main section#mercado{padding-top:32px}
 .his .leg{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 8px;font-size:12px;font-weight:500;color:#4B5651}.his .leg i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
 .his .tip{position:absolute;top:30px;z-index:2;background:#fff;border:1px solid #D5DFDA;border-radius:8px;padding:8px 11px;font:500 12px/1.45 var(--f);color:#15161A;box-shadow:0 8px 22px -12px rgba(17,18,20,.35);pointer-events:none;white-space:nowrap}
 .his .tip b{display:block;margin-bottom:2px}.his .tip i{display:block;font-style:normal;color:#68716D;margin-top:3px}
+
+/* Blocos da home separados por moldura discreta (18/12) */
+#exte>div,#rkacoes>div,#rkfiis>div,#mercado .tres.solto>div{border:1px solid var(--fio);border-radius:12px;padding:16px 18px 8px;background:#fff;min-width:0}
