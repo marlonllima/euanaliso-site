@@ -355,3 +355,24 @@
   if (document.readyState === "loading") addEventListener("DOMContentLoaded", liga); else liga();
   window.EU_TITULO = nome;
 })();
+
+/* legendas e comentários pequenos (a frase cinza embaixo de um número, aviso de rodapé de cartão) começam sempre com maiúscula,
+   em qualquer janela do site e mesmo quando o texto nasce em minúscula na hora de montar a tela.
+   Não mexe em marca com letra de cima no meio ("iShares"), nem em texto que continua uma frase ("R$ 10 <small>por mês</small>"). */
+(function(){
+  var SEL = "small, .aviso, .mut, .mu, td, p, .fh-dia";
+  function ajusta(el) {
+    var n = el.firstChild; if (n && n.nodeType === 1 && el.childNodes.length === 2 && el.lastChild.nodeType === 3 && /^\s*[a-zà-ÿ]/.test(el.lastChild.nodeValue)) n = el.lastChild; /* "+4,5% no período": o número vem antes, o rótulo é o texto que sobra */
+    if (!n || n.nodeType !== 3) return;
+    var t = n.nodeValue; if (el.tagName === "P" && el.textContent.length > 50) return;
+    var m = /^(\s*)([a-zà-ÿ])(.?)/.exec(t); if (!m) return;
+    if (/[A-ZÀ-Þ]/.test(m[3])) return;
+    var a = el.previousSibling; if (a && a.nodeType === 3 && /\S/.test(a.nodeValue)) return;
+    n.nodeValue = m[1] + m[2].toUpperCase() + t.slice(m[0].length - m[3].length);
+  }
+  function passa() { [].forEach.call(document.querySelectorAll(SEL), ajusta); }
+  var marcado = false;
+  function agenda() { if (marcado) return; marcado = true; setTimeout(function () { marcado = false; passa(); }, 40); }
+  function liga() { passa(); new MutationObserver(agenda).observe(document.body, { childList: true, subtree: true }); }
+  if (document.readyState === "loading") addEventListener("DOMContentLoaded", liga); else liga();
+})();

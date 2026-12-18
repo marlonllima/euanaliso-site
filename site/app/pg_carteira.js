@@ -225,7 +225,7 @@
       s += '<circle data-g="' + g + '" data-k="' + k + '" data-n="' + K.esc(it.n) + '" data-p="' + K.num(it.v / T * 100, 1) + '%" data-r="' + K.brl(it.v) + '" cx="' + c + '" cy="' + c + '" r="' + R + '" fill="none" stroke="' + it.c + '" stroke-width="' + W + '" stroke-dasharray="' + d.toFixed(1) + " " + (C - d).toFixed(1) + '" stroke-dashoffset="' + (-o).toFixed(1) + '" transform="rotate(-90 ' + c + " " + c + ')"/>'; o += L;
     });
     var tx = function (t, y, cl, d) { return '<text class="' + cl + '" data-x="' + g + '" data-t="' + t + '" data-d="' + d + '" x="' + c + '" y="' + y + '" text-anchor="middle">' + d + '</text>'; };
-    return '<svg class="cm-d" viewBox="0 0 ' + S + " " + S + '" width="' + S + '" height="' + S + '" role="img" aria-label="Divisão em percentuais">' + s + tx("p", c + 2, "cm-tp", itens.length) + tx("n", c + 24, "cm-tn", un) + tx("r", c + 42, "cm-tr", "") + '</svg>';
+    return '<svg class="cm-d" viewBox="0 0 ' + S + " " + S + '" width="' + S + '" height="' + S + '" role="img" aria-label="Divisão em percentuais">' + s + tx("p", c + 2, "cm-tp", itens.length) + tx("n", c + 24, "cm-tn", K.cap(un)) + tx("r", c + 42, "cm-tr", "") + '</svg>';
   }
   if (!window.__cmRosca) {
     window.__cmRosca = 1;
@@ -243,7 +243,7 @@
     });
   }
   var temMeta = function (v) { return v != null && isFinite(v); };
-  function ajuste(v, p) { if (!temMeta(v)) return '<span class="mut">—</span>'; var d = v - p; return Math.abs(d) < 0.05 ? '<span class="mut">ok</span>' : '<span class="' + (d > 0 ? "cm-co" : "cm-re") + '">' + (d > 0 ? "comprar " : "reduzir ") + K.num(Math.abs(d), 1) + " pp</span>"; }
+  function ajuste(v, p) { if (!temMeta(v)) return '<span class="mut">—</span>'; var d = v - p; return Math.abs(d) < 0.05 ? '<span class="mut">Ok</span>' : '<span class="' + (d > 0 ? "cm-co" : "cm-re") + '">' + (d > 0 ? "Comprar " : "Reduzir ") + K.num(Math.abs(d), 1) + " pp</span>"; }
   /* linhas de atual e meta, com a meta editável; id = raiz onde as linhas moram */
   /* os setores aparecem agrupados por classe (ETFs, ações, FIIs...), com o total de cada classe no título do grupo;
      o índice i de cada linha é o do setor em gs, e é por ele que a meta é lida e salva */
@@ -262,7 +262,7 @@
   /* legenda curta embaixo de cada rosca; a linha leva o mesmo g e k da fatia, então o mouse destaca as duas */
   function legenda(g, itens) {
     return '<div class="cm-lg">' + itens.slice(0, 8).map(function (it, k) { return '<div class="cm-li" data-g="' + g + '" data-k="' + k + '"><i style="background:' + it.c + '"></i><span>' + K.esc(it.n) + '</span><b>' + K.num(it.p, 1) + '%</b></div>'; }).join("") +
-      (itens.length > 8 ? '<div class="cm-li"><span class="mut">e mais ' + (itens.length - 8) + '</span></div>' : "") + '</div>';
+      (itens.length > 8 ? '<div class="cm-li"><span class="mut">E mais ' + (itens.length - 8) + '</span></div>' : "") + '</div>';
   }
   var COR_CLASSE = { etfs: "#3B6FB6", acoes: "#2D5A4C", fiis: "#B4662A", bdrs: "#7C5CA8", stocks: "#2F7F8C", reits: "#C2873E", criptomoedas: "#C2506B", rf: "#8A8F99" };
   function ligaMeta(m, id, gs, metas, mx) {
@@ -402,7 +402,7 @@
       Object.keys(metas).forEach(function (cl) { if (metas[cl] > 0 && CLASSE[cl] && !g.some(function (x) { return x.cl === cl; })) g.push({ cl: cl, valor: 0 }); });
       var sai = function () {
         var tot = g.reduce(function (s, x) { return s + (metas[x.cl] || 0); }, 0);
-        return K.tb(["Classe", "Hoje", "Sua meta", "Diferença"], g.map(function (x) { var dif = t * (metas[x.cl] || 0) / 100 - x.valor; return [CLASSE[x.cl], K.pc(x.valor / t * 100, 1), K.pc(metas[x.cl] || 0, 1), '<span class="pc ' + (dif >= 0 ? "pos" : "neg") + '">' + (dif >= 0 ? "faltam " : "sobram ") + K.brl(Math.abs(dif)) + '</span>']; })) + (Math.round(tot) !== 100 ? '<p class="aviso">Suas metas somam ' + K.num(tot, 0) + '%. Ajuste para fechar 100%.</p>' : '<p class="aviso">Conta feita sobre as metas que você digitou. Não é sugestão de compra ou venda.</p>');
+        return K.tb(["Classe", "Hoje", "Sua meta", "Diferença"], g.map(function (x) { var dif = t * (metas[x.cl] || 0) / 100 - x.valor; return [CLASSE[x.cl], K.pc(x.valor / t * 100, 1), K.pc(metas[x.cl] || 0, 1), '<span class="pc ' + (dif >= 0 ? "pos" : "neg") + '">' + (dif >= 0 ? "Faltam " : "Sobram ") + K.brl(Math.abs(dif)) + '</span>']; })) + (Math.round(tot) !== 100 ? '<p class="aviso">Suas metas somam ' + K.num(tot, 0) + '%. Ajuste para fechar 100%.</p>' : '<p class="aviso">Conta feita sobre as metas que você digitou. Não é sugestão de compra ou venda.</p>');
       };
       K.depois(function (m) { m.querySelector("#" + id).oninput = function (e) { metas[e.target.getAttribute("data-c")] = K.lerNum(e.target.value) || 0; guardar("eu_metas_cl", metas); m.querySelector("#" + id + "r").innerHTML = sai(); }; });
       return K.card("Sua divisão ideal (%)", '<div class="form" id="' + id + '">' + g.map(function (x) { return '<label>' + CLASSE[x.cl] + '<input class="inp" inputmode="decimal" data-c="' + x.cl + '" value="' + (metas[x.cl] || 0) + '"></label>'; }).join("") + '</div>') + K.card("Quanto falta em cada classe", '<div id="' + id + 'r">' + sai() + '</div>');
@@ -517,6 +517,62 @@
 
   /* o que cada operação pede: [rótulo da quantidade, rótulo do preço ou "", tem custos, "salva" ou "salvo"] */
   var OPS = { "Compra": ["Quantidade", "Preço unitário (R$)", 1, "salva"], "Venda": ["Quantidade", "Preço unitário (R$)", 1, "salva"], "Bonificação": ["Quantidade recebida", "Custo por ação (R$)", 0, "salva"], "Desdobramento": ["Quantidade que entrou", "", 0, "salvo"], "Grupamento": ["Quantidade que saiu", "", 0, "salvo"] };
+  /* campo de data: as barras entram sozinhas enquanto se digita (só números), e o calendário pequeno preenche o campo.
+     Datas futuras ficam desabilitadas, porque o lançamento é de algo que já aconteceu. */
+  var MESES_LONGOS = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
+  function mascaraData(v, apagando) {
+    var n = String(v).replace(/\D/g, "").slice(0, 8), s = n.slice(0, 2);
+    if (n.length > 2) s += "/" + n.slice(2, 4); else if (n.length === 2 && !apagando) s += "/";
+    if (n.length > 4) s += "/" + n.slice(4); else if (n.length === 4 && !apagando) s += "/";
+    return s;
+  }
+  function campoData(valor) {
+    return '<label>Data<span class="dtc"><input class="inp" data-f="data" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="dd/mm/aaaa" value="' + K.esc(valor) + '"><button type="button" class="dtc-b" tabindex="-1" aria-label="Abrir calendário" aria-haspopup="dialog"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="4.5" width="14" height="12.5" rx="2"/><path d="M3 8.5h14M7 2.5v3M13 2.5v3"/></svg></button><span class="dtc-p" role="dialog" aria-label="Escolher a data" hidden></span></span></label>';
+  }
+  function ligaData(f) {
+    var inp = f.querySelector("[data-f=data]"), bt = f.querySelector(".dtc-b"), pop = f.querySelector(".dtc-p"), ref = null;
+    var hojeD = new Date(), hojeIso = M.isoDe(hojeD);
+    var fecha = function () { pop.hidden = true; };
+    window.addEventListener("scroll", function () { if (f.isConnected && !pop.hidden) fecha(); }, true);
+    window.addEventListener("resize", function () { if (f.isConnected && !pop.hidden) fecha(); });
+    var desenha = function () {
+      var a = ref.getFullYear(), m = ref.getMonth(), sel = M.iso(inp.value), primeiro = new Date(a, m, 1).getDay(), dias = new Date(a, m + 1, 0).getDate(), c = "";
+      for (var i = 0; i < primeiro; i++) c += "<i></i>";
+      for (var d = 1; d <= dias; d++) {
+        var iso = M.isoDe(new Date(a, m, d)), futuro = iso > hojeIso;
+        c += '<button type="button" data-d="' + iso + '"' + (futuro ? " disabled" : "") + (iso === sel ? ' class="on"' : iso === hojeIso ? ' class="hj"' : "") + ">" + d + "</button>";
+      }
+      var anos = ""; for (var y = hojeD.getFullYear(); y >= hojeD.getFullYear() - 30; y--) anos += "<option" + (y === a ? " selected" : "") + ">" + y + "</option>";
+      var mesesH = MESES_LONGOS.map(function (n, k) { return "<option value=" + k + (k === m ? " selected" : "") + (a === hojeD.getFullYear() && k > hojeD.getMonth() ? " disabled" : "") + ">" + n + "</option>"; }).join("");
+      var proxOk = a < hojeD.getFullYear() || m < hojeD.getMonth();
+      pop.innerHTML = '<div class="dtc-h"><button type="button" data-n="-1" aria-label="Mês anterior">‹</button><select data-m aria-label="Mês">' + mesesH + '</select><select data-a aria-label="Ano">' + anos + '</select><button type="button" data-n="1" aria-label="Próximo mês"' + (proxOk ? "" : " disabled") + '>›</button></div>' +
+        '<div class="dtc-s"><span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span></div><div class="dtc-g">' + c + '</div><div class="dtc-f"><button type="button" data-d="' + hojeIso + '">Hoje</button></div>';
+    };
+    var abre = function () {
+      var iso = M.iso(inp.value); ref = iso ? new Date(+iso.slice(0, 4), +iso.slice(5, 7) - 1, 1) : new Date(hojeD.getFullYear(), hojeD.getMonth(), 1);
+      if (ref > hojeD) ref = new Date(hojeD.getFullYear(), hojeD.getMonth(), 1);
+      desenha(); pop.hidden = false;
+      /* o cartão corta o que passa da borda, então o calendário usa posição fixa, colada no campo (e sobe se faltar espaço embaixo) */
+      var r = inp.getBoundingClientRect(), alt = pop.offsetHeight || 330, abaixo = window.innerHeight - r.bottom;
+      pop.style.left = Math.max(8, Math.min(r.left, window.innerWidth - pop.offsetWidth - 8)) + "px";
+      pop.style.top = (abaixo >= alt + 12 || r.top < alt + 12 ? r.bottom + 6 : r.top - alt - 6) + "px";
+    };
+    inp.oninput = function (e) { var ap = e.inputType && e.inputType.indexOf("delete") === 0; inp.value = mascaraData(inp.value, ap); };
+    inp.onfocus = function () { inp.select(); };
+    bt.onclick = function () { if (pop.hidden) abre(); else fecha(); };
+    pop.onclick = function (e) {
+      var b = e.target.closest("button"); if (!b || b.disabled) return;
+      if (b.getAttribute("data-n")) { ref = new Date(ref.getFullYear(), ref.getMonth() + +b.getAttribute("data-n"), 1); desenha(); }
+      else if (b.getAttribute("data-d")) { inp.value = M.br(b.getAttribute("data-d")); fecha(); inp.dispatchEvent(new Event("input", { bubbles: true })); var prox = f.querySelector("[data-f=q]"); if (prox) prox.focus(); }
+    };
+    pop.onchange = function (e) {
+      var t = e.target, a = t.hasAttribute("data-a") ? +t.value : ref.getFullYear(), m = t.hasAttribute("data-m") ? +t.value : ref.getMonth();
+      if (a === hojeD.getFullYear() && m > hojeD.getMonth()) m = hojeD.getMonth();
+      ref = new Date(a, m, 1); desenha();
+    };
+    document.addEventListener("mousedown", function (e) { if (f.isConnected && !pop.hidden && !e.target.closest(".dtc")) fecha(); });
+    f.addEventListener("keydown", function (e) { if (e.key === "Escape" && !pop.hidden) { fecha(); bt.focus(); } });
+  }
   function lancamentos(api, ativo) {
     var c = api.atual(), cart = c ? c.id : ((api.carts().filter(function (x) { return x.o !== "B3"; })[0] || {}).id || "man"), id = K.id("ln"), b3 = c && c.o === "B3";
     var lista = function () {
@@ -529,27 +585,47 @@
     };
     var compras = function () { return K.barras(porMes(daCarteira(c).filter(function (l) { return l.op === "Compra"; }), function (l) { return M.iso(l.data); }, function (l) { return l.q * l.pm + (l.c || 0); }), curto); };
     var form = b3 ? '<p class="mut">A carteira sincronizada com a B3 é somente leitura. Escolha outra carteira para lançar.</p>' :
-      '<div class="form" id="' + id + '"><label>Operação<select class="inp" data-f="op">' + Object.keys(OPS).map(function (o) { return '<option>' + o + '</option>'; }).join("") + '</select></label><label>Ativo<input class="inp" data-f="t" placeholder="Ex.: PETR4" value="' + K.esc(ativo || "") + '"></label><label>Data<input class="inp" data-f="data" value="' + new Date().toLocaleDateString("pt-BR") + '"></label>' +
-      '<label><span data-r="q">Quantidade</span><input class="inp" data-f="q" inputmode="decimal" placeholder="0"></label><label data-l="pm"><span data-r="pm">Preço unitário (R$)</span><input class="inp" data-f="pm" inputmode="decimal" placeholder="0,00"></label><label data-l="c">Corretagem e taxas (R$)<input class="inp" data-f="c" inputmode="decimal" placeholder="0,00"></label><button type="button" class="btn p">Salvar lançamento</button></div><p class="aviso" id="' + id + 'm">Fica guardado na sua conta, em qualquer aparelho.</p>';
+      '<div class="form lan" id="' + id + '"><label>Operação<select class="inp" data-f="op">' + Object.keys(OPS).map(function (o) { return '<option>' + o + '</option>'; }).join("") + '</select></label><label>Ativo<input class="inp" data-f="t" placeholder="Ex.: PETR4" autocomplete="off" autocapitalize="characters" value="' + K.esc(ativo || "") + '"></label>' + campoData(new Date().toLocaleDateString("pt-BR")) +
+      '<label><span data-r="q">Quantidade</span><input class="inp" data-f="q" inputmode="decimal" autocomplete="off" placeholder="0"></label><label data-l="pm"><span data-r="pm">Preço unitário (R$)</span><input class="inp" data-f="pm" inputmode="decimal" autocomplete="off" placeholder="0,00"></label><label data-l="c">Corretagem e taxas (R$)<input class="inp" data-f="c" inputmode="decimal" autocomplete="off" placeholder="0,00"></label></div>' +
+      '<div class="lan-f"><button type="button" class="btn p" data-salvar>Salvar lançamento</button><span class="lan-t" data-tot></span></div><p class="aviso" id="' + id + 'm" role="status">Fica guardado na sua conta, em qualquer aparelho.</p>';
     K.depois(function (m) {
       var f = m.querySelector("#" + id), l = m.querySelector("#" + id + "l"), msg = m.querySelector("#" + id + "m"), bar = m.querySelector("#" + id + "b");
       var refaz = function () { l.innerHTML = lista(); bar.innerHTML = compras(); };
       if (f) {
         var campo = function (n) { return f.querySelector("[data-f=" + n + "]"); }, g = function (n) { return campo(n).value.trim(); };
-        campo("op").onchange = function () {
-          var o = OPS[g("op")]; f.querySelector("[data-r=q]").textContent = o[0]; if (o[1]) f.querySelector("[data-r=pm]").textContent = o[1];
-          f.querySelector("[data-l=pm]").style.display = o[1] ? "" : "none"; f.querySelector("[data-l=c]").style.display = o[2] ? "" : "none";
+        var dizer = function (t, ok) { msg.textContent = t; msg.className = "aviso" + (ok === true ? " ok" : ok === false ? " erro" : ""); };
+        var tot = m.querySelector("[data-tot]");
+        /* mostra quanto vai custar (ou render) a operação enquanto a pessoa preenche, para ela ver na hora se digitou errado */
+        var mostraTotal = function () {
+          var o = OPS[g("op")], q = K.lerNum(g("q")), pm = o[1] ? K.lerNum(g("pm")) : 0, cu = o[2] ? K.lerNum(g("c")) || 0 : 0;
+          tot.innerHTML = q > 0 && pm > 0 ? (g("op") === "Venda" ? "Total recebido " : "Total ") + "<b>" + K.brl(g("op") === "Venda" ? q * pm - cu : q * pm + cu) + "</b>" : "";
         };
-        f.querySelector("button").onclick = function () {
+        var rotulos = function () {
+          var o = OPS[g("op")]; f.querySelector("[data-r=q]").textContent = o[0]; if (o[1]) f.querySelector("[data-r=pm]").textContent = o[1];
+          f.querySelector("[data-l=pm]").style.display = o[1] ? "" : "none"; f.querySelector("[data-l=c]").style.display = o[2] ? "" : "none"; mostraTotal();
+        };
+        campo("op").onchange = rotulos;
+        f.oninput = function (e) { if (e.target.getAttribute("data-f") !== "data") mostraTotal(); };
+        ligaData(f);
+        /* Enter em qualquer campo salva, como num formulário comum */
+        f.onkeydown = function (e) { if (e.key === "Enter" && e.target.tagName === "INPUT") { e.preventDefault(); m.querySelector("[data-salvar]").click(); } };
+        /* depois de salvar, o formulário volta inteiro ao começo: nada de dado do lançamento anterior para trás */
+        var limpa = function () {
+          campo("op").value = "Compra"; campo("t").value = ""; campo("data").value = new Date().toLocaleDateString("pt-BR");
+          ["q", "pm", "c"].forEach(function (n) { campo(n).value = ""; }); rotulos(); campo("t").focus();
+        };
+        m.querySelector("[data-salvar]").onclick = function () {
           var o = OPS[g("op")], x = K.qualquer(g("t")), q = K.lerNum(g("q")), pm = o[1] ? K.lerNum(g("pm")) : 0, cu = o[2] ? K.lerNum(g("c")) || 0 : 0, dia = M.iso(g("data"));
-          if (EXEMPLO) { msg.textContent = "Esta é uma carteira de exemplo e não grava lançamentos. Volte para a sua carteira para lançar."; return; }
-          if (!x || !(q > 0) || (o[1] && !(pm > 0))) { msg.textContent = "Informe um código da lista, a quantidade" + (o[1] ? " e o preço." : "."); return; }
-          if (!dia) { msg.textContent = "Escreva a data assim: 05/12/2026."; return; }
-          if (dia > hoje()) { msg.textContent = "Essa data ainda não chegou."; return; }
-          if (cu < 0) { msg.textContent = "Corretagem e taxas não podem ser negativas."; return; }
+          if (EXEMPLO) { dizer("Esta é uma carteira de exemplo e não grava lançamentos. Volte para a sua carteira para lançar.", false); return; }
+          if (!x) { dizer("Escolha um ativo da lista. Exemplo: PETR4.", false); campo("t").focus(); return; }
+          if (!dia) { dizer("Escreva a data assim: 05/12/2026.", false); campo("data").focus(); return; }
+          if (dia > hoje()) { dizer("Essa data ainda não chegou.", false); campo("data").focus(); return; }
+          if (!(q > 0)) { dizer("Informe a quantidade.", false); campo("q").focus(); return; }
+          if (o[1] && !(pm > 0)) { dizer("Informe o preço.", false); campo("pm").focus(); return; }
+          if (cu < 0) { dizer("Corretagem e taxas não podem ser negativas.", false); return; }
           var todos = lanc(), antes = excesso(cart, todos, x.t), novo = { cart: cart, op: g("op"), t: x.t, data: M.br(dia), q: q, pm: pm }; if (cu) novo.c = cu; todos.unshift(novo);
-          if (excesso(cart, todos, x.t) > antes + 1e-9) { msg.textContent = "Nesta carteira não havia " + qtd(q) + " de " + x.t + " nessa data. Confira a quantidade, a data e a carteira escolhida."; return; }
-          guardar("eu_lanc", todos); refaz(); msg.textContent = novo.op + " de " + x.t + " " + o[3] + "."; ["q", "pm", "c"].forEach(function (n) { campo(n).value = ""; });
+          if (excesso(cart, todos, x.t) > antes + 1e-9) { dizer("Nesta carteira não havia " + qtd(q) + " de " + x.t + " nessa data. Confira a quantidade, a data e a carteira escolhida.", false); return; }
+          guardar("eu_lanc", todos); refaz(); limpa(); dizer(novo.op + " de " + x.t + " " + o[3] + ". Pode lançar o próximo.", true);
         };
       }
       if (l) l.onclick = function (e) { var bt = e.target.closest("[data-x]"); if (bt) { var t = lanc(); t.splice(+bt.getAttribute("data-x"), 1); guardar("eu_lanc", t); refaz(); } };
