@@ -1,75 +1,75 @@
-/* coletado pela brapi.dev em 2026-12-17T22:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-18T13:11-03:00 */
 window.NOTICIAS = [
  {
-  "t": "Trabuco promete buscar grau de investimento, mas agenda no Senado ameaça ajuste",
-  "link": "https://www.estadao.com.br/economia/rogerio-werneck/lula-quer-manter-um-pe-na-canoa-do-ministro-da-fazenda-e-outro-na-de-davi-alcolumbre/",
-  "quando": "17/12 22:00",
-  "fonte": "Estadão"
- },
- {
-  "t": "Simples Nacional fica fora de 2026 e teto de R$ 4,8 milhões segue valendo",
-  "link": "https://valor.globo.com/politica/noticia/2026/12/17/hugo-motta-anuncia-adiamento-da-analise-do-plp-que-atualiza-o-simples-nacional.ghtml",
-  "quando": "17/12 21:21",
+  "t": "Conta de luz sobe 9,3% em média em 2026 e supera projeção do IPCA",
+  "link": "https://valor.globo.com/brasil/noticia/2026/12/18/tarifas-de-energia-eltrica-subiram-em-mdia-93-pontos-percentuais-em-2026-aponta-aneel.ghtml",
+  "quando": "18/12 12:46",
   "fonte": "Valor Econômico"
  },
  {
-  "t": "90,5% das prefeituras ficam livres de certidão fiscal para receber repasses da União",
-  "link": "https://www.infomoney.com.br/politica/congresso-derruba-veto-que-impedia-municipios-receberem-recursos-com-contas-pendentes/",
-  "quando": "17/12 20:54",
+  "t": "Receita arrecada R$ 7,4 bi com IR sobre dividendos até novembro",
+  "link": "https://valor.globo.com/brasil/noticia/2026/12/18/de-janeiro-a-novembro-arrecadacao-e-de-r-7397-bi-com-dividendos-do-irrf-diz-receita.ghtml",
+  "quando": "18/12 12:06",
+  "fonte": "Valor Econômico"
+ },
+ {
+  "t": "IFI vê ajuste de 2026 render R$ 21,6 bi e dívida seguir em alta",
+  "link": "https://valor.globo.com/brasil/noticia/2026/12/18/medidas-de-ajuste-aprovadas-em-2026-sao-insuficientes-para-estabilizar-divida-publica-diz-ifi.ghtml",
+  "quando": "18/12 11:57",
+  "fonte": "Valor Econômico"
+ },
+ {
+  "t": "Williams, do Fed de NY, diz que IA exige juros mais altos nos EUA em 18/12",
+  "link": "https://valor.globo.com/financas/noticia/2026/12/18/williams-do-fed-diz-que-inflao-impulsionada-pela-demanda-exige-juros-mais-altos.ghtml",
+  "quando": "18/12 11:31",
+  "fonte": "Valor Econômico"
+ },
+ {
+  "t": "Dirigente do BCE vê espaço para novo aumento de juros com inflação persistente",
+  "link": "https://valor.globo.com/financas/noticia/2026/12/18/bce-pode-precisar-elevar-ainda-mais-os-juros-diante-da-inflao-persistente-diz-dirigente.ghtml",
+  "quando": "18/12 11:07",
+  "fonte": "Valor Econômico"
+ },
+ {
+  "t": "Projeto 548/2026 exige agência em todo município de banco com contrato público",
+  "link": "https://valor.globo.com/financas/noticia/2026/12/18/alesp-aprova-lei-que-obriga-bancos-a-ter-agencias-em-todas-as-cidades-de-sp-febraban-critica.ghtml",
+  "quando": "18/12 11:02",
+  "fonte": "Valor Econômico"
+ },
+ {
+  "t": "Imposto do petróleo e IR puxam arrecadação a R$ 253,9 bilhões em novembro",
+  "link": "https://g1.globo.com/economia/noticia/2026/12/18/arrecadacao-federal-sobe-para-r-2539-bilhoes-em-novembro-recorde-para-este-mes.ghtml",
+  "quando": "18/12 11:00",
+  "fonte": "g1"
+ },
+ {
+  "t": "Edital de duplicação da BR-262 no ES sai na terça, com investimento total de R$ 8,6 bi",
+  "link": "https://g1.globo.com/es/espirito-santo/noticia/2026/12/18/duplicacao-da-br-262-no-es-comeca-por-trecho-entre-marechal-floriano-e-pedra-azul-projeto-preve-viadutos-e-pontes.ghtml",
+  "quando": "18/12 10:55",
+  "fonte": "g1"
+ },
+ {
+  "t": "BCE sinaliza espaço para novo aumento de juros e vê inflação acima da meta até 2029",
+  "link": "https://forbes.com.br/forbes-money/2026/12/banco-central-europeu-avalia-possibilidade-de-nova-alta-dos-juros/",
+  "quando": "18/12 10:37",
+  "fonte": "Forbes Brasil"
+ },
+ {
+  "t": "Taxas do Tesouro Direto sobem nos prazos longos; RendA+ 2065 cai 1,19% no dia",
+  "link": "https://investnews.com.br/investimentos/tesouro-direto-taxas-rendimento-hoje-alta-longos-18122026/",
+  "quando": "18/12 09:52",
+  "fonte": "InvestNews"
+ },
+ {
+  "t": "Dólar sobe 0,02% após Congresso aprovar Orçamento de 2027",
+  "link": "https://www.infomoney.com.br/mercados/dolar-hoje-abertura-fechamento-comercial-turismo-18122026/",
+  "quando": "18/12 09:27",
   "fonte": "InfoMoney"
  },
  {
-  "t": "Congresso derruba veto e salário de safrista deixa de barrar o Bolsa Família",
-  "link": "https://valor.globo.com/politica/noticia/2026/12/17/congresso-mantem-regra-de-concessao-do-bolsa-familia-a-trabalhadores-safristas.ghtml",
-  "quando": "17/12 20:26",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "CMN veta escritório virtual como sede e fixa 12 meses para início das operações",
-  "link": "https://valor.globo.com/financas/noticia/2026/12/17/cmn-probe-escritrios-virtuais-como-sede-de-instituies-financeiras.ghtml",
-  "quando": "17/12 19:05",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "Real se valoriza e derruba dólar para R$ 5,67",
-  "link": "https://www.infomoney.com.br/mercados/moedas-globais-dolar-cai-com-apetite-por-risco-nos-eua-euro-sobe-apos-bce/",
-  "quando": "17/12 18:53",
+  "t": "Ibovespa Futuro cede 0,13% enquanto mercado aguarda plano do Tesouro para 2027",
+  "link": "https://www.infomoney.com.br/mercados/ibovespa-futuro-fica-perto-da-estabilidade-com-foco-em-plano-do-tesouro-para-2027/",
+  "quando": "18/12 09:19",
   "fonte": "InfoMoney"
- },
- {
-  "t": "Congresso flexibiliza corte de 30% e gatilhos do pacote fiscal na LDO de 2027",
-  "link": "https://www.estadao.com.br/economia/orcamento-2027-congresso-usa-ldo-para-flexibilizar-gatilhos-do-pacote-de-ajuste-fiscal/",
-  "quando": "17/12 18:40",
-  "fonte": "Estadão"
- },
- {
-  "t": "Ibovespa fecha em alta de 0,87% e recupera os 165 mil pontos com Petrobras",
-  "link": "https://bpmoney.com.br/mercado/ibovespa-sobe-087-fecha-165-mil-pontos-dolar-recua/",
-  "quando": "17/12 18:18",
-  "fonte": "BP Money"
- },
- {
-  "t": "Orçamento de 2027 reserva R$ 4,9 bi da Cide-Digital para investimentos",
-  "link": "https://timesbrasil.com.br/brasil/congresso-preve-r-49-bilhoes-em-recursos-das-big-techs-para-investimentos-saude-e-seguranca-em-2027/",
-  "quando": "17/12 17:58",
-  "fonte": "Times Brasil"
- },
- {
-  "t": "Trump diz estar decepcionado com Warsh e defende juros mais baixos nos EUA",
-  "link": "https://valor.globo.com/financas/noticia/2026/12/17/trump-se-diz-decepcionado-com-warsh-no-fed-e-afirma-que-cortes-nos-juros-poderiam-ajudar-a-pagar-dvida.ghtml",
-  "quando": "17/12 17:53",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "Juros do Minha Casa, Minha Vida caem a 7,5% e teto sobe para R$ 290 mil",
-  "link": "https://valor.globo.com/brasil/noticia/2026/12/17/conselho-do-fgts-aprova-reducao-de-juros-e-aumento-dos-limites-em-faixas-do-minha-casa-minha-vida.ghtml",
-  "quando": "17/12 17:06",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "86% dos gestores esperam que imposto a títulos bancários ajude fundos de infra",
-  "link": "https://valor.globo.com/financas/noticia/2026/12/17/para-gestores-tributacao-de-titulos-bancarios-deve-beneficiar-fundos-de-infra-aponta-pesquisa.ghtml",
-  "quando": "17/12 16:54",
-  "fonte": "Valor Econômico"
  }
 ];
