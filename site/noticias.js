@@ -1,13 +1,25 @@
-/* coletado pela brapi.dev em 2026-12-18T15:11-03:00 */
+/* coletado pela brapi.dev em 2026-12-18T16:11-03:00 */
 window.NOTICIAS = [
  {
-  "t": "Arrecadação de impostos no Brasil deve atingir R$ 4 trilhões em 22 de dezembro",
-  "link": "https://www.infomoney.com.br/economia/impostometro-brasil-4-trilhoes-tributos-2026/",
-  "quando": "18/12 15:00",
-  "fonte": "InfoMoney"
+  "t": "Novo governo de Minas anuncia corte em todas as secretarias e estatais e foco em renegociar dívida com a União",
+  "link": "https://valor.globo.com/brasil/noticia/2026/12/18/futuro-governo-de-minas-gerais-far-cortes-em-todas-as-secretarias-e-estatais.ghtml",
+  "quando": "18/12 15:21",
+  "fonte": "Valor Econômico"
  },
  {
-  "t": "Tesouro projeta dívida pública de até R$ 11,5 trilhões no fim de 2027",
+  "t": "Tesouro fará novas emissões em yuan na China após estreia em dezembro",
+  "link": "https://valor.globo.com/financas/noticia/2026/12/18/brasil-deve-fazer-novas-emisses-na-china-diz-tesouro.ghtml",
+  "quando": "18/12 15:09",
+  "fonte": "Valor Econômico"
+ },
+ {
+  "t": "Leilão do Tesouro em 17 de março de 2027 antecipa rolagem da dívida",
+  "link": "https://valor.globo.com/financas/noticia/2026/12/18/tesouro-indica-leilao-de-rolagem-antecipada-de-titulos-no-dia-17-de-marco-de-2027.ghtml",
+  "quando": "18/12 15:07",
+  "fonte": "Valor Econômico"
+ },
+ {
+  "t": "Endividamento federal deve chegar a R$ 11,5 trilhões em 2027, estima Tesouro",
   "link": "https://g1.globo.com/economia/noticia/2026/12/18/divida-publica-pode-chegar-a-r-115-trilhoes-em-2027-preve-tesouro-nacional.ghtml",
   "quando": "18/12 14:57",
   "fonte": "g1"
@@ -58,18 +70,6 @@ window.NOTICIAS = [
   "t": "Receita arrecada R$ 7,4 bi com IR sobre dividendos até novembro",
   "link": "https://valor.globo.com/brasil/noticia/2026/12/18/de-janeiro-a-novembro-arrecadacao-e-de-r-7397-bi-com-dividendos-do-irrf-diz-receita.ghtml",
   "quando": "18/12 12:06",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "IFI vê ajuste de 2026 render R$ 21,6 bi e dívida seguir em alta",
-  "link": "https://valor.globo.com/brasil/noticia/2026/12/18/medidas-de-ajuste-aprovadas-em-2026-sao-insuficientes-para-estabilizar-divida-publica-diz-ifi.ghtml",
-  "quando": "18/12 11:57",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "Williams, do Fed de NY, diz que IA exige juros mais altos nos EUA em 18/12",
-  "link": "https://valor.globo.com/financas/noticia/2026/12/18/williams-do-fed-diz-que-inflao-impulsionada-pela-demanda-exige-juros-mais-altos.ghtml",
-  "quando": "18/12 11:31",
   "fonte": "Valor Econômico"
  }
 ];
