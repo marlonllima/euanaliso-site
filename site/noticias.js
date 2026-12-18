@@ -1,5 +1,29 @@
-/* coletado pela brapi.dev em 2026-12-18T16:11-03:00 */
+/* coletado pela brapi.dev em 2026-12-18T17:16-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "Banco Central da Colômbia surpreende e eleva juros para 12,50%",
+  "link": "https://valor.globo.com/financas/noticia/2026/12/18/bc-da-colmbia-eleva-taxa-de-juros-de-referncia-em-025-ponto-percentual-para-1250-pontos-percentuais.ghtml",
+  "quando": "18/12 16:41",
+  "fonte": "Valor Econômico"
+ },
+ {
+  "t": "GM adquire a PACE e investe R$ 1,4 bilhão em elétricos no Ceará",
+  "link": "https://www.bloomberglinea.com.br/negocios/gm-compra-fabrica-no-ceara-e-deve-investir-r-14-bi-com-foco-em-eletrificacao/",
+  "quando": "18/12 16:21",
+  "fonte": "Bloomberg Línea"
+ },
+ {
+  "t": "Fed sinaliza juros altos e derruba ouro, que recua 1,5% na sexta-feira",
+  "link": "https://www.moneytimes.com.br/ouro-18-12-26-lils/",
+  "quando": "18/12 16:21",
+  "fonte": "Money Times"
+ },
+ {
+  "t": "Tesouro ainda não definiu qual cargo Felipe Salto ocupará na equipe econômica",
+  "link": "https://valor.globo.com/financas/noticia/2026/12/18/felipe-salto-e-trabuco-participaram-de-discussoes-sobre-o-paf-diz-leal.ghtml",
+  "quando": "18/12 16:19",
+  "fonte": "Valor Econômico"
+ },
  {
   "t": "Novo governo de Minas anuncia corte em todas as secretarias e estatais e foco em renegociar dívida com a União",
   "link": "https://valor.globo.com/brasil/noticia/2026/12/18/futuro-governo-de-minas-gerais-far-cortes-em-todas-as-secretarias-e-estatais.ghtml",
@@ -19,7 +43,7 @@ window.NOTICIAS = [
   "fonte": "Valor Econômico"
  },
  {
-  "t": "Endividamento federal deve chegar a R$ 11,5 trilhões em 2027, estima Tesouro",
+  "t": "Endividamento federal pode bater R$ 11,5 trilhões em 2027, aponta Tesouro",
   "link": "https://g1.globo.com/economia/noticia/2026/12/18/divida-publica-pode-chegar-a-r-115-trilhoes-em-2027-preve-tesouro-nacional.ghtml",
   "quando": "18/12 14:57",
   "fonte": "g1"
@@ -47,29 +71,5 @@ window.NOTICIAS = [
   "link": "https://investnews.com.br/investimentos/bancos-aproveitam-corrida-da-isencao-para-cortar-a-rentabilidade-de-lcis-e-lcas-quem-perde-e-o-investidor/",
   "quando": "18/12 13:55",
   "fonte": "InvestNews"
- },
- {
-  "t": "Lula defende equilíbrio fiscal ao lado de Trabuco: gasto não pode superar receita",
-  "link": "https://g1.globo.com/politica/noticia/2026/12/18/ao-lado-de-trabuco-lula-diz-que-ninguem-pode-gastar-mais-do-que-ganha-se-errar-no-calculo-quem-paga-e-o-povo-brasileiro.ghtml",
-  "quando": "18/12 13:21",
-  "fonte": "g1"
- },
- {
-  "t": "Conta de luz sobe 9,3% em média em 2026 e supera projeção do IPCA",
-  "link": "https://valor.globo.com/brasil/noticia/2026/12/18/tarifas-de-energia-eltrica-subiram-em-mdia-93-pontos-percentuais-em-2026-aponta-aneel.ghtml",
-  "quando": "18/12 12:46",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "Catadores de recicláveis ganham novos benefícios fiscais e R$ 274 milhões em investimentos",
-  "link": "https://g1.globo.com/politica/noticia/2026/12/18/lula-sanciona-projeto-de-lei-que-preve-isencao-de-impostos-para-catadores.ghtml",
-  "quando": "18/12 12:45",
-  "fonte": "g1"
- },
- {
-  "t": "Receita arrecada R$ 7,4 bi com IR sobre dividendos até novembro",
-  "link": "https://valor.globo.com/brasil/noticia/2026/12/18/de-janeiro-a-novembro-arrecadacao-e-de-r-7397-bi-com-dividendos-do-irrf-diz-receita.ghtml",
-  "quando": "18/12 12:06",
-  "fonte": "Valor Econômico"
  }
 ];
