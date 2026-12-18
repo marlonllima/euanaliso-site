@@ -1,5 +1,23 @@
-/* coletado pela brapi.dev em 2026-12-18T09:11-03:00 */
+/* coletado pela brapi.dev em 2026-12-18T10:11-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "Saldo estrangeiro na Bolsa cai a R$ 6,3 bi em 2026, menor nível desde janeiro",
+  "link": "https://www.infomoney.com.br/mercados/estrangeiros-retiram-r-255-bi-da-bolsa-apos-eleicoes-e-jpmorgan-ve-2027-dificil/",
+  "quando": "18/12 09:35",
+  "fonte": "InfoMoney"
+ },
+ {
+  "t": "Dólar sobe 0,06% a R$ 5,68 após tombo de 1,74% na véspera",
+  "link": "https://www.infomoney.com.br/mercados/dolar-hoje-abertura-fechamento-comercial-turismo-18122026/",
+  "quando": "18/12 09:27",
+  "fonte": "InfoMoney"
+ },
+ {
+  "t": "Ibovespa Futuro cede 0,13% enquanto mercado aguarda plano do Tesouro para 2027",
+  "link": "https://www.infomoney.com.br/mercados/ibovespa-futuro-fica-perto-da-estabilidade-com-foco-em-plano-do-tesouro-para-2027/",
+  "quando": "18/12 09:19",
+  "fonte": "InfoMoney"
+ },
  {
   "t": "BC russo mantém juros em 14% e abre porta para novas altas em 2027",
   "link": "https://valor.globo.com/financas/noticia/2026/12/18/bc-da-rssia-mantm-juros-em-14-pontos-percentuais-ao-ano-e-alerta-para-possveis-altas-em-2027.ghtml",
@@ -37,16 +55,10 @@ window.NOTICIAS = [
   "fonte": "Valor Econômico"
  },
  {
-  "t": "Recuperações e falências sobem para 15,3 mil empresas com R$ 250 bi em dívidas",
+  "t": "Insolvência alcança 15,3 mil empresas no ano e dívidas passam de R$ 250 bi",
   "link": "https://www.estadao.com.br/economia/negocios/brasil-recorde-empresas-recuperacao-falencia/",
   "quando": "18/12 05:30",
   "fonte": "Estadão"
- },
- {
-  "t": "Orçamento de 2027 reserva R$ 2,2 trilhões para rolagem da dívida pública",
-  "link": "https://www.moneytimes.com.br/congresso-aprova-orcamento-para-2027-com-despesas-de-r-75-trilhoes-fets/",
-  "quando": "18/12 05:05",
-  "fonte": "Money Times"
  },
  {
   "t": "Economistas defendem mudança de regime fiscal como base para retomar crescimento",
@@ -59,17 +71,5 @@ window.NOTICIAS = [
   "link": "https://www.infomoney.com.br/mercados/morgan-stanley-ve-bolsa-brasileira-como-cubo-de-gelo-derretendo-e-preve-mais-saidas/",
   "quando": "18/12 05:00",
   "fonte": "InfoMoney"
- },
- {
-  "t": "Orçamento de 2027 aprovado e contas externas ditam o ritmo do Ibovespa",
-  "link": "https://exame.com/invest/mercados/ibovespa-hoje-18-12-2026/",
-  "quando": "18/12 02:30",
-  "fonte": "Exame"
- },
- {
-  "t": "BoJ eleva juros a 1,5% e leva taxa ao maior nível em 31 anos",
-  "link": "https://valor.globo.com/financas/noticia/2026/12/18/japao-eleva-juros-para-150percent-patamar-mais-alto-desde-1995.ghtml",
-  "quando": "18/12 00:43",
-  "fonte": "Valor Econômico"
  }
 ];
