@@ -58,12 +58,14 @@
     var l = Object.keys(mapa).map(function (t) {
       var p = mapa[t], x = K.qualquer(t); if (!x) return null;
       var preco = agora(x); if (preco == null) preco = p.custo / p.q;
+      /* preço médio que a pessoa digitou vale no lugar do calculado pelos lançamentos; só muda o que aparece na posição, o imposto segue os lançamentos */
+      p.auto = p.custo / p.q; var man = ler("eu_pm", {})[(c ? c.id : "*") + ":" + t]; if (man > 0) { p.custo = p.q * man; p.manual = true; }
       p.t = t; p.x = x; p.cl = x.cl; p.nome = x.t; p.preco = preco; p.valor = p.q * preco; p.lucro = p.valor - p.custo; p.rent = p.custo ? p.lucro / p.custo * 100 : 0;
       p.prov = x.dy ? p.valor * x.dy / 100 : 0; /* o que a posição de hoje teria pago nos últimos 12 meses */
       p.dup = Object.keys(p.carts).filter(function (k) { return p.carts[k] > 0; }).length > 1;
       return p;
     }).filter(Boolean);
-    l.ops = ops; return l;
+    l.ops = ops; l.cart = c ? c.id : "*"; return l;
   }
   var soma = function (l, f) { return l.reduce(function (s, p) { return s + p[f]; }, 0); };
   function porClasse(pos) { var g = {}; pos.forEach(function (p) { (g[p.cl] = g[p.cl] || []).push(p); }); return Object.keys(g).map(function (k) { return { cl: k, l: g[k], valor: soma(g[k], "valor"), custo: soma(g[k], "custo"), prov: soma(g[k], "prov") }; }).sort(function (a, b) { return b.valor - a.valor; }); }
@@ -126,12 +128,48 @@
     return K.grafico("Evolução do patrimônio", { periodos: ["6M", "1A", "Início"], per: "1A", fmt: emReais, legenda: K.legenda([["Patrimônio", "#17805E"], ["Valor aplicado", "#B4662A"]]),
       series: function (per) { var a = base(h, per); return [{ n: "Patrimônio", c: "#17805E", p: pontos(h, a, h.V) }, { n: "Aplicado", c: "#B4662A", p: pontos(h, a, h.inv) }]; } });
   }
+  var LAPIS = '<svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 2.8l2.7 2.7M2.5 13.5l.6-2.9 7.4-7.4 2.3 2.3-7.4 7.4z"/></svg>';
   function classes(pos) {
-    var t = soma(pos, "valor");
-    return porClasse(pos).map(function (g) {
-      return '<details class="classe"' + (g.cl === "acoes" ? " open" : "") + '><summary><b>' + CLASSE[g.cl] + '</b><span>' + g.l.length + (g.l.length === 1 ? ' ativo' : ' ativos') + '</span><span>' + K.brl(g.valor) + '</span>' + K.pct(g.custo ? (g.valor / g.custo - 1) * 100 : 0) + '<span>' + K.pc(g.valor / t * 100, 1) + '</span></summary>' +
-        K.tb(["Ativo", "Quantidade", "Preço médio", "Preço atual", "Rentabilidade", "Valor total", "% da carteira"], g.l.sort(function (a, b) { return b.valor - a.valor; }).map(function (p) { return [nomePos(p), qtd(p.q), K.brl(p.custo / p.q), K.brl(p.preco), K.pct(p.rent), K.brl(p.valor), K.pc(p.valor / t * 100, 1)]; })) + '</details>';
-    }).join("");
+    var t = soma(pos, "valor"), idC = K.id("ma");
+    K.depois(function (m) {
+      var raiz = m.querySelector("#" + idC); if (!raiz) return;
+      raiz.onclick = function (e) { var b = e.target.closest("[data-pm]"); if (!b) return; var p = pos.filter(function (x) { return x.t === b.getAttribute("data-pm"); })[0]; if (p) editarPM(p, pos.cart); };
+    });
+    return '<div id="' + idC + '">' + porClasse(pos).map(function (g) {
+      return '<details class="classe"' + (g.cl === "acoes" ? " open" : "") + '><summary><b>' + CLASSE[g.cl] + '</b><span>' + g.l.length + (g.l.length === 1 ? ' ativo' : ' ativos') + '</span><span>' + K.brl(g.valor) + '</span><span>' + K.pct(g.custo ? (g.valor / g.custo - 1) * 100 : 0) + '</span><span>' + K.pc(g.valor / t * 100, 1) + '</span></summary>' +
+        K.tb(["Ativo", "Quantidade", "Preço médio", "Preço atual", "Rentabilidade", "Valor total", "% da carteira"], g.l.sort(function (a, b) { return b.valor - a.valor; }).map(function (p) { return [nomePos(p), qtd(p.q), '<span class="pm-c">' + K.brl(p.custo / p.q) + (EXEMPLO ? "" : '<button type="button" class="pm-ed' + (p.manual ? " on" : "") + '" data-pm="' + K.esc(p.t) + '" title="' + (p.manual ? "Preço médio informado por você. " : "") + 'Editar preço médio" aria-label="Editar preço médio de ' + K.esc(p.nome) + '">' + LAPIS + '</button>') + '</span>', K.brl(p.preco), K.pct(p.rent), K.brl(p.valor), K.pc(p.valor / t * 100, 1)]; })) + '</details>';
+    }).join("") + '</div>';
+  }
+  /* janela para trocar o preço médio de um ativo: automático (dos lançamentos) ou um valor da pessoa */
+  function editarPM(p, cart) {
+    var chave = cart + ":" + p.t, fundo = document.createElement("div"), man = !!p.manual;
+    fundo.className = "pmx-f";
+    fundo.innerHTML = '<div class="pmx" role="dialog" aria-modal="true" aria-labelledby="pmx-t"><header><h3 id="pmx-t">Editar preço médio</h3><button type="button" class="pmx-x" data-fecha aria-label="Fechar">×</button></header>' +
+      '<div class="pmx-i"><b>Preço médio dos seus ativos</b><p>Por padrão, o preço médio é calculado pelos seus lançamentos. Você pode trocar por um valor seu e voltar ao automático quando quiser. O imposto continua sendo calculado pelos lançamentos.</p></div>' +
+      '<div class="pmx-a"><span>' + K.esc(p.nome) + '<small>' + K.esc(p.x.n || "") + '</small></span><span>Preço atual<b>' + K.brl(p.preco) + '</b></span><span>Quantidade na carteira<b>' + qtd(p.q) + '</b></span></div>' +
+      '<label class="pmx-o' + (man ? "" : " on") + '"><input type="radio" name="pmx" value="auto"' + (man ? "" : " checked") + '><span><b>Usar preço médio automático</b><small>É o preço calculado pelos seus lançamentos.</small></span><em>' + K.brl(p.auto) + '</em></label>' +
+      '<label class="pmx-o' + (man ? " on" : "") + '"><input type="radio" name="pmx" value="man"' + (man ? " checked" : "") + '><span><b>Editar preço médio</b></span><em class="pmx-in"><s>R$</s><input type="text" inputmode="decimal" autocomplete="off" placeholder="0,00" value="' + (man ? K.num(M.cent(p.custo / p.q), 2) : "") + '" aria-label="Novo preço médio em reais"></em></label>' +
+      '<p class="pmx-m aviso" role="alert"></p><footer><button type="button" class="btn o" data-fecha>Cancelar</button><button type="button" class="btn p" data-salva>Salvar novo preço médio</button></footer></div>';
+    document.body.appendChild(fundo);
+    var campo = fundo.querySelector(".pmx-in input"), msg = fundo.querySelector(".pmx-m"), radios = fundo.querySelectorAll("input[type=radio]");
+    var marca = function () { [].forEach.call(radios, function (r) { r.parentNode.classList.toggle("on", r.checked); }); };
+    var fecha = function () { document.removeEventListener("keydown", tecla); fundo.remove(); };
+    var tecla = function (e) { if (e.key === "Escape") fecha(); };
+    document.addEventListener("keydown", tecla);
+    fundo.onclick = function (e) { if (e.target === fundo || e.target.closest("[data-fecha]")) fecha(); };
+    [].forEach.call(radios, function (r) { r.onchange = function () { marca(); if (r.value === "man") campo.focus(); }; });
+    campo.onfocus = function () { radios[1].checked = true; marca(); };
+    campo.oninput = function () { msg.textContent = ""; };
+    var salva = function () {
+      var todos = ler("eu_pm", {});
+      if (radios[0].checked) delete todos[chave];
+      else { var v = K.lerNum(campo.value); if (!(v > 0)) { msg.textContent = "Informe um valor maior que zero."; campo.focus(); return; } todos[chave] = M.cent(v); }
+      guardar("eu_pm", todos); fecha();
+      var y = window.scrollY; window.dispatchEvent(new HashChangeEvent("hashchange")); setTimeout(function () { window.scrollTo(0, y); }, 80);
+    };
+    fundo.querySelector("[data-salva]").onclick = salva;
+    fundo.onkeydown = function (e) { if (e.key === "Enter" && e.target === campo) { e.preventDefault(); salva(); } };
+    (man ? campo : fundo.querySelector("[data-salva]")).focus();
   }
   /* ---------- proventos: os que a pessoa tinha direito, pela quantidade na data com ---------- */
   var feitosP = {};

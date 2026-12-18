@@ -5,7 +5,7 @@
   var URL_SB = "https://trejgqstbpbcimofftcm.supabase.co";
   var CHAVE = "sb_publishable_DN0QvQtJpfhOifM8bRGrug_4PfO6svS"; /* chave publicável: pode ficar no navegador */
   var TOKEN = "sb-trejgqstbpbcimofftcm-auth-token";
-  var CHAVES = ["eu_lanc", "eu_cart", "eu_fav", "eu_meta", "eu_metas_cl", "eu_metas_setor", "eu_alvos", "eu_ir"]; /* o que a carteira guarda no aparelho */
+  var CHAVES = ["eu_lanc", "eu_cart", "eu_fav", "eu_meta", "eu_metas_cl", "eu_metas_setor", "eu_pm", "eu_alvos", "eu_ir"]; /* o que a carteira guarda no aparelho */
   var C = window.EU_CFG || {}, B = C.base || "";
   var noApp = C.app === "";
 
