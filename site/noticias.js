@@ -1,5 +1,11 @@
-/* coletado pela brapi.dev em 2026-12-19T00:33-03:00 */
+/* coletado pela brapi.dev em 2026-12-19T07:40-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "Instituições projetam dólar entre R$ 5,30 e R$ 6,00 no fim de 2027",
+  "link": "https://www.infomoney.com.br/economia/dolar-em-2027-projecoes-bancos-cambio/",
+  "quando": "19/12 05:00",
+  "fonte": "InfoMoney"
+ },
  {
   "t": "Economia global supera previsões em 2026; Focus vê IPCA de 5,2% e Selic a 13,75%",
   "link": "https://www.estadao.com.br/economia/fabio-gallo/a-surpresa-de-2026-nao-foi-a-ausencia-de-crises-mas-a-capacidade-do-mundo-de-conviver-com-elas/",
@@ -65,11 +71,5 @@ window.NOTICIAS = [
   "link": "https://valor.globo.com/financas/noticia/2026/12/18/bc-da-colmbia-eleva-taxa-de-juros-de-referncia-em-025-ponto-percentual-para-1250-pontos-percentuais.ghtml",
   "quando": "18/12 16:41",
   "fonte": "Valor Econômico"
- },
- {
-  "t": "Fed sinaliza juros altos e derruba ouro, que recua 1,5% na sexta-feira",
-  "link": "https://www.moneytimes.com.br/ouro-18-12-26-lils/",
-  "quando": "18/12 16:21",
-  "fonte": "Money Times"
  }
 ];
