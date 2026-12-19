@@ -28,7 +28,7 @@
     if (baixas.length) corpo += "<h3>Maiores quedas</h3>" + itens(baixas);
     corpo += "<p>A lista considera as " + l.length + " ações acompanhadas pelo euanaliso.</p>";
     var dia = (B.coletado || "").slice(0, 10), foto = window.EU_FOTOS ? EU_FOTOS.de(dia, null, "ibov") : null;
-    return { id: "mercado-hoje", casa: true, cat: "Mercado hoje", t: titulo, resumo: frase.join(". ") + ".", iso: dia, corpo: corpo, img: foto ? foto.u : "", foto: foto ? EU_FOTOS.credito(foto) : "" };
+    return { id: "mercado-hoje", casa: true, ativo: altas[0], cat: "Mercado hoje", t: titulo, resumo: frase.join(". ") + ".", iso: dia, corpo: corpo, img: foto ? foto.u : "", foto: foto ? EU_FOTOS.credito(foto) : "" };
   }
 
   function todas() {
@@ -63,6 +63,9 @@
     return manchetesTema().filter(function (n) { return n.quando.slice(0, 5) === dia; }).slice(0, 12);
   }
 
+  /* peso do tema: juros, inflação, câmbio e fiscal primeiro; o Ibovespa já é o destaque */
+  var pesoTema = function (n) { return /selic|juros|copom|infla|ipca|d[oó]lar|c[aâ]mbio|petr[oó]leo|\bfed\b|tesouro|pib|fiscal/i.test(n.t) ? 0 : /ibovespa|bolsa/i.test(n.t) ? 2 : 1; };
+
   function capa(n, cls) {
     var f = !n.img && window.EU_FOTOS && (!n.ext || EU_FOTOS.casou(n.t)) ? EU_FOTOS.de(n.t) : null, src = n.img || (f && f.u);
     var cred = n.casa ? n.foto : f ? EU_FOTOS.credito(f) : "";
@@ -83,7 +86,7 @@
     var externos = [], outras = [];
     if (soMercado && meio.length < 2) {
       /* primeiro os temas de peso (juros, inflação, câmbio, fiscal); o Ibovespa já é o destaque grande */
-      var peso = function (n) { return /selic|juros|copom|infla|ipca|d[oó]lar|c[aâ]mbio|petr[oó]leo|\bfed\b|tesouro|pib|fiscal/i.test(n.t) ? 0 : /ibovespa|bolsa/i.test(n.t) ? 2 : 1; };
+      var peso = pesoTema;
       externos = manchetes.map(function (n, i) { return { n: n, i: i }; }).sort(function (a, b) { return peso(a.n) - peso(b.n) || a.i - b.i; })
         .slice(0, 2 - meio.length).map(function (x) { return x.n; });
       /* tela larga: as demais manchetes do mesmo dia (fora do filtro de tema, sem política) viram mais dois cartões e mais itens em Últimas */
@@ -119,12 +122,70 @@
     return '<div class="ngr">' + todas().slice(ini).map(function (n) { return '<a href="' + base + encodeURIComponent(n.id) + '">' + capa(n) + rotulo(n) + "<b>" + esc(n.t) + "</b><small>" + quando(n.iso) + "</small></a>"; }).join("") + "</div>";
   }
 
+  /* ---- página da notícia ---- */
+  var dataHora = function (iso) { return iso.slice(8, 10) + "/" + iso.slice(5, 7) + "/" + iso.slice(0, 4) + (iso.length > 10 ? " às " + iso.slice(11, 13) + "h" + iso.slice(14, 16) : ""); };
+  /* só código que existe de verdade na lista de ativos do site */
+  function ativoExato(t) {
+    var K = window.EU_KIT, x = null; if (!K || !K.achar) return null;
+    ["acoes", "fiis", "bdrs", "etfs"].forEach(function (c) { x = x || K.achar(c, t); });
+    return x;
+  }
+  /* no texto, cada código de ativo (PETR4, HGLG11) vira link para a ficha; devolve também os códigos achados */
+  function ligarCodigos(html) {
+    var achados = [], dentro = 0;
+    var saida = html.split(/(<[^>]+>)/).map(function (p) {
+      if (p.charAt(0) === "<") { if (/^<a[\s>]/i.test(p)) dentro++; else if (/^<\/a>/i.test(p)) dentro--; return p; }
+      if (dentro > 0) return p;
+      return p.replace(/\b[A-Z]{4}\d{1,2}\b/g, function (t) {
+        var x = ativoExato(t); if (!x) return t;
+        if (achados.indexOf(x.t) < 0) achados.push(x.t);
+        return '<a href="#/' + x.cl + "/" + encodeURIComponent(x.t.toLowerCase()) + '">' + t + "</a>";
+      });
+    }).join("");
+    return { html: saida, achados: achados };
+  }
+  /* cartão do ativo citado: só mostra o número que existe */
+  function cartaoAtivo(t) {
+    var x = t && ativoExato(t); if (!x || typeof x.p !== "number") return "";
+    var dia = typeof x.d === "number" ? x.d : typeof x.c === "number" ? x.c : null;
+    var par = ['<b>' + esc(x.t) + "</b>" + (x.n ? " <span>" + esc(x.n) + "</span>" : ""), "R$ " + num(x.p, 2)];
+    if (dia != null) par.push('<span class="' + (dia < 0 ? "bx" : "al") + '">' + pct(dia) + "</span>");
+    if (typeof x.dy === "number" && x.dy > 0) par.push("DY " + num(x.dy, 2) + "%");
+    if (typeof x.pl === "number" && x.pl > 0) par.push("P/L " + num(x.pl, 1));
+    if (typeof x.pvp === "number" && x.pvp > 0) par.push("P/VP " + num(x.pvp, 2));
+    return '<div class="cart">' + par.map(function (s) { return "<span>" + s + "</span>"; }).join("") + '<a class="ver" href="#/' + x.cl + "/" + encodeURIComponent(x.t.toLowerCase()) + '">Ver ficha</a></div>';
+  }
+  var ICO = {
+    whatsapp: '<path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/>',
+    x: '<path d="M4 4l11.733 16h4.267l-11.733-16z"/><path d="M4 20l6.768-6.768m2.46-2.46L20 4"/>',
+    linkedin: '<path d="M8 11v5"/><path d="M8 8v.01"/><path d="M12 16v-5"/><path d="M16 16v-3a2 2 0 0 0-4 0"/><path d="M3 7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/>',
+    facebook: '<path d="M7 10v4h3v7h4v-7h3l1-4h-4V8a1 1 0 0 1 1-1h3V3h-3a5 5 0 0 0-5 5v2H7"/>'
+  };
+  function compartilhar(n) {
+    var u = encodeURIComponent(location.origin + location.pathname + "#/noticias/" + encodeURIComponent(n.id)), t = encodeURIComponent(n.t);
+    var redes = [["whatsapp", "WhatsApp", "https://api.whatsapp.com/send?text=" + t + "%20" + u], ["x", "X", "https://twitter.com/intent/tweet?text=" + t + "&url=" + u],
+      ["linkedin", "LinkedIn", "https://www.linkedin.com/sharing/share-offsite/?url=" + u], ["facebook", "Facebook", "https://www.facebook.com/sharer/sharer.php?u=" + u]];
+    return '<span class="cp">' + redes.map(function (r) { return '<a href="' + r[2] + '" target="_blank" rel="noopener noreferrer" aria-label="Compartilhar no ' + r[1] + '" title="' + r[1] + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + ICO[r[0]] + "</svg></a>"; }).join("") + "</span>";
+  }
+  /* coluna da direita: as manchetes de mercado do dia, as de maior peso primeiro (não é ranking de leitura) */
+  function principais() {
+    var dia = diaDoDestaque(), l = manchetesTema().filter(function (n) { return n.quando.slice(0, 5) === dia; });
+    l = l.map(function (n, i) { return { n: n, i: i }; }).sort(function (a, b) { return pesoTema(a.n) - pesoTema(b.n) || a.i - b.i; }).map(function (x) { return x.n; });
+    if (l.length < 4) l = manchetesTema();
+    l = l.slice(0, 7); if (!l.length) return "";
+    return '<aside class="mat-lat"><h4>Principais do dia</h4>' + l.map(function (n, i) {
+      return '<a href="' + esc(n.link) + '" target="_blank" rel="noopener noreferrer"><b class="num">' + (i + 1) + '</b><span><b class="tt">' + esc(n.t) + "</b><small>" + esc(n.fonte) + "</small></span></a>";
+    }).join("") + "</aside>";
+  }
+
   function artigo(id, base) {
     var l = todas(), n = l.filter(function (x) { return x.id === id; })[0]; if (!n) return "";
     var outras = l.filter(function (x) { return x !== n; }).slice(0, 4);
-    var figura = n.img ? "<figure>" + capa(n, "g") + (n.casa ? "" : "<figcaption>Foto: " + esc(n.foto) + "</figcaption>") + "</figure>" : "";
-    return '<article class="mat">' + rotulo(n) + "<h1>" + esc(n.t) + "</h1>" + (n.resumo ? '<p class="olho">' + esc(n.resumo) + "</p>" : "") +
-      '<div class="ass">' + (n.casa ? "Redação euanaliso" : "Agência Brasil") + " <time>" + quando(n.iso) + "</time></div>" + figura + '<div class="txt">' + n.corpo + "</div></article>" +
+    var figura = n.img ? "<figure>" + capa(n, "g") + (n.foto ? "<figcaption>Foto: " + esc(n.foto) + "</figcaption>" : "") + "</figure>" : "";
+    var lig = ligarCodigos(n.corpo), citado = n.ativo || lig.achados[0], cartao = cartaoAtivo(citado), corpo = lig.html;
+    if (cartao) { var i = corpo.indexOf("</p>"); corpo = i >= 0 ? corpo.slice(0, i + 4) + cartao + corpo.slice(i + 4) : corpo + cartao; }
+    return '<div class="mat-pg"><article class="mat">' + rotulo(n) + "<h1>" + esc(n.t) + "</h1>" + (n.resumo ? '<p class="olho">' + esc(n.resumo) + "</p>" : "") +
+      '<div class="ass"><span>' + (n.casa ? "Redação euanaliso" : "Agência Brasil") + "</span> <time>" + dataHora(n.iso) + "</time>" + compartilhar(n) + "</div>" + figura + '<div class="txt">' + corpo + "</div></article>" + principais() + "</div>" +
       '<div class="leia"><h4>Leia também</h4><div class="ngr">' + outras.map(function (x) { return '<a href="' + base + encodeURIComponent(x.id) + '">' + capa(x) + rotulo(x) + "<b>" + esc(x.t) + "</b></a>"; }).join("") + "</div></div>";
   }
 

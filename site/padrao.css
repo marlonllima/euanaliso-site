@@ -393,3 +393,29 @@ main .dst-b .so-largo,main .dst-u .so-largo{display:none}
 /* capa própria (notícia sem foto que combine com o assunto) */
 .capa.sem{background:linear-gradient(135deg,#143D30 0%,#1F5B47 100%)}
 .capa.sem::before{content:"";position:absolute;right:-34px;top:-34px;width:150px;height:150px;border-radius:50%;border:22px solid rgba(143,214,180,.16)}
+
+/* página da notícia: título maior, compartilhar, legenda sob a foto, cartão do ativo e "Principais do dia" à direita */
+.mat-pg{max-width:760px;margin:0 auto}
+.mat-pg .mat{max-width:none;margin:0 0 26px}
+.main .mat h1{font-size:34px;font-weight:700;line-height:1.15;letter-spacing:-.02em}
+.main .mat .ass{align-items:center}
+.mat .ass .cp{margin-left:auto;display:flex;gap:8px}
+.mat .ass .cp a{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--p-claro);color:var(--p-verde)}
+.mat .ass .cp a:hover{background:var(--p-verde);color:#fff}
+.mat .ass .cp svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mat figure .capa i{display:none}
+.main .mat figcaption{font-style:italic;color:var(--p-cinza)}
+.mat .txt .cart{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;border:1px solid var(--p-borda);border-radius:14px;padding:12px 16px;margin:4px 0 20px;font-size:13px;line-height:1.4}
+.mat .txt .cart b{font-weight:700}
+.mat .txt .cart .al{color:var(--p-sobe);font-weight:600}.mat .txt .cart .bx{color:var(--p-cai);font-weight:600}
+.mat .txt .cart a.ver{margin-left:auto;color:var(--p-verde);font-weight:600;text-decoration:none}
+.mat-lat{background:#fff;border:1px solid var(--p-borda);border-radius:14px;padding:14px 18px 6px;height:fit-content}
+.mat-lat h4{margin:0 0 4px;font-size:14px;font-weight:600;color:var(--p-cinza)}
+.mat-lat a{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;padding:12px 0;border-top:1px solid var(--p-linha);color:var(--p-ink);text-decoration:none}
+.mat-lat h4+a{border-top:0}
+.mat-lat .num{font-size:24px;font-weight:700;line-height:1;color:var(--p-verde)}
+.mat-lat .tt{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;font-weight:600;line-height:1.4}
+.mat-lat small{display:block;margin-top:3px;font-size:12px;font-weight:500;color:var(--p-cinza)}
+.mat-lat a:hover .tt{color:var(--p-verde);text-decoration:underline;text-underline-offset:3px}
+@media(min-width:981px){.mat-pg{max-width:1100px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:48px}}
+@media(max-width:760px){.main .mat h1{font-size:26px}.mat .ass{flex-wrap:wrap}}
