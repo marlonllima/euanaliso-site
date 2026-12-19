@@ -25,7 +25,7 @@
 .limpo .main .ft input:focus,.limpo .main .filtros input:focus,.limpo .main .inp:focus{background-color:#fff;border-color:var(--p-verde)}
 .limpo .main .ft{align-items:center;gap:10px;margin-bottom:14px}
 .bt-setor{display:none}
-.limpo .main .bt-setor{display:inline-flex;align-items:center;gap:7px;height:36px;border:0;border-radius:8px;background:none;color:var(--lg);padding:0 12px;font-size:13px;font-weight:500;cursor:pointer}
+.limpo .main .bt-setor{display:inline-flex;align-items:center;gap:7px;height:36px;border:0;border-radius:8px;background:none;color:var(--lg);padding:0 12px;font-size:14px;font-weight:500;cursor:pointer}
 .limpo .main .bt-setor svg{width:17px;height:17px}
 .limpo .main .bt-setor:hover{background:var(--lf)}
 .limpo .main .bt-setor[aria-pressed=true]{background:#E9F1ED;color:var(--p-verde)}
@@ -42,7 +42,7 @@
 .limpo .main .tb-a th:not([aria-sort]) button::after{content:"";display:inline-block;width:7px;height:11px;margin-left:5px;vertical-align:-1px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 11' fill='%23B9BDC5'%3E%3Cpath d='M3.5 0 7 4.4H0zM3.5 11 0 6.6h7z'/%3E%3C/svg%3E") center/contain no-repeat}
 /* faixas por setor */
 .limpo .main .tb-g .gset td,.limpo .main .tb-g .gset:hover td{background:var(--lf);height:36px;padding-top:0;padding-bottom:0;border-bottom:1px solid var(--lb);font-weight:500}
-.limpo .main .tb-g .gset button{display:flex;align-items:center;gap:9px;border:0;background:none;padding:0 0 0 12px;height:34px;font-size:13px;font-weight:500;color:var(--p-ink);cursor:pointer;white-space:nowrap}
+.limpo .main .tb-g .gset button{display:flex;align-items:center;gap:9px;border:0;background:none;padding:0 0 0 12px;height:34px;font-size:14px;font-weight:500;color:var(--p-ink);cursor:pointer;white-space:nowrap}
 .limpo .main .tb-g .gset button small{color:var(--ls);font-weight:400;font-size:12px}
 .limpo .main .tb-g .gset .sx{width:6px;height:6px;border:solid var(--ls);border-width:1.5px 0 0 1.5px;transform:translateY(2px) rotate(45deg);transition:transform .15s}
 .limpo .main .tb-g .gset button[aria-expanded=false] .sx{transform:translateY(-1px) rotate(225deg)}
@@ -64,7 +64,7 @@
 .limpo .main .fh .mut,.limpo .main .fh .fh-sub,.limpo .main .fh-dia{color:var(--ls)}
 .limpo .main .fh .av.lg,.limpo .main .fh .bd.lg{width:52px;height:52px;border-radius:10px;box-shadow:inset 0 0 0 1px var(--lb)}
 .limpo .main .fh .tk,.limpo .main .fh h1 .tk{background:var(--lf);color:var(--lg);font-weight:500}
-.limpo .main .fh .fh-dia .pc,.limpo .main .fh .preco+.pc{background:none;padding:0;font-weight:500;color:var(--p-ink);font-size:13px}
+.limpo .main .fh .fh-dia .pc,.limpo .main .fh .preco+.pc{background:none;padding:0;font-weight:500;color:var(--p-ink);font-size:14px}
 .limpo .main .fh .acts{border-top-color:var(--lb);padding-top:14px}
 .limpo .main .fh .btn{background:#fff;border-color:var(--lb);color:var(--lg)}.limpo .main .fh .btn:hover{background:var(--lf);color:var(--p-ink);border-color:var(--lb)}
 .limpo .main .fh .btn.p{background:var(--p-verde);border-color:var(--p-verde);color:#fff}.limpo .main .fh .btn.p:hover{background:#244A3E;color:#fff}

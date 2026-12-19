@@ -1,20 +1,20 @@
 /* PADRÃO ÚNICO DO SITE (16/12/2026). Carregado por último em todas as telas.
    Letras: página 26 · bloco e menu 16 · subtítulo 14 · texto 13 · apoio 12 · número 20 · preço 32 · leitura 15. Só Manrope.
    Pesos: título 700 · nome 600 · número e texto 500.  Largura 1120. Quadro: fundo branco, borda fina, canto 14, sem sombra. */
-:root{--t-pag:26px;--t-bloco:16px;--t-sub:14px;--t-txt:13px;--t-apoio:12px;--t-num:20px;--t-preco:32px;--t-ler:15px;
+:root{--f-destaque:Manrope,"Segoe UI",system-ui,sans-serif;--f-texto:Manrope,"Segoe UI",system-ui,sans-serif;--t-pag:36px;--t-bloco:22px;--t-sub:16px;--t-txt:14px;--t-apoio:12px;--t-num:20px;--t-preco:32px;--t-ler:16px;
   --p-ink:#111214;--p-ink2:#2A2C31;--p-cinza:#6B7280;--p-fio:#E8EBEA;--p-linha:#F0F2F1;--p-borda:#DDE3E0;--p-verde:#2D5A4C;--p-claro:#EDF2F0;--p-sobe:#1A7D52;--p-cai:#C2412D;--p-f:Manrope,"Segoe UI",Arial,sans-serif}
-@media(max-width:860px){:root{--t-pag:22px;--t-num:18px;--t-preco:28px}}
+@media(max-width:860px){:root{--t-pag:26px;--t-num:18px;--t-preco:28px}}
 
 /* ---------- cabeçalho e rodapé ---------- */
 .proto{font-size:12px;padding:4px 12px}
 header.top .w{max-width:1120px}
 header.top .nav{height:62px;gap:22px}
 header.top .nav .logo img{height:26px}
-header.top .nav nav>a,header.top .nav nav>.mg>a{font-size:13px;font-weight:600;padding:8px 10px}
-header.top .nav .cta .btn{font-size:13px;font-weight:600;padding:8px 18px;border-radius:8px}
+header.top .nav nav>a,header.top .nav nav>.mg>a{font-size:14px;font-weight:600;padding:8px 10px}
+header.top .nav .cta .btn{font-size:14px;font-weight:600;padding:8px 18px;border-radius:8px}
 header.top .mega{top:62px;border-radius:0 0 14px 14px}
 header.top .mega .bl h5,header.top .pn.cls h5,header.top .mega.fm .col h5{font-size:14px}
-header.top .mega .bl a,header.top .mega .pn.cls .mb a.row,header.top .drop a{font-size:13px}
+header.top .mega .bl a,header.top .mega .pn.cls .mb a.row,header.top .drop a{font-size:14px}
 header.top .pn.cls .row .pill{font-size:12px;font-weight:600}
 @media(min-width:1081px){
   header.top .nav{height:76px;gap:24px}
@@ -41,7 +41,7 @@ header.top .pn.cls .row .pill{font-size:12px;font-weight:600}
   header.top .mg[data-g=mercado] .mega{left:0;transform:none;width:380px;top:100%;grid-template-columns:minmax(0,1fr)}
   header.top .mg[data-g=mercado] .pn{display:none!important}
   header.top .mg[data-g=mercado] .lst{display:grid;grid-template-columns:1fr 1fr;gap:2px;padding:10px;background:#fff;border:0}
-  header.top .mg[data-g=mercado] .lst a{font-size:13px;padding:8px 10px}
+  header.top .mg[data-g=mercado] .lst a{font-size:14px;padding:8px 10px}
   header.top .mg[data-g=mercado] .lst a:hover{background:var(--soft)}
   header.top .mg[data-g=mercado] .lst a.on:not(:hover){background:none;color:var(--ink2)}
   header.top .mg[data-g=mercado] .lst a[data-p=ideias]{display:none}
@@ -50,7 +50,7 @@ header.top .pn.cls .row .pill{font-size:12px;font-weight:600}
   header.top .mega.fm>.col:nth-of-type(3),header.top .mega.fm>.col:nth-of-type(5){display:none}
   header.top .mega.fm>.lst.dq{display:block!important;grid-column:auto!important;border:0!important;padding:0 18px!important;margin:0!important}
   header.top .mega.fm>.lst.dq:before{content:"Principais";display:block;font-size:14px;font-weight:700;margin:0 0 8px}
-  header.top .mega.fm>.lst.dq a{display:flex!important;flex-direction:row!important;align-items:center;justify-content:flex-start;gap:9px;padding:5px 0!important;border:0!important;background:none!important;box-shadow:none!important;transform:none!important;font-size:13px;font-weight:500;text-align:left}
+  header.top .mega.fm>.lst.dq a{display:flex!important;flex-direction:row!important;align-items:center;justify-content:flex-start;gap:9px;padding:5px 0!important;border:0!important;background:none!important;box-shadow:none!important;transform:none!important;font-size:14px;font-weight:500;text-align:left}
   header.top .mega.fm>.lst.dq a:hover{text-decoration:underline}
   header.top .mega.fm>.lst.dq small{display:none}
   header.top .mega.fm>.lst.dq i{width:auto!important;height:auto!important;background:none!important;margin:0!important;color:var(--stone)}
@@ -66,7 +66,7 @@ header.top .nav nav .mg>a:after{width:5px;height:5px;margin-left:8px;border:soli
 @media(min-width:1200px){header.top .nav nav>a,header.top .nav nav>.mg>a{padding:10px 14px}}
 #rodape footer{background:#15161A;color:#9AA0AC;font:400 13px/1.5 var(--p-f);padding:54px 0 30px;margin-top:56px}
 #rodape .w{max-width:1120px;padding:0 24px}
-#rodape h6{font-size:13px;font-weight:700;margin:0 0 12px}
+#rodape h6{font-size:14px;font-weight:700;margin:0 0 12px}
 #rodape .legal,#rodape .rod-fim{font-size:12px;color:#80869A}
 #rodape .legal{border-top-color:#2A2C33}
 
@@ -76,7 +76,7 @@ body:has(>.main){background:#fff;--bg:#fff;--ln:#E8EBEA;--tx:#111214;--t2:#2A2C3
 .main .crumb{font-size:12px;margin-bottom:8px}
 .main h1{font-size:var(--t-pag);font-weight:700;letter-spacing:-.025em;line-height:1.2}
 .main .ph{margin-bottom:20px}
-.main .sub,.main .sub.ex{font-size:13px;margin:4px 0 0}.main .sub.ex{margin-bottom:16px}
+.main .sub,.main .sub.ex{font-size:14px;margin:4px 0 0}.main .sub.ex{margin-bottom:16px}
 .main .card{border:1px solid var(--p-borda);border-radius:14px;box-shadow:none;margin-bottom:16px}
 .main .card>header{padding:16px 20px 12px;border-bottom:0}
 .main .card>header h3,.main .nl-h2,.main .leia h4,.main .mdl-c header b{font-size:var(--t-bloco);font-weight:700;letter-spacing:-.015em;line-height:1.3}
@@ -86,7 +86,7 @@ body:has(>.main){background:#fff;--bg:#fff;--ln:#E8EBEA;--tx:#111214;--t2:#2A2C3
 .main .two-c,.main .three,.main .painel-c,.main .cols3{gap:16px}
 .main .tiles,.main .gridc,.main .kps{gap:12px}
 .main .tiles,.main .gridc,.main .kps.topo,.main .kps.topo4,.main .kps.k4{margin-bottom:16px}
-.main .mais{font-size:13px;font-weight:600}
+.main .mais{font-size:14px;font-weight:600}
 .main .mais:hover{text-decoration:underline;text-underline-offset:3px}
 .main .aviso,.main .src,.main .foot,.main .leg,.main .leg2,.main .leg-g,.main .tgl,.main .rot:not(.dst .rot){font-size:12px}
 .main .rot:not(.dst .rot){font-weight:500}
@@ -94,7 +94,7 @@ body:has(>.main){background:#fff;--bg:#fff;--ln:#E8EBEA;--tx:#111214;--t2:#2A2C3
 /* quadrinhos de número */
 .main .tile,.main .tc,.main .kps .kp,.main .grp .ln,.main .rtb>div,.main .plano,.main .passos.grandes li,.main .empty{border-radius:14px}
 .main .tile,.main .tc,.main .kps .kp,#ficha>.kps .kp,#fg>.kps .kp{border:1px solid var(--p-borda);box-shadow:none;padding:14px 16px}
-.main .tc b{font-size:13px;font-weight:600}.main .tc span{font-size:12px}
+.main .tc b{font-size:14px;font-weight:600}.main .tc span{font-size:12px}
 .main .kv,.main .tc.gv b,.main .rtb b,.main .grp .ln>b,.main .plano .preco{font-size:var(--t-num);font-weight:700;letter-spacing:-.02em}
 .main .tile.dest .cab b,.main .tile.dest .vv{font-size:14px;font-weight:700;letter-spacing:0}
 .main .grp .ln>span{font-size:12px;font-weight:500}
@@ -102,7 +102,7 @@ body:has(>.main){background:#fff;--bg:#fff;--ln:#E8EBEA;--tx:#111214;--t2:#2A2C3
 .main .vlg b,.main .res>b,.main .placar b,.main .fh .preco{font-size:var(--t-preco);font-weight:700;letter-spacing:-.03em}
 .main .vlg .pc{font-size:14px}
 /* tabelas */
-.main .tb{font-size:13px}
+.main .tb{font-size:14px}
 .main .tb th,.main .tb.tb-res th{font:500 12px var(--p-f);color:var(--p-cinza);letter-spacing:0;text-transform:none;padding:8px 12px;border-bottom-color:var(--p-fio)}
 .main .tb td,.main .tb-a td,.main .tb-s td{font-family:var(--p-f);font-weight:500;height:40px;padding:6px 12px;border-bottom-color:var(--p-linha)}
 .main .tb-res th,.main .tb-res td,.main .tb-s.tb-res td{font-size:12px;padding:6px 4px}
@@ -112,7 +112,7 @@ body:has(>.main){background:#fff;--bg:#fff;--ln:#E8EBEA;--tx:#111214;--t2:#2A2C3
 .main .tb .pc,.main .tb td .chip{font-weight:500}
 .main .atv{gap:10px}
 .main .atv b,.main .rowt b{font:600 13px/1.4 var(--p-f);color:var(--p-ink)}
-.main .lin,.main .li,.main .ln,.main .crit,.main .acs,.main .fx,.main .faq,.main .rosca li,.main .cx,.main .slots,.main .alert,.main .aloc-t{font-size:13px}
+.main .lin,.main .li,.main .ln,.main .crit,.main .acs,.main .fx,.main .faq,.main .rosca li,.main .cx,.main .slots,.main .alert,.main .aloc-t{font-size:14px}
 .main .lin{border-bottom-color:var(--p-linha);min-height:46px}
 .main .vl b,.main .ln b,.main .acs b,.main .fx b,.main .rosca li b{font-weight:500}.main .grp .ln>b{font-weight:700}
 .main .vl .pc{font-weight:500}.main .pc{font-weight:600}
@@ -126,8 +126,8 @@ body:has(>.main){background:#fff;--bg:#fff;--ln:#E8EBEA;--tx:#111214;--t2:#2A2C3
 /* botões, abas, filtros e campos */
 .main .btn,.main .btn.sm,.main .fh .btn{height:34px;border-radius:8px;font:600 13px var(--p-f);padding:0 14px}
 .main .tabs{gap:4px;margin-bottom:16px;border-bottom-color:var(--p-fio)}
-.main .tabs a,.main .tabs.sm a{font-size:13px;font-weight:600;padding:8px 12px}
-.main .fnav a,.main .fnav.fixa a{font-size:13px;font-weight:600}
+.main .tabs a,.main .tabs.sm a{font-size:14px;font-weight:600;padding:8px 12px}
+.main .fnav a,.main .fnav.fixa a{font-size:14px;font-weight:600}
 .main .fnav.fixa{border-color:var(--p-borda);border-radius:14px;box-shadow:none;margin-bottom:16px;top:84px}
 .main .fnav.fixa a.on{background:var(--p-claro);color:var(--p-verde)}
 .main .per,.main .nl-per{background:none;padding:0;gap:2px}
@@ -140,27 +140,27 @@ body:has(>.main){background:#fff;--bg:#fff;--ln:#E8EBEA;--tx:#111214;--t2:#2A2C3
 .main .inp,.main input.inp,.main select.inp,.main .form .inp,.main .ft input,.main .ft select,.main .filtros input,.main .slots select.inp,.main .nl-fil select,.main .nl-fil input:not([type=date]),.main .nl-cal>button{height:38px;border:1px solid #D5DAD8;border-radius:8px;font:500 13px var(--p-f)}
 .main .nl-cal>button b{font-weight:500}.main .nl-cal.on>button{background:var(--p-verde);border-color:var(--p-verde)}
 .main .nl-fil .btn{height:38px}.main .inp.fl{line-height:36px}
-.main .wb,.main .wo,.main .wn b{font-size:13px}.main .wo b,.main .wn b{font-weight:600}
-.main .tl{font-size:13px}.main .num summary,.main details.faq summary{font-size:13px;font-weight:600}
-.main .breve b{font-size:12px;font-weight:600}.main .breve p{font-size:13px}
-.main .empty b,.main .passos.grandes b{font-size:14px;font-weight:600}.main .empty span{font-size:13px}
-.main .classe summary,.main .classe summary b,.main .noti b,.main .up b{font-size:13px}.main .up span{font-size:12px}
+.main .wb,.main .wo,.main .wn b{font-size:14px}.main .wo b,.main .wn b{font-weight:600}
+.main .tl{font-size:14px}.main .num summary,.main details.faq summary{font-size:14px;font-weight:600}
+.main .breve b{font-size:12px;font-weight:600}.main .breve p{font-size:14px}
+.main .empty b,.main .passos.grandes b{font-size:14px;font-weight:600}.main .empty span{font-size:14px}
+.main .classe summary,.main .classe summary b,.main .noti b,.main .up b{font-size:14px}.main .up span{font-size:12px}
 .main .classe{border-radius:14px}
-.main .rosca .tot,.main .mdl-z span{font-size:13px}
+.main .rosca .tot,.main .mdl-z span{font-size:14px}
 /* gráficos */
 .main .pl .gd text,.main .pl .ext{font:500 11px var(--p-f)}.main .pl .tag text{font:600 11px var(--p-f)}
-.main .dica{background:#15161A;border-radius:8px;font-size:12px;box-shadow:none}.main .dica b{font-size:13px;font-weight:600}.main .dica span{font-size:12px;color:#B4B9C3}
+.main .dica{background:#15161A;border-radius:8px;font-size:12px;box-shadow:none}.main .dica b{font-size:14px;font-weight:600}.main .dica span{font-size:12px;color:#B4B9C3}
 /* abertura da ficha do ativo */
 .main .card.fh{border:0;border-radius:16px;padding:24px 28px;margin-bottom:16px}
 .main .fh h1{font-size:var(--t-pag);font-weight:700}
-.main .fh .mut,.main .fh .fh-sub{font-size:13px}.main .fh-dia,.main .fh .px small.mut{font-size:12px}
+.main .fh .mut,.main .fh .fh-sub{font-size:14px}.main .fh-dia,.main .fh .px small.mut{font-size:12px}
 .main .fh .tk,.main .fh h1 .tk{font:600 12px var(--p-f)}
 .main .fh .preco+.pc,.main .fh .fh-dia .pc{font-size:12px;font-weight:600}
 /* notícias */
 .main .dst-g h3,.main .nl-lista .nl-t{font-size:var(--t-bloco);font-weight:700;letter-spacing:-.015em;line-height:1.3}
 .main .dst-c b,.main .dst-p b,.main .ngr b,.main .nl-cartoes .nl-t{font-size:14px;font-weight:600}
-.main .dst-u a>span:last-child b{font-size:13px;font-weight:600}
-.main .dst-g p{font-size:13px}
+.main .dst-u a>span:last-child b{font-size:14px;font-weight:600}
+.main .dst-g p{font-size:14px}
 .main .dst .rot,.main .nl-tema,.main .mat .rot{font-size:12px;font-weight:600;color:var(--p-verde);background:none;padding:0}
 .main .nl-c{font-size:12px}.main .capa,.main .nl-v{border-radius:10px}.main .nl-v>b{font-weight:600}
 .main .mat h1{font-size:var(--t-pag);font-weight:700}
@@ -188,26 +188,26 @@ main.w .nota{font-size:12px;line-height:1.6}
 main.w a:not(.btn):not(.card){font-weight:600}
 main.w summary{font-size:14px;font-weight:600}
 main.w .card{border-color:var(--p-borda);border-radius:14px;padding:18px 20px;box-shadow:none}
-main.w label,main.w .ck,main.w .res{font-size:13px;font-weight:600}main.w .ck{font-weight:500}
+main.w label,main.w .ck,main.w .res{font-size:14px;font-weight:600}main.w .ck{font-weight:500}
 main.w input:not([type=checkbox]):not([type=radio]),main.w select{height:40px;border:1px solid #D5DAD8;border-radius:8px;font:500 14px var(--p-f)}
 main.w button.env,main.w .btn{height:40px;padding:0 20px;border-radius:8px;font:600 14px var(--p-f)}
 main.w .pil a,main.w .filtros button{font:500 13px var(--p-f);padding:7px 14px;border-color:var(--p-borda)}
 main.w .pil a[aria-current=page],main.w .filtros button[aria-pressed=true]{background:var(--p-claro);border-color:var(--p-claro);color:var(--p-verde);font-weight:600}
-main.w .sub{font-size:13px}
+main.w .sub{font-size:14px}
 main.w .res .card b,main.w .num .card b{font-size:var(--t-num);font-weight:700;margin:4px 0 2px}
-main.w .res .card span,main.w .num .card span{font-size:13px;font-weight:600}
+main.w .res .card span,main.w .num .card span{font-size:14px;font-weight:600}
 main.w .res .card small,main.w .num .card small{font-size:12px}
 main.w .bars b,main.w .bars small{font-size:12px}main.w .bars b{font-weight:600}main.w .fx b{font-weight:500}
 main.w.gl h2{margin:28px 0 8px}main.w.gl dt{font-size:14px;font-weight:600}main.w.gl dd{font-size:14px}
-main.w .tb{font-size:13px}
+main.w .tb{font-size:14px}
 main.w .tb th{font:500 12px var(--p-f);letter-spacing:0;text-transform:none;border-color:var(--p-fio)}
 main.w .tb td{height:40px;padding:6px 12px;font-weight:500;border-color:var(--p-linha)}main.w .tb td b{font-weight:600}
 main.w .tb td:first-child small{font-size:12px}
-main.w .graf text{font-family:var(--p-f);font-size:11px}main.w .dica{font-size:12px}
+main.w .graf text{font-family:var(--p-f);font-size:12px}main.w .dica{font-size:12px}
 main.w.p404{padding-top:72px;padding-bottom:40px}main.w.p404 p{font-size:14px}
 /* entrar */
 .caixa h1{font-size:var(--t-pag);font-weight:700;letter-spacing:-.025em}
-.caixa .sub,.caixa .volta{font-size:13px}.caixa label,.caixa .esq,.caixa .msg{font-size:13px}.caixa .aceite,.caixa .dica{font-size:12px}
+.caixa .sub,.caixa .volta{font-size:14px}.caixa label,.caixa .esq,.caixa .msg{font-size:14px}.caixa .aceite,.caixa .dica{font-size:12px}
 .caixa .volta{font-weight:600}
 .caixa input[type=text],.caixa input[type=email],.caixa input[type=password]{height:42px;border-radius:8px;font-size:14px}
 .caixa .btn-form,.caixa .btn-sec{height:44px;border-radius:8px;font:600 14px var(--p-f)}
@@ -247,7 +247,7 @@ button,input,select,textarea{font-family:var(--p-f)}
 .main .tb.op tbody th{color:var(--p-ink);font-weight:600;font-size:14px;background:#F4F6F5;padding:6px 16px;border-bottom-color:var(--p-linha)}
 .main .tb.op :is(th,td):first-child{min-width:0}
 .main .tb.op tr>:is(th,td):first-child{padding-left:12px}.main .tb.op tr>:is(th,td):last-child{padding-right:12px}
-.main .tb.op td.op-d{background:#EAF3EE}.main .tb.op .op-c{color:var(--p-cinza);font-size:13px}
+.main .tb.op td.op-d{background:#EAF3EE}.main .tb.op .op-c{color:var(--p-cinza);font-size:14px}
 .main .tb.op .op-p td{height:30px;padding:4px 12px}.main .tb.op .op-p span{display:inline-block;background:#14211D;color:#fff;border-radius:999px;padding:3px 12px;font-size:12px;font-weight:600}
 @media(max-width:760px){.main .tb.op :is(th,td):is(:nth-child(1),:nth-child(7)):not([colspan]){display:none}.main .tb.op tr>:is(th,td){padding-left:4px!important;padding-right:4px!important}.main .tb.op tbody th{padding:6px 8px}}
 .main .docs .tb :is(th,td):first-child{min-width:0;width:110px}
@@ -309,7 +309,7 @@ html.largo .fx{--meia:min(800px,50vw - 40px);--sai:0px}html.largo .abre{gap:80px
   html.largo #mercado .w>.tres.solto{grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin-top:4px}
   html.largo .li{height:32px}
   html.largo .col-set .set{display:block;border:0;padding:0;background:transparent}
-  html.largo .col-set .set div{height:32px;align-items:center;padding:0;font-size:13px}
+  html.largo .col-set .set div{height:32px;align-items:center;padding:0;font-size:14px}
   html.largo .col-set .set div+div{border-top:1px solid #F0F2F1}
 }
 
@@ -397,7 +397,7 @@ main .dst-b .so-largo,main .dst-u .so-largo{display:none}
 /* página da notícia: título maior, compartilhar, legenda sob a foto, cartão do ativo e "Principais do dia" à direita */
 .mat-pg{max-width:760px;margin:0 auto}
 .mat-pg .mat{max-width:none;margin:0 0 26px}
-.main .mat h1{font-size:34px;font-weight:700;line-height:1.15;letter-spacing:-.02em}
+.main .mat h1{font-size:32px;font-weight:700;line-height:1.15;letter-spacing:-.02em}
 .main .mat .ass{align-items:center}
 .mat .ass .cp{margin-left:auto;display:flex;gap:8px}
 .mat .ass .cp a{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--p-claro);color:var(--p-verde)}
@@ -405,7 +405,7 @@ main .dst-b .so-largo,main .dst-u .so-largo{display:none}
 .mat .ass .cp svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .mat figure .capa i{display:none}
 .main .mat figcaption{font-style:italic;color:var(--p-cinza)}
-.mat .txt .cart{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;border:1px solid var(--p-borda);border-radius:14px;padding:12px 16px;margin:4px 0 20px;font-size:13px;line-height:1.4}
+.mat .txt .cart{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;border:1px solid var(--p-borda);border-radius:14px;padding:12px 16px;margin:4px 0 20px;font-size:14px;line-height:1.4}
 .mat .txt .cart b{font-weight:700}
 .mat .txt .cart .al{color:var(--p-sobe);font-weight:600}.mat .txt .cart .bx{color:var(--p-cai);font-weight:600}
 .mat .txt .cart a.ver{margin-left:auto;color:var(--p-verde);font-weight:600;text-decoration:none}
@@ -414,8 +414,61 @@ main .dst-b .so-largo,main .dst-u .so-largo{display:none}
 .mat-lat a{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;padding:12px 0;border-top:1px solid var(--p-linha);color:var(--p-ink);text-decoration:none}
 .mat-lat h4+a{border-top:0}
 .mat-lat .num{font-size:24px;font-weight:700;line-height:1;color:var(--p-verde)}
-.mat-lat .tt{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;font-weight:600;line-height:1.4}
+.mat-lat .tt{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;font-weight:600;line-height:1.4}
 .mat-lat small{display:block;margin-top:3px;font-size:12px;font-weight:500;color:var(--p-cinza)}
 .mat-lat a:hover .tt{color:var(--p-verde);text-decoration:underline;text-underline-offset:3px}
 @media(min-width:981px){.mat-pg{max-width:1100px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:48px}}
 @media(max-width:760px){.main .mat h1{font-size:26px}.mat .ass{flex-wrap:wrap}}
+
+/* ===== Escala tipográfica (20/12/2026). Duas letras em dois tokens: trocar a letra do site é mudar estas duas linhas ===== */
+header.top .nav .logo img{height:40px!important}
+@media(max-width:760px){header.top .nav .logo img{height:36px!important}}
+/* destaque (--f-destaque) so em titulo, botao e logo; texto (--f-texto) em todo o resto */
+html body,html body *,html body svg text{font-family:var(--f-texto)!important}
+html body h1,html body h2,html body h3,html body h4,html body h5,html body h6,html body .pg-t,html body .bloco-t,html body .fx .abre h1,html body .btn,html body header.top .nav>a.btn,html body .eu-logo,html body .eu-logo *{font-family:var(--f-destaque)!important;font-weight:700}
+/* materia: titulo corrido como no InvesTalk (Textos negrito) */
+html body .mat h1,html body .mat h2,html body .mat h3,html body .main .mat h1{font-family:var(--f-texto)!important;font-weight:700}
+.eu-logo{display:inline-flex;align-items:center;gap:12px;color:#fff;font-weight:500!important;font-size:34px;line-height:1;letter-spacing:-.01em;text-decoration:none}
+.eu-logo b{font-weight:500!important}.eu-logo i{font-style:normal;color:#7FBBA2}
+.eu-logo svg{width:44px;height:44px;flex:none}
+html body h1 *,html body h2 *,html body h3 *{font-family:var(--f-destaque)!important}
+html body .dst h3,html body .dst-g h3,html body .dst-a h3{font-family:var(--f-texto)!important;font-weight:700}
+
+/* ===== Escala: h1 36/48, h2 22, h3 16, h4-h6 14, texto 14-16 com linha 1,4; degraus 12/14/16/18/22/26/30/32/36 ===== */
+html body{line-height:1.4}
+html body h1,html body .main h1,html body .main .fh h1{font-size:36px!important;line-height:1.33!important;letter-spacing:0!important;font-weight:700}
+html body h2,html body main.w h2,html body main.w h2.sec{font-size:22px!important;line-height:1.4!important;letter-spacing:0!important;font-weight:700}
+html body h3,html body .main .card>header h3{font-size:16px!important;line-height:1.4!important;letter-spacing:0!important;font-weight:700}
+html body h4,html body .main h4,html body h5,html body h6,html body #rodape h6,html body header.top .mega .bl h5,html body header.top .pn.cls h5{font-size:14px!important;line-height:1.4!important;letter-spacing:0!important;font-weight:700}
+html body .main .mat h1{font-size:24px!important;line-height:1.4!important;font-weight:700}
+html body .main .dst-g h3,html body .main .nl-lista .nl-t{font-size:18px!important;line-height:1.4!important;font-weight:700}
+html body .dst h3,html body .dst-a h3,html body .dst-c b,html body .dst-p b,html body .ngr b{font-size:16px!important;line-height:1.4!important;letter-spacing:0!important}
+html body .main .mat .txt{line-height:1.75}
+html body .main .mat .txt h2,html body .main .mat .txt h3{font-size:22px!important}
+/* botoes: MAIUSCULAS, 14 px, espaco 0,015 em */
+html body .btn,html body header.top .nav>a.btn,html body header.top .nav .cta .btn{text-transform:uppercase;font-size:14px!important;letter-spacing:.015em;line-height:1.125}
+/* menu, rotulos e campos: Medium com espaco 0,015 em */
+html body header.top .nav nav>a,html body header.top .nav nav>.mg>a,html body .main .tabs a,html body .main .fnav a,html body label,html body .main .form label{font-family:var(--f-texto)!important;font-weight:500;letter-spacing:.015em!important}
+/* legendas e dicas: 12 px, espaco 0,023 em */
+html body small,html body .main small,html body .rot,html body .main .src,html body .main .leg,html body .main .aviso,html body .main .foot{font-size:12px;letter-spacing:.023em}
+/* cabecalho de tabela: Medium, MAIUSCULAS, espaco 0,015 em */
+html body .main .tb th,html body main.w .tb th,html body .main .tb.tb-res th{font-family:var(--f-texto)!important;font-weight:500;font-size:12px;text-transform:uppercase;letter-spacing:.015em}
+/* ajustes para caber com a escala nova */
+html body .nums button{padding:12px 10px 11px}
+html body .nums b{letter-spacing:-.02em;margin-right:0;display:block}
+html body .nums span{display:block}
+html body .lis{container-type:inline-size;padding-left:14px;padding-right:14px}
+html body .li{gap:8px}html body .li .d{width:64px}
+@container (max-width:230px){html body .li .bd{display:none}}
+html body table th{font-family:var(--f-texto)!important;font-weight:500;font-size:14px;text-transform:uppercase;letter-spacing:.015em;white-space:nowrap}
+html body .main .tb th,html body main.w .tb th,html body .main .tb.tb-res th{font-size:14px}
+html body .setores *,html body [class*=set] .row{line-height:1.25}
+html body .set div{gap:6px;line-height:1.25}html body .set span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.largo .col-set .set{column-gap:20px!important}
+html body main .tb th,html body .main .tb th{font-family:var(--f-texto)!important;font-weight:500;font-size:14px!important;text-transform:uppercase!important;letter-spacing:.015em!important}
+html body .ter h2,html body .pon h2{font-size:18px!important}
+html body #rodape a,html body .mm-menu button,html body footer a{font-size:14px}
+html body main .tb th,html body .main .tb th,html body table th{font-size:12px!important}
+html body .caixa button[type=submit],html body .caixa .btn{text-transform:uppercase;font-family:var(--f-destaque)!important;font-weight:700;font-size:14px;letter-spacing:.015em}
+@media(max-width:520px){html body .eu-logo{font-size:26px;gap:8px}html body .eu-logo svg{width:34px;height:34px}html body header.top .nav .cta .btn,html body header.top .nav>a.btn{font-size:12px!important;padding:8px 12px}}
+@media(max-width:760px){html body h1,html body .main h1,html body .main .fh h1{font-size:26px!important;line-height:1.23!important}html body h2,html body main.w h2,html body main.w h2.sec{font-size:20px!important}html body .main .mat h1{font-size:22px!important}}

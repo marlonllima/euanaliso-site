@@ -194,7 +194,7 @@
   var topo =
     (C.aviso ? '<div class="proto" role="note">' + C.aviso + '</div>' : '') +
     '<header class="top"><div class="w nav">' +
-      '<a class="logo" href="' + HOME + '"><img src="' + B + 'assets/logo-escuro.svg?v=2" alt="euanaliso"></a>' +
+      '<a class="logo" href="' + HOME + '" aria-label="euanaliso"><span class="eu-logo"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="30" fill="none" stroke="#F8F9FA" stroke-width="14.44"/><circle cx="60" cy="60" r="10" fill="#6FA68F"/><path d="M 67.2 8.5 A 52 52 0 0 1 111.5 52.8" fill="none" stroke="#6FA68F" stroke-width="10" stroke-linecap="round"/></svg><b><i>eu</i>analiso</b></span></a>' +
       '<nav id="menu">' +
         grande("", "Mercado") + grande("acoes", "Ações") + grande("fiis", "FIIs") + grande("etfs", "ETFs") +
         ferramentas() + a(ir("noticias"), "Notícias") + carteira() +
