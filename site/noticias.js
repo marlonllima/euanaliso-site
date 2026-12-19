@@ -1,5 +1,11 @@
-/* coletado pela brapi.dev em 2026-12-19T12:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-19T14:40-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "Durigan aponta três focos de resistência ao ajuste fiscal no governo",
+  "link": "https://timesbrasil.com.br/brasil/durigan-afirma-que-pressoes-empresariais-e-resistencia-da-esquerda-impediram-ajuste-fiscal-mais-rigoroso/",
+  "quando": "19/12 14:12",
+  "fonte": "Times Brasil"
+ },
  {
   "t": "Mercado vê alívio parcial com BC, mas segue apreensivo com novas indicações",
   "link": "https://valor.globo.com/financas/intraday/post/2026/12/a-persistente-apreensao-na-faria-lima-com-as-indicacoes-ao-bc.ghtml",
@@ -64,12 +70,6 @@ window.NOTICIAS = [
   "t": "Bolívia sanciona marco de investimentos com crédito tributário de até 50%",
   "link": "https://valor.globo.com/mundo/noticia/2026/12/18/bolvia-aprova-lei-de-investimentos-para-atrair-capital-privado.ghtml",
   "quando": "18/12 18:00",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "Tesouro sinaliza gestão cautelosa da dívida e DI 2037 recua a 13,89%",
-  "link": "https://valor.globo.com/financas/noticia/2026/12/18/juros-futuros-recuam-apos-tesouro-divulgar-paf-e-cronograma-de-leiloes.ghtml",
-  "quando": "18/12 17:45",
   "fonte": "Valor Econômico"
  }
 ];
