@@ -30,6 +30,8 @@ jobs:
       - name: Materias com foto
         timeout-minutes: 5
         run: python3 materias_atualizar.py site/materias.js || echo "::warning::materias mantidas como no repositorio"
+      - name: Materias proprias da Redacao
+        run: python3 materias_proprias_gerar.py || echo "::warning::materias proprias nao geradas"
       - name: Selic, dolar, inflacao e Tesouro
         timeout-minutes: 8
         run: python3 publicos_atualizar.py site/publicos.js || echo "::warning::sem dados oficiais novos, mantidos os do repositorio"

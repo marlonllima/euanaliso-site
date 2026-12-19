@@ -1,0 +1,1 @@
+window.MATERIAS_PROPRIAS = [];
