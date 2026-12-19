@@ -1,4 +1,4 @@
-/* coletado pela brapi.dev em 2026-12-19T10:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-19T12:40-03:00 */
 window.NOTICIAS = [
  {
   "t": "Mercado vê alívio parcial com BC, mas segue apreensivo com novas indicações",
@@ -55,6 +55,12 @@ window.NOTICIAS = [
   "fonte": "InfoMoney"
  },
  {
+  "t": "R$ 7 mil: teto para repassar dinheiro recebido à noite e no fim de semana vale em 2027",
+  "link": "https://valor.globo.com/financas/noticia/2026/12/18/bc-cria-trava-de-segurana-para-dinheiro-que-entra-na-conta-em-horrio-noturno-em-fim-de-semana-e-feriado.ghtml",
+  "quando": "18/12 18:45",
+  "fonte": "Valor Econômico"
+ },
+ {
   "t": "Bolívia sanciona marco de investimentos com crédito tributário de até 50%",
   "link": "https://valor.globo.com/mundo/noticia/2026/12/18/bolvia-aprova-lei-de-investimentos-para-atrair-capital-privado.ghtml",
   "quando": "18/12 18:00",
@@ -65,11 +71,5 @@ window.NOTICIAS = [
   "link": "https://valor.globo.com/financas/noticia/2026/12/18/juros-futuros-recuam-apos-tesouro-divulgar-paf-e-cronograma-de-leiloes.ghtml",
   "quando": "18/12 17:45",
   "fonte": "Valor Econômico"
- },
- {
-  "t": "PIB de Cuba deve recuar 12% em 2026 com bloqueio petrolífero dos EUA",
-  "link": "https://timesbrasil.com.br/mundo/bloqueio-de-petroleo-dos-eua-agrava-crise-economica-e-afeta-turismo-em-cuba-pib-deve-cair-12-em-2026/",
-  "quando": "18/12 17:45",
-  "fonte": "Times Brasil"
  }
 ];
