@@ -20,7 +20,7 @@
   K.pct = function (v) { return v == null ? "—" : '<span class="pc ' + F.cls(v) + '">' + F.pct(v) + '</span>'; };
   K.pc = function (v, c) { return v == null ? "—" : K.num(v, c == null ? 2 : c) + "%"; };
   K.lerNum = function (s) { var v = parseFloat(String(s).replace(/[^\d,.-]/g, "").replace(/\./g, "").replace(",", ".")); return isFinite(v) ? v : null; };
-  K.esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  K.esc = window.EU_ESC;
   K.rnd = function (chave) { var s = A.semente(chave); return function (a, b) { s = (s * 16807) % 2147483647; return a + (s / 2147483647) * (b - a); }; };
   K.pontos = function (chave, n, meses, ini, fim, ruido) {
     return A.serie(A.semente(chave), n, ini, fim, ruido).map(function (y, i) { return { d: new Date(HOJE.getTime() - Math.round(meses * 30.4 * (1 - i / (n - 1))) * 864e5), v: i === n - 1 ? fim : y }; });

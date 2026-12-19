@@ -2,7 +2,7 @@
 (function () {
 function cap1(x) { x = String(x || ""); return x.charAt(0).toUpperCase() + x.slice(1); }
   var $ = function (s, e) { return (e || document).querySelector(s); };
-  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  var esc = window.EU_ESC;
   var PL = { free: ["Grátis", "free"], pro: ["Pro", "pro"], depois: ["Depois", "dep"] };
   var NOME_CL = { acoes: "Ações", fiis: "FIIs", stocks: "Stocks", bdrs: "BDRs", etfs: "ETFs", criptomoedas: "Criptomoedas", reits: "REITs" };
   var HOJE = "05/12/2026";
@@ -156,33 +156,64 @@ function cap1(x) { x = String(x || ""); return x.charAt(0).toUpperCase() + x.sli
   /* janela "Gerenciar carteiras": renomear, excluir e apagar tudo (só na carteira da pessoa, nunca no exemplo) */
   var CHAVES_CART = ["eu_lanc", "eu_cart", "eu_fav", "eu_meta", "eu_metas_cl", "eu_metas_setor", "eu_pm", "eu_alvos", "eu_ir"];
   function lancsSalvos() { try { return JSON.parse(localStorage.getItem("eu_lanc") || "[]") || []; } catch (e) { return []; } }
+  /* excluir a conta: só quem está logado; confirma digitando o e-mail da conta */
+  function zonaConta(conf) {
+    var u = window.EU_CONTA && window.EU_CONTA.logado && window.EU_CONTA.excluirConta ? window.EU_CONTA.usuario : null;
+    if (!u || !u.email) return "";
+    return '<div class="mdl-z"><b>Excluir minha conta</b><span class="mut">Apaga de vez a sua conta e todos os dados guardados nela (carteiras, lançamentos, favoritos, metas e alertas). Não dá para desfazer.</span>' +
+      (conf === "conta"
+        ? '<div class="mdl-q"><span>Para confirmar, digite o e-mail da conta: <b>' + esc(u.email) + '</b></span><input class="inp" id="ex-mail" type="email" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Digite o e-mail da conta para confirmar"><div><button type="button" class="btn o sm dg" data-a="excluir-conta" id="ex-sim" disabled>Excluir minha conta para sempre</button> <button type="button" class="btn o sm" data-a="nao">Cancelar</button></div></div>'
+        : '<div><button type="button" class="btn o sm dg" data-a="conta">Excluir minha conta</button></div>') + '</div>';
+  }
   function gerenciar() {
     if (EXEMPLO || document.querySelector(".mdl")) return;
-    var m = document.createElement("div"), conf = null, aviso = "";
+    var m = document.createElement("div"), conf = null, aviso = "", erro = "";
     m.className = "mdl";
     function fecha() { document.removeEventListener("keydown", tecla); m.remove(); }
     function tecla(e) { if (e.key === "Escape") fecha(); }
     function desenha() {
       var ls = lancsSalvos(), unica = CARTS.length === 1;
       m.innerHTML = '<div class="mdl-c" role="dialog" aria-modal="true" aria-label="Gerenciar carteiras"><header><b>Gerenciar carteiras</b><button type="button" class="mdl-x" data-a="fecha" aria-label="Fechar">×</button></header>' +
-        (aviso ? '<p class="mdl-ok">' + esc(aviso) + '</p>' : "") +
+        (aviso ? '<p class="mdl-ok">' + esc(aviso) + '</p>' : "") + (erro ? '<p class="mdl-er" role="alert">' + esc(erro) + '</p>' : "") +
         CARTS.map(function (c, i) {
           var n = ls.filter(function (l) { return l.cart === c.id; }).length, rotulo = n + (n === 1 ? " lançamento" : " lançamentos");
           var q = conf === "c" + i ? '<div class="mdl-q"><span>' + (unica ? "Apagar " + rotulo + " desta carteira?" : "Excluir “" + esc(c.n) + "” com " + rotulo + "?") + " Não dá para desfazer.</span><div><button type=\"button\" class=\"btn o sm dg\" data-a=\"sim\">" + (unica ? "Sim, apagar" : "Sim, excluir") + '</button> <button type="button" class="btn o sm" data-a="nao">Cancelar</button></div></div>' : "";
           return '<div class="mdl-r" data-i="' + i + '"><input class="inp" value="' + esc(c.n) + '" maxlength="40" aria-label="Nome da carteira"><small class="mut">' + rotulo + '</small><div><button type="button" class="btn o sm" data-a="ren">Salvar nome</button> <button type="button" class="btn o sm dg" data-a="del">' + (unica ? "Esvaziar" : "Excluir") + '</button></div>' + q + '</div>';
         }).join("") +
         '<div class="mdl-z"><b>Apagar tudo</b><span class="mut">Remove carteiras, lançamentos, favoritos, metas e alertas da sua conta.</span>' +
-        (conf === "tudo" ? '<div class="mdl-q"><span>Apagar todos os seus dados da carteira? Não dá para desfazer.</span><div><button type="button" class="btn o sm dg" data-a="sim">Sim, apagar tudo</button> <button type="button" class="btn o sm" data-a="nao">Cancelar</button></div></div>' : '<div><button type="button" class="btn o sm dg" data-a="tudo">Apagar todos os meus dados da carteira</button></div>') + '</div></div>';
+        (conf === "tudo" ? '<div class="mdl-q"><span>Apagar todos os seus dados da carteira? Não dá para desfazer.</span><div><button type="button" class="btn o sm dg" data-a="sim">Sim, apagar tudo</button> <button type="button" class="btn o sm" data-a="nao">Cancelar</button></div></div>' : '<div><button type="button" class="btn o sm dg" data-a="tudo">Apagar todos os meus dados da carteira</button></div>') + '</div>' + zonaConta(conf) + '</div>';
+    }
+    /* o botão de excluir a conta só liga quando o e-mail digitado é o da conta */
+    m.addEventListener("input", function (e) {
+      if (e.target.id !== "ex-mail") return;
+      var u = window.EU_CONTA && window.EU_CONTA.usuario, b = m.querySelector("#ex-sim");
+      if (b && u) b.disabled = e.target.value.trim().toLowerCase() !== String(u.email || "").toLowerCase();
+    });
+    function apagaConta() {
+      var inp = m.querySelector("#ex-mail"), b = m.querySelector("#ex-sim");
+      if (!inp || !b || b.disabled || !window.EU_CONTA) return;
+      b.disabled = true; b.textContent = "Excluindo…";
+      window.EU_CONTA.excluirConta(inp.value.trim()).then(function () {
+        m.innerHTML = '<div class="mdl-c" role="dialog" aria-modal="true" aria-label="Conta excluída"><p class="mdl-ok">Conta excluída. Seus dados foram apagados. Levando você para a página inicial…</p></div>';
+        setTimeout(function () { location.href = ((window.EU_CFG || {}).base || "") + "index.html"; }, 3000);
+      }, function (err) {
+        var t = String((err && (err.message || err.code)) || "");
+        aviso = "";
+        erro = /confirmacao_invalida/.test(t) ? "O e-mail digitado não confere com o da conta." : /sessao_invalida|JWT/i.test(t) ? "Sua sessão expirou. Entre de novo e tente outra vez." : "Não foi possível excluir agora. Nada foi apagado; tente de novo em instantes.";
+        desenha();
+      });
     }
     m.addEventListener("click", function (e) {
       if (e.target === m) return fecha();
       var b = e.target.closest("[data-a]"); if (!b) return;
       var a = b.getAttribute("data-a"), row = b.closest(".mdl-r"), i = row ? +row.getAttribute("data-i") : -1;
-      aviso = "";
+      aviso = ""; erro = "";
       if (a === "fecha") return fecha();
       if (a === "ren") { var nome = row.querySelector("input").value.trim(); if (!nome) { aviso = "Escreva um nome para a carteira."; } else { CARTS[i].n = nome.slice(0, 40); salvar(); ligaWs(); rota(); aviso = "Nome salvo."; } }
       else if (a === "del") conf = "c" + i;
       else if (a === "tudo") conf = "tudo";
+      else if (a === "conta") conf = "conta";
+      else if (a === "excluir-conta") { apagaConta(); return; }
       else if (a === "nao") conf = null;
       else if (a === "sim") {
         if (conf === "tudo") { CHAVES_CART.forEach(function (k) { try { localStorage.removeItem(k); } catch (x) { } }); location.hash = "#/carteira"; location.reload(); return; }

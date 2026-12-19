@@ -4,6 +4,8 @@
 (function(){ try { if (!document.documentElement.classList.contains('largo')) return; var s=document.getElementById('setores'), t=document.querySelector('.tres.solto'); if (!s||!t||s.parentNode.className==='col-set') return; var d=document.createElement('div'); d.className='col-set'; d.innerHTML='<div class="cab"><h3>Setores</h3></div>'; d.appendChild(s); t.appendChild(d); } catch(e){} })();
 /* cabeçalho e rodapé: o mesmo nas páginas do site e na área interna (no site de verdade vira componente do framework) */
 (function(){
+  /* escape de HTML: a única função do site (inclui aspas simples); as demais telas usam window.EU_ESC */
+  if (!window.EU_ESC) window.EU_ESC = function(x){ return String(x == null ? "" : x).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); };
   var C = window.EU_CFG || { home: "index.html", app: "app/index.html", aviso: window.EU_AVISO }; /* paginas sem valores de exemplo trocam a faixa */
   /* a tela do visitante nao mostra fornecedor de dados nem hora de coleta */
   if (C.aviso && /brapi|coletad/i.test(C.aviso)) C.aviso = "Site em construção · alguns números ainda são <b>exemplo</b>";
@@ -177,7 +179,7 @@
   function carteira(){ return '<div class="mg s" data-g="cart">' + a(ir("carteira"), "Carteira") + '<div class="drop dir">' + CART.map(function(i){ return a(ir(i[0]), i[1]); }).join("") + '</div></div>'; }
   /* quem já entrou vê o nome no lugar do botão Entrar (a sessão fica guardada no aparelho) */
   var USR = (function(){ try { var t = JSON.parse(localStorage.getItem("sb-trejgqstbpbcimofftcm-auth-token")); return t && t.user ? t.user : null; } catch(e){ return null; } })();
-  function esc(x){ return String(x).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+  var esc = window.EU_ESC;
   function contaMenu(){
     var nome = (USR.user_metadata && USR.user_metadata.nome) || String(USR.email || "").replace(/@.*/, "");
     var p = nome.split(/[\s._-]+/).filter(Boolean), ini = ((p[0] || "?").charAt(0) + (p[1] ? p[1].charAt(0) : "")).toUpperCase();

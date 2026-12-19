@@ -5,7 +5,7 @@
   var F = window.fmt, X = window.EU_ACOES, D = (window.CVM_BAL && window.CVM_BAL.empresas) || {};
   var COR = ["#17805E", "#3B6FB6"];
   var num = function (v, c) { return v.toLocaleString("pt-BR", { minimumFractionDigits: c, maximumFractionDigits: c }); };
-  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  var esc = window.EU_ESC;
   var div = function (a, b) { return a == null || !b ? null : a / b; };
   var pct = function (a, b) { var v = div(a, b); return v == null ? null : v * 100; };
   var dataBr = function (iso) { return iso ? iso.slice(8, 10) + "/" + iso.slice(5, 7) + "/" + iso.slice(0, 4) : ""; };

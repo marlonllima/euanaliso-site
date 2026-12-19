@@ -3,7 +3,7 @@
    Com a página aberta, busca o arquivo de novo a cada 5 minutos. */
 (function () {
   var F = { tema: "", fonte: "", q: "", per: "hoje", dia: "", por: 12, pag: 1 }, pedido = false, falhou = false, destaque = null;
-  var esc = function (s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); };
+  var esc = window.EU_ESC;
   var semAcento = function (s) { return String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); };
   var ymd = function (d) { return d.toLocaleDateString("sv-SE", { timeZone: "America/Sao_Paulo" }); };
   var soma = function (iso, n) { var d = new Date(iso + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };

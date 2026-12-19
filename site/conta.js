@@ -24,7 +24,8 @@
       function cria() { sb = window.supabase.createClient(URL_SB, CHAVE); ok(sb); }
       if (window.supabase) return cria();
       var s = document.createElement("script");
-      s.src = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js";
+      s.src = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js";
+      s.integrity = "sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o"; s.crossOrigin = "anonymous"; /* arquivo travado: se o CDN mudar um byte, o navegador recusa */
       s.onload = cria; s.onerror = no; document.head.appendChild(s);
     });
   }
@@ -94,6 +95,24 @@
   }).catch(function () { return EU.logado; })).then(function (ok) {
     return ok;
   });
+
+  /* exclusão da conta (direito do titular, LGPD): a função excluir_minha_conta no Supabase apaga a carteira e o usuário.
+     A chave de administrador não existe aqui: a função roda no servidor e só age sobre quem está logado. */
+  EU.excluirConta = function (confirmacao) {
+    var antes = sincronizado;
+    clearTimeout(espera); sincronizado = false; /* nada mais sobe para a conta enquanto ela é apagada */
+    return cliente().then(function (c) {
+      return c.rpc("excluir_minha_conta", { confirmacao: String(confirmacao || "") }).then(function (r) {
+        if (r.error) throw r.error;
+        return c.auth.signOut({ scope: "local" }).catch(function () { });
+      });
+    }).then(function () {
+      EU.logado = false; EU.usuario = null;
+      CHAVES.forEach(function (k) { try { origRem.call(ls, k); } catch (e) { } });
+      try { Object.keys(ls).filter(function (k) { return k.indexOf("sb-") === 0; }).forEach(function (k) { origRem.call(ls, k); }); } catch (e) { }
+      return true;
+    }, function (e) { sincronizado = antes; throw e; });
+  };
 
   EU.sair = function () {
     return cliente().then(function (c) { return c.auth.signOut(); }).catch(function () { }).then(function () {
