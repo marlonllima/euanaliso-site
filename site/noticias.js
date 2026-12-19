@@ -1,5 +1,11 @@
-/* coletado pela brapi.dev em 2026-12-19T09:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-19T10:40-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "Mercado vê alívio parcial com BC, mas segue apreensivo com novas indicações",
+  "link": "https://valor.globo.com/financas/intraday/post/2026/12/a-persistente-apreensao-na-faria-lima-com-as-indicacoes-ao-bc.ghtml",
+  "quando": "19/12 10:02",
+  "fonte": "Valor Econômico"
+ },
  {
   "t": "Arrecadação e contas externas de sexta-feira (18) apontam PIB mais fraco",
   "link": "https://valor.globo.com/brasil/noticia/2026/12/19/analise-arrecadacao-e-contas-externas-sinalizam-pib-desacelerando.ghtml",
@@ -65,11 +71,5 @@ window.NOTICIAS = [
   "link": "https://timesbrasil.com.br/mundo/bloqueio-de-petroleo-dos-eua-agrava-crise-economica-e-afeta-turismo-em-cuba-pib-deve-cair-12-em-2026/",
   "quando": "18/12 17:45",
   "fonte": "Times Brasil"
- },
- {
-  "t": "Tesouro define leilões de títulos para 2027 e muda vencimentos de LTN, NTN-F e NTN-B",
-  "link": "https://www.infomoney.com.br/onde-investir/tesouro-divulga-cronograma-de-leiloes-de-titulos-para-2027-veja-nova-prateleira/",
-  "quando": "18/12 17:41",
-  "fonte": "InfoMoney"
  }
 ];
