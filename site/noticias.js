@@ -1,7 +1,7 @@
-/* coletado pela brapi.dev em 2026-12-19T08:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-19T09:40-03:00 */
 window.NOTICIAS = [
  {
-  "t": "Arrecadação e contas externas reforçam sinais de desaceleração do PIB brasileiro",
+  "t": "Arrecadação e contas externas de sexta-feira (18) apontam PIB mais fraco",
   "link": "https://valor.globo.com/brasil/noticia/2026/12/19/analise-arrecadacao-e-contas-externas-sinalizam-pib-desacelerando.ghtml",
   "quando": "19/12 08:20",
   "fonte": "Valor Econômico"
