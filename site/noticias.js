@@ -1,5 +1,17 @@
-/* coletado pela brapi.dev em 2026-12-19T15:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-19T17:40-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "Selic a 13,75% perde aperto com inflação esperada em 5,5%",
+  "link": "https://www.estadao.com.br/economia/alexandre-schwartsman/a-elevacao-das-expectativas-de-inflacao-desafia-a-politica-monetaria/",
+  "quando": "19/12 17:00",
+  "fonte": "Estadão"
+ },
+ {
+  "t": "Novos tributos da reforma só valem em 1º de março de 2027, se o STF homologar",
+  "link": "https://g1.globo.com/economia/noticia/2026/12/19/reforma-tributaria-governo-acolhe-pedido-de-confederacoes-e-vai-propor-que-novo-imposto-federal-sobre-consumo-comece-em-1o-de-marco.ghtml",
+  "quando": "19/12 15:35",
+  "fonte": "g1"
+ },
  {
   "t": "Congresso colombiano aprova ajuste de 2,3% do PIB para 2027",
   "link": "https://valor.globo.com/mundo/noticia/2026/12/19/congresso-da-colmbia-aprova-lei-fiscal-insuficiente-para-equilibrar-contas-pblicas.ghtml",
@@ -59,17 +71,5 @@ window.NOTICIAS = [
   "link": "https://www.estadao.com.br/economia/congresso-aprova-21-medidas-em-uma-semana-diminuindo-potencia-do-pacote-de-ajuste-fiscal/",
   "quando": "18/12 21:42",
   "fonte": "Estadão"
- },
- {
-  "t": "Dólar sobe 0,23% com juros dos EUA em 2027 e iene cai após BoJ",
-  "link": "https://www.infomoney.com.br/mercados/moedas-globais-dolar-sobe-com-aposta-de-juros-mais-altos-em-2027-iene-perde-forca/",
-  "quando": "18/12 18:56",
-  "fonte": "InfoMoney"
- },
- {
-  "t": "R$ 7 mil: teto para repassar dinheiro recebido à noite e no fim de semana vale em 2027",
-  "link": "https://valor.globo.com/financas/noticia/2026/12/18/bc-cria-trava-de-segurana-para-dinheiro-que-entra-na-conta-em-horrio-noturno-em-fim-de-semana-e-feriado.ghtml",
-  "quando": "18/12 18:45",
-  "fonte": "Valor Econômico"
  }
 ];
