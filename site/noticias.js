@@ -1,5 +1,23 @@
-/* coletado pela brapi.dev em 2026-12-19T07:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-19T08:40-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "Arrecadação e contas externas reforçam sinais de desaceleração do PIB brasileiro",
+  "link": "https://valor.globo.com/brasil/noticia/2026/12/19/analise-arrecadacao-e-contas-externas-sinalizam-pib-desacelerando.ghtml",
+  "quando": "19/12 08:20",
+  "fonte": "Valor Econômico"
+ },
+ {
+  "t": "Valor de mercado da B3 sobe 16,73% e perde para a inflação",
+  "link": "https://www.moneytimes.com.br/bolsa-brasileira-fica-mais-concentrada-e-perde-valor-real-durante-o-terceiro-mandato-de-lula/",
+  "quando": "19/12 08:00",
+  "fonte": "Money Times"
+ },
+ {
+  "t": "Lei cobra 5% de IR sobre LCIs e LCAs; Copom mantém tom neutro sobre Selic",
+  "link": "https://www.infomoney.com.br/onde-investir/ir-sobre-lcis-e-lcas-ata-do-copom-e-queda-da-nvidia-veja-os-destaques-da-semana/",
+  "quando": "19/12 08:00",
+  "fonte": "InfoMoney"
+ },
  {
   "t": "Instituições projetam dólar entre R$ 5,30 e R$ 6,00 no fim de 2027",
   "link": "https://www.infomoney.com.br/economia/dolar-em-2027-projecoes-bancos-cambio/",
@@ -53,23 +71,5 @@ window.NOTICIAS = [
   "link": "https://www.infomoney.com.br/onde-investir/tesouro-divulga-cronograma-de-leiloes-de-titulos-para-2027-veja-nova-prateleira/",
   "quando": "18/12 17:41",
   "fonte": "InfoMoney"
- },
- {
-  "t": "Dívida pública do México atinge 57,4% do PIB, recorde em 35 anos",
-  "link": "https://g1.globo.com/economia/noticia/2026/12/18/como-divida-recorde-do-mexico-se-compara-a-do-brasil-e-outros-paises-da-america-latina.ghtml",
-  "quando": "18/12 17:25",
-  "fonte": "g1"
- },
- {
-  "t": "Real segura R$ 5,659 e fecha semana em queda de 1,59% mesmo com dólar firme lá fora",
-  "link": "https://valor.globo.com/financas/noticia/2026/12/18/dolar-a-vista-cai-16percent-na-semana-com-ajustes-de-fim-de-ano-e-ajuda-do-petroleo.ghtml",
-  "quando": "18/12 17:24",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "Banco Central da Colômbia surpreende e eleva juros para 12,50%",
-  "link": "https://valor.globo.com/financas/noticia/2026/12/18/bc-da-colmbia-eleva-taxa-de-juros-de-referncia-em-025-ponto-percentual-para-1250-pontos-percentuais.ghtml",
-  "quando": "18/12 16:41",
-  "fonte": "Valor Econômico"
  }
 ];
