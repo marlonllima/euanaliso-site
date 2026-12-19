@@ -80,27 +80,39 @@
     var comFoto = resto.filter(function (n) { return n.img; }), meio = comFoto.slice(0, 2);
     resto = resto.filter(function (n) { return meio.indexOf(n) < 0; });
     /* sem matéria própria do dia para os cartões, usa as manchetes do dia (foto real do assunto, link para o veículo) */
-    var externos = [], nExtras = 0, outras = [];
+    var externos = [], outras = [];
     if (soMercado && meio.length < 2) {
       /* primeiro os temas de peso (juros, inflação, câmbio, fiscal); o Ibovespa já é o destaque grande */
       var peso = function (n) { return /selic|juros|copom|infla|ipca|d[oó]lar|c[aâ]mbio|petr[oó]leo|\bfed\b|tesouro|pib|fiscal/i.test(n.t) ? 0 : /ibovespa|bolsa/i.test(n.t) ? 2 : 1; };
       externos = manchetes.map(function (n, i) { return { n: n, i: i }; }).sort(function (a, b) { return peso(a.n) - peso(b.n) || a.i - b.i; })
         .slice(0, 2 - meio.length).map(function (x) { return x.n; });
       /* tela larga: as demais manchetes do mesmo dia (fora do filtro de tema, sem política) viram mais dois cartões e mais itens em Últimas */
-      var ja = externos.length, dia = diaDoDestaque();
+      var dia = diaDoDestaque();
       outras = (window.NOTICIAS || []).filter(function (n) { return n.quando.slice(0, 5) === dia && !POLITICA.test(n.t) && manchetes.indexOf(n) < 0 && externos.indexOf(n) < 0; });
-      externos = externos.concat(outras.slice(0, 2));
-      outras = outras.slice(2);
-      nExtras = externos.length - ja;
       manchetes = manchetes.filter(function (n) { return externos.indexOf(n) < 0; });
     }
     var pequenas = resto.slice(0, 2), ultimas = resto.slice(2, 6);
+    /* tela larga: todas as notícias viram cartões do mesmo tamanho, em fileiras de três (a quarta coluna fica para as Últimas).
+       Nenhum cartão manda na altura dos outros; o que passa de uma fileira cheia vai para as Últimas. */
+    var largos = pequenas.map(function (n) { return { n: n, int: 1 }; }).concat(outras.map(function (n) { return { n: n }; }));
+    var baseN = 1 + meio.length + externos.length;
+    var alvo = Math.min(9, Math.floor((baseN + largos.length) / 3) * 3); if (alvo < baseN) alvo = baseN;
+    largos = largos.slice(0, Math.max(0, alvo - baseN));
+    var usadas = largos.map(function (x) { return x.n; });
+    outras = outras.filter(function (n) { return usadas.indexOf(n) < 0; });
+    var linhas = Math.max(1, Math.ceil((baseN + largos.length) / 3));
+    var cartaoLargo = function (x) {
+      var n = x.n;
+      return x.int ? '<a class="dst-c so-largo"' + go(n) + ">" + capa(n) + rotulo(n) + "<b>" + esc(n.t) + "</b></a>"
+        : '<a class="dst-c so-largo" href="' + esc(n.link) + '" target="_blank" rel="noopener noreferrer">' + capa({ t: n.t, cat: n.fonte, ext: 1 }) + '<span class="rot">' + esc(n.fonte) + "</span><b>" + esc(n.t) + "</b></a>";
+    };
     return '<div class="dst"><div class="dst-a"><a class="dst-g"' + go(grande) + ">" + capa(grande, "g") + rotulo(grande) + "<h3>" + esc(grande.t) + "</h3><p>" + esc(grande.resumo) + "</p></a>" +
       (pequenas.length ? '<div class="dst-p">' + pequenas.map(function (n) { return "<a" + go(n) + ">" + rotulo(n) + "<b>" + esc(n.t) + "</b></a>"; }).join("") + "</div>" : "") + "</div>" +
       '<div class="dst-b">' + meio.map(function (n) { return '<a class="dst-c"' + go(n) + ">" + capa(n) + rotulo(n) + "<b>" + esc(n.t) + "</b></a>"; }).join("") +
-        externos.map(function (n, i) { return '<a class="dst-c' + (i >= externos.length - nExtras ? " so-largo" : "") + '" href="' + esc(n.link) + '" target="_blank" rel="noopener noreferrer">' + capa({ t: n.t, cat: n.fonte, ext: 1 }) + '<span class="rot">' + esc(n.fonte) + "</span><b>" + esc(n.t) + "</b></a>"; }).join("") + "</div>" +
-      (manchetes.length ? '<div class="dst-u txt"><h4>Últimas</h4>' + manchetes.map(function (n, i) { return '<a href="' + esc(n.link) + '" target="_blank" rel="noopener noreferrer"><span><b>' + esc(n.t) + "</b><small>" + esc(n.fonte) + ", " + esc(n.quando.replace(" ", ", ")) + "</small></span></a>"; }).join("") + outras.slice(0, 7).map(function (n) { return '<a class="so-largo" href="' + esc(n.link) + '" target="_blank" rel="noopener noreferrer"><span><b>' + esc(n.t) + "</b><small>" + esc(n.fonte) + ", " + esc(n.quando.replace(" ", ", ")) + "</small></span></a>"; }).join("")
-        : '<div class="dst-u"><h4>Últimas</h4>' + ultimas.map(function (n) { return "<a" + go(n) + ">" + capa(n, "m") + "<span><b>" + esc(n.t) + "</b><small>" + quando(n.iso) + "</small></span></a>"; }).join("")) + "</div></div>";
+        externos.map(function (n) { return '<a class="dst-c" href="' + esc(n.link) + '" target="_blank" rel="noopener noreferrer">' + capa({ t: n.t, cat: n.fonte, ext: 1 }) + '<span class="rot">' + esc(n.fonte) + "</span><b>" + esc(n.t) + "</b></a>"; }).join("") +
+        largos.map(cartaoLargo).join("") + "</div>" +
+      (manchetes.length ? '<div class="dst-u txt" style="--lin:' + linhas + '"><h4>Últimas</h4>' + manchetes.map(function (n, i) { return '<a href="' + esc(n.link) + '" target="_blank" rel="noopener noreferrer"><span><b>' + esc(n.t) + "</b><small>" + esc(n.fonte) + ", " + esc(n.quando.replace(" ", ", ")) + "</small></span></a>"; }).join("") + outras.slice(0, 7).map(function (n) { return '<a class="so-largo" href="' + esc(n.link) + '" target="_blank" rel="noopener noreferrer"><span><b>' + esc(n.t) + "</b><small>" + esc(n.fonte) + ", " + esc(n.quando.replace(" ", ", ")) + "</small></span></a>"; }).join("")
+        : '<div class="dst-u" style="--lin:' + linhas + '"><h4>Últimas</h4>' + ultimas.map(function (n) { return "<a" + go(n) + ">" + capa(n, "m") + "<span><b>" + esc(n.t) + "</b><small>" + quando(n.iso) + "</small></span></a>"; }).join("")) + "</div></div>";
   }
 
   function grade(base, ini) {
