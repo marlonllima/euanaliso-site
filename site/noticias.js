@@ -1,5 +1,11 @@
-/* coletado pela brapi.dev em 2026-12-19T14:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-19T15:40-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "Congresso colombiano aprova ajuste de 2,3% do PIB para 2027",
+  "link": "https://valor.globo.com/mundo/noticia/2026/12/19/congresso-da-colmbia-aprova-lei-fiscal-insuficiente-para-equilibrar-contas-pblicas.ghtml",
+  "quando": "19/12 14:41",
+  "fonte": "Valor Econômico"
+ },
  {
   "t": "Durigan aponta três focos de resistência ao ajuste fiscal no governo",
   "link": "https://timesbrasil.com.br/brasil/durigan-afirma-que-pressoes-empresariais-e-resistencia-da-esquerda-impediram-ajuste-fiscal-mais-rigoroso/",
@@ -64,12 +70,6 @@ window.NOTICIAS = [
   "t": "R$ 7 mil: teto para repassar dinheiro recebido à noite e no fim de semana vale em 2027",
   "link": "https://valor.globo.com/financas/noticia/2026/12/18/bc-cria-trava-de-segurana-para-dinheiro-que-entra-na-conta-em-horrio-noturno-em-fim-de-semana-e-feriado.ghtml",
   "quando": "18/12 18:45",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "Bolívia sanciona marco de investimentos com crédito tributário de até 50%",
-  "link": "https://valor.globo.com/mundo/noticia/2026/12/18/bolvia-aprova-lei-de-investimentos-para-atrair-capital-privado.ghtml",
-  "quando": "18/12 18:00",
   "fonte": "Valor Econômico"
  }
 ];
