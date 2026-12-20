@@ -118,3 +118,10 @@
 .nl-lista .nl-t{font-size:18px}
 .capa>i{position:absolute;right:8px;bottom:8px;max-width:calc(100% - 16px);font-style:normal;font-size:12px;color:#fff;background:rgba(0,0,0,.55);border-radius:99px;padding:2px 9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:520px){.nl-lista .nl-f{flex-basis:104px}.nl-lista .nl-v{width:104px;height:78px}.nl-lista .nl-t{font-size:14px}}
+/* pagina da materia: coluna de leitura de 800 px e foto na proporcao original (1200x630), sem cortar */
+@media(min-width:981px){
+.mat-pg:has(.mat-lat){grid-template-columns:minmax(0,800px) 300px;justify-content:center;max-width:none}
+main.mat-pg:not(:has(.mat-lat)){display:grid;grid-template-columns:minmax(0,800px);justify-content:center;max-width:none}
+}
+.mat figure .capa:has(img){aspect-ratio:auto;max-width:1200px}
+.mat figure .capa:has(img) img{height:auto;object-fit:initial}

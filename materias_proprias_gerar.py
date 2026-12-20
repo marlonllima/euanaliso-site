@@ -156,7 +156,7 @@ def pagina(m):
 <link rel="icon" type="image/svg+xml" href="../../assets/icone-app-escuro.svg">
 <link rel="apple-touch-icon" href="../../assets/favicon.png">
 <link rel="stylesheet" href="../../site.css">
-<link rel="stylesheet" href="../../materias.css">
+<link rel="stylesheet" href="../../materias.css?v=2">
 <style>
 {CSS}</style>
 <link rel="stylesheet" href="../../padrao.css?v=52">
