@@ -15,7 +15,7 @@ window.EX = {
     {t:"EMBJ3", n:"Embraer ON",        cl:"acoes", s:"Aeroespacial",    p:68.30, c:3.65,  dy:0.9,  pl:21.0, pvp:4.8, roe:22.1, vm:"50 bi"},
     {t:"GGBR4", n:"Gerdau PN",         cl:"acoes", s:"Siderurgia",      p:19.10, c:-3.16, dy:7.0,  pl:9.9,  pvp:0.9, roe:9.5,  vm:"38 bi"},
     {t:"KNCR11",n:"Kinea Rendimentos", cl:"fiis",  s:"Papel (CRI)",     p:103.20,c:-0.10, dy:12.1, pl:null, pvp:1.00,roe:null, vm:"6,3 bi"},
-    {t:"HGLG11",n:"CSHG Logística",    cl:"fiis",  s:"Logística",       p:156.40,c:-0.45, dy:8.6,  pl:null, pvp:0.95,roe:null, vm:"5,1 bi"},
+    {t:"HGLG11",n:"Pátria Logística",    cl:"fiis",  s:"Logística",       p:156.40,c:-0.45, dy:8.6,  pl:null, pvp:0.95,roe:null, vm:"5,1 bi"},
     {t:"BTLG11",n:"BTG Logística",     cl:"fiis",  s:"Logística",       p:99.80, c:-0.20, dy:8.9,  pl:null, pvp:0.96,roe:null, vm:"4,2 bi"},
     {t:"MXRF11",n:"Maxi Renda",        cl:"fiis",  s:"Híbrido",         p:9.62,  c:-0.31, dy:12.6, pl:null, pvp:0.99,roe:null, vm:"3,0 bi"},
     {t:"XPML11",n:"XP Malls",          cl:"fiis",  s:"Shoppings",       p:108.50,c:-0.80, dy:9.1,  pl:null, pvp:0.94,roe:null, vm:"4,4 bi"},
