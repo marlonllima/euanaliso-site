@@ -125,7 +125,7 @@
       var soma = 0, peso = 0; Object.keys(emp).forEach(function (k) { var x = emp[k]; if (G8[nome].indexOf(x.s) >= 0) { soma += x.vm * x.d; peso += x.vm; } });
       return { n: nome, d: peso ? soma / peso : null };
     });
-    return G.ifix && typeof G.ifix.d === "number" ? l.concat({ n: "Fundos imobiliários", d: G.ifix.d }) : l;
+    return G.ifix && typeof G.ifix.d === "number" ? l.concat({ n: "FIIs", d: G.ifix.d }) : l;
   }
   $("setores").innerHTML = setores().map(function (x) { return "<div><span>" + x.n + '</span><b class="' + cor(x.d) + '">' + pc(x.d) + "</b></div>"; }).join("");
   poe("moedas", [["Dólar", "dolar", "$"], ["Euro", "euro", "€"], ["Libra", "libra", "£"], ["Franco suíço", "franco-suico", "Fr"], ["Dólar canadense", "dolar-canadense", "C$"]].filter(function (m) { return G[m[1]]; }).map(function (m) { return { i: m[2], n: m[0], v: "R$ " + n(G[m[1]].v, 2), d: G[m[1]].d }; }));

@@ -1,9 +1,9 @@
 /* Estilo da área interna (escala compacta: títulos 16-20 px, texto 12-13 px, menu 12 px, cartões planos sobre fundo cinza).
-   Tipografia da marca euanaliso (manual, seção 07): Manrope em tudo; JetBrains Mono 500 só em rótulos, tickers, datas e cabeçalhos de tabela, em caixa alta. */
-:root{--bg:#F4F5F7;--card:#fff;--ln:#E7E8EC;--tx:#1D1E22;--t2:#4A4C52;--mut:#7A7D86;--ac:#2D5A4C;--ac2:#6FA68F;--acbg:rgba(45,90,76,.09);--top:#15161A;--r:8px;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace}
+   Tipografia da marca euanaliso (manual, seção 07): Euanaliso Rounded em tudo; Euanaliso Rounded 500 só em rótulos, tickers, datas e cabeçalhos de tabela, em caixa alta. */
+:root{--bg:#F4F5F7;--card:#fff;--ln:#E7E8EC;--tx:#1D1E22;--t2:#4A4C52;--mut:#7A7D86;--ac:#2D5A4C;--ac2:#6FA68F;--acbg:rgba(45,90,76,.09);--top:#15161A;--r:8px;--mono:"Euanaliso Rounded",ui-monospace,Consolas,monospace}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--tx);font:500 13px/1.45 Manrope,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--tx);font:500 13px/1.45 Euanaliso Rounded,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 h1{font-size:20px;line-height:1.25;font-weight:700;margin:0;letter-spacing:-.02em}
 h3{font-size:14px;font-weight:700;margin:0;letter-spacing:-.01em}
@@ -28,7 +28,7 @@ h4{font-size:12px;font-weight:700;margin:0 0 8px;color:var(--t2)}
 .src{font:500 10px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
 .chip{display:inline-block;font:500 9.5px var(--mono);text-transform:uppercase;letter-spacing:.07em;padding:2px 8px;border-radius:999px}
 .chip.free{background:#E6F3EC;color:#1E6B49}.chip.pro{background:#E8EEFF;color:#3350C9}.chip.dep{background:#EEE;color:#666}
-.chip.f{background:#fff;border:1px solid var(--ln);color:var(--t2);font:500 12px Manrope,sans-serif;text-transform:none;letter-spacing:0;padding:4px 11px;margin:0 6px 6px 0}
+.chip.f{background:#fff;border:1px solid var(--ln);color:var(--t2);font:500 12px Euanaliso Rounded,sans-serif;text-transform:none;letter-spacing:0;padding:4px 11px;margin:0 6px 6px 0}
 .card{background:var(--card);border:1px solid var(--ln);border-radius:var(--r);margin-bottom:12px}
 .card>header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 16px;border-bottom:1px solid var(--ln)}
 .cb{padding:14px 16px}
@@ -113,12 +113,12 @@ a.tc:hover{border-color:var(--ac)}
 }
 /* seletor de carteira, abas e telas da carteira */
 .ws{padding:0;display:block;border:1px solid var(--ln);border-radius:8px;margin-bottom:8px;background:#fff}
-.wb{width:100%;display:flex;align-items:center;gap:8px;background:none;border:0;padding:7px 10px;cursor:pointer;text-align:left;font:500 12px Manrope,sans-serif;color:var(--tx)}
+.wb{width:100%;display:flex;align-items:center;gap:8px;background:none;border:0;padding:7px 10px;cursor:pointer;text-align:left;font:500 12px Euanaliso Rounded,sans-serif;color:var(--tx)}
 .wn{display:block;flex:1;min-width:0}.wn small{display:block;color:var(--mut);font:500 9.5px var(--mono);text-transform:uppercase;letter-spacing:.06em}.wn b{display:block;font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ws.open .chev{transform:rotate(45deg)}
 .wl{display:none;border-top:1px solid var(--ln);padding:4px}
 .ws.open .wl{display:block}
-.wo{display:block;width:100%;text-align:left;background:none;border:0;border-radius:6px;padding:7px 8px;cursor:pointer;font:500 12px Manrope,sans-serif;color:var(--t2)}
+.wo{display:block;width:100%;text-align:left;background:none;border:0;border-radius:6px;padding:7px 8px;cursor:pointer;font:500 12px Euanaliso Rounded,sans-serif;color:var(--t2)}
 .wo b{display:block;font-weight:700;color:var(--tx)}.wo small{display:block;color:var(--mut);font-size:12px}
 .wo:hover{background:#F4F5F7}.wo.on{background:var(--acbg)}.wo.on b{color:var(--ac)}.wo.add{color:var(--ac);font-weight:700}
 .cx{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 10px;font-size:12px}.cx b{font-size:14px;font-weight:700}.cx .wi{color:var(--mut)}
@@ -133,7 +133,7 @@ a.tc:hover{border-color:var(--ac)}
 @media(max-width:1100px){.kps.k4{grid-template-columns:repeat(2,minmax(0,1fr))}.rent{grid-template-columns:1fr}}
 .hid{display:none}
 .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
-input.inp,select.inp{width:100%;padding:0 10px;font:500 12px Manrope,sans-serif;color:var(--tx);outline:0}input.inp:focus,select.inp:focus{border-color:var(--ac2)}
+input.inp,select.inp{width:100%;padding:0 10px;font:500 12px Euanaliso Rounded,sans-serif;color:var(--tx);outline:0}input.inp:focus,select.inp:focus{border-color:var(--ac2)}
 .inp.fl{display:inline-block;line-height:30px;padding:0 12px;margin:0 8px 6px 0;color:var(--mut);min-width:180px;font-size:12px}
 
 /* página de Ações */
@@ -167,7 +167,7 @@ a.tile.dest:hover{border-color:var(--ac)}
 .dica b{display:block;font-size:14px}.dica span{color:#B9BCC6}
 .num{margin-top:8px}.num summary{font-size:12px;color:var(--ac);font-weight:700;cursor:pointer}
 .ft{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
-.ft input,.ft select{height:34px;border:1px solid var(--ln);border-radius:8px;padding:0 11px;font:500 12.5px Manrope,sans-serif;background:#fff;color:var(--tx)}
+.ft input,.ft select{height:34px;border:1px solid var(--ln);border-radius:8px;padding:0 11px;font:500 12.5px Euanaliso Rounded,sans-serif;background:#fff;color:var(--tx)}
 .ft input{flex:1;max-width:300px;min-width:180px}
 .tb th button{font:inherit;text-transform:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;white-space:nowrap}
 .tb th button:hover,.tb th[aria-sort] button{color:var(--ac)}
@@ -185,7 +185,7 @@ a.tile.dest:hover{border-color:var(--ac)}
 .kp small{display:block;color:var(--mut);font-size:12px}.kv{display:block;font-size:18px;font-weight:800;margin:2px 0;font-variant-numeric:tabular-nums}
 .fnav.fixa{position:sticky;top:90px;z-index:20;background:var(--bg);padding:8px 0;margin-bottom:4px}
 .tb-s td{padding:8px 12px}.tb-s td:first-child{min-width:110px}
-.form .inp{width:100%;padding:0 10px;font:600 13px Manrope,sans-serif;color:var(--tx)}
+.form .inp{width:100%;padding:0 10px;font:600 13px Euanaliso Rounded,sans-serif;color:var(--tx)}
 .res{margin-top:12px}.res>b{display:block;font-size:26px;font-weight:800;letter-spacing:-.02em}
 #cr{margin-top:12px}
 .ln{padding:3px 0;font-size:12px;align-items:baseline}.ln b{font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
@@ -227,8 +227,8 @@ button.chip.f{cursor:pointer}button.chip.f.on{background:var(--acbg);border-colo
 .filtros{display:flex;flex-wrap:wrap;gap:12px}
 .filtros fieldset{border:1px solid var(--ln);border-radius:8px;padding:6px 10px 10px;margin:0;display:flex;gap:6px}
 .filtros legend{font-size:12px;color:var(--mut);padding:0 4px}
-.filtros input{width:76px;height:30px;border:1px solid var(--ln);border-radius:6px;padding:0 8px;font:600 12px Manrope,sans-serif}
-.slots label{display:flex;align-items:center;gap:7px}.slots label i{width:12px;height:12px;border-radius:3px;flex:none}.slots select.inp{margin:0;min-width:150px;padding:0 8px;font:600 12.5px Manrope,sans-serif}
+.filtros input{width:76px;height:30px;border:1px solid var(--ln);border-radius:6px;padding:0 8px;font:600 12px Euanaliso Rounded,sans-serif}
+.slots label{display:flex;align-items:center;gap:7px}.slots label i{width:12px;height:12px;border-radius:3px;flex:none}.slots select.inp{margin:0;min-width:150px;padding:0 8px;font:600 12.5px Euanaliso Rounded,sans-serif}
 .tb-c td:first-child{min-width:120px}.tb-c th .atv{text-transform:none;letter-spacing:0}
 .tb-r th,.tb-r td{padding:6px 7px;text-align:center}.tb-r th:first-child,.tb-r td:first-child{text-align:left}.tb-r .dt{width:13px;height:13px}
 .tb-m th,.tb-m td{padding:7px 8px}.tb-m td:first-child,.tb-s.tb-m td:first-child{min-width:44px;font-weight:700}
@@ -333,16 +333,16 @@ details.faq p{margin:4px 0 4px;color:var(--t2)}
 @media(max-width:700px){.filtro-p{justify-content:flex-start}.filtro-p>span{width:100%}}
 
 /* ---------- ficha do ativo e acabamento geral (14/12/2026) ----------
-   Verde-pinheiro da marca na abertura, cartões claros por cima, números grandes em Manrope. */
+   Verde-pinheiro da marca na abertura, cartões claros por cima, números grandes em Euanaliso Rounded. */
 :root{--pinho:#143D30;--pinho2:#1D5341;--menta:#8FD6B4;--sobe:#12805C;--cai:#C4412F;--r:14px}
 .card{border-color:#E4E7E6;box-shadow:0 1px 2px rgba(16,40,32,.05)}
 .card>header{padding:14px 20px;border-bottom-color:#EEF0EF}
 .card>header h3{font-size:15.5px;font-weight:800;letter-spacing:-.015em}
 .cb{padding:18px 20px}
-.tb th{font:700 11px Manrope,"Segoe UI",sans-serif;text-transform:none;letter-spacing:0;color:var(--mut)}
+.tb th{font:700 11px Euanaliso Rounded,"Segoe UI",sans-serif;text-transform:none;letter-spacing:0;color:var(--mut)}
 .tb td{border-bottom-color:#EFF1F0}
 .tb tbody tr:hover td{background:#F7FAF9}
-.chip.free,.chip.pro,.chip.dep{font:700 10.5px Manrope,sans-serif;text-transform:none;letter-spacing:0}
+.chip.free,.chip.pro,.chip.dep{font:700 10.5px Euanaliso Rounded,sans-serif;text-transform:none;letter-spacing:0}
 .crumb{font-size:12px}
 
 /* abertura */
@@ -353,7 +353,7 @@ details.faq p{margin:4px 0 4px;color:var(--t2)}
 .fh h1{font-size:26px;font-weight:800;color:#fff;letter-spacing:-.025em}
 .fh .mut,.fh .fh-sub{color:#B9D3C8;font-size:14px}
 .fh-sub{margin-top:5px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
-.fh .tk,.fh h1 .tk{font:800 12px Manrope,sans-serif;letter-spacing:.02em;color:var(--pinho);background:var(--menta);padding:3px 9px;border-radius:7px}
+.fh .tk,.fh h1 .tk{font:800 12px Euanaliso Rounded,sans-serif;letter-spacing:.02em;color:var(--pinho);background:var(--menta);padding:3px 9px;border-radius:7px}
 .fh .px{margin-left:auto;text-align:right;line-height:1.25}
 .fh .preco{display:block;font-size:40px;font-weight:800;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
 .fh .preco+.pc,.fh .fh-dia .pc{font-weight:800;font-size:14px;padding:3px 9px;border-radius:99px;background:#fff}
@@ -383,16 +383,16 @@ details.faq p{margin:4px 0 4px;color:var(--t2)}
 
 /* gráficos */
 .vlg b{font-size:30px}.vlg{margin-bottom:10px}
-.pl .gd line{stroke:#EBEEED}.pl .gd text{font:600 10.5px Manrope,sans-serif}
+.pl .gd line{stroke:#EBEEED}.pl .gd text{font:600 10.5px Euanaliso Rounded,sans-serif}
 .pl .ln1{stroke-width:2.4}
-.pl .ext{fill:var(--t2);font:700 10.5px Manrope,sans-serif}
-.pl .tag text{fill:#fff;font:800 11px Manrope,sans-serif}
+.pl .ext{fill:var(--t2);font:700 10.5px Euanaliso Rounded,sans-serif}
+.pl .tag text{fill:#fff;font:800 11px Euanaliso Rounded,sans-serif}
 .pl .cur{stroke:#7F8A86}
 .dica{width:auto;white-space:nowrap;background:#10241D;border-radius:10px;padding:7px 11px;box-shadow:0 8px 20px -8px rgba(0,0,0,.45)}
 .dica span{display:block;color:#A8C4B8;font-size:12px}.dica b{font-size:14px;font-variant-numeric:tabular-nums}
 .dica b i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px}
 .per{background:#F0F3F1;border-radius:99px;padding:3px}
-.per button{font:700 11.5px Manrope,sans-serif;border-radius:99px;padding:5px 11px;color:var(--mut)}
+.per button{font:700 11.5px Euanaliso Rounded,sans-serif;border-radius:99px;padding:5px 11px;color:var(--mut)}
 .per button.on{background:var(--pinho);color:#fff}
 .faixa12{display:grid;grid-template-columns:auto minmax(80px,1fr) auto;gap:16px;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid #EEF0EF}
 .faixa12 small{display:block;color:var(--mut);font-size:12px}.faixa12 b{font-size:14px;font-variant-numeric:tabular-nums}
@@ -428,7 +428,7 @@ details.faq p{margin:4px 0 4px;color:var(--t2)}
 .bars i{width:min(56px,72%);border-radius:8px 8px 0 0;background:linear-gradient(180deg,#2F8065,#1D5341)}
 .bars>div:last-child i{background:linear-gradient(180deg,#8FD6B4,#4FAF89)}
 .bars>div:hover i{background:var(--menta)}
-.bars b{font-size:12px;font-weight:800}.bars small{font:600 11px Manrope,sans-serif}
+.bars b{font-size:12px;font-weight:800}.bars small{font:600 11px Euanaliso Rounded,sans-serif}
 .divs .kps{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:12px}
 .divs .kv{color:var(--sobe)}
 .meses div{border-radius:10px;padding:10px 2px}.meses div.on{background:var(--pinho);border-color:var(--pinho);color:#fff}
@@ -483,7 +483,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 @media(min-width:861px){.tb.tb-a th,.tb.tb-a th button{white-space:normal}.tb.tb-a th button{text-align:inherit}.tb.tb-a th{vertical-align:bottom}.tb.tb-a :is(th,td){padding-left:9px;padding-right:9px}}
 
 /* ---------- imposto de renda da carteira ---------- */
-.chip.ir-v{background:#FBEAE7;color:#A8382A;font:700 10.5px Manrope,sans-serif;text-transform:none;letter-spacing:0}
+.chip.ir-v{background:#FBEAE7;color:#A8382A;font:700 10.5px Euanaliso Rounded,sans-serif;text-transform:none;letter-spacing:0}
 .ir-c .fx .tr i{background:var(--cai)}
 .ir-d{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin:14px 0;align-items:start}
 .ir-b{display:flex;gap:8px;flex-wrap:wrap}
@@ -564,11 +564,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .dtc-p[hidden]{display:none}
 .dtc-h{display:flex;align-items:center;gap:6px;margin-bottom:10px}
 .dtc-h button{flex:none;width:30px;height:30px;border:1px solid var(--ln);background:#fff;border-radius:8px;font-size:16px;line-height:1;color:var(--tx);cursor:pointer}.dtc-h button:disabled{opacity:.35;cursor:default}
-.dtc-h select{flex:1;min-width:0;height:30px;border:1px solid var(--ln);border-radius:8px;background:#fff;font:500 12.5px Manrope,sans-serif;color:var(--tx);padding:0 4px;text-transform:capitalize}.dtc-h select[data-a]{flex:none;width:68px}
+.dtc-h select{flex:1;min-width:0;height:30px;border:1px solid var(--ln);border-radius:8px;background:#fff;font:500 12.5px Euanaliso Rounded,sans-serif;color:var(--tx);padding:0 4px;text-transform:capitalize}.dtc-h select[data-a]{flex:none;width:68px}
 .dtc-s,.dtc-g{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}.dtc-s{margin-bottom:4px;color:var(--mut);font-size:12px}
-.dtc-g button{height:32px;border:0;border-radius:8px;background:none;font:500 13px Manrope,sans-serif;color:var(--tx);cursor:pointer}.dtc-g button:hover:not(:disabled){background:#EEF0F2}
+.dtc-g button{height:32px;border:0;border-radius:8px;background:none;font:500 13px Euanaliso Rounded,sans-serif;color:var(--tx);cursor:pointer}.dtc-g button:hover:not(:disabled){background:#EEF0F2}
 .dtc-g button.hj{box-shadow:inset 0 0 0 1px var(--ac2)}.dtc-g button.on{background:var(--ac);color:#fff}.dtc-g button:disabled{color:#C3C8CC;cursor:default}
-.dtc-f{margin-top:8px;padding-top:8px;border-top:1px solid var(--ln);text-align:center}.dtc-f button{border:0;background:none;font:600 12.5px Manrope,sans-serif;color:var(--ac);cursor:pointer;padding:4px 10px;border-radius:6px}.dtc-f button:hover{background:#EEF0F2}
+.dtc-f{margin-top:8px;padding-top:8px;border-top:1px solid var(--ln);text-align:center}.dtc-f button{border:0;background:none;font:600 12.5px Euanaliso Rounded,sans-serif;color:var(--ac);cursor:pointer;padding:4px 10px;border-radius:6px}.dtc-f button:hover{background:#EEF0F2}
 .limpo .main .form.lan .inp{background:#fff;border-color:#C9CED4;font-weight:500;color:var(--tx)}.limpo .main .form.lan .inp::placeholder{color:#9AA0A8;font-weight:400}
 .limpo .main .form.lan .inp:focus{border-color:var(--ac);box-shadow:0 0 0 3px rgba(45,90,76,.14)}
 /* Meus ativos: rentabilidade em etiqueta (fundo e número coloridos) com seta de triângulo simples, e lápis para editar o preço médio */
@@ -588,7 +588,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .pmx-o>span{flex:1;display:flex;flex-direction:column;gap:2px;font-size:14px}.pmx-o small{color:var(--mut);font-size:12px}
 .pmx-o>em{font-style:normal;font-weight:700;background:#F3F4F6;border-radius:8px;padding:9px 14px;font-size:14px}
 .pmx-in{display:flex;align-items:stretch;padding:0!important;overflow:hidden;background:#fff!important;border:1px solid var(--ln)}.pmx-in s{text-decoration:none;background:#F3F4F6;padding:9px 11px;font-weight:600;color:var(--mut)}
-.pmx-in input{border:0;outline:0;width:96px;padding:0 10px;font:600 14px Manrope,sans-serif;color:var(--tx);background:#fff}
+.pmx-in input{border:0;outline:0;width:96px;padding:0 10px;font:600 14px Euanaliso Rounded,sans-serif;color:var(--tx);background:#fff}
 .pmx-m{margin:0 22px;min-height:18px;color:#B3261E;font-weight:600;font-size:14px}.pmx-m:empty{display:block}
 .pmx footer{display:flex;align-items:center;justify-content:space-between;padding:12px 22px 16px}
 @media(max-width:560px){.pmx-a{grid-template-columns:1fr 1fr}.pmx-a>span:first-child{grid-column:1/-1}}

@@ -150,16 +150,13 @@ def pagina(m):
 <meta name="twitter:title" content="{esc(titulo_tag)}">
 <meta name="twitter:description" content="{esc(meta)}">
 <meta name="twitter:image" content="{esc(imagem)}">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap">
 <link rel="icon" type="image/svg+xml" href="../../assets/icone-app-escuro.svg">
 <link rel="apple-touch-icon" href="../../assets/favicon.png">
 <link rel="stylesheet" href="../../site.css">
 <link rel="stylesheet" href="../../materias.css">
 <style>
 {CSS}</style>
-<link rel="stylesheet" href="../../padrao.css?v=49">
+<link rel="stylesheet" href="../../padrao.css?v=50">
 <link rel="stylesheet" href="../../limpo.css?v=12">
 <script type="application/ld+json">{ld_txt}</script>
 </head>
@@ -180,7 +177,7 @@ def pagina(m):
 <div id="rodape"></div>
 <script src="../../dados.js"></script>
 <script>window.EU_CFG = {{ base: "../../", home: "index.html", app: "../../app/index.html", aviso: "Site em construção" }};</script>
-<script src="../../layout.js?v=25"></script>
+<script src="../../layout.js?v=26"></script>
 </body>
 </html>
 """

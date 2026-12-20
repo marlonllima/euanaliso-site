@@ -35,7 +35,7 @@
   }
 
   root.innerHTML = '<style>' + `
-:host{display:block;--ink:#111214;--stone:#6B7280;--line:#E8ECEA;--bg:#F3F5F4;--g:#2D5A4C;--up:#17805E;--dn:#C0392B;--f:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif}
+:host{display:block;--ink:#111214;--stone:#6B7280;--line:#E8ECEA;--bg:#F3F5F4;--g:#2D5A4C;--up:#17805E;--dn:#C0392B;--f:'Euanaliso Rounded',system-ui,-apple-system,'Segoe UI',sans-serif}
 *{box-sizing:border-box}
 /* três colunas iguais: o gráfico ocupa 2, e Setores fica do mesmo tamanho de Maiores altas */
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}

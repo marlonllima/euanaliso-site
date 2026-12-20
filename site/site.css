@@ -1,11 +1,11 @@
-/* euanaliso · site público (protótipo) · marca: preto + musgo, Manrope + JetBrains Mono nos rótulos */
+/* euanaliso · site público (protótipo) · marca: preto + musgo, Euanaliso Rounded + Euanaliso Rounded nos rótulos */
 @import url(topo.css);
 :root{
   --ink:#111214; --ink2:#2A2C31; --stone:#6B7280; --line:#E3E6EA; --paper:#FFFFFF; --soft:#F5F7F6;
   --dk:#15161A; --dk2:#1D1F25; --dkline:#2A2C33;
   --musgo:#2D5A4C; --musgo2:#6FA68F; --musgo-bg:#E8F1EC;
   --pos:#1A7D52; --neg:#C2412D; --ouro:#B08468;
-  --r:14px; --f:'Manrope','Segoe UI',system-ui,sans-serif; --m:'JetBrains Mono',ui-monospace,monospace;
+  --r:14px; --f:'Euanaliso Rounded','Segoe UI',system-ui,sans-serif; --m:'Euanaliso Rounded',ui-monospace,monospace;
   --w:1180px;
 }
 *{box-sizing:border-box}

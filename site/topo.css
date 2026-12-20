@@ -1,12 +1,12 @@
 /* cabeçalho único do euanaliso: site e área interna */
 #topo{display:contents}
 header.top{--ink:#111214;--ink2:#2A2C31;--stone:#6B7280;--line:#E3E6EA;--soft:#F5F7F6;--dk:#15161A;--musgo:#2D5A4C;--musgo2:#6FA68F;--musgo-bg:#E8F1EC;--pos:#1A7D52;--neg:#C2412D;
-  font:400 16px/1.5 'Manrope','Segoe UI',system-ui,sans-serif;color:var(--ink);height:auto;display:block;padding:0}
+  font:400 16px/1.5 'Euanaliso Rounded','Segoe UI',system-ui,sans-serif;color:var(--ink);height:auto;display:block;padding:0}
 .proto{background:#E8F1EC;color:#2D5A4C;font-size:12px;text-align:center;padding:6px 12px;border-bottom:1px solid #CBE0D4}
 header.top .w{max-width:1180px;margin:0 auto;padding:0 24px}
 header.top a{color:inherit;text-decoration:none}
 header.top .logo{width:auto;padding:0;flex:none}
-header.top .btn{display:inline-flex;align-items:center;justify-content:center;padding:11px 20px;height:auto;border-radius:12px;font:700 14.5px 'Manrope',sans-serif;border:1px solid transparent}
+header.top .btn{display:inline-flex;align-items:center;justify-content:center;padding:11px 20px;height:auto;border-radius:12px;font:700 14.5px 'Euanaliso Rounded',sans-serif;border:1px solid transparent}
 header.top .btn.p{background:var(--musgo);color:#fff}
 header.top .btn.p:hover{background:#244A3E}
 header.top .btn.o{border-color:var(--line);background:#fff;color:var(--ink)}
@@ -46,7 +46,7 @@ header.top .drop a{display:block;padding:8px 12px;border-radius:9px;font-size:14
 header.top .drop a:hover{background:var(--musgo-bg);color:var(--musgo)}
 header.top .nav nav>.mg.aqui>a{background:var(--musgo-bg);color:var(--musgo)}
 header.top .bsc{flex:none;width:165px;max-width:165px}
-header.top .bsc input{width:100%;height:40px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:0 12px;font:500 13.5px 'Manrope',sans-serif;outline:0}
+header.top .bsc input{width:100%;height:40px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:0 12px;font:500 13.5px 'Euanaliso Rounded',sans-serif;outline:0}
 header.top .bsc input:focus{border-color:var(--musgo2)}
 header.top .avt{width:38px;height:38px;border-radius:50%;background:var(--musgo);color:#fff;display:grid;place-items:center;font-size:14px;font-weight:700}
 header.top .hamb{display:none}

@@ -224,10 +224,10 @@
   /* menu da conta: abre no clique, fecha fora dele e sai pela conta.js */
   if (USR && t) {
     var est = document.createElement("style");
-    est.textContent = ".usr{position:relative}.usr-b{width:38px;height:38px;border-radius:50%;border:0;background:var(--musgo,#2D5A4C);color:#fff;font:700 13px 'Manrope',sans-serif;cursor:pointer;letter-spacing:.02em}.usr-b:hover{background:#244A3E}" +
+    est.textContent = ".usr{position:relative}.usr-b{width:38px;height:38px;border-radius:50%;border:0;background:var(--musgo,#2D5A4C);color:#fff;font:700 13px 'Euanaliso Rounded',sans-serif;cursor:pointer;letter-spacing:.02em}.usr-b:hover{background:#244A3E}" +
       ".usr-m{display:none;position:absolute;right:0;top:calc(100% + 10px);min-width:230px;background:#fff;border:1px solid var(--line,#E3E6EA);border-radius:12px;box-shadow:0 12px 32px rgba(17,18,20,.12);padding:6px;z-index:60}.usr.ab .usr-m{display:block}" +
-      ".usr-n{padding:10px 12px 8px;border-bottom:1px solid var(--line,#E3E6EA);margin-bottom:4px}.usr-n b{display:block;font:700 14px 'Manrope',sans-serif;color:var(--ink,#111214)}.usr-n small{display:block;font:500 12px 'Manrope',sans-serif;color:var(--stone,#6B7280);word-break:break-all}" +
-      ".usr-m a,.usr-m button{display:block;width:100%;text-align:left;padding:9px 12px;border:0;background:none;border-radius:8px;font:600 14px 'Manrope',sans-serif;color:var(--ink,#111214);cursor:pointer}.usr-m a:hover,.usr-m button:hover{background:var(--soft,#F5F7F6)}";
+      ".usr-n{padding:10px 12px 8px;border-bottom:1px solid var(--line,#E3E6EA);margin-bottom:4px}.usr-n b{display:block;font:700 14px 'Euanaliso Rounded',sans-serif;color:var(--ink,#111214)}.usr-n small{display:block;font:500 12px 'Euanaliso Rounded',sans-serif;color:var(--stone,#6B7280);word-break:break-all}" +
+      ".usr-m a,.usr-m button{display:block;width:100%;text-align:left;padding:9px 12px;border:0;background:none;border-radius:8px;font:600 14px 'Euanaliso Rounded',sans-serif;color:var(--ink,#111214);cursor:pointer}.usr-m a:hover,.usr-m button:hover{background:var(--soft,#F5F7F6)}";
     document.head.appendChild(est);
     var ub = document.getElementById("usr-b"), uw = document.getElementById("usr");
     ub.addEventListener("click", function(e){ e.stopPropagation(); var ab = uw.classList.toggle("ab"); ub.setAttribute("aria-expanded", ab ? "true" : "false"); });

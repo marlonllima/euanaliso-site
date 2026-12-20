@@ -47,7 +47,7 @@
     g.strokeStyle = "rgba(" + CLARO + ",.60)"; g.lineWidth = 1.8; circulo(cx, cy, R); g.stroke();
     g.strokeStyle = "rgba(" + CLARO + ",.28)"; g.lineWidth = 1;
     linha(cx - R, cy, cx + R, cy); linha(cx, cy - R, cx, cy + R);
-    g.font = "500 11px 'JetBrains Mono', monospace"; g.textAlign = "center"; g.textBaseline = "middle";
+    g.font = "500 11px 'Euanaliso Rounded', monospace"; g.textAlign = "center"; g.textBaseline = "middle";
     for (var d = 0; d < 360; d += 5){
       var a = d * Math.PI / 180, s = Math.sin(a), c = -Math.cos(a), len = d % 30 ? 5 : 10;
       g.strokeStyle = "rgba(" + CLARO + "," + (d % 30 ? ".30" : ".70") + ")";
@@ -60,7 +60,7 @@
     linha(cx, cy, cx + Math.sin(volta) * R, cy - Math.cos(volta) * R);
 
     /* alvos que acendem quando o feixe passa */
-    g.textAlign = "left"; g.font = "500 12px 'JetBrains Mono', monospace";
+    g.textAlign = "left"; g.font = "500 12px 'Euanaliso Rounded', monospace";
     VOLTAS.forEach(function(grupo, vez){ grupo.forEach(function(al){
       var ang = al[1] * Math.PI / 180, passou = volta - ang;
       if (passou < 0 || Math.floor(passou / TAU) % VOLTAS.length !== vez) return;
