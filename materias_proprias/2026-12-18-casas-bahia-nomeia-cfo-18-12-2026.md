@@ -8,7 +8,7 @@ categoria: Empresas
 ativos: [BHIA3]
 foto_busca: Frederico Oldani | Casas Bahia
 foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-18-casas-bahia-nomeia-cfo-18-12-2026.jpg
-foto_credito: Foto: Carina Caracol / Wikimedia Commons, CC BY-SA 4.0
+foto_credito: Carina Caracol / Wikimedia Commons, CC BY-SA 4.0
 foto_alt: Loja da Casas Bahia
 ---
 O Grupo Casas Bahia (BHIA3) elegeu Frederico de Aguiar Oldani para os cargos de vice-presidente financeiro, o CFO, e de diretor de Relações com Investidores. Ele substitui Elcio Mitsuhiro Ito a partir de 18 de janeiro de 2027, com um período de transição para garantir a continuidade das atividades.
