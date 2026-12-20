@@ -29,13 +29,15 @@
     pedido = true;
     baixa("../noticias_arquivo.js", desenha, function () { pedido = false; falhou = true; desenha(); });
   }
-  var marca = function () { var a = window.NOTICIAS_ARQ, n = window.NOTICIAS; return [a && a.itens.length, a && a.itens[0] && a.itens[0].id, n && n[0] && n[0].link].join("|"); };
+  var marca = function () { var a = window.NOTICIAS_ARQ, n = window.NOTICIAS, p = window.MATERIAS_PROPRIAS; return [p && p.length, a && a.itens.length, a && a.itens[0] && a.itens[0].id, n && n[0] && n[0].link].join("|"); };
   setInterval(function () {
     var el = document.activeElement;
     if (!document.getElementById("nfil") || document.hidden || (el && el.closest && el.closest("#nfil-f"))) return;
     var antes = marca(), t = "?t=" + Date.now();
     baixa("../noticias_arquivo.js" + t, function () {
-      baixa("../noticias.js" + t, function () { if (marca() !== antes) { pintaDestaque(); desenha(); } });
+      baixa("../materias_proprias.js" + t, function () {
+        baixa("../noticias.js" + t, function () { if (marca() !== antes) { pintaDestaque(); desenha(); } });
+      }, function () {});
     });
   }, 300000);
   function pintaDestaque() {
@@ -45,15 +47,18 @@
 
   /* as matérias de mercado que abrem dentro do site entram na mesma lista */
   function doSite() {
-    return (window.MATERIAS || []).filter(function (n) { return /^(Mercados|Juros e inflação)$/.test(n.cat); }).map(function (n) {
-      return { id: n.id, t: n.t, link: "#/noticias/" + encodeURIComponent(n.id), f: "Agência Brasil", iso: n.iso, tema: n.cat === "Mercados" ? "Mercado" : "Economia", img: n.img, cred: n.img ? n.foto : "", dentro: 1 };
+    var proprias = (window.MATERIAS_PROPRIAS || []).map(function (m) {
+      return { id: m.id, t: m.t, link: "/noticias/" + encodeURIComponent(m.id) + "/", f: "Euanaliso", iso: m.iso, tema: m.cat, img: m.img, cred: m.img ? m.foto : "", src: m.lic || "", mesmo: 1, k: (m.resumo || "") };
     });
+    return proprias.concat((window.MATERIAS || []).filter(function (n) { return /^(Mercados|Juros e inflação)$/.test(n.cat); }).map(function (n) {
+      return { id: n.id, t: n.t, link: "#/noticias/" + encodeURIComponent(n.id), f: "Agência Brasil", iso: n.iso, tema: n.cat === "Mercados" ? "Mercado" : "Economia", img: n.img, cred: n.img ? n.foto : "", dentro: 1 };
+    }));
   }
 
   /* notícia sem foto própria ganha uma foto real do assunto */
   var usadas = {};
   function linha(n) {
-    var go = ' href="' + esc(n.link) + '"' + (n.dentro ? "" : ' target="_blank" rel="noopener noreferrer"');
+    var go = ' href="' + esc(n.link) + '"' + (n.dentro || n.mesmo ? "" : ' target="_blank" rel="noopener noreferrer"');
     var f = n.img ? { u: n.img, c: n.cred, l: n.lic, s: n.src, lu: n.lu } : window.EU_FOTOS ? EU_FOTOS.de(n.t, usadas) : null;
     var fig = '<span class="nl-v">' + (f ? '<img src="' + esc(f.u) + '" alt="" loading="lazy">' : "") + "</span>";
     var cred = f && f.c ? '<small class="nl-c">Foto: ' + (f.s ? '<a href="' + esc(f.s) + '" target="_blank" rel="noopener noreferrer">' + esc(f.c) + "</a>" : esc(f.c)) +

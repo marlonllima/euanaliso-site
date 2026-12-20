@@ -22,6 +22,7 @@ categoria: Dividendos
 ativos: [YDUQ3]
 foto_url: https://...               # OBRIGATORIA (https); sem foto real com credito a materia nao sai
 foto_credito: ...                   # OBRIGATORIO
+foto_licenca_url: https://...         # opcional; link da licenca (CC BY, BY-SA) ao lado do credito
 foto_alt: ...
 seo_title: ...                      # opcional
 seo_meta: ...                       # opcional

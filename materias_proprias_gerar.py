@@ -7,7 +7,7 @@ Roda no workflow antes de publicar. Sem dependencias. Uso: python3 materias_prop
 Cabecalho de cada .md (campos que nao estao aqui sao ignorados; fontes e aviso de IA nao aparecem na tela):
   status: pronto | no-ar | corrigido      (rascunho e fila nao saem)
   titulo, linha_fina, slug, data_publicacao (AAAA-MM-DDTHH:MM, horario de Brasilia), data_atualizacao, categoria,
-  ativos: [YDUQ3], tags: [dividendos], foto_url + foto_credito (OBRIGATORIOS: sem os dois a materia nao sai), foto_alt, seo_title, seo_meta,
+  ativos: [YDUQ3], tags: [dividendos], foto_url + foto_credito (OBRIGATORIOS: sem os dois a materia nao sai), foto_licenca_url (opcional, https: link da licenca CC), foto_alt, seo_title, seo_meta,
   correcao_data, correcao_texto
 Corpo em Markdown simples: paragrafos, ##, ###, listas, **negrito**, *italico*, [texto](https://link), tabelas com |.
 """
@@ -15,7 +15,7 @@ import datetime as dt, html, json, pathlib, re, sys
 
 RAIZ = pathlib.Path(__file__).resolve().parent
 DOMINIO = "https://www.euanaliso.com.br"
-INDEXAR = False  # o site inteiro esta com noindex ate o lancamento; trocar para True so com o "sim" do Marlon
+INDEXAR = True  # lancamento autorizado pelo Marlon em 20/12/2026: as materias saem sem noindex e entram no sitemap
 PUBLICAVEIS = {"pronto", "no-ar", "corrigido"}
 FUSO = dt.timezone(dt.timedelta(hours=-3))
 esc = html.escape
@@ -117,9 +117,12 @@ def pagina(m):
           "publisher": {"@type": "Organization", "name": "Euanaliso", "logo": {"@type": "ImageObject", "url": f"{DOMINIO}/assets/favicon.png"}}}
     ld_txt = json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")
     foto = ""
+    lic = ""
+    if str(m.get("foto_licenca_url", "")).startswith("https://"):
+        lic = f' · <a href="{esc(m["foto_licenca_url"])}" target="_blank" rel="noopener nofollow">Licença</a>'
     if m.get("foto_url"):
         foto = f'<figure><span class="capa"><img src="{esc(m["foto_url"])}" alt="{esc(alt)}"></span>' + \
-               (f'<figcaption>Foto: {esc(m["foto_credito"])}</figcaption>' if m.get("foto_credito") else "") + "</figure>"
+               (f'<figcaption>Foto: {esc(m["foto_credito"])}{lic}</figcaption>' if m.get("foto_credito") else "") + "</figure>"
     corr = ""
     if m.get("correcao_texto"):
         quando_c = f' ({esc(m["correcao_data"])})' if m.get("correcao_data") else ""
@@ -222,11 +225,12 @@ def main():
 
     itens = [{"id": m["slug"], "t": m["titulo"], "iso": com_fuso(m["data_publicacao"]).isoformat(timespec="minutes"),
               "cat": m.get("categoria") or "Mercado", "resumo": m.get("linha_fina", ""), "img": m.get("foto_url", ""),
-              "foto": m.get("foto_credito", ""), "casa": True, "link": f"{DOMINIO}/noticias/{m['slug']}/",
+              "foto": m.get("foto_credito", ""), "lic": m.get("foto_licenca_url", "") if str(m.get("foto_licenca_url", "")).startswith("https://") else "", "casa": True, "link": f"{DOMINIO}/noticias/{m['slug']}/",
               "ativos": m.get("ativos", [])} for m in lista]
     (site / "materias_proprias.js").write_text("window.MATERIAS_PROPRIAS = " + json.dumps(itens, ensure_ascii=False, indent=1).replace("</", "<\\/") + ";\n", encoding="utf-8")
 
-    urls = "".join(f"<url><loc>{DOMINIO}/noticias/{m['slug']}/</loc><lastmod>{com_fuso(m.get('data_atualizacao') or m['data_publicacao']).date().isoformat()}</lastmod></url>" for m in lista)
+    fixas = "".join(f"<url><loc>{DOMINIO}/{pg}</loc></url>" for pg in ["", "sobre.html", "perguntas.html", "calculadoras.html", "glossario.html", "mercado-hoje.html", "contato.html", "aviso-legal.html", "privacidade.html", "termos.html"])
+    urls = fixas + "".join(f"<url><loc>{DOMINIO}/noticias/{m['slug']}/</loc><lastmod>{com_fuso(m.get('data_atualizacao') or m['data_publicacao']).date().isoformat()}</lastmod></url>" for m in lista)
     (site / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + urls + "</urlset>\n", encoding="utf-8")
     print(len(lista), "materias proprias geradas")
 
