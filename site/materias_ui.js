@@ -58,6 +58,14 @@
     var dia = diaDoDestaque();
     return (window.MATERIAS || []).filter(function (n) { return DE_MERCADO.test(n.cat) && n.iso.slice(8, 10) + "/" + n.iso.slice(5, 7) === dia; });
   }
+  /* matérias próprias (Redação) dos últimos 2 dias entram sempre: o filtro de tema/política é só para manchetes de terceiros */
+  function propriasRecentes(dias) {
+    var d = new Date(); d.setUTCDate(d.getUTCDate() - (dias || 2));
+    var corte = d.toLocaleDateString("sv-SE", { timeZone: "America/Sao_Paulo" });
+    return (window.MATERIAS_PROPRIAS || []).filter(function (m) { return m.img && m.iso.slice(0, 10) >= corte; }).map(function (m) {
+      return { id: m.id, propria: 1, casa: true, cat: m.cat, t: m.t, resumo: m.resumo || "", iso: m.iso, img: m.img, foto: m.foto || "", link: "/noticias/" + encodeURIComponent(m.id) + "/" };
+    }).sort(function (a, b) { return a.iso < b.iso ? 1 : -1; });
+  }
   function manchetesDoDia() {
     var dia = diaDoDestaque();
     return manchetesTema().filter(function (n) { return n.quando.slice(0, 5) === dia; }).slice(0, 12);
@@ -66,9 +74,10 @@
   /* peso do tema: juros, inflação, câmbio e fiscal primeiro; o Ibovespa já é o destaque */
   var pesoTema = function (n) { return /selic|juros|copom|infla|ipca|d[oó]lar|c[aâ]mbio|petr[oó]leo|\bfed\b|tesouro|pib|fiscal/i.test(n.t) ? 0 : /ibovespa|bolsa/i.test(n.t) ? 2 : 1; };
 
+  var usadasDest = null;
   function capa(n, cls) {
-    var f = !n.img && window.EU_FOTOS && (!n.ext || EU_FOTOS.casou(n.t)) ? EU_FOTOS.de(n.t) : null, src = n.img || (f && f.u);
-    var cred = n.casa ? n.foto : f ? EU_FOTOS.credito(f) : "";
+    var f = !n.img && window.EU_FOTOS && (!n.ext || EU_FOTOS.casou(n.t)) ? EU_FOTOS.de(n.t, usadasDest) : null, src = n.img || (f && f.u);
+    var cred = n.casa || n.img ? (n.foto || "") : f ? EU_FOTOS.credito(f) : "";
     if (src) return '<span class="capa ' + (cls || "") + '"><img src="' + esc(src) + '" alt="" loading="lazy">' + (cred ? "<i>Foto: " + esc(cred) + "</i>" : "") + "</span>";
     return '<span class="capa sem ' + (cls || "") + '"><b>' + esc(n.cat) + "</b></span>";
   }
@@ -78,11 +87,43 @@
   var capaExt = function (n) { return n.propria && n.img ? capa({ t: n.t, cat: n.fonte, img: n.img, foto: n.foto, casa: true }) : capa({ t: n.t, cat: n.fonte, ext: 1 }); };
 
   /* destaques: uma grande, duas com foto e a coluna das ultimas */
+  /* "dd/mm hh:mm" (manchetes de outros veículos) -> "AAAA-MM-DDThh:mm" para ordenar junto com as matérias */
+  function chaveQ(q) {
+    var a = /^(\d\d)\/(\d\d) (\d\d:\d\d)/.exec(q || ""); if (!a) return "";
+    var hoje = new Date(), y = hoje.getFullYear(), k = y + "-" + a[2] + "-" + a[1] + "T" + a[3];
+    return k.slice(0, 10) > hoje.toISOString().slice(0, 10) ? (y - 1) + k.slice(4) : k;
+  }
+  /* Notícias em destaque da home: 6 no total, do "Mercado hoje" (fixo, resumo dos números) e 5 em fluxo, da mais nova para a mais antiga:
+     chegou uma mais nova, a mais antiga sai. Todas com foto real e crédito. Nossas matérias e as da Agência Brasil abrem aqui; manchete de outro veículo abre no veículo. */
+  function destaqueFluxo(base) {
+    var c = daCasa(); usadasDest = {};
+    var pool = propriasRecentes(7).map(function (n) { return { k: n.iso.slice(0, 16), n: n, t: "p" }; });
+    var corte = new Date(); corte.setUTCDate(corte.getUTCDate() - 3); corte = corte.toISOString().slice(0, 10);
+    (window.MATERIAS || []).filter(function (n) { return n.img && DE_MERCADO.test(n.cat) && n.iso.slice(0, 10) >= corte; }).forEach(function (n) { pool.push({ k: n.iso.slice(0, 16), n: n, t: "a" }); });
+    manchetesTema().filter(function (n) { return window.EU_FOTOS && EU_FOTOS.casou(n.t) && chaveQ(n.quando).slice(0, 10) >= corte; }).forEach(function (n) { pool.push({ k: chaveQ(n.quando), n: n, t: "e" }); });
+    pool.sort(function (a, b) { return a.k < b.k ? 1 : a.k > b.k ? -1 : 0; });
+    var fila = pool.slice(0, c ? 5 : 6), grande = c ? c : fila.shift()
+    if (!grande) { usadasDest = null; return ""; }
+    var go = function (x) { return x.t === "p" ? ' href="' + esc(x.n.link) + '"' : x.t === "a" ? ' href="' + base + encodeURIComponent(x.n.id) + '"' : abreExt(x.n); };
+    var rot = function (x) { return x.t === "e" ? '<span class="rot">' + esc(x.n.fonte) + "</span>" : rotulo(x.n); };
+    var capaX = function (x, cls) { return x.t === "e" ? capaExt(x.n) : capa(x.n, cls); };
+    var cartao = function (x) { return '<a class="dst-c"' + go(x) + ">" + capaX(x) + rot(x) + "<b>" + esc(x.n.t) + "</b></a>"; };
+    var linha = function (x) { return "<a" + go(x) + ">" + capaX(x, "m") + "<span><b>" + esc(x.n.t) + "</b><small>" + (x.t === "e" ? esc(x.n.fonte) + ", " + esc(x.n.quando.replace(" ", ", ")) : quando(x.n.iso)) + "</small></span></a>"; };
+    var gid = ' href="' + base + encodeURIComponent(grande.id || grande.n && grande.n.id) + '"';
+    var gn = grande.n || grande;
+    var html = '<div class="dst"><div class="dst-a"><a class="dst-g"' + (grande.t === "p" ? ' href="' + esc(gn.link) + '"' : gid) + ">" + capa(gn, "g") + rotulo(gn) + "<h3>" + esc(gn.t) + "</h3><p>" + esc(gn.resumo || "") + "</p></a></div>" +
+      '<div class="dst-b">' + fila.slice(0, 2).map(cartao).join("") + "</div>" +
+      (fila.length > 2 ? '<div class="dst-u"><h4>Últimas</h4>' + fila.slice(2).map(linha).join("") + "</div>" : "") + "</div>";
+    usadasDest = null; return html;
+  }
+
   function destaque(base, soMercado) {
+    if (soMercado) return destaqueFluxo(base);
     var l = soMercado ? [daCasa()].concat(materiasDoDia()).filter(Boolean) : todas(); if (!l.length) return "";
     var manchetes = soMercado ? manchetesDoDia() : [];
-    var go = function (n) { return ' href="' + base + encodeURIComponent(n.id) + '"'; };
+    var go = function (n) { return n.propria ? ' href="' + esc(n.link) + '"' : ' href="' + base + encodeURIComponent(n.id) + '"'; };
     var grande = l[0], resto = l.slice(1);
+    if (soMercado) resto = propriasRecentes().concat(resto);
     var comFoto = resto.filter(function (n) { return n.img; }), meio = comFoto.slice(0, 2);
     resto = resto.filter(function (n) { return meio.indexOf(n) < 0; });
     /* sem matéria própria do dia para os cartões, usa as manchetes do dia (foto real do assunto, link para o veículo) */
@@ -90,11 +131,13 @@
     if (soMercado && meio.length < 2) {
       /* primeiro os temas de peso (juros, inflação, câmbio, fiscal); o Ibovespa já é o destaque grande */
       var peso = pesoTema;
-      externos = manchetes.map(function (n, i) { return { n: n, i: i }; }).sort(function (a, b) { return peso(a.n) - peso(b.n) || a.i - b.i; })
+      /* cartão de outro veículo só com foto real (e crédito): sem foto, não vira cartão (fica só no texto de Últimas) */
+      var comFotoReal = function (n) { return window.EU_FOTOS && EU_FOTOS.casou(n.t); };
+      externos = manchetes.map(function (n, i) { return { n: n, i: i }; }).filter(function (x) { return comFotoReal(x.n); }).sort(function (a, b) { return peso(a.n) - peso(b.n) || a.i - b.i; })
         .slice(0, 2 - meio.length).map(function (x) { return x.n; });
       /* tela larga: as demais manchetes do mesmo dia (fora do filtro de tema, sem política) viram mais dois cartões e mais itens em Últimas */
       var dia = diaDoDestaque();
-      outras = (window.NOTICIAS || []).filter(function (n) { return n.quando.slice(0, 5) === dia && !POLITICA.test(n.t) && manchetes.indexOf(n) < 0 && externos.indexOf(n) < 0; });
+      outras = (window.NOTICIAS || []).filter(function (n) { return n.quando.slice(0, 5) === dia && !POLITICA.test(n.t) && manchetes.indexOf(n) < 0 && externos.indexOf(n) < 0 && comFotoReal(n); });
       manchetes = manchetes.filter(function (n) { return externos.indexOf(n) < 0; });
     }
     var pequenas = resto.slice(0, 2), ultimas = resto.slice(2, 6);
@@ -117,8 +160,8 @@
       '<div class="dst-b">' + meio.map(function (n) { return '<a class="dst-c"' + go(n) + ">" + capa(n) + rotulo(n) + "<b>" + esc(n.t) + "</b></a>"; }).join("") +
         externos.map(function (n) { return '<a class="dst-c"' + abreExt(n) + '>' + capaExt(n) + '<span class="rot">' + esc(n.fonte) + "</span><b>" + esc(n.t) + "</b></a>"; }).join("") +
         largos.map(cartaoLargo).join("") + "</div>" +
-      (manchetes.length ? '<div class="dst-u txt" style="--lin:' + linhas + '"><h4>Últimas</h4>' + manchetes.map(function (n, i) { return '<a' + abreExt(n) + '><span><b>' + esc(n.t) + "</b><small>" + esc(n.fonte) + ", " + esc(n.quando.replace(" ", ", ")) + "</small></span></a>"; }).join("") + outras.slice(0, 7).map(function (n) { return '<a class="so-largo"' + abreExt(n) + '><span><b>' + esc(n.t) + "</b><small>" + esc(n.fonte) + ", " + esc(n.quando.replace(" ", ", ")) + "</small></span></a>"; }).join("")
-        : '<div class="dst-u" style="--lin:' + linhas + '"><h4>Últimas</h4>' + ultimas.map(function (n) { return "<a" + go(n) + ">" + capa(n, "m") + "<span><b>" + esc(n.t) + "</b><small>" + quando(n.iso) + "</small></span></a>"; }).join("")) + "</div></div>";
+      (manchetes.length ? '<div class="dst-u txt" style="--lin:' + linhas + '"><h4>Últimas</h4>' + ultimas.map(function (n) { return '<a' + go(n) + '><span><b>' + esc(n.t) + "</b><small>Euanaliso, " + quando(n.iso) + "</small></span></a>"; }).join("") + manchetes.map(function (n, i) { return '<a' + abreExt(n) + '><span><b>' + esc(n.t) + "</b><small>" + esc(n.fonte) + ", " + esc(n.quando.replace(" ", ", ")) + "</small></span></a>"; }).join("") + outras.slice(0, 7).map(function (n) { return '<a class="so-largo"' + abreExt(n) + '><span><b>' + esc(n.t) + "</b><small>" + esc(n.fonte) + ", " + esc(n.quando.replace(" ", ", ")) + "</small></span></a>"; }).join("")
+        : !ultimas.length ? "" : '<div class="dst-u" style="--lin:' + linhas + '"><h4>Últimas</h4>' + ultimas.map(function (n) { return "<a" + go(n) + ">" + capa(n, "m") + "<span><b>" + esc(n.t) + "</b><small>" + quando(n.iso) + "</small></span></a>"; }).join("")) + "</div></div>";
   }
 
   function grade(base, ini) {
