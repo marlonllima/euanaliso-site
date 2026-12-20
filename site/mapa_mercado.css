@@ -30,4 +30,5 @@
 #mapa .dica .l i{font-style:normal;color:#fff}
 #mapa .pos{color:#4FD08E!important}#mapa .neg{color:#FF8F87!important}
 @media(max-width:700px){#mapa #mm_mapa{height:420px}#mapa .cab{flex-wrap:wrap;gap:10px}#mapa .mm-ctrl{width:100%;justify-content:space-between}#mapa .mm-esc{width:auto;flex:1;min-width:90px}#mapa .mm-menu{left:0;right:auto}}
+@media(max-width:520px){#mapa .sh{font-size:9px;letter-spacing:0;padding:0 5px}}
 @media(prefers-reduced-motion:reduce){#mapa #mm_mapa.anim .bl,#mapa #mm_mapa.anim .sh{transition:none}}
