@@ -9,6 +9,7 @@
 
   /* resumo do mercado, escrito a partir dos numeros do proprio site */
   function daCasa() {
+    return null; /* 20/12/2026: o "Mercado hoje" montado por modelo saiu; o fechamento do dia entra como materia normal da Redacao */
     var B = window.BRAPI, ib = B && B.gv && B.gv.ibov;
     if (!ib || ib.d == null) return null;
     var dol = B.gv.dolar, ifix = B.gv.ifix, A = B.ativos || {};
