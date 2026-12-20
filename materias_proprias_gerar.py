@@ -156,7 +156,7 @@ def pagina(m):
 <link rel="stylesheet" href="../../materias.css">
 <style>
 {CSS}</style>
-<link rel="stylesheet" href="../../padrao.css?v=50">
+<link rel="stylesheet" href="../../padrao.css?v=52">
 <link rel="stylesheet" href="../../limpo.css?v=12">
 <script type="application/ld+json">{ld_txt}</script>
 </head>
@@ -177,7 +177,7 @@ def pagina(m):
 <div id="rodape"></div>
 <script src="../../dados.js"></script>
 <script>window.EU_CFG = {{ base: "../../", home: "index.html", app: "../../app/index.html", aviso: "Site em construção" }};</script>
-<script src="../../layout.js?v=26"></script>
+<script src="../../layout.js?v=27"></script>
 </body>
 </html>
 """

@@ -1,7 +1,7 @@
 /* página larga é o padrão (vale de 1280px para cima); ?largo=0 desliga na aba, ?largo=1 volta a ligar */
 (function(){ var d = document.documentElement; try { var m = /[?&]largo=([01])/.exec(location.search); if (m) sessionStorage.setItem('eu_largo', m[1]); if (sessionStorage.getItem('eu_largo') !== '0') d.classList.add('largo'); } catch(e){ d.classList.add('largo'); } })();
 /* página larga: os setores saem do quadro do gráfico e viram a 4ª coluna de baixo */
-(function(){ try { if (!document.documentElement.classList.contains('largo')) return; var s=document.getElementById('setores'), t=document.querySelector('.tres.solto'); if (!s||!t||s.parentNode.className==='col-set') return; var d=document.createElement('div'); d.className='col-set'; d.innerHTML='<div class="cab"><h3>Setores</h3></div>'; d.appendChild(s); t.appendChild(d); } catch(e){} })();
+(function(){ try { if (!document.documentElement.classList.contains('largo')) return; var s=document.getElementById('setores'), t=document.querySelector('.tres.solto'); if (!s||!t||s.parentNode.className==='col-set') return; var d=document.createElement('div'); d.className='col-set'; d.innerHTML='<div class="cab"><h3>Índices setoriais</h3></div>'; d.appendChild(s); t.appendChild(d); } catch(e){} })();
 /* cabeçalho e rodapé: o mesmo nas páginas do site e na área interna (no site de verdade vira componente do framework) */
 (function(){
   /* escape de HTML: a única função do site (inclui aspas simples); as demais telas usam window.EU_ESC */

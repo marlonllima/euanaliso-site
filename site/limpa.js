@@ -109,23 +109,10 @@
   var NC = { BTC: "Bitcoin", ETH: "Ethereum", SOL: "Solana", XRP: "XRP", BNB: "BNB" };
   poe("altas", ac.filter(function (a) { return a.d > 0; }).slice(0, 5));
   poe("baixas", ac.filter(function (a) { return a.d < 0; }).reverse().slice(0, 5));
-  /* variação do dia de cada setor: média das ações da B3 com os preços de agora, com peso pelo valor de mercado;
-     cada empresa entra uma vez, com o papel mais negociado. Fundos imobiliários é o IFIX. */
+  /* índices setoriais oficiais da B3, com a variação do dia que a brapi traz para cada um */
   function setores() {
-    var L = window.EU_B3; if (!L) return M.setores;
-    var G8 = { "Financeiro": ["Bancos", "Serviços financeiros"], "Energia elétrica": ["Energia elétrica"], "Petróleo e gás": ["Petróleo e gás"], "Materiais": ["Materiais básicos", "Mineração", "Siderurgia"],
-      "Consumo": ["Consumo", "Alimentos", "Agronegócio"], "Industrial": ["Bens de capital", "Aeroespacial", "Transporte e logística"], "Imobiliário": ["Construção e imóveis"] };
-    var emp = {};
-    L.acoes.forEach(function (v) {
-      var x = {}; L.cols.acoes.forEach(function (c, i) { x[c] = v[i]; });
-      if (A[x.t] && typeof A[x.t].d === "number") x.d = A[x.t].d;
-      var k = x.emp || x.t; if (x.vm > 0 && typeof x.d === "number" && x.liq >= 1 && (!emp[k] || x.liq > emp[k].liq)) emp[k] = x;
-    });
-    var l = Object.keys(G8).map(function (nome) {
-      var soma = 0, peso = 0; Object.keys(emp).forEach(function (k) { var x = emp[k]; if (G8[nome].indexOf(x.s) >= 0) { soma += x.vm * x.d; peso += x.vm; } });
-      return { n: nome, d: peso ? soma / peso : null };
-    });
-    return G.ifix && typeof G.ifix.d === "number" ? l.concat({ n: "FIIs", d: G.ifix.d }) : l;
+    return [["Consumo", "icon", "ICON"], ["Energia", "ieex", "IEEX"], ["Materiais", "imat", "IMAT"], ["Industrial", "indx", "INDX"], ["Financeiro", "ifnc", "IFNC"], ["Imobiliário", "imob", "IMOB"], ["Util. Púb.", "util", "UTIL"]]
+      .map(function (x) { return { n: x[0] + " (" + x[2] + ")", d: G[x[1]] && typeof G[x[1]].d === "number" ? G[x[1]].d : null }; });
   }
   $("setores").innerHTML = setores().map(function (x) { return "<div><span>" + x.n + '</span><b class="' + cor(x.d) + '">' + pc(x.d) + "</b></div>"; }).join("");
   poe("moedas", [["Dólar", "dolar", "$"], ["Euro", "euro", "€"], ["Libra", "libra", "£"], ["Franco suíço", "franco-suico", "Fr"], ["Dólar canadense", "dolar-canadense", "C$"]].filter(function (m) { return G[m[1]]; }).map(function (m) { return { i: m[2], n: m[0], v: "R$ " + n(G[m[1]].v, 2), d: G[m[1]].d }; }));
