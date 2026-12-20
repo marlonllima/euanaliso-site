@@ -20,8 +20,8 @@ data_publicacao: 2026-12-19T08:00   # horário de Brasília; data futura = fica 
 data_atualizacao:                   # opcional
 categoria: Dividendos
 ativos: [YDUQ3]
-foto_url: https://...               # opcional
-foto_credito: ...
+foto_url: https://...               # OBRIGATORIA (https); sem foto real com credito a materia nao sai
+foto_credito: ...                   # OBRIGATORIO
 foto_alt: ...
 seo_title: ...                      # opcional
 seo_meta: ...                       # opcional

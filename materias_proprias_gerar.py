@@ -7,7 +7,7 @@ Roda no workflow antes de publicar. Sem dependencias. Uso: python3 materias_prop
 Cabecalho de cada .md (campos que nao estao aqui sao ignorados; fontes e aviso de IA nao aparecem na tela):
   status: pronto | no-ar | corrigido      (rascunho e fila nao saem)
   titulo, linha_fina, slug, data_publicacao (AAAA-MM-DDTHH:MM, horario de Brasilia), data_atualizacao, categoria,
-  ativos: [YDUQ3], tags: [dividendos], foto_url, foto_credito, foto_alt, seo_title, seo_meta,
+  ativos: [YDUQ3], tags: [dividendos], foto_url + foto_credito (OBRIGATORIOS: sem os dois a materia nao sai), foto_alt, seo_title, seo_meta,
   correcao_data, correcao_texto
 Corpo em Markdown simples: paragrafos, ##, ###, listas, **negrito**, *italico*, [texto](https://link), tabelas com |.
 """
@@ -198,6 +198,10 @@ def main():
                     raise ValueError(f"falta {k}")
             if not re.fullmatch(r"[a-z0-9-]+", cab["slug"]):
                 raise ValueError("slug so com a-z, 0-9 e hifen")
+            if not cab.get("foto_url") or not cab.get("foto_credito"):
+                raise ValueError("sem foto real com credito: nao sai (regra da Redacao)")
+            if not str(cab["foto_url"]).startswith("https://"):
+                raise ValueError("foto_url precisa ser https")
             if cab["slug"] in vistos:
                 raise ValueError("slug repetido")
             if com_fuso(cab["data_publicacao"]) > dt.datetime.now(FUSO):
