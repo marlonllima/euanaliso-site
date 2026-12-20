@@ -8,8 +8,8 @@ categoria: Economia
 ativos: []
 foto_busca: Banco de Brasília | Supremo Tribunal Federal
 foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-18-stf-homologa-acordo-brb-18-12-2026.jpg
-foto_credito: Agência Brasília from Brasília, Brasil / Wikimedia Commons, CC BY 2.0
-foto_alt: Edifício sede do BRB
+foto_credito: Jorge Luiz Castro / Wikimedia Commons, CC BY-SA 4.0
+foto_alt: Sede do Supremo Tribunal Federal, em Brasília
 ---
 O ministro Luiz Fux, do Supremo Tribunal Federal (STF), homologou na sexta-feira (18/12/2026) um acordo entre o Distrito Federal e a União para equacionar a situação financeira do Banco de Brasília (BRB). Homologar é dar validade oficial ao que as partes combinaram.
 
