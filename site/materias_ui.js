@@ -73,6 +73,9 @@
     return '<span class="capa sem ' + (cls || "") + '"><b>' + esc(n.cat) + "</b></span>";
   }
   var rotulo = function (n) { return '<span class="rot">' + esc(n.cat) + "</span>"; };
+  /* manchete de fora abre em outra aba com foto do assunto; matéria própria abre aqui, com a foto e o crédito dela */
+  var abreExt = function (n) { return ' href="' + esc(n.link) + '"' + (n.propria ? "" : ' target="_blank" rel="noopener noreferrer"'); };
+  var capaExt = function (n) { return n.propria && n.img ? capa({ t: n.t, cat: n.fonte, img: n.img, foto: n.foto, casa: true }) : capa({ t: n.t, cat: n.fonte, ext: 1 }); };
 
   /* destaques: uma grande, duas com foto e a coluna das ultimas */
   function destaque(base, soMercado) {
@@ -107,14 +110,14 @@
     var cartaoLargo = function (x) {
       var n = x.n;
       return x.int ? '<a class="dst-c so-largo"' + go(n) + ">" + capa(n) + rotulo(n) + "<b>" + esc(n.t) + "</b></a>"
-        : '<a class="dst-c so-largo" href="' + esc(n.link) + '" target="_blank" rel="noopener noreferrer">' + capa({ t: n.t, cat: n.fonte, ext: 1 }) + '<span class="rot">' + esc(n.fonte) + "</span><b>" + esc(n.t) + "</b></a>";
+        : '<a class="dst-c so-largo"' + abreExt(n) + '>' + capaExt(n) + '<span class="rot">' + esc(n.fonte) + "</span><b>" + esc(n.t) + "</b></a>";
     };
     return '<div class="dst"><div class="dst-a"><a class="dst-g"' + go(grande) + ">" + capa(grande, "g") + rotulo(grande) + "<h3>" + esc(grande.t) + "</h3><p>" + esc(grande.resumo) + "</p></a>" +
       (pequenas.length ? '<div class="dst-p">' + pequenas.map(function (n) { return "<a" + go(n) + ">" + rotulo(n) + "<b>" + esc(n.t) + "</b></a>"; }).join("") + "</div>" : "") + "</div>" +
       '<div class="dst-b">' + meio.map(function (n) { return '<a class="dst-c"' + go(n) + ">" + capa(n) + rotulo(n) + "<b>" + esc(n.t) + "</b></a>"; }).join("") +
-        externos.map(function (n) { return '<a class="dst-c" href="' + esc(n.link) + '" target="_blank" rel="noopener noreferrer">' + capa({ t: n.t, cat: n.fonte, ext: 1 }) + '<span class="rot">' + esc(n.fonte) + "</span><b>" + esc(n.t) + "</b></a>"; }).join("") +
+        externos.map(function (n) { return '<a class="dst-c"' + abreExt(n) + '>' + capaExt(n) + '<span class="rot">' + esc(n.fonte) + "</span><b>" + esc(n.t) + "</b></a>"; }).join("") +
         largos.map(cartaoLargo).join("") + "</div>" +
-      (manchetes.length ? '<div class="dst-u txt" style="--lin:' + linhas + '"><h4>Últimas</h4>' + manchetes.map(function (n, i) { return '<a href="' + esc(n.link) + '" target="_blank" rel="noopener noreferrer"><span><b>' + esc(n.t) + "</b><small>" + esc(n.fonte) + ", " + esc(n.quando.replace(" ", ", ")) + "</small></span></a>"; }).join("") + outras.slice(0, 7).map(function (n) { return '<a class="so-largo" href="' + esc(n.link) + '" target="_blank" rel="noopener noreferrer"><span><b>' + esc(n.t) + "</b><small>" + esc(n.fonte) + ", " + esc(n.quando.replace(" ", ", ")) + "</small></span></a>"; }).join("")
+      (manchetes.length ? '<div class="dst-u txt" style="--lin:' + linhas + '"><h4>Últimas</h4>' + manchetes.map(function (n, i) { return '<a' + abreExt(n) + '><span><b>' + esc(n.t) + "</b><small>" + esc(n.fonte) + ", " + esc(n.quando.replace(" ", ", ")) + "</small></span></a>"; }).join("") + outras.slice(0, 7).map(function (n) { return '<a class="so-largo"' + abreExt(n) + '><span><b>' + esc(n.t) + "</b><small>" + esc(n.fonte) + ", " + esc(n.quando.replace(" ", ", ")) + "</small></span></a>"; }).join("")
         : '<div class="dst-u" style="--lin:' + linhas + '"><h4>Últimas</h4>' + ultimas.map(function (n) { return "<a" + go(n) + ">" + capa(n, "m") + "<span><b>" + esc(n.t) + "</b><small>" + quando(n.iso) + "</small></span></a>"; }).join("")) + "</div></div>";
   }
 
@@ -174,7 +177,7 @@
     if (l.length < 4) l = manchetesTema();
     l = l.slice(0, 7); if (!l.length) return "";
     return '<aside class="mat-lat"><h4>Principais do dia</h4>' + l.map(function (n, i) {
-      return '<a href="' + esc(n.link) + '" target="_blank" rel="noopener noreferrer"><b class="num">' + (i + 1) + '</b><span><b class="tt">' + esc(n.t) + "</b><small>" + esc(n.fonte) + "</small></span></a>";
+      return '<a' + abreExt(n) + '><b class="num">' + (i + 1) + '</b><span><b class="tt">' + esc(n.t) + "</b><small>" + esc(n.fonte) + "</small></span></a>";
     }).join("") + "</aside>";
   }
 
