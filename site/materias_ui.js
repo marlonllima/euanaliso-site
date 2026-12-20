@@ -78,7 +78,7 @@
   function capa(n, cls) {
     var f = !n.img && window.EU_FOTOS && (!n.ext || EU_FOTOS.casou(n.t)) ? EU_FOTOS.de(n.t, usadasDest) : null, src = n.img || (f && f.u);
     var cred = n.casa || n.img ? (n.foto || "") : f ? EU_FOTOS.credito(f) : "";
-    if (src) return '<span class="capa ' + (cls || "") + '"><img src="' + esc(src) + '" alt="" loading="lazy">' + (cred ? "<i>Foto: " + esc(cred) + "</i>" : "") + "</span>";
+    if (src) return '<span class="capa ' + (cls || "") + '"><img src="' + esc(src) + '" alt="" loading="lazy">' + (cred && cls !== "m" ? "<i>Foto: " + esc(cred) + "</i>" : "") + "</span>";
     return '<span class="capa sem ' + (cls || "") + '"><b>' + esc(n.cat) + "</b></span>";
   }
   var rotulo = function (n) { return '<span class="rot">' + esc(n.cat) + "</span>"; };
@@ -98,20 +98,19 @@
   function destaqueFluxo(base) {
     var c = daCasa(); usadasDest = {};
     var pool = propriasRecentes(7).map(function (n) { return { k: n.iso.slice(0, 16), n: n, t: "p" }; });
-    var corte = new Date(); corte.setUTCDate(corte.getUTCDate() - 3); corte = corte.toISOString().slice(0, 10);
-    (window.MATERIAS || []).filter(function (n) { return n.img && DE_MERCADO.test(n.cat) && n.iso.slice(0, 10) >= corte; }).forEach(function (n) { pool.push({ k: n.iso.slice(0, 16), n: n, t: "a" }); });
-    manchetesTema().filter(function (n) { return window.EU_FOTOS && EU_FOTOS.casou(n.t) && chaveQ(n.quando).slice(0, 10) >= corte; }).forEach(function (n) { pool.push({ k: chaveQ(n.quando), n: n, t: "e" }); });
     pool.sort(function (a, b) { return a.k < b.k ? 1 : a.k > b.k ? -1 : 0; });
-    var fila = pool.slice(0, c ? 5 : 6), grande = c ? c : fila.shift()
+    /* regra do Marlon: nenhum item leva o leitor para fora; só entram "Mercado hoje" e matérias próprias (página nossa). Menos de 6 = mostra menos */
+    var fila = pool.slice(0, c ? 5 : 6), grande = c ? c : fila.shift();
+    var corta = function (t, m) { t = String(t); return t.length > m ? t.slice(0, m - 1).replace(/\s+\S*$/, "") + "…" : t; }
     if (!grande) { usadasDest = null; return ""; }
     var go = function (x) { return x.t === "p" ? ' href="' + esc(x.n.link) + '"' : x.t === "a" ? ' href="' + base + encodeURIComponent(x.n.id) + '"' : abreExt(x.n); };
     var rot = function (x) { return x.t === "e" ? '<span class="rot">' + esc(x.n.fonte) + "</span>" : rotulo(x.n); };
     var capaX = function (x, cls) { return x.t === "e" ? capaExt(x.n) : capa(x.n, cls); };
-    var cartao = function (x) { return '<a class="dst-c"' + go(x) + ">" + capaX(x) + rot(x) + "<b>" + esc(x.n.t) + "</b></a>"; };
-    var linha = function (x) { return "<a" + go(x) + ">" + capaX(x, "m") + "<span><b>" + esc(x.n.t) + "</b><small>" + (x.t === "e" ? esc(x.n.fonte) + ", " + esc(x.n.quando.replace(" ", ", ")) : quando(x.n.iso)) + "</small></span></a>"; };
+    var cartao = function (x) { return '<a class="dst-c"' + go(x) + ">" + capaX(x) + rot(x) + "<b>" + esc(corta(x.n.t, 62)) + "</b></a>"; };
+    var linha = function (x) { return "<a" + go(x) + ">" + capaX(x, "m") + "<span><b>" + esc(corta(x.n.t, 62)) + "</b><small>" + (x.t === "e" ? esc(x.n.fonte) + ", " + esc(x.n.quando.replace(" ", ", ")) : quando(x.n.iso)) + "</small></span></a>"; };
     var gid = ' href="' + base + encodeURIComponent(grande.id || grande.n && grande.n.id) + '"';
     var gn = grande.n || grande;
-    var html = '<div class="dst"><div class="dst-a"><a class="dst-g"' + (grande.t === "p" ? ' href="' + esc(gn.link) + '"' : gid) + ">" + capa(gn, "g") + rotulo(gn) + "<h3>" + esc(gn.t) + "</h3><p>" + esc(gn.resumo || "") + "</p></a></div>" +
+    var html = '<div class="dst"><div class="dst-a"><a class="dst-g"' + (grande.t === "p" ? ' href="' + esc(gn.link) + '"' : gid) + ">" + capa(gn, "g") + (gn.id === "mercado-hoje" && gn.iso ? '<span class="rot">Mercado hoje · fechamento de ' + gn.iso.slice(8, 10) + "/" + gn.iso.slice(5, 7) + "</span>" : rotulo(gn)) + "<h3>" + esc(gn.t) + "</h3><p>" + esc(gn.resumo || "") + "</p></a></div>" +
       '<div class="dst-b">' + fila.slice(0, 2).map(cartao).join("") + "</div>" +
       (fila.length > 2 ? '<div class="dst-u"><h4>Últimas</h4>' + fila.slice(2).map(linha).join("") + "</div>" : "") + "</div>";
     usadasDest = null; return html;
