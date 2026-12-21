@@ -1,4 +1,4 @@
-/* coletado pela brapi.dev em 2026-12-21T13:18-03:00 */
+/* coletado pela brapi.dev em 2026-12-21T14:18-03:00 */
 window.NOTICIAS = [
  {
   "t": "Especialista projeta 2027 com PIB de 0,6%, juro real acima de 7% e ajuste fiscal",
@@ -31,7 +31,7 @@ window.NOTICIAS = [
   "fonte": "Forbes Brasil"
  },
  {
-  "t": "Pix movimenta R$ 220,7 bilhões em 24 horas e supera recorde anterior em 800 mil operações",
+  "t": "Pix movimenta R$ 220,7 bilhões em um dia e supera 331 milhões de operações",
   "link": "https://g1.globo.com/economia/noticia/2026/12/21/pix-bate-novo-recorde-e-registra-3313-milhoes-de-transacoes-em-um-unico-dia.ghtml",
   "quando": "21/12 10:30",
   "fonte": "g1"
