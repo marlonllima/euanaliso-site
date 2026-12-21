@@ -1,5 +1,35 @@
-/* coletado pela brapi.dev em 2026-12-21T10:18-03:00 */
+/* coletado pela brapi.dev em 2026-12-21T11:18-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "Correlação entre Bolsa e renda fixa sobe e exige nova diversificação para 2027",
+  "link": "https://www.infomoney.com.br/onde-investir/bolsa-e-renda-fixa-passaram-a-andar-juntas-como-diversificar-a-carteira-em-2027/",
+  "quando": "21/12 11:00",
+  "fonte": "InfoMoney"
+ },
+ {
+  "t": "Mercado duvida de Trabuco na Fazenda com dívida em 83,7% do PIB",
+  "link": "https://forbes.com.br/forbes-money/2026/12/trabuco-no-governo-analistas-veem-incertezas-apos-pacote-fiscal-considerado-insuficiente/",
+  "quando": "21/12 10:37",
+  "fonte": "Forbes Brasil"
+ },
+ {
+  "t": "Pix marca 331,3 milhões de transações em um dia e supera recorde",
+  "link": "https://g1.globo.com/economia/noticia/2026/12/21/pix-bate-novo-recorde-e-registra-3313-milhoes-de-transacoes-em-um-unico-dia.ghtml",
+  "quando": "21/12 10:30",
+  "fonte": "g1"
+ },
+ {
+  "t": "Nvidia sobe quase 12% e Nasdaq avança, mas juros globais seguem no radar",
+  "link": "https://valor.globo.com/financas/noticia/2026/12/21/ft-o-sell-off-no-setor-de-tecnologia-chegou-ao-fim.ghtml",
+  "quando": "21/12 10:20",
+  "fonte": "Valor Econômico"
+ },
+ {
+  "t": "Bancos e Petrobras levam Ibovespa a 166,8 mil pontos em pregão de liquidez fraca",
+  "link": "https://www.moneytimes.com.br/ibovespa-5-coisas-21-12-26-lils/",
+  "quando": "21/12 10:18",
+  "fonte": "Money Times"
+ },
  {
   "t": "Taxa do Tesouro Prefixado 2037 sobe a 14,10% ao ano com avanço dos juros longos",
   "link": "https://investnews.com.br/investimentos/tesouro-direto-taxas-rendimento-hoje-alta-prefixados-ipca-21122026/",
@@ -41,35 +71,5 @@ window.NOTICIAS = [
   "link": "https://www.seudinheiro.com/2026/colunistas/2027-o-ano-para-focar-da-porta-para-dentro/",
   "quando": "21/12 08:45",
   "fonte": "Seu Dinheiro"
- },
- {
-  "t": "Focus eleva inflação de 2027 a 5,38% e corta PIB do ano que vem para 0,60%",
-  "link": "https://www.infomoney.com.br/mercados/boletim-focus-projecoes-21122026/",
-  "quando": "21/12 08:34",
-  "fonte": "InfoMoney"
- },
- {
-  "t": "Rio Bravo vê ajuste fiscal como política social e traça paralelo com 2015",
-  "link": "https://valor.globo.com/brasil/noticia/2026/12/21/ajuste-fiscal-pode-ter-efeito-de-politica-social-no-governo-lula-4-diz-estudo.ghtml",
-  "quando": "21/12 08:00",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "Tiago Reis condiciona queda de juros à credibilidade fiscal e a nova reforma previdenciária",
-  "link": "https://neofeed.com.br/videos/cafe-investidor/o-dilema-aritmetico-que-trava-a-queda-dos-juros-segundo-tiago-reis-da-suno/",
-  "quando": "21/12 07:54",
-  "fonte": "NeoFeed"
- },
- {
-  "t": "Minidólar fecha a 5.686 pontos e analista vê recuperação após teste de suporte",
-  "link": "https://www.infomoney.com.br/mercados/minidolar-hoje-futuro-do-dolar-wdof27-21122026/",
-  "quando": "21/12 07:09",
-  "fonte": "InfoMoney"
- },
- {
-  "t": "Fundos imobiliários desembolsam R$ 32,2 bi e batem recorde de aquisições",
-  "link": "https://www.infomoney.com.br/onde-investir/fiis-batem-recorde-de-compras-em-mercado-imobiliario-aquecido-diz-cbre/",
-  "quando": "21/12 07:00",
-  "fonte": "InfoMoney"
  }
 ];
