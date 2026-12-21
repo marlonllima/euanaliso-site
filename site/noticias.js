@@ -1,75 +1,75 @@
-/* coletado pela brapi.dev em 2026-12-20T21:19-03:00 */
+/* coletado pela brapi.dev em 2026-12-21T10:18-03:00 */
 window.NOTICIAS = [
  {
-  "t": "IFI vê dívida bruta em 100,6% do PIB em 2033 mesmo com ajuste",
-  "link": "https://timesbrasil.com.br/brasil/mesmo-com-ajuste-fiscal-divida-publica-pode-superar-100-do-pib-em-2033/",
-  "quando": "20/12 20:00",
-  "fonte": "Times Brasil"
- },
- {
-  "t": "Juros reais acima de 7% e dívida indexada à Selic minam confiança na meta de 3%",
-  "link": "https://www.estadao.com.br/economia/claudio-adilson-goncalez/por-que-o-mercado-nao-acredita-na-meta-de-inflacao/",
-  "quando": "20/12 17:00",
-  "fonte": "Estadão"
- },
- {
-  "t": "2027 exige ajuste fiscal e Selic alta para conter dívida e inflação",
-  "link": "https://www.estadao.com.br/economia/henrique-meirelles/o-ano-de-2027-sera-desafiador-o-principal-objetivo-deve-ser-arrumar-as-contas-publicas/",
-  "quando": "20/12 17:00",
-  "fonte": "Estadão"
- },
- {
-  "t": "Trump negocia retomada de exportações de petróleo dos EUA para a China",
-  "link": "https://timesbrasil.com.br/empresas-e-negocios/energia/comercio-de-petroleo-entre-eua-e-china-pode-ganhar-novos-rumos-entenda-o-plano/",
-  "quando": "20/12 14:00",
-  "fonte": "Times Brasil"
- },
- {
-  "t": "Dívidas em atraso atingem 9,47 milhões de empresas em outubro",
-  "link": "https://bpmoney.com.br/economia/inadimplencia-empresas-serasa-outubro-2026/",
-  "quando": "20/12 14:00",
-  "fonte": "BP Money"
- },
- {
-  "t": "Lula defende Trabuco na Fazenda e mira investimento de 20% a 21% do PIB",
-  "link": "https://www.estadao.com.br/economia/se-o-povo-brasileiro-confia-num-banqueiro-por-que-nao-posso-confiar-diz-lula-sobre-trabuco/",
-  "quando": "20/12 12:14",
-  "fonte": "Estadão"
- },
- {
-  "t": "Dívida local perde 1% e gestoras preferem emergentes em dólar para 2027",
-  "link": "https://investnews.com.br/investimentos/gestoras-globais-estao-mais-otimistas-com-emergentes-para-2027/",
-  "quando": "20/12 11:47",
+  "t": "Taxa do Tesouro Prefixado 2037 sobe a 14,10% ao ano com avanço dos juros longos",
+  "link": "https://investnews.com.br/investimentos/tesouro-direto-taxas-rendimento-hoje-alta-prefixados-ipca-21122026/",
+  "quando": "21/12 09:59",
   "fonte": "InvestNews"
  },
  {
-  "t": "Trabuco na Fazenda encara ajuste de R$ 450 bi para retomar grau de investimento",
-  "link": "https://www.infomoney.com.br/politica/lula-4-comeca-fiscal-sera-fiel-da-balanca-para-retomada-de-selo-de-bom-pagador/",
-  "quando": "20/12 09:22",
-  "fonte": "InfoMoney"
+  "t": "Investimento em infraestrutura chega a R$ 300 bi e cobra medição de resultado",
+  "link": "https://timesbrasil.com.br/empresas-e-negocios/infraestrutura/infraestrutura-recorde-300-bilhoes-2026-dal-pozzo/",
+  "quando": "21/12 09:55",
+  "fonte": "Times Brasil"
  },
  {
-  "t": "Juros no Brasil caem na contramão global com piora econômica",
-  "link": "https://valor.globo.com/financas/intraday/post/2026/12/risco-de-recessao-e-apetite-estrangeiro-derrubam-juros-no-brasil.ghtml",
-  "quando": "20/12 08:03",
+  "t": "Juros futuros sobem com piora do Focus e DI 2037 a 13,99%",
+  "link": "https://valor.globo.com/financas/noticia/2026/12/21/juros-futuros-iniciam-sessao-em-alta-apos-piora-nas-expectativas-de-inflacao.ghtml",
+  "quando": "21/12 09:51",
   "fonte": "Valor Econômico"
  },
  {
-  "t": "Ashmore vê desconto em chips asiáticos e dívida emergente e evita ouro no nível atual",
-  "link": "https://www.infomoney.com.br/onde-investir/diversificacao-internacional-ashmore-alem-eua/",
-  "quando": "20/12 08:00",
+  "t": "Governo eleva tributos e leva carga sobre bancos a 50% do lucro",
+  "link": "https://www.estadao.com.br/economia/duquesa-de-tax/quais-impostos-aumentaram-desde-o-segundo-turno-das-eleicoes-e-como-a-conta-chega-ao-consumidor/",
+  "quando": "21/12 09:37",
+  "fonte": "Estadão"
+ },
+ {
+  "t": "Produção da Opep deve cair a 21% do mercado global de petróleo em 2026, aponta AIE",
+  "link": "https://www.infomoney.com.br/economia/opep-enfraqueceu-em-2026-mas-o-mundo-nao-deveria-querer-seu-fim/",
+  "quando": "21/12 09:31",
   "fonte": "InfoMoney"
  },
  {
-  "t": "IPCA-15 e PCE movem pregão de quarta-feira (23) antes do Natal",
-  "link": "https://valor.globo.com/financas/noticia/2026/12/20/agenda-de-mercados-ipca-15-e-pib-dos-eua-sao-destaque.ghtml",
-  "quando": "20/12 07:57",
+  "t": "Chineses devem vender 9,3 mil tratores no Brasil e ficar com 18,9% do mercado em 2026",
+  "link": "https://timesbrasil.com.br/empresas-e-negocios/agro/tratores-chineses-importacao-mercado-brasil-2026/",
+  "quando": "21/12 09:10",
+  "fonte": "Times Brasil"
+ },
+ {
+  "t": "Coluna projeta 2027 com PIB de 0,7%, Selic a 13% e foco em produtividade",
+  "link": "https://www.seudinheiro.com/2026/colunistas/2027-o-ano-para-focar-da-porta-para-dentro/",
+  "quando": "21/12 08:45",
+  "fonte": "Seu Dinheiro"
+ },
+ {
+  "t": "Focus eleva inflação de 2027 a 5,38% e corta PIB do ano que vem para 0,60%",
+  "link": "https://www.infomoney.com.br/mercados/boletim-focus-projecoes-21122026/",
+  "quando": "21/12 08:34",
+  "fonte": "InfoMoney"
+ },
+ {
+  "t": "Rio Bravo vê ajuste fiscal como política social e traça paralelo com 2015",
+  "link": "https://valor.globo.com/brasil/noticia/2026/12/21/ajuste-fiscal-pode-ter-efeito-de-politica-social-no-governo-lula-4-diz-estudo.ghtml",
+  "quando": "21/12 08:00",
   "fonte": "Valor Econômico"
  },
  {
-  "t": "Congresso mais à direita em 2027 deve redefinir agenda fiscal e regulatória",
-  "link": "https://www.infomoney.com.br/politica/maioridade-penal-stf-e-economia-o-que-pode-avancar-no-novo-congresso-em-2027/",
-  "quando": "20/12 07:00",
+  "t": "Tiago Reis condiciona queda de juros à credibilidade fiscal e a nova reforma previdenciária",
+  "link": "https://neofeed.com.br/videos/cafe-investidor/o-dilema-aritmetico-que-trava-a-queda-dos-juros-segundo-tiago-reis-da-suno/",
+  "quando": "21/12 07:54",
+  "fonte": "NeoFeed"
+ },
+ {
+  "t": "Minidólar fecha a 5.686 pontos e analista vê recuperação após teste de suporte",
+  "link": "https://www.infomoney.com.br/mercados/minidolar-hoje-futuro-do-dolar-wdof27-21122026/",
+  "quando": "21/12 07:09",
+  "fonte": "InfoMoney"
+ },
+ {
+  "t": "Fundos imobiliários desembolsam R$ 32,2 bi e batem recorde de aquisições",
+  "link": "https://www.infomoney.com.br/onde-investir/fiis-batem-recorde-de-compras-em-mercado-imobiliario-aquecido-diz-cbre/",
+  "quando": "21/12 07:00",
   "fonte": "InfoMoney"
  }
 ];
