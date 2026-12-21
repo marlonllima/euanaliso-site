@@ -1,7 +1,13 @@
-/* coletado pela brapi.dev em 2026-12-21T17:18-03:00 */
+/* coletado pela brapi.dev em 2026-12-21T18:18-03:00 */
 window.NOTICIAS = [
  {
-  "t": "Dólar recua a R$ 5,6565 com reforma tributária e expectativa por IPCA-15",
+  "t": "Exportações superam importações em US$ 1,872 bilhão na 3ª semana de dezembro",
+  "link": "https://www.infomoney.com.br/economia/balanca-comercial-3a-semana-de-dezembro-registrou-superavit-de-us-1872-bilhao/",
+  "quando": "21/12 17:10",
+  "fonte": "InfoMoney"
+ },
+ {
+  "t": "Dólar cai 0,07% a R$ 5,6565 e devolve alta da manhã com apetite externo",
   "link": "https://www.moneytimes.com.br/dolar-21-12-26-lils/",
   "quando": "21/12 17:03",
   "fonte": "Money Times"
@@ -13,7 +19,7 @@ window.NOTICIAS = [
   "fonte": "InfoMoney"
  },
  {
-  "t": "Lula entrega três ministérios ao MDB e tira Relações Institucionais do PT",
+  "t": "MDB fica com SRI, Transportes e Comunicações a partir de janeiro de 2027",
   "link": "https://timesbrasil.com.br/brasil/lula-confirma-mdb-em-tres-ministerios-e-na-lideranca-do-governo-no-congresso/",
   "quando": "21/12 14:38",
   "fonte": "Times Brasil"
@@ -43,10 +49,16 @@ window.NOTICIAS = [
   "fonte": "InfoMoney"
  },
  {
-  "t": "MDIC registra superávit comercial de US$ 1,872 bi na 3ª semana de dezembro",
-  "link": "https://www.infomoney.com.br/economia/balanca-comercial-3a-semana-de-dezembro-registrou-superavit-de-us-1872-bilhao/",
-  "quando": "21/12 17:10",
-  "fonte": "InfoMoney"
+  "t": "BTG vê desconto histórico em FIIs e projeta recuperação em 2027",
+  "link": "https://www.seudinheiro.com/2026/bolsa-dolar/desconto-fora-do-comum-e-historico-que-anima-o-que-esperar-dos-fiis-em-2027-e-em-quais-investir-segundo-o-btg-igdl/",
+  "quando": "21/12 17:39",
+  "fonte": "Seu Dinheiro"
+ },
+ {
+  "t": "Previc encontra falhas em 330 planos e abre revisão de cinco anos",
+  "link": "https://valor.globo.com/financas/noticia/2026/12/21/previc-passar-pente-fino-em-fundos-de-penso-aps-identificar-problemas-nas-contas-de-330-planos.ghtml",
+  "quando": "21/12 17:18",
+  "fonte": "Valor Econômico"
  },
  {
   "t": "Azevêdo vê vitória do Brasil na OMC contra tarifas dos EUA sem efeito prático",
@@ -58,18 +70,6 @@ window.NOTICIAS = [
   "t": "Economia argentina recua 1,8% em outubro e estagna ante setembro",
   "link": "https://valor.globo.com/mundo/noticia/2026/12/21/atividade-econmica-da-argentina-cai-18-pontos-percentuais-em-outubro.ghtml",
   "quando": "21/12 16:38",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "Câmara aprova 48 cargos de desembargador nos TRFs e envia texto ao Senado",
-  "link": "https://valor.globo.com/politica/noticia/2026/12/21/cmara-aprova-projeto-de-lei-que-cria-48-cargos-de-desembargador-nos-trfs.ghtml",
-  "quando": "21/12 16:28",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "Governo recomenda abrir leilão de R$ 6,4 bi em Santos a todos os operadores",
-  "link": "https://valor.globo.com/brasil/noticia/2026/12/21/grupo-de-trabalho-do-governo-recomenda-leilo-de-novo-terminal-em-santos-com-ampla-concorrncia.ghtml",
-  "quando": "21/12 16:08",
   "fonte": "Valor Econômico"
  }
 ];
