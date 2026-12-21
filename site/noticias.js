@@ -1,4 +1,4 @@
-/* coletado pela brapi.dev em 2026-12-21T15:18-03:00 */
+/* coletado pela brapi.dev em 2026-12-21T16:18-03:00 */
 window.NOTICIAS = [
  {
   "t": "13º do mínimo sobe 218% em reais, mas compra 7% menos dólares que em 2010",
@@ -7,7 +7,7 @@ window.NOTICIAS = [
   "fonte": "InfoMoney"
  },
  {
-  "t": "MDB fica com Relações Institucionais, Transportes e Comunicações no próximo governo",
+  "t": "MDB fica com Transportes, Comunicações e articulação política a partir de 2027",
   "link": "https://timesbrasil.com.br/brasil/lula-confirma-mdb-em-tres-ministerios-e-na-lideranca-do-governo-no-congresso/",
   "quando": "21/12 14:38",
   "fonte": "Times Brasil"
@@ -49,27 +49,27 @@ window.NOTICIAS = [
   "fonte": "Forbes Brasil"
  },
  {
-  "t": "Pix processa 331,3 milhões de operações em um dia e supera pico anterior em 0,2%",
+  "t": "Pix processa 331,3 milhões de operações no dia do 13º e movimenta R$ 220,7 bi",
   "link": "https://g1.globo.com/economia/noticia/2026/12/21/pix-bate-novo-recorde-e-registra-3313-milhoes-de-transacoes-em-um-unico-dia.ghtml",
   "quando": "21/12 10:30",
   "fonte": "g1"
  },
  {
-  "t": "Nvidia sobe quase 12% e Nasdaq avança, mas juros globais seguem no radar",
-  "link": "https://valor.globo.com/financas/noticia/2026/12/21/ft-o-sell-off-no-setor-de-tecnologia-chegou-ao-fim.ghtml",
-  "quando": "21/12 10:20",
+  "t": "Grupo do governo recomenda leilão aberto do Tecon Santos 10, com R$ 6,4 bilhões",
+  "link": "https://valor.globo.com/brasil/noticia/2026/12/21/grupo-de-trabalho-do-governo-recomenda-leilo-de-novo-terminal-em-santos-com-ampla-concorrncia.ghtml",
+  "quando": "21/12 16:08",
   "fonte": "Valor Econômico"
  },
  {
-  "t": "Bancos e Hapvida puxam alta de 1,07% e Ibovespa mira 167 mil pontos",
-  "link": "https://www.moneytimes.com.br/ibovespa-5-coisas-21-12-26-lils/",
-  "quando": "21/12 10:18",
-  "fonte": "Money Times"
+  "t": "Colômbia eleva IR de empresas a 40% e dá a Espriella poder para extinguir órgãos",
+  "link": "https://valor.globo.com/mundo/noticia/2026/12/21/congresso-da-colmbia-aprova-reforma-fiscal-que-dar-poderes-extraordinrios-a-espriella.ghtml",
+  "quando": "21/12 16:03",
+  "fonte": "Valor Econômico"
  },
  {
-  "t": "Tesouro Direto eleva taxas e Prefixado 2037 chega a 14,10% ao ano",
-  "link": "https://investnews.com.br/investimentos/tesouro-direto-taxas-rendimento-hoje-alta-prefixados-ipca-21122026/",
-  "quando": "21/12 09:59",
-  "fonte": "InvestNews"
+  "t": "Ouro fecha em queda de 1,14%, a US$ 3.635,9 por onça-troy, em sessão de baixa liquidez",
+  "link": "https://valor.globo.com/financas/noticia/2026/12/21/ouro-recua-pressionado-pelo-avanco-nos-juros-dos-treasuries-e-dolar-forte.ghtml",
+  "quando": "21/12 16:01",
+  "fonte": "Valor Econômico"
  }
 ];
