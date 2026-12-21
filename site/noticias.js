@@ -1,5 +1,17 @@
-/* coletado pela brapi.dev em 2026-12-21T11:18-03:00 */
+/* coletado pela brapi.dev em 2026-12-21T12:18-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "Techs vão captar quase US$ 1 trilhão em dívida para IA em 2027",
+  "link": "https://www.infomoney.com.br/mercados/ia-divida-de-us-1-tri-mexe-com-mercado-e-fara-com-que-juros-subam-ainda-mais/",
+  "quando": "21/12 11:50",
+  "fonte": "InfoMoney"
+ },
+ {
+  "t": "Ajuste fiscal tira R$ 589 mi de Sesc e Senac e atinge 664 unidades",
+  "link": "https://www.infomoney.com.br/brasil/sesc-e-senac-estimam-perda-de-r-589-mi-com-ajuste-fiscal-e-vao-reduzir-servicos/",
+  "quando": "21/12 11:42",
+  "fonte": "InfoMoney"
+ },
  {
   "t": "Correlação entre Bolsa e renda fixa sobe e exige nova diversificação para 2027",
   "link": "https://www.infomoney.com.br/onde-investir/bolsa-e-renda-fixa-passaram-a-andar-juntas-como-diversificar-a-carteira-em-2027/",
@@ -13,7 +25,7 @@ window.NOTICIAS = [
   "fonte": "Forbes Brasil"
  },
  {
-  "t": "Pix marca 331,3 milhões de transações em um dia e supera recorde",
+  "t": "Em um só dia, Pix faz 331,3 milhões de transações e supera marca de dezembro",
   "link": "https://g1.globo.com/economia/noticia/2026/12/21/pix-bate-novo-recorde-e-registra-3313-milhoes-de-transacoes-em-um-unico-dia.ghtml",
   "quando": "21/12 10:30",
   "fonte": "g1"
@@ -31,7 +43,7 @@ window.NOTICIAS = [
   "fonte": "Money Times"
  },
  {
-  "t": "Taxa do Tesouro Prefixado 2037 sobe a 14,10% ao ano com avanço dos juros longos",
+  "t": "Tesouro Direto eleva taxas e Prefixado 2037 chega a 14,10% ao ano",
   "link": "https://investnews.com.br/investimentos/tesouro-direto-taxas-rendimento-hoje-alta-prefixados-ipca-21122026/",
   "quando": "21/12 09:59",
   "fonte": "InvestNews"
@@ -59,17 +71,5 @@ window.NOTICIAS = [
   "link": "https://www.infomoney.com.br/economia/opep-enfraqueceu-em-2026-mas-o-mundo-nao-deveria-querer-seu-fim/",
   "quando": "21/12 09:31",
   "fonte": "InfoMoney"
- },
- {
-  "t": "Chineses devem vender 9,3 mil tratores no Brasil e ficar com 18,9% do mercado em 2026",
-  "link": "https://timesbrasil.com.br/empresas-e-negocios/agro/tratores-chineses-importacao-mercado-brasil-2026/",
-  "quando": "21/12 09:10",
-  "fonte": "Times Brasil"
- },
- {
-  "t": "Coluna projeta 2027 com PIB de 0,7%, Selic a 13% e foco em produtividade",
-  "link": "https://www.seudinheiro.com/2026/colunistas/2027-o-ano-para-focar-da-porta-para-dentro/",
-  "quando": "21/12 08:45",
-  "fonte": "Seu Dinheiro"
  }
 ];
