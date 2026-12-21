@@ -1,5 +1,11 @@
-/* coletado pela brapi.dev em 2026-12-21T16:18-03:00 */
+/* coletado pela brapi.dev em 2026-12-21T17:18-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "Dólar recua a R$ 5,6565 com reforma tributária e expectativa por IPCA-15",
+  "link": "https://www.moneytimes.com.br/dolar-21-12-26-lils/",
+  "quando": "21/12 17:03",
+  "fonte": "Money Times"
+ },
  {
   "t": "13º do mínimo sobe 218% em reais, mas compra 7% menos dólares que em 2010",
   "link": "https://www.infomoney.com.br/mercados/13o-do-salario-minimo-triplica-em-reais-desde-2010-mas-perde-forca-em-dolar/",
@@ -7,7 +13,7 @@ window.NOTICIAS = [
   "fonte": "InfoMoney"
  },
  {
-  "t": "MDB fica com Transportes, Comunicações e articulação política a partir de 2027",
+  "t": "Lula entrega três ministérios ao MDB e tira Relações Institucionais do PT",
   "link": "https://timesbrasil.com.br/brasil/lula-confirma-mdb-em-tres-ministerios-e-na-lideranca-do-governo-no-congresso/",
   "quando": "21/12 14:38",
   "fonte": "Times Brasil"
@@ -25,7 +31,7 @@ window.NOTICIAS = [
   "fonte": "Money Times"
  },
  {
-  "t": "Techs vão captar quase US$ 1 trilhão em dívida para IA em 2027",
+  "t": "Dívida para IA deve bater US$ 940 bilhões em 2027 e encarecer crédito",
   "link": "https://www.infomoney.com.br/mercados/ia-divida-de-us-1-tri-mexe-com-mercado-e-fara-com-que-juros-subam-ainda-mais/",
   "quando": "21/12 11:50",
   "fonte": "InfoMoney"
@@ -37,39 +43,33 @@ window.NOTICIAS = [
   "fonte": "InfoMoney"
  },
  {
-  "t": "Correlação entre Bolsa e renda fixa sobe e exige nova diversificação para 2027",
-  "link": "https://www.infomoney.com.br/onde-investir/bolsa-e-renda-fixa-passaram-a-andar-juntas-como-diversificar-a-carteira-em-2027/",
-  "quando": "21/12 11:00",
+  "t": "MDIC registra superávit comercial de US$ 1,872 bi na 3ª semana de dezembro",
+  "link": "https://www.infomoney.com.br/economia/balanca-comercial-3a-semana-de-dezembro-registrou-superavit-de-us-1872-bilhao/",
+  "quando": "21/12 17:10",
   "fonte": "InfoMoney"
  },
  {
-  "t": "Mercado duvida de Trabuco na Fazenda com dívida em 83,7% do PIB",
-  "link": "https://forbes.com.br/forbes-money/2026/12/trabuco-no-governo-analistas-veem-incertezas-apos-pacote-fiscal-considerado-insuficiente/",
-  "quando": "21/12 10:37",
-  "fonte": "Forbes Brasil"
+  "t": "Azevêdo vê vitória do Brasil na OMC contra tarifas dos EUA sem efeito prático",
+  "link": "https://timesbrasil.com.br/mundo/tarifas-trump/brasil-deve-vencer-disputa-contra-tarifaco-na-omc-mas-sem-efeito-pratico/",
+  "quando": "21/12 16:48",
+  "fonte": "Times Brasil"
  },
  {
-  "t": "Pix processa 331,3 milhões de operações no dia do 13º e movimenta R$ 220,7 bi",
-  "link": "https://g1.globo.com/economia/noticia/2026/12/21/pix-bate-novo-recorde-e-registra-3313-milhoes-de-transacoes-em-um-unico-dia.ghtml",
-  "quando": "21/12 10:30",
-  "fonte": "g1"
+  "t": "Economia argentina recua 1,8% em outubro e estagna ante setembro",
+  "link": "https://valor.globo.com/mundo/noticia/2026/12/21/atividade-econmica-da-argentina-cai-18-pontos-percentuais-em-outubro.ghtml",
+  "quando": "21/12 16:38",
+  "fonte": "Valor Econômico"
  },
  {
-  "t": "Grupo do governo recomenda leilão aberto do Tecon Santos 10, com R$ 6,4 bilhões",
+  "t": "Câmara aprova 48 cargos de desembargador nos TRFs e envia texto ao Senado",
+  "link": "https://valor.globo.com/politica/noticia/2026/12/21/cmara-aprova-projeto-de-lei-que-cria-48-cargos-de-desembargador-nos-trfs.ghtml",
+  "quando": "21/12 16:28",
+  "fonte": "Valor Econômico"
+ },
+ {
+  "t": "Governo recomenda abrir leilão de R$ 6,4 bi em Santos a todos os operadores",
   "link": "https://valor.globo.com/brasil/noticia/2026/12/21/grupo-de-trabalho-do-governo-recomenda-leilo-de-novo-terminal-em-santos-com-ampla-concorrncia.ghtml",
   "quando": "21/12 16:08",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "Colômbia eleva IR de empresas a 40% e dá a Espriella poder para extinguir órgãos",
-  "link": "https://valor.globo.com/mundo/noticia/2026/12/21/congresso-da-colmbia-aprova-reforma-fiscal-que-dar-poderes-extraordinrios-a-espriella.ghtml",
-  "quando": "21/12 16:03",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "Ouro fecha em queda de 1,14%, a US$ 3.635,9 por onça-troy, em sessão de baixa liquidez",
-  "link": "https://valor.globo.com/financas/noticia/2026/12/21/ouro-recua-pressionado-pelo-avanco-nos-juros-dos-treasuries-e-dolar-forte.ghtml",
-  "quando": "21/12 16:01",
   "fonte": "Valor Econômico"
  }
 ];
