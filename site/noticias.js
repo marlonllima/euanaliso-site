@@ -1,5 +1,11 @@
-/* coletado pela brapi.dev em 2026-12-21T12:18-03:00 */
+/* coletado pela brapi.dev em 2026-12-21T13:18-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "Especialista projeta 2027 com PIB de 0,6%, juro real acima de 7% e ajuste fiscal",
+  "link": "https://www.moneytimes.com.br/2027-sera-um-ano-de-ajustes-e-baixo-crescimento-avalia-especialista-da-gt-capital/",
+  "quando": "21/12 12:56",
+  "fonte": "Money Times"
+ },
  {
   "t": "Techs vão captar quase US$ 1 trilhão em dívida para IA em 2027",
   "link": "https://www.infomoney.com.br/mercados/ia-divida-de-us-1-tri-mexe-com-mercado-e-fara-com-que-juros-subam-ainda-mais/",
@@ -25,7 +31,7 @@ window.NOTICIAS = [
   "fonte": "Forbes Brasil"
  },
  {
-  "t": "Em um só dia, Pix faz 331,3 milhões de transações e supera marca de dezembro",
+  "t": "Pix movimenta R$ 220,7 bilhões em 24 horas e supera recorde anterior em 800 mil operações",
   "link": "https://g1.globo.com/economia/noticia/2026/12/21/pix-bate-novo-recorde-e-registra-3313-milhoes-de-transacoes-em-um-unico-dia.ghtml",
   "quando": "21/12 10:30",
   "fonte": "g1"
@@ -65,11 +71,5 @@ window.NOTICIAS = [
   "link": "https://www.estadao.com.br/economia/duquesa-de-tax/quais-impostos-aumentaram-desde-o-segundo-turno-das-eleicoes-e-como-a-conta-chega-ao-consumidor/",
   "quando": "21/12 09:37",
   "fonte": "Estadão"
- },
- {
-  "t": "Produção da Opep deve cair a 21% do mercado global de petróleo em 2026, aponta AIE",
-  "link": "https://www.infomoney.com.br/economia/opep-enfraqueceu-em-2026-mas-o-mundo-nao-deveria-querer-seu-fim/",
-  "quando": "21/12 09:31",
-  "fonte": "InfoMoney"
  }
 ];
