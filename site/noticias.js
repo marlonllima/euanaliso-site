@@ -1,5 +1,17 @@
-/* coletado pela brapi.dev em 2026-12-22T11:02-03:00 */
+/* coletado pela brapi.dev em 2026-12-22T12:02-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "Estrangeiros voltam a comprar ações na B3 com aporte de R$ 2,5 bilhões em 18 de dezembro",
+  "link": "https://valor.globo.com/financas/noticia/2026/12/22/estrangeiros-aportam-r-25-bilhes-em-aes-na-b3-na-primeira-entrada-de-recursos-de-dezembro.ghtml",
+  "quando": "22/12 11:43",
+  "fonte": "Valor Econômico"
+ },
+ {
+  "t": "Bancos centrais enfrentam inflação, boom de IA e pressão política em 2027",
+  "link": "https://forbes.com.br/forbes-money/2026/12/inflacao-ia-e-divida-colocarao-a-prova-determinacao-de-bancos-centrais-em-2027/",
+  "quando": "22/12 11:25",
+  "fonte": "Forbes Brasil"
+ },
  {
   "t": "FMI vê dívida pública pressionando juros longos e elevando prêmios de prazo",
   "link": "https://www.infomoney.com.br/economia/fmi-alerta-para-pressao-de-aumento-da-divida-sobre-taxas-de-juros-de-longo-prazo/",
@@ -55,21 +67,9 @@ window.NOTICIAS = [
   "fonte": "Valor Econômico"
  },
  {
-  "t": "Minidólar recua 0,67% a 5.648 pontos e mantém viés vendedor no curtíssimo prazo",
-  "link": "https://www.infomoney.com.br/mercados/minidolar-hoje-futuro-do-dolar-wdof27-22122026/",
-  "quando": "22/12 07:11",
-  "fonte": "InfoMoney"
- },
- {
-  "t": "BTG trava Selic em 13,75% e corta previsão do PIB de 2027 para 0,6%",
-  "link": "https://www.seudinheiro.com/2026/economia/economia-brasileira-nao-vai-muito-longe-em-2027-veja-as-projecoes-para-pib-inflacao-selic-e-dolar-no-ano-que-vem-jcav/",
-  "quando": "22/12 06:30",
-  "fonte": "Seu Dinheiro"
- },
- {
-  "t": "Fed a 4,25% e Treasury de 10 anos perto de 5%: gestoras preferem prazos curtos",
-  "link": "https://www.infomoney.com.br/onde-investir/dolar-em-alta-e-juro-tambem-como-aproveitar-a-renda-fixa-global-em-2027/",
-  "quando": "22/12 11:00",
-  "fonte": "InfoMoney"
+  "t": "Tungstênio quase octuplica de preço com restrições chinesas a minerais críticos",
+  "link": "https://valor.globo.com/mundo/noticia/2026/12/22/analise-minerais-criticos-ainda-sao-principal-trunfo-da-china-nas-negociacoes-com-trump.ghtml",
+  "quando": "22/12 11:45",
+  "fonte": "Valor Econômico"
  }
 ];
