@@ -1,10 +1,22 @@
-/* coletado pela brapi.dev em 2026-12-22T08:02-03:00 */
+/* coletado pela brapi.dev em 2026-12-22T09:02-03:00 */
 window.NOTICIAS = [
  {
-  "t": "Rodovias e energia puxam R$ 150 bilhões em investimentos; BTG estreia em concessões",
-  "link": "https://neofeed.com.br/economia/a-infraestrutura-atraiu-bilhoes-em-2026-mas-nem-todos-os-setores-entraram-no-radar-dos-investidores/",
-  "quando": "22/12 07:59",
-  "fonte": "NeoFeed"
+  "t": "Stoxx 600 avança 0,58% e mira quarta alta seguida puxado por automóveis e bancos",
+  "link": "https://valor.globo.com/financas/noticia/2026/12/22/bolsas-europeias-se-aproximam-da-mxima-de-duas-semanas-com-ganhos-generalizados.ghtml",
+  "quando": "22/12 08:16",
+  "fonte": "Valor Econômico"
+ },
+ {
+  "t": "Dólar fica perto de máxima de 21 meses antes do PCE nos EUA",
+  "link": "https://valor.globo.com/financas/noticia/2026/12/22/dlar-no-exterior-opera-estvel-antes-do-pce-nos-eua.ghtml",
+  "quando": "22/12 08:15",
+  "fonte": "Valor Econômico"
+ },
+ {
+  "t": "Dólar opera com liquidez menor e spread do casado a 1,95 ponto",
+  "link": "https://valor.globo.com/financas/noticia/2026/12/22/manha-no-mercado-ativos-devem-se-orientar-por-liquidez-baixa-e-exterior.ghtml",
+  "quando": "22/12 08:13",
+  "fonte": "Valor Econômico"
  },
  {
   "t": "Ibovespa fecha em alta de 1,41% e dólar cai a R$ 5,6565",
@@ -59,17 +71,5 @@ window.NOTICIAS = [
   "link": "https://www.infomoney.com.br/onde-investir/debentures-isentas-pagam-ate-ipca84-apos-onda-de-resgates/",
   "quando": "22/12 05:00",
   "fonte": "InfoMoney"
- },
- {
-  "t": "Economistas condicionam corte de juros em 2027 a Trabuco e ajuste fiscal",
-  "link": "https://valor.globo.com/publicacoes/especiais/tendencias-do-futuro/noticia/2026/12/22/mercado-espera-que-trabuco-alinhe-politicas-fiscal-e-monetaria.ghtml",
-  "quando": "22/12 05:00",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "Focus errou inflação e juros em 2026 e acertou dívida pública, aponta coluna",
-  "link": "https://valor.globo.com/brasil/coluna/convem-nao-ignorar-vies-politico-de-previsoes.ghtml",
-  "quando": "22/12 05:00",
-  "fonte": "Valor Econômico"
  }
 ];
