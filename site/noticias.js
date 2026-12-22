@@ -1,7 +1,13 @@
-/* coletado pela brapi.dev em 2026-12-22T18:02-03:00 */
+/* coletado pela brapi.dev em 2026-12-22T19:02-03:00 */
 window.NOTICIAS = [
  {
-  "t": "Exportações da maquila paraguaia crescem 25,8% e atraem indústria brasileira",
+  "t": "Rio projeta R$ 7 bilhões da Petrobras em 2027 com aval pendente da ANP",
+  "link": "https://valor.globo.com/politica/noticia/2026/12/22/acordo-envolvendo-petrobras-pode-render-r-7-bi-ao-rio-no-incio-de-2027-diz-ricardo-couto.ghtml",
+  "quando": "22/12 18:04",
+  "fonte": "Valor Econômico"
+ },
+ {
+  "t": "Exportações da Maquila paraguaia sobem 25,8% e superam recorde de 2025",
   "link": "https://forbes.com.br/forbes-money/2026/12/mesmo-com-crise-politica-paraguai-bate-recorde-de-exportacoes-e-novos-projetos-de-maquila/",
   "quando": "22/12 17:36",
   "fonte": "Forbes Brasil"
@@ -13,13 +19,13 @@ window.NOTICIAS = [
   "fonte": "Times Brasil"
  },
  {
-  "t": "Câmbio recua 0,05% e encerra a R$ 5,6534 em sessão de liquidez fraca",
+  "t": "Dólar fecha a R$ 5,65 com liquidez fraca e definição da equipe da Fazenda",
   "link": "https://www.moneytimes.com.br/dolar-22-12-26-lils/",
   "quando": "22/12 17:05",
   "fonte": "Money Times"
  },
  {
-  "t": "DI para 2028 cai a 13,54% antes de IPCA-15 e PCE",
+  "t": "DI para 2028 fecha a 13,54% com liquidez baixa antes do IPCA-15",
   "link": "https://www.infomoney.com.br/mercados/taxas-dos-dis-recuam-de-olho-em-dados-de-inflacao/",
   "quando": "22/12 17:05",
   "fonte": "InfoMoney"
@@ -29,6 +35,12 @@ window.NOTICIAS = [
   "link": "https://neofeed.com.br/insiders/credito-compensavel-bancos-ganham-folego-para-emprestar/",
   "quando": "22/12 17:00",
   "fonte": "NeoFeed"
+ },
+ {
+  "t": "Trabuco escolhe Pessôa para a SPE e juros futuros recuam até 0,12 ponto",
+  "link": "https://valor.globo.com/financas/noticia/2026/12/22/ativos-locais-apresentam-melhora-com-atencao-a-equipe-de-trabuco.ghtml",
+  "quando": "22/12 16:07",
+  "fonte": "Valor Econômico"
  },
  {
   "t": "Fusões em bens de consumo caem 53% com 69 operações até setembro",
@@ -59,17 +71,5 @@ window.NOTICIAS = [
   "link": "https://bpmoney.com.br/economia/bitcoin-liquidacoes-impulsionam-recuperacao-diz-analista/",
   "quando": "22/12 12:58",
   "fonte": "BP Money"
- },
- {
-  "t": "Absolar prevê queda de 34% nas novas instalações solares em 2027",
-  "link": "https://www.estadao.com.br/economia/energia-solar-bate-80-gw-com-28-de-participacao-no-pais-mas-ritmo-de-crescimento-deve-diminuir/",
-  "quando": "22/12 12:08",
-  "fonte": "Estadão"
- },
- {
-  "t": "Bancos centrais enfrentam inflação, boom de IA e pressão política em 2027",
-  "link": "https://forbes.com.br/forbes-money/2026/12/inflacao-ia-e-divida-colocarao-a-prova-determinacao-de-bancos-centrais-em-2027/",
-  "quando": "22/12 11:25",
-  "fonte": "Forbes Brasil"
  }
 ];
