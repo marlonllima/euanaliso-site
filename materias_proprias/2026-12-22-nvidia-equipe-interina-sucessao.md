@@ -7,8 +7,8 @@ data_publicacao: 2026-12-22T14:30
 categoria: Internacional
 ativos: [NVDC34]
 foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-22-nvidia-equipe-interina-sucessao.jpg
-foto_credito: Coolcaesar / Wikimedia Commons, CC BY-SA 4.0
-foto_alt: Sede da Nvidia, na Califórnia
+foto_credito: Anders Eidesvik / Wikimedia Commons, CC BY 4.0
+foto_alt: Jensen huang stanford 2026-04-30 010 (cropped)
 foto_busca: Jensen Huang | Nvidia headquarters
 ---
 O presidente-executivo da Nvidia, Jensen Huang, disse que criou com o conselho de administração uma equipe interina para tocar a empresa caso ele fique ausente de repente. A fala está em entrevista publicada nesta terça-feira (22).

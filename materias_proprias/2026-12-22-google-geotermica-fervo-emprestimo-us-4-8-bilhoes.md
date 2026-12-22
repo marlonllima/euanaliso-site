@@ -7,8 +7,8 @@ data_publicacao: 2026-12-22T14:30
 categoria: Internacional
 ativos: [GOGL34]
 foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-22-google-geotermica-fervo-emprestimo-us-4-8-bilhoes.jpg
-foto_credito: BLM Oregon & Washington / Wikimedia Commons, Public domain
-foto_alt: Imagem ilustrativa: tubulação em projeto geotérmico no Oregon (EUA)
+foto_credito: BLM Oregon &amp; Washington / Wikimedia Commons, Public domain
+foto_alt: Newberry Geothermal Lease Project (14489901701)
 foto_busca: geothermal power plant Utah | Fervo Energy
 ---
 O Departamento de Energia dos Estados Unidos ofereceu à Fervo Energy um empréstimo de até US$ 4,8 bilhões para ampliar a usina geotérmica Cape Station, em Utah. O compromisso é condicional, ou seja, o dinheiro ainda depende do cumprimento de exigências. A Fervo anunciou a proposta em 16 de dezembro.

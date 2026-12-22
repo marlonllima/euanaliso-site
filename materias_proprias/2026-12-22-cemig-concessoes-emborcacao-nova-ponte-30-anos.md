@@ -8,7 +8,7 @@ categoria: Empresas
 ativos: [CMIG3, CMIG4]
 foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-22-cemig-concessoes-emborcacao-nova-ponte-30-anos.jpg
 foto_credito: Lucas Afonso Guimara… / Wikimedia Commons, CC BY-SA 3.0
-foto_alt: Pôr do sol na represa de Nova Ponte, em Minas Gerais
+foto_alt: Por do Sol, Represa de Nova Ponte - panoramio
 foto_busca: Usina de Nova Ponte | Usina Hidrelétrica de Emborcação | Cemig
 ---
 A Cemig (CMIG3, CMIG4) informou em fato relevante que o Ministério de Minas e Energia prorrogou por 30 anos as concessões das usinas hidrelétricas de Emborcação e Nova Ponte, no Triângulo Mineiro. Concessão é o direito de operar um bem público por um prazo definido.

@@ -7,8 +7,8 @@ data_publicacao: 2026-12-22T10:30
 categoria: Empresas
 ativos: [BRCO11, AZUL3]
 foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-22-brco11-azul-renova-viracopos-ate-2031.jpg
-foto_credito: Raphael Henrique Figueira / Wikimedia Commons, CC BY-SA 4.0
-foto_alt: Imagem ilustrativa: Fachada do Aeroporto Internacional de Viracopos, em Campinas
+foto_credito: NOAA-JMA / Wikimedia Commons, CC BY 4.0
+foto_alt: Earth-in-true-color-himawari-09
 foto_busca: Aeroporto de Viracopos | Azul Linhas Aéreas Viracopos
 ---
 O fundo imobiliário Bresco Logística (BRCO11) informou em fato relevante que renovou o contrato de aluguel com a Azul (AZUL3) no imóvel de Viracopos, em Campinas (SP). Fundo imobiliário reúne o dinheiro de vários investidores para aplicar em imóveis.

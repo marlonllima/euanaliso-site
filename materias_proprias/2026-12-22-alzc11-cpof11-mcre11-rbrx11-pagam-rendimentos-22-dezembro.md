@@ -7,8 +7,8 @@ data_publicacao: 2026-12-22T12:30
 categoria: Dividendos
 ativos: [ALZC11, CPOF11, MCRE11, RBRX11]
 foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-22-alzc11-cpof11-mcre11-rbrx11-pagam-rendimentos-22-dezembro.jpg
-foto_credito: Boaventuravinicius / Wikimedia Commons, CC BY 4.0
-foto_alt: Imagem ilustrativa: Prédios na Avenida Paulista em 2025
+foto_credito: Vrsooo / Wikimedia Commons, CC BY-SA 4.0
+foto_alt: AvFariaLima Placa
 foto_busca: Avenida Faria Lima | edifícios Avenida Paulista | galpão industrial Brasil
 ---
 Os fundos imobiliários ALZC11, CPOF11, MCRE11 e RBRX11 pagam rendimentos nesta terça-feira (22), referentes a novembro. O dinheiro cai direto na conta da corretora, sem que o cotista precise fazer nada.

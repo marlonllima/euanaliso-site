@@ -7,8 +7,8 @@ data_publicacao: 2026-12-22T08:50
 categoria: Empresas
 ativos: []
 foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-22-vista-capital-parceria-xp-asset.jpg
-foto_credito: LuanCampSouza93 / Wikimedia Commons, CC0
-foto_alt: Imagem ilustrativa: Avenida Brig. Faria Lima Pinheiros SP
+foto_credito: Maytemcaro / Wikimedia Commons, CC BY-SA 4.0
+foto_alt: Reloj de Sol
 foto_busca: João Landau Vista Capital | XP Investimentos sede | gráfico bolsa de valores
 ---
 A gestora de fundos Vista Capital anunciou uma parceria com a XP Asset Management, depois de o seu principal fundo acumular perda de 46% em 2026. No mesmo período, o CDI, taxa usada como referência, subiu 14%.

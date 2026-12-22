@@ -7,8 +7,8 @@ data_publicacao: 2026-12-22T14:30
 categoria: Internacional
 ativos: [GOGL34, M1TA34]
 foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-22-italia-cobra-iva-spotify-tiktok-google.jpg
-foto_credito: Nicholas Frisardi / Wikimedia Commons, CC BY-SA 3.0
-foto_alt: Imagem ilustrativa: sede do Ministério das Finanças da Itália, em Roma
+foto_credito: Naitsirc76 / Wikimedia Commons, CC BY-SA 4.0
+foto_alt: Amore e vita
 foto_busca: Guardia di Finanza Milano | Google Italy | Spotify
 ---
 A Itália ampliou a cobrança de IVA, um imposto sobre o consumo, para Spotify, TikTok e Google, segundo pessoas com conhecimento do assunto ouvidas nesta terça-feira (22). Meta, X e LinkedIn já enfrentavam disputa parecida.

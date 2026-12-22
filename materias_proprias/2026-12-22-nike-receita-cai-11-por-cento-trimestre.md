@@ -7,8 +7,8 @@ data_publicacao: 2026-12-22T08:50
 categoria: Internacional
 ativos: [NIKE34]
 foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-22-nike-receita-cai-11-por-cento-trimestre.jpg
-foto_credito: Parker Knight from Portland, Oregon, USA / Wikimedia Commons, CC BY 2.0
-foto_alt: Nike headquarters entrance
+foto_credito: autor não informado / Wikimedia Commons, CC BY 4.0
+foto_alt: Illustrated recipes; 'Minted Pineapple', 'Quick Tomato Mold' Wellcome L0072307
 foto_busca: Nike headquarters Beaverton | Nike store
 ---
 A Nike (NIKE34) teve receita de US$ 11,02 bilhões no trimestre encerrado em 30 de novembro, queda de 11% em um ano. O lucro líquido foi de US$ 543 milhões, recuo de 31%, informou a empresa em comunicado.

@@ -8,7 +8,7 @@ categoria: Dividendos
 ativos: [ROCA11]
 foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-22-roca11-paga-r-0-18-por-cota.jpg
 foto_credito: Roosewelt Pinheiro/Abr / Wikimedia Commons, CC BY 3.0 br
-foto_alt: Imagem ilustrativa: carregamento de soja
+foto_alt: Soja exportacao
 foto_busca: colheita soja Brasil | agronegócio Brasil
 ---
 O fundo ROCA11 (Ceres Renda Agro) pagou R$ 0,18 por cota em rendimentos referentes a novembro, mesmo valor de outubro. O ROCA11 é um Fiagro, fundo que investe nas cadeias do agronegócio.

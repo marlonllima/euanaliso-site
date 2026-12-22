@@ -8,7 +8,7 @@ categoria: Dividendos
 ativos: [MULT3]
 foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-22-multiplan-jcp-r-261-milhoes-ate-2027.jpg
 foto_credito: Fulviusbsas / Wikimedia Commons, CC BY-SA 4.0
-foto_alt: Letreiro do BarraShopping, da Multiplan
+foto_alt: BarraShopping-1
 foto_busca: MorumbiShopping São Paulo | ParkShopping Brasília | BH Shopping Belo Horizonte
 ---
 A Multiplan (MULT3), dona de shopping centers, aprovou o pagamento de R$ 261,00 milhões em juros sobre capital próprio (JCP). O valor é de R$ 0,53319517708 por ação, antes do Imposto de Renda.
