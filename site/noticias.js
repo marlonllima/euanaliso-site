@@ -1,5 +1,29 @@
-/* coletado pela brapi.dev em 2026-12-22T13:02-03:00 */
+/* coletado pela brapi.dev em 2026-12-22T14:02-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "Prêmios de seguro de vida sobem 2,23% acima da inflação e chegam a R$ 33,88 bi",
+  "link": "https://www.infomoney.com.br/minhas-financas/seguro-de-vida-movimenta-r-3388-bilhoes-ate-outubro-e-cresce-acima-da-inflacao/",
+  "quando": "22/12 13:40",
+  "fonte": "InfoMoney"
+ },
+ {
+  "t": "Confecções devem investir R$ 1,4 bilhão em tecnologia em 2027, sem crescimento real",
+  "link": "https://valor.globo.com/empresas/noticia/2026/12/22/confeccoes-buscam-tecnologia-mas-investimentos-devem-estagnar-em-2027.ghtml",
+  "quando": "22/12 13:15",
+  "fonte": "Valor Econômico"
+ },
+ {
+  "t": "Juros altos e crédito seletivo pressionam a safra 2026/27",
+  "link": "https://www.moneytimes.com.br/agro-em-2026-juros-credito-restrito-e-fertilizantes-colocaram-produtores-contra-a-parede/",
+  "quando": "22/12 13:00",
+  "fonte": "Money Times"
+ },
+ {
+  "t": "Bitcoin sobe 6% com US$ 400 milhões em liquidações de apostas na queda",
+  "link": "https://bpmoney.com.br/economia/bitcoin-liquidacoes-impulsionam-recuperacao-diz-analista/",
+  "quando": "22/12 12:58",
+  "fonte": "BP Money"
+ },
  {
   "t": "Bancos centrais enfrentam inflação, boom de IA e pressão política em 2027",
   "link": "https://forbes.com.br/forbes-money/2026/12/inflacao-ia-e-divida-colocarao-a-prova-determinacao-de-bancos-centrais-em-2027/",
@@ -31,7 +55,7 @@ window.NOTICIAS = [
   "fonte": "BP Money"
  },
  {
-  "t": "Ibovespa em sobrevenda: 25% das ações acima da média de 200 dias, aponta Itaú BBA",
+  "t": "Itaú BBA vê Ibovespa em sobrevenda a 167 mil pontos e alta histórica de 13,2%",
   "link": "https://www.infomoney.com.br/mercados/ibovespa-entra-em-territorio-de-sobrevenda-historico-aponta-alta-de-ate-13-diz-bba/",
   "quando": "22/12 09:56",
   "fonte": "InfoMoney"
@@ -43,33 +67,9 @@ window.NOTICIAS = [
   "fonte": "InfoMoney"
  },
  {
-  "t": "Stoxx 600 avança 0,58% e mira quarta alta seguida puxado por automóveis e bancos",
-  "link": "https://valor.globo.com/financas/noticia/2026/12/22/bolsas-europeias-se-aproximam-da-mxima-de-duas-semanas-com-ganhos-generalizados.ghtml",
-  "quando": "22/12 08:16",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "Dólar fica perto de máxima de 21 meses antes do PCE nos EUA",
-  "link": "https://valor.globo.com/financas/noticia/2026/12/22/dlar-no-exterior-opera-estvel-antes-do-pce-nos-eua.ghtml",
-  "quando": "22/12 08:15",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "Dólar sobe 0,19% a R$ 5,667 com liquidez fraca e agenda nos EUA",
-  "link": "https://valor.globo.com/financas/noticia/2026/12/22/manha-no-mercado-ativos-devem-se-orientar-por-liquidez-baixa-e-exterior.ghtml",
-  "quando": "22/12 08:13",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "Quatro petroleiros são atingidos por ataques no Golfo, perto do Iraque e dos Emirados",
-  "link": "https://valor.globo.com/mundo/noticia/2026/12/22/petroleiros-so-atacados-perto-do-iraque-e-dos-emirados-rabes-em-nova-escalada-no-golfo.ghtml",
-  "quando": "22/12 12:45",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "Anthropic a US$ 1,9 trilhão após maior IPO da história eleva a barra do venture capital",
-  "link": "https://neofeed.com.br/startups/esquecam-os-unicornios-a-nova-corrida-do-venture-capital-e-por-startups-de-us-1-trilhao/",
-  "quando": "22/12 12:33",
-  "fonte": "NeoFeed"
+  "t": "Deputada apresenta projetos para derrubar limites do BC a PIX fora do horário comercial",
+  "link": "https://oantagonista.com.br/economia/zanatta-quer-barrar-limitacoes-de-pix-fora-do-horario-comercial/",
+  "quando": "22/12 13:55",
+  "fonte": "O Antagonista"
  }
 ];
