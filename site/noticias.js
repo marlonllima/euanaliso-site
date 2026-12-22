@@ -1,10 +1,34 @@
-/* coletado pela brapi.dev em 2026-12-22T17:02-03:00 */
+/* coletado pela brapi.dev em 2026-12-22T18:02-03:00 */
 window.NOTICIAS = [
  {
-  "t": "Ouro cai 0,79% com petróleo a US$ 90 e aposta em juros mais altos nos EUA",
-  "link": "https://valor.globo.com/financas/noticia/2026/12/22/ouro-recua-em-meio-ao-avanco-do-petroleo-e-dos-receios-com-a-inflacao.ghtml",
-  "quando": "22/12 16:16",
-  "fonte": "Valor Econômico"
+  "t": "Exportações da maquila paraguaia crescem 25,8% e atraem indústria brasileira",
+  "link": "https://forbes.com.br/forbes-money/2026/12/mesmo-com-crise-politica-paraguai-bate-recorde-de-exportacoes-e-novos-projetos-de-maquila/",
+  "quando": "22/12 17:36",
+  "fonte": "Forbes Brasil"
+ },
+ {
+  "t": "Agro pode desacelerar em 2027 com dívida e crédito mais caro",
+  "link": "https://timesbrasil.com.br/empresas-e-negocios/agro/apos-safra-recorde-juros-altos-e-endividamento-ameacam-desempenho-do-agro-em-2027/",
+  "quando": "22/12 17:08",
+  "fonte": "Times Brasil"
+ },
+ {
+  "t": "Câmbio recua 0,05% e encerra a R$ 5,6534 em sessão de liquidez fraca",
+  "link": "https://www.moneytimes.com.br/dolar-22-12-26-lils/",
+  "quando": "22/12 17:05",
+  "fonte": "Money Times"
+ },
+ {
+  "t": "DI para 2028 cai a 13,54% antes de IPCA-15 e PCE",
+  "link": "https://www.infomoney.com.br/mercados/taxas-dos-dis-recuam-de-olho-em-dados-de-inflacao/",
+  "quando": "22/12 17:05",
+  "fonte": "InfoMoney"
+ },
+ {
+  "t": "Nova lei libera R$ 160 bi em créditos fiscais de bancos para abater tributos",
+  "link": "https://neofeed.com.br/insiders/credito-compensavel-bancos-ganham-folego-para-emprestar/",
+  "quando": "22/12 17:00",
+  "fonte": "NeoFeed"
  },
  {
   "t": "Fusões em bens de consumo caem 53% com 69 operações até setembro",
@@ -47,29 +71,5 @@ window.NOTICIAS = [
   "link": "https://forbes.com.br/forbes-money/2026/12/inflacao-ia-e-divida-colocarao-a-prova-determinacao-de-bancos-centrais-em-2027/",
   "quando": "22/12 11:25",
   "fonte": "Forbes Brasil"
- },
- {
-  "t": "FMI vê dívida pública pressionando juros longos e elevando prêmios de prazo",
-  "link": "https://www.infomoney.com.br/economia/fmi-alerta-para-pressao-de-aumento-da-divida-sobre-taxas-de-juros-de-longo-prazo/",
-  "quando": "22/12 10:52",
-  "fonte": "InfoMoney"
- },
- {
-  "t": "Nova lei permite converter estoque de DTA-PDD de R$ 160 bi em créditos compensáveis",
-  "link": "https://neofeed.com.br/insiders/credito-compensavel-bancos-ganham-folego-para-emprestar/",
-  "quando": "22/12 17:00",
-  "fonte": "NeoFeed"
- },
- {
-  "t": "Bain projeta US$ 5,6 tri em fusões e aquisições globais em 2026, perto do recorde",
-  "link": "https://valor.globo.com/financas/noticia/2026/12/22/fuses-e-aquisies-devem-movimentar-us-56-tri-em-2026-e-podem-bater-recorde.ghtml",
-  "quando": "22/12 16:48",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "Pessôa recebe convite de Trabuco para chefiar a SPE em 2027",
-  "link": "https://valor.globo.com/financas/noticia/2026/12/22/ativos-locais-apresentam-melhora-com-atencao-a-equipe-de-trabuco.ghtml",
-  "quando": "22/12 16:07",
-  "fonte": "Valor Econômico"
  }
 ];
