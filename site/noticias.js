@@ -1,5 +1,11 @@
-/* coletado pela brapi.dev em 2026-12-22T16:02-03:00 */
+/* coletado pela brapi.dev em 2026-12-22T17:02-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "Ouro cai 0,79% com petróleo a US$ 90 e aposta em juros mais altos nos EUA",
+  "link": "https://valor.globo.com/financas/noticia/2026/12/22/ouro-recua-em-meio-ao-avanco-do-petroleo-e-dos-receios-com-a-inflacao.ghtml",
+  "quando": "22/12 16:16",
+  "fonte": "Valor Econômico"
+ },
  {
   "t": "Fusões em bens de consumo caem 53% com 69 operações até setembro",
   "link": "https://valor.globo.com/empresas/noticia/2026/12/22/juros-altos-limitam-retomada-de-fuses-e-aquisies-em-bens-de-consumo-em-2027.ghtml",
@@ -49,27 +55,21 @@ window.NOTICIAS = [
   "fonte": "InfoMoney"
  },
  {
-  "t": "IR de 34% para novos projetos de petróleo e anistia fiscal de 4% a 6% entram em vigor na Venezuela",
-  "link": "https://valor.globo.com/mundo/noticia/2026/12/22/venezuela-aprova-reforma-tributria-para-atrair-investimentos.ghtml",
-  "quando": "22/12 10:34",
+  "t": "Nova lei permite converter estoque de DTA-PDD de R$ 160 bi em créditos compensáveis",
+  "link": "https://neofeed.com.br/insiders/credito-compensavel-bancos-ganham-folego-para-emprestar/",
+  "quando": "22/12 17:00",
+  "fonte": "NeoFeed"
+ },
+ {
+  "t": "Bain projeta US$ 5,6 tri em fusões e aquisições globais em 2026, perto do recorde",
+  "link": "https://valor.globo.com/financas/noticia/2026/12/22/fuses-e-aquisies-devem-movimentar-us-56-tri-em-2026-e-podem-bater-recorde.ghtml",
+  "quando": "22/12 16:48",
   "fonte": "Valor Econômico"
  },
  {
-  "t": "FS inicia quarta usina de etanol de milho com aporte de R$ 2 bilhões em Mato Grosso",
-  "link": "https://www.moneytimes.com.br/fs-inaugura-quarta-usina-de-etanol-de-milho-com-investimento-de-r-2-bilhoes/",
-  "quando": "22/12 15:50",
-  "fonte": "Money Times"
- },
- {
-  "t": "Após recusa de Marcos Pereira, Republicanos mantém Pomini para Portos e Aeroportos",
-  "link": "https://timesbrasil.com.br/brasil/republicanos-insiste-na-indicacao-de-anderson-pomini-para-chefiar-ministerio-de-portos-e-aeroportos/",
-  "quando": "22/12 15:02",
-  "fonte": "Times Brasil"
- },
- {
-  "t": "ONS prevê conta de luz mais cara em 2027 com verão de El Niño",
-  "link": "https://bpmoney.com.br/economia/el-nino-verao-quente-reservatorios-conta-de-luz-2027/",
-  "quando": "22/12 15:00",
-  "fonte": "BP Money"
+  "t": "Pessôa recebe convite de Trabuco para chefiar a SPE em 2027",
+  "link": "https://valor.globo.com/financas/noticia/2026/12/22/ativos-locais-apresentam-melhora-com-atencao-a-equipe-de-trabuco.ghtml",
+  "quando": "22/12 16:07",
+  "fonte": "Valor Econômico"
  }
 ];
