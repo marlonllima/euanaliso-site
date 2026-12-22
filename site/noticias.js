@@ -1,4 +1,4 @@
-/* coletado pela brapi.dev em 2026-12-22T15:02-03:00 */
+/* coletado pela brapi.dev em 2026-12-22T16:02-03:00 */
 window.NOTICIAS = [
  {
   "t": "Fusões em bens de consumo caem 53% com 69 operações até setembro",
@@ -55,21 +55,21 @@ window.NOTICIAS = [
   "fonte": "Valor Econômico"
  },
  {
-  "t": "Projeções apontam IPCA-15 de até 0,72% e inflação acima de 5% em 12 meses",
-  "link": "https://www.infomoney.com.br/economia/ipca-15-de-dezembro-deve-mostrar-aceleracao-e-inflacao-anualizada-acima-de-5/",
-  "quando": "22/12 10:11",
-  "fonte": "InfoMoney"
+  "t": "FS inicia quarta usina de etanol de milho com aporte de R$ 2 bilhões em Mato Grosso",
+  "link": "https://www.moneytimes.com.br/fs-inaugura-quarta-usina-de-etanol-de-milho-com-investimento-de-r-2-bilhoes/",
+  "quando": "22/12 15:50",
+  "fonte": "Money Times"
  },
  {
-  "t": "Selic termina 2026 a 13,75% após Focus prever 12,25% em janeiro",
-  "link": "https://bpmoney.com.br/bpm-escuta/em-janeiro-o-mercado-previa-selic-de-1225-ela-fechou-o-ano-em-1375/",
-  "quando": "22/12 10:00",
+  "t": "Após recusa de Marcos Pereira, Republicanos mantém Pomini para Portos e Aeroportos",
+  "link": "https://timesbrasil.com.br/brasil/republicanos-insiste-na-indicacao-de-anderson-pomini-para-chefiar-ministerio-de-portos-e-aeroportos/",
+  "quando": "22/12 15:02",
+  "fonte": "Times Brasil"
+ },
+ {
+  "t": "ONS prevê conta de luz mais cara em 2027 com verão de El Niño",
+  "link": "https://bpmoney.com.br/economia/el-nino-verao-quente-reservatorios-conta-de-luz-2027/",
+  "quando": "22/12 15:00",
   "fonte": "BP Money"
- },
- {
-  "t": "Itaú BBA vê Ibovespa em sobrevenda a 167 mil pontos e alta histórica de 13,2%",
-  "link": "https://www.infomoney.com.br/mercados/ibovespa-entra-em-territorio-de-sobrevenda-historico-aponta-alta-de-ate-13-diz-bba/",
-  "quando": "22/12 09:56",
-  "fonte": "InfoMoney"
  }
 ];
