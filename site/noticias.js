@@ -1,5 +1,11 @@
-/* coletado pela brapi.dev em 2026-12-22T19:02-03:00 */
+/* coletado pela brapi.dev em 2026-12-22T20:02-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "CVM eleva de 15% para 20% limite de RLP em minicontratos do Ibovespa",
+  "link": "https://valor.globo.com/financas/noticia/2026/12/22/cvm-amplia-limite-de-rlp-de-15percent-para-20percent-em-minicontrato-de-ibovespa-em-carater-experimental.ghtml",
+  "quando": "22/12 19:43",
+  "fonte": "Valor Econômico"
+ },
  {
   "t": "Rio projeta R$ 7 bilhões da Petrobras em 2027 com aval pendente da ANP",
   "link": "https://valor.globo.com/politica/noticia/2026/12/22/acordo-envolvendo-petrobras-pode-render-r-7-bi-ao-rio-no-incio-de-2027-diz-ricardo-couto.ghtml",
@@ -35,12 +41,6 @@ window.NOTICIAS = [
   "link": "https://neofeed.com.br/insiders/credito-compensavel-bancos-ganham-folego-para-emprestar/",
   "quando": "22/12 17:00",
   "fonte": "NeoFeed"
- },
- {
-  "t": "Trabuco escolhe Pessôa para a SPE e juros futuros recuam até 0,12 ponto",
-  "link": "https://valor.globo.com/financas/noticia/2026/12/22/ativos-locais-apresentam-melhora-com-atencao-a-equipe-de-trabuco.ghtml",
-  "quando": "22/12 16:07",
-  "fonte": "Valor Econômico"
  },
  {
   "t": "Fusões em bens de consumo caem 53% com 69 operações até setembro",
