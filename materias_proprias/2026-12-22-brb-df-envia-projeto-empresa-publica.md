@@ -1,5 +1,5 @@
 ---
-status: pronto
+status: corrigido
 titulo: "Governo do DF envia projeto que tira do BRB depósitos judiciais e ativos do Master"
 linha_fina: "Texto cria empresa pública e precisa de aprovação da Câmara Legislativa."
 slug: brb-df-envia-projeto-empresa-publica
@@ -18,3 +18,5 @@ A nova empresa ficaria com as obrigações ligadas a depósitos judiciais, depó
 O texto também autoriza um empréstimo na Caixa Econômica Federal, com receitas do DF como garantia, para o caso de faltar dinheiro para os pagamentos. Um fundo de reserva receberia, entre outras fontes, no mínimo 25% da remuneração pela taxa Selic sobre os saldos dos depósitos judiciais abrangidos.
 
 Segundo o projeto, os valores depositados não mudam, e a empresa não poderá receber novos depósitos. Para valer, a proposta precisa ser aprovada pelos deputados distritais.
+
+Este texto é informativo e não é recomendação de investimento.
