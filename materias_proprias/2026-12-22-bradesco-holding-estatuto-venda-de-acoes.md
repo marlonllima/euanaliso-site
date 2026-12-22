@@ -7,8 +7,8 @@ data_publicacao: 2026-12-22T08:50
 categoria: Empresas
 ativos: [BBDC3]
 foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-22-bradesco-holding-estatuto-venda-de-acoes.jpg
-foto_credito: Joel D. P. Barreto (government press official) / Wikimedia Commons, Public domain
-foto_alt: Amador Aguiar-Laudo Natel-Henri Couri Aidar (1972)
+foto_credito: Simplus Menegati / Wikimedia Commons, CC BY-SA 4.0
+foto_alt: Imagem ilustrativa: Agência Bradesco Telêmaco Borba
 foto_busca: Bradesco sede Cidade de Deus Osasco | Banco Bradesco agência
 ---
 A holding que reúne as participações de administradores e funcionários do Bradesco (BBDC3), chamada BBD Participações, mudou o seu estatuto. Segundo Alexandre Glüher, novo presidente do conselho de administração do banco, quem deixa o Bradesco não precisa mais vender a sua participação.

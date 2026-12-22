@@ -7,8 +7,8 @@ data_publicacao: 2026-12-22T10:30
 categoria: Internacional
 ativos: [JPMC34, BOAC34]
 foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-22-fed-mantem-exigencia-capital-grandes-bancos-2027.jpg
-foto_credito: Banco Central do Brasil / Wikimedia Commons, CC BY 2.0
-foto_alt: Imagem ilustrativa: Edifício 'Sede' do Banco Central do Brasil em Brasília
+foto_credito: G. Edward Johnson / Wikimedia Commons, CC BY 4.0
+foto_alt: Sede do Federal Reserve, em Washington, durante obras
 foto_busca: Federal Reserve | Eccles Building Federal Reserve
 ---
 O Federal Reserve (Fed), banco central dos Estados Unidos, decidiu que a exigência adicional de capital dos maiores e mais complexos bancos do país fica no nível de 2026 até 31 de dezembro de 2027. O anúncio foi feito na segunda-feira (21).

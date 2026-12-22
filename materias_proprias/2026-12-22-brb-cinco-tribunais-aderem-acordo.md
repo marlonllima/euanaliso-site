@@ -8,7 +8,7 @@ categoria: Economia
 ativos: []
 foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-22-brb-cinco-tribunais-aderem-acordo.jpg
 foto_credito: Mariordo (Mario Roberto Durán Ortiz) / Wikimedia Commons, CC BY-SA 4.0
-foto_alt: A Justiça escultura BSB 08 2005 24v
+foto_alt: Imagem ilustrativa: A Justiça escultura BSB 08 2005 24v
 foto_busca: Banco de Brasília BRB sede | BRB banco Brasília
 ---
 O Banco de Brasília (BRB) informou que os cinco Tribunais de Justiça envolvidos no acordo de reestruturação da instituição aderiram ao plano. São os tribunais do Distrito Federal e dos Territórios, de Alagoas, da Bahia, do Maranhão e da Paraíba.

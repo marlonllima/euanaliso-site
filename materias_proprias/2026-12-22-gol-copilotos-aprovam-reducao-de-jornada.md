@@ -8,7 +8,7 @@ categoria: Empresas
 ativos: []
 foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-22-gol-copilotos-aprovam-reducao-de-jornada.jpg
 foto_credito: Rafael Luiz Canossa / Wikimedia Commons, CC BY-SA 2.0
-foto_alt: Boeing 737-800 (Gol Transportes Aéreos) Rafael Luiz (28858703050)
+foto_alt: Imagem ilustrativa: Boeing 737-800 (Gol Transportes Aéreos) Rafael Luiz (28858703050)
 foto_busca: GOL Linhas Aéreas Boeing 737 | Gol Transportes Aéreos
 ---
 Os copilotos da Gol aprovaram um acordo coletivo que reduz em 50% a jornada e o salário fixo de até 300 profissionais de aviões Boeing 737. Segundo o Sindicato Nacional dos Aeronautas, foram 87,15% de votos a favor.

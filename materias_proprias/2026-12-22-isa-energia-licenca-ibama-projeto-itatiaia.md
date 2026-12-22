@@ -8,7 +8,7 @@ categoria: Empresas
 ativos: [ISAE3, ISAE4]
 foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-22-isa-energia-licenca-ibama-projeto-itatiaia.jpg
 foto_credito: WOtP / Wikimedia Commons, CC BY-SA 3.0
-foto_alt: Imagem ilustrativa: Linhas de transmissão de energia
+foto_alt: Imagem ilustrativa: Torres de linhas de transmissão de energia
 foto_busca: ISA CTEEP | ISA Energia Brasil | Linha de transmissão de energia em Minas Gerais
 ---
 A Isa Energia Brasil (ISAE3, ISAE4) informou em comunicado que recebeu do Ibama a licença de instalação do projeto Itatiaia. Com o documento, as obras podem começar.

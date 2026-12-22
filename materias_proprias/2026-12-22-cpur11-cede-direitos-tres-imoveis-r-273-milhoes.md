@@ -8,7 +8,7 @@ categoria: Empresas
 ativos: [CPUR11]
 foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-22-cpur11-cede-direitos-tres-imoveis-r-273-milhoes.jpg
 foto_credito: RICARDO HALECK / Wikimedia Commons, CC BY-SA 4.0
-foto_alt: Ricardo Haleck - Macae 021
+foto_alt: Imagem ilustrativa: orla de Macaé (RJ)
 foto_busca: Macaé | Porto Velho | Araçatuba
 ---
 O fundo imobiliário CPUR11 (Capitânia HBC Renda Urbana) transferiu os direitos de aquisição que tinha sobre três imóveis, pelo valor nominal total de R$ 273,17 milhões. A operação foi informada em fato relevante, o comunicado que os fundos usam para avisar o mercado de mudanças importantes.

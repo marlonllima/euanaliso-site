@@ -8,7 +8,7 @@ categoria: Internacional
 ativos: [NVDC34, A1MD34]
 foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-22-congresso-eua-aprova-restricoes-chips-china.jpg
 foto_credito: Architect of the Capitol / Wikimedia Commons, Public domain
-foto_alt: United States Capitol - west front
+foto_alt: Fachada oeste do Capitólio, sede do Congresso dos Estados Unidos
 foto_busca: Nvidia headquarters | Nvidia Santa Clara | Capitol building Washington
 ---
 O Congresso dos Estados Unidos aprovou um pacote que endurece o controle sobre a venda de chips avançados de inteligência artificial (IA) à China. A Câmara aprovou o texto em 21 de dezembro por 331 votos a zero. O Senado já o tinha aprovado, e agora ele segue para a sanção do presidente Donald Trump. Ainda não é lei.

@@ -8,7 +8,7 @@ categoria: Empresas
 ativos: [CSNA3]
 foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-22-csn-csna3-sobe-10-47-por-cento.jpg
 foto_credito: HenriqueBarraMansa / Wikimedia Commons, CC BY-SA 3.0
-foto_alt: CSN01
+foto_alt: Usina siderúrgica da CSN
 foto_busca: Companhia Siderúrgica Nacional | CSN Volta Redonda
 ---
 As ações da CSN (CSNA3) subiram 10,47% em 21 de dezembro e fecharam a R$ 3,06, a maior alta do Ibovespa, o principal índice da bolsa brasileira. No pregão anterior, tinham fechado a R$ 2,77.

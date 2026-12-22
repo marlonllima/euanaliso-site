@@ -8,7 +8,7 @@ categoria: Empresas
 ativos: [BHIA3]
 foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-22-casas-bahia-protocola-plano-recuperacao-judicial.jpg
 foto_credito: Eduardo P / Wikimedia Commons, CC BY-SA 3.0
-foto_alt: Casas Bahia - Caxias Shopping
+foto_alt: Fachada de uma loja Casas Bahia dentro de um shopping
 foto_busca: loja Casas Bahia | Casas Bahia fachada
 ---
 O Grupo Casas Bahia (BHIA3) apresentou à Justiça, em 21 de dezembro, o plano de recuperação judicial da empresa e das subsidiárias incluídas no processo. A proposta prevê converter dívidas em ações e emitir debêntures conversíveis, que são títulos de dívida que podem virar ações.

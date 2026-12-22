@@ -8,7 +8,7 @@ categoria: Dividendos
 ativos: [RENT3]
 foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-22-localiza-jcp-r-632-7-milhoes-fevereiro-2027.jpg
 foto_credito: User:Mattes / Wikimedia Commons, Public domain
-foto_alt: Imagem ilustrativa: Aeroporto di Firenze - Parking lot for rental cars
+foto_alt: Imagem ilustrativa: pátio de carros de locação em um aeroporto
 foto_busca: Localiza rent a car loja | carros estacionados Brasil | car rental parking
 ---
 A Localiza (RENT3) aprovou o pagamento de R$ 632,70 milhões em juros sobre capital próprio (JCP), uma forma de distribuir dinheiro aos acionistas. O valor é de R$ 0,581011603 bruto por ação.

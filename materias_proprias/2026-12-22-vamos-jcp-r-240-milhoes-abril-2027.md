@@ -8,7 +8,7 @@ categoria: Dividendos
 ativos: [VAMO3]
 foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-22-vamos-jcp-r-240-milhoes-abril-2027.jpg
 foto_credito: Senado Federal / Wikimedia Commons, CC BY 2.0
-foto_alt: Imagem ilustrativa: Divisa entre Distrito Federal e Goiás - Movimento em estradas- placas de sinalização, movimento de caminhões e carros (14998782281)
+foto_alt: Imagem ilustrativa: caminhão em rodovia na divisa entre o Distrito Federal e Goiás
 foto_busca: caminhão Volkswagen Constellation | caminhões rodovia Brasil | Brazilian trucks highway
 ---
 A Vamos (VAMO3) aprovou o pagamento de R$ 240,00 milhões em juros sobre capital próprio (JCP), o equivalente a R$ 0,19642717547 bruto por ação.
