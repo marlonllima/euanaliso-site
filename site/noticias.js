@@ -1,10 +1,16 @@
-/* coletado pela brapi.dev em 2026-12-22T14:02-03:00 */
+/* coletado pela brapi.dev em 2026-12-22T15:02-03:00 */
 window.NOTICIAS = [
  {
-  "t": "Prêmios de seguro de vida sobem 2,23% acima da inflação e chegam a R$ 33,88 bi",
-  "link": "https://www.infomoney.com.br/minhas-financas/seguro-de-vida-movimenta-r-3388-bilhoes-ate-outubro-e-cresce-acima-da-inflacao/",
-  "quando": "22/12 13:40",
-  "fonte": "InfoMoney"
+  "t": "Fusões em bens de consumo caem 53% com 69 operações até setembro",
+  "link": "https://valor.globo.com/empresas/noticia/2026/12/22/juros-altos-limitam-retomada-de-fuses-e-aquisies-em-bens-de-consumo-em-2027.ghtml",
+  "quando": "22/12 14:22",
+  "fonte": "Valor Econômico"
+ },
+ {
+  "t": "PIB do Reino Unido sobe 0,6% no 3º tri, abaixo da estimativa inicial de 0,7%",
+  "link": "https://forbes.com.br/forbes-money/2026/12/crescimento-economico-do-reino-unido-no-3o-tri-e-revisado-para-baixo/",
+  "quando": "22/12 14:04",
+  "fonte": "Forbes Brasil"
  },
  {
   "t": "Confecções devem investir R$ 1,4 bilhão em tecnologia em 2027, sem crescimento real",
@@ -23,6 +29,12 @@ window.NOTICIAS = [
   "link": "https://bpmoney.com.br/economia/bitcoin-liquidacoes-impulsionam-recuperacao-diz-analista/",
   "quando": "22/12 12:58",
   "fonte": "BP Money"
+ },
+ {
+  "t": "Absolar prevê queda de 34% nas novas instalações solares em 2027",
+  "link": "https://www.estadao.com.br/economia/energia-solar-bate-80-gw-com-28-de-participacao-no-pais-mas-ritmo-de-crescimento-deve-diminuir/",
+  "quando": "22/12 12:08",
+  "fonte": "Estadão"
  },
  {
   "t": "Bancos centrais enfrentam inflação, boom de IA e pressão política em 2027",
@@ -59,17 +71,5 @@ window.NOTICIAS = [
   "link": "https://www.infomoney.com.br/mercados/ibovespa-entra-em-territorio-de-sobrevenda-historico-aponta-alta-de-ate-13-diz-bba/",
   "quando": "22/12 09:56",
   "fonte": "InfoMoney"
- },
- {
-  "t": "Vale derruba 2,5% e bancos pesam: Ibovespa perde 1,3% e volta aos 165 mil pontos",
-  "link": "https://www.infomoney.com.br/mercados/ibovespa-futuro-cai-com-pressao-sobre-acoes-de-tecnologia-e-temor-sobre-ia/",
-  "quando": "22/12 09:18",
-  "fonte": "InfoMoney"
- },
- {
-  "t": "Deputada apresenta projetos para derrubar limites do BC a PIX fora do horário comercial",
-  "link": "https://oantagonista.com.br/economia/zanatta-quer-barrar-limitacoes-de-pix-fora-do-horario-comercial/",
-  "quando": "22/12 13:55",
-  "fonte": "O Antagonista"
  }
 ];
