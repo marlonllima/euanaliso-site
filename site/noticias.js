@@ -1,11 +1,5 @@
-/* coletado pela brapi.dev em 2026-12-22T12:02-03:00 */
+/* coletado pela brapi.dev em 2026-12-22T13:02-03:00 */
 window.NOTICIAS = [
- {
-  "t": "Estrangeiros voltam a comprar ações na B3 com aporte de R$ 2,5 bilhões em 18 de dezembro",
-  "link": "https://valor.globo.com/financas/noticia/2026/12/22/estrangeiros-aportam-r-25-bilhes-em-aes-na-b3-na-primeira-entrada-de-recursos-de-dezembro.ghtml",
-  "quando": "22/12 11:43",
-  "fonte": "Valor Econômico"
- },
  {
   "t": "Bancos centrais enfrentam inflação, boom de IA e pressão política em 2027",
   "link": "https://forbes.com.br/forbes-money/2026/12/inflacao-ia-e-divida-colocarao-a-prova-determinacao-de-bancos-centrais-em-2027/",
@@ -43,7 +37,7 @@ window.NOTICIAS = [
   "fonte": "InfoMoney"
  },
  {
-  "t": "Ibovespa cai 1,22% aos 165,3 mil pontos com Vale e temor sobre chips de IA",
+  "t": "Vale derruba 2,5% e bancos pesam: Ibovespa perde 1,3% e volta aos 165 mil pontos",
   "link": "https://www.infomoney.com.br/mercados/ibovespa-futuro-cai-com-pressao-sobre-acoes-de-tecnologia-e-temor-sobre-ia/",
   "quando": "22/12 09:18",
   "fonte": "InfoMoney"
@@ -67,9 +61,15 @@ window.NOTICIAS = [
   "fonte": "Valor Econômico"
  },
  {
-  "t": "Tungstênio quase octuplica de preço com restrições chinesas a minerais críticos",
-  "link": "https://valor.globo.com/mundo/noticia/2026/12/22/analise-minerais-criticos-ainda-sao-principal-trunfo-da-china-nas-negociacoes-com-trump.ghtml",
-  "quando": "22/12 11:45",
+  "t": "Quatro petroleiros são atingidos por ataques no Golfo, perto do Iraque e dos Emirados",
+  "link": "https://valor.globo.com/mundo/noticia/2026/12/22/petroleiros-so-atacados-perto-do-iraque-e-dos-emirados-rabes-em-nova-escalada-no-golfo.ghtml",
+  "quando": "22/12 12:45",
   "fonte": "Valor Econômico"
+ },
+ {
+  "t": "Anthropic a US$ 1,9 trilhão após maior IPO da história eleva a barra do venture capital",
+  "link": "https://neofeed.com.br/startups/esquecam-os-unicornios-a-nova-corrida-do-venture-capital-e-por-startups-de-us-1-trilhao/",
+  "quando": "22/12 12:33",
+  "fonte": "NeoFeed"
  }
 ];
