@@ -1,5 +1,23 @@
-/* coletado pela brapi.dev em 2026-12-22T10:02-03:00 */
+/* coletado pela brapi.dev em 2026-12-22T11:02-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "FMI vê dívida pública pressionando juros longos e elevando prêmios de prazo",
+  "link": "https://www.infomoney.com.br/economia/fmi-alerta-para-pressao-de-aumento-da-divida-sobre-taxas-de-juros-de-longo-prazo/",
+  "quando": "22/12 10:52",
+  "fonte": "InfoMoney"
+ },
+ {
+  "t": "IR de 34% para novos projetos de petróleo e anistia fiscal de 4% a 6% entram em vigor na Venezuela",
+  "link": "https://valor.globo.com/mundo/noticia/2026/12/22/venezuela-aprova-reforma-tributria-para-atrair-investimentos.ghtml",
+  "quando": "22/12 10:34",
+  "fonte": "Valor Econômico"
+ },
+ {
+  "t": "Projeções apontam IPCA-15 de até 0,72% e inflação acima de 5% em 12 meses",
+  "link": "https://www.infomoney.com.br/economia/ipca-15-de-dezembro-deve-mostrar-aceleracao-e-inflacao-anualizada-acima-de-5/",
+  "quando": "22/12 10:11",
+  "fonte": "InfoMoney"
+ },
  {
   "t": "Selic termina 2026 a 13,75% após Focus prever 12,25% em janeiro",
   "link": "https://bpmoney.com.br/bpm-escuta/em-janeiro-o-mercado-previa-selic-de-1225-ela-fechou-o-ano-em-1375/",
@@ -7,13 +25,13 @@ window.NOTICIAS = [
   "fonte": "BP Money"
  },
  {
-  "t": "Ibovespa abaixo de 169 mil pontos aciona sinal de compra em modelo do Itaú BBA",
+  "t": "Ibovespa em sobrevenda: 25% das ações acima da média de 200 dias, aponta Itaú BBA",
   "link": "https://www.infomoney.com.br/mercados/ibovespa-entra-em-territorio-de-sobrevenda-historico-aponta-alta-de-ate-13-diz-bba/",
   "quando": "22/12 09:56",
   "fonte": "InfoMoney"
  },
  {
-  "t": "Lei dos EUA que restringe chips à China derruba Ibovespa Futuro em 0,68%, aos 169.120 pontos",
+  "t": "Ibovespa cai 1,22% aos 165,3 mil pontos com Vale e temor sobre chips de IA",
   "link": "https://www.infomoney.com.br/mercados/ibovespa-futuro-cai-com-pressao-sobre-acoes-de-tecnologia-e-temor-sobre-ia/",
   "quando": "22/12 09:18",
   "fonte": "InfoMoney"
@@ -37,12 +55,6 @@ window.NOTICIAS = [
   "fonte": "Valor Econômico"
  },
  {
-  "t": "Ibovespa fecha em alta de 1,41% e dólar cai a R$ 5,6565",
-  "link": "https://www.moneytimes.com.br/mercado-entra-em-ritmo-de-natal-com-agenda-esvaziada-e-reforma-tributaria-no-radar-ibovespa-em-dolar-sobe-hoje-22-igdl/",
-  "quando": "22/12 07:13",
-  "fonte": "Money Times"
- },
- {
   "t": "Minidólar recua 0,67% a 5.648 pontos e mantém viés vendedor no curtíssimo prazo",
   "link": "https://www.infomoney.com.br/mercados/minidolar-hoje-futuro-do-dolar-wdof27-22122026/",
   "quando": "22/12 07:11",
@@ -55,21 +67,9 @@ window.NOTICIAS = [
   "fonte": "Seu Dinheiro"
  },
  {
-  "t": "Futuros dos EUA sem direção com dúvidas sobre IA e expectativa por PCE e juros do Fed",
-  "link": "https://www.infomoney.com.br/mercados/futuros-de-ny-oscilam-com-duvidas-sobre-acoes-de-ia-e-trajetoria-dos-juros/",
-  "quando": "22/12 05:47",
+  "t": "Fed a 4,25% e Treasury de 10 anos perto de 5%: gestoras preferem prazos curtos",
+  "link": "https://www.infomoney.com.br/onde-investir/dolar-em-alta-e-juro-tambem-como-aproveitar-a-renda-fixa-global-em-2027/",
+  "quando": "22/12 11:00",
   "fonte": "InfoMoney"
- },
- {
-  "t": "Dólar cai para abaixo de R$ 5,50 com Trabuco na Fazenda",
-  "link": "https://valor.globo.com/opiniao/coluna/os-dois-desafios-de-trabuco.ghtml",
-  "quando": "22/12 05:00",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "Economistas projetam IPCA de 5,4% em 2027 mesmo com atividade fraca",
-  "link": "https://valor.globo.com/brasil/noticia/2026/12/22/sob-ameaca-de-serie-de-choques-2027-deve-ter-inflacao-maior.ghtml",
-  "quando": "22/12 05:00",
-  "fonte": "Valor Econômico"
  }
 ];
