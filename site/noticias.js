@@ -1,5 +1,23 @@
-/* coletado pela brapi.dev em 2026-12-22T09:02-03:00 */
+/* coletado pela brapi.dev em 2026-12-22T10:02-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "Selic termina 2026 a 13,75% após Focus prever 12,25% em janeiro",
+  "link": "https://bpmoney.com.br/bpm-escuta/em-janeiro-o-mercado-previa-selic-de-1225-ela-fechou-o-ano-em-1375/",
+  "quando": "22/12 10:00",
+  "fonte": "BP Money"
+ },
+ {
+  "t": "Ibovespa abaixo de 169 mil pontos aciona sinal de compra em modelo do Itaú BBA",
+  "link": "https://www.infomoney.com.br/mercados/ibovespa-entra-em-territorio-de-sobrevenda-historico-aponta-alta-de-ate-13-diz-bba/",
+  "quando": "22/12 09:56",
+  "fonte": "InfoMoney"
+ },
+ {
+  "t": "Lei dos EUA que restringe chips à China derruba Ibovespa Futuro em 0,68%, aos 169.120 pontos",
+  "link": "https://www.infomoney.com.br/mercados/ibovespa-futuro-cai-com-pressao-sobre-acoes-de-tecnologia-e-temor-sobre-ia/",
+  "quando": "22/12 09:18",
+  "fonte": "InfoMoney"
+ },
  {
   "t": "Stoxx 600 avança 0,58% e mira quarta alta seguida puxado por automóveis e bancos",
   "link": "https://valor.globo.com/financas/noticia/2026/12/22/bolsas-europeias-se-aproximam-da-mxima-de-duas-semanas-com-ganhos-generalizados.ghtml",
@@ -13,7 +31,7 @@ window.NOTICIAS = [
   "fonte": "Valor Econômico"
  },
  {
-  "t": "Dólar opera com liquidez menor e spread do casado a 1,95 ponto",
+  "t": "Dólar sobe 0,19% a R$ 5,667 com liquidez fraca e agenda nos EUA",
   "link": "https://valor.globo.com/financas/noticia/2026/12/22/manha-no-mercado-ativos-devem-se-orientar-por-liquidez-baixa-e-exterior.ghtml",
   "quando": "22/12 08:13",
   "fonte": "Valor Econômico"
@@ -31,7 +49,7 @@ window.NOTICIAS = [
   "fonte": "InfoMoney"
  },
  {
-  "t": "Bancos projetam PIB de 0,3% e inflação de 5,53% em 2027",
+  "t": "BTG trava Selic em 13,75% e corta previsão do PIB de 2027 para 0,6%",
   "link": "https://www.seudinheiro.com/2026/economia/economia-brasileira-nao-vai-muito-longe-em-2027-veja-as-projecoes-para-pib-inflacao-selic-e-dolar-no-ano-que-vem-jcav/",
   "quando": "22/12 06:30",
   "fonte": "Seu Dinheiro"
@@ -53,23 +71,5 @@ window.NOTICIAS = [
   "link": "https://valor.globo.com/brasil/noticia/2026/12/22/sob-ameaca-de-serie-de-choques-2027-deve-ter-inflacao-maior.ghtml",
   "quando": "22/12 05:00",
   "fonte": "Valor Econômico"
- },
- {
-  "t": "Energia verde soma R$ 654 bilhões em investimentos na próxima década",
-  "link": "https://valor.globo.com/publicacoes/especiais/tendencias-do-futuro/noticia/2026/12/22/energia-verde-abre-frentes-de-negocios.ghtml",
-  "quando": "22/12 05:00",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "Aluguel comercial sobe 0,28% em novembro e fica abaixo da inflação",
-  "link": "https://www.infomoney.com.br/minhas-financas/alta-dos-alugueis-comerciais-perde-forca-em-novembro-mas-ainda-supera-inflacao/",
-  "quando": "22/12 05:00",
-  "fonte": "InfoMoney"
- },
- {
-  "t": "Resgates elevam prêmio e debênture isenta paga até IPCA+8,4% ao ano",
-  "link": "https://www.infomoney.com.br/onde-investir/debentures-isentas-pagam-ate-ipca84-apos-onda-de-resgates/",
-  "quando": "22/12 05:00",
-  "fonte": "InfoMoney"
  }
 ];
