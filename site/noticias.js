@@ -1,10 +1,10 @@
-/* coletado pela brapi.dev em 2026-12-23T10:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-23T11:40-03:00 */
 window.NOTICIAS = [
  {
-  "t": "Ibovespa perde 0,22% com Petrobras em baixa e IPCA-15 em 5,08%",
-  "link": "https://bpmoney.com.br/economia/ibovespa-cai-com-petrobras-e-ipca-15-no-radar-dolar-oscila-a-r-564/",
-  "quando": "23/12 10:20",
-  "fonte": "BP Money"
+  "t": "PCE dos EUA sobe 0,1% em novembro e inflação anual fica em 3,8%",
+  "link": "https://www.infomoney.com.br/economia/inflacao-nos-eua-nucleo-pce-novembro-2026/",
+  "quando": "23/12 10:32",
+  "fonte": "InfoMoney"
  },
  {
   "t": "Dólar fica perto de R$ 5,66 e DXY sobe 0,23% antes do PCE desta quarta",
@@ -43,6 +43,12 @@ window.NOTICIAS = [
   "fonte": "Times Brasil"
  },
  {
+  "t": "Petrobras cai 1,10% e puxa Ibovespa para 165.419 pontos antes do Natal",
+  "link": "https://exame.com/invest/mercados/ibovespa-hoje-23-12-2026/",
+  "quando": "23/12 08:02",
+  "fonte": "Exame"
+ },
+ {
   "t": "Dólar perto de R$ 6 segura preços da reciclagem de papel no fim do ano",
   "link": "https://valor.globo.com/empresas/noticia/2026/12/23/dolar-alto-ajudou-mercado-de-reciclagem-de-papel-no-fim-do-ano.ghtml",
   "quando": "23/12 08:00",
@@ -55,21 +61,15 @@ window.NOTICIAS = [
   "fonte": "InfoMoney"
  },
  {
-  "t": "Banco Central liquida 25 instituições financeiras em 2026 e bate recorde",
+  "t": "BC decreta 25 liquidações extrajudiciais em 2026, maior número em 20 anos",
   "link": "https://www.seudinheiro.com/2026/economia/a-conta-do-banco-master-banco-central-liquidou-25-instituicoes-financeiras-em-2026-mas-ainda-tem-trabalho-pela-frente-entenda-miql/",
   "quando": "23/12 06:22",
   "fonte": "Seu Dinheiro"
  },
  {
-  "t": "Ibovespa cai 0,86% e interrompe quatro altas antes do IPCA-15",
+  "t": "Ibovespa cai 0,12% no último pregão antes do Natal com IPCA-15 em foco",
   "link": "https://www.moneytimes.com.br/tempo-real-ibovespa-23-12-26-lils/",
   "quando": "23/12 06:00",
   "fonte": "Money Times"
- },
- {
-  "t": "Futuros dos EUA sobem com PCE no radar e aposta de alta de juros em janeiro",
-  "link": "https://www.infomoney.com.br/mercados/dow-jones-futuro-sobe-a-espera-de-indicador-de-inflacao-preferido-do-fed/",
-  "quando": "23/12 05:49",
-  "fonte": "InfoMoney"
  }
 ];
