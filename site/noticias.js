@@ -1,5 +1,11 @@
-/* coletado pela brapi.dev em 2026-12-23T07:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-23T08:40-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "Dólar perto de R$ 6 segura preços da reciclagem de papel no fim do ano",
+  "link": "https://valor.globo.com/empresas/noticia/2026/12/23/dolar-alto-ajudou-mercado-de-reciclagem-de-papel-no-fim-do-ano.ghtml",
+  "quando": "23/12 08:00",
+  "fonte": "Valor Econômico"
+ },
  {
   "t": "Minidólar sobe 0,28% e fecha a 5.664 pontos, mas viés vendedor segue no curto prazo",
   "link": "https://www.infomoney.com.br/mercados/minidolar-hoje-futuro-do-dolar-wdof27-23122026/",
@@ -61,15 +67,9 @@ window.NOTICIAS = [
   "fonte": "Valor Econômico"
  },
  {
-  "t": "IPCA-15 deve acelerar para 0,67% e ficar acima do teto da meta",
+  "t": "IPCA-15 deve acelerar para 0,67% em dezembro, no último pregão antes do Natal",
   "link": "https://exame.com/invest/mercados/inflacao-no-brasil-e-nos-eua-e-pib-americano-o-que-move-os-mercados-antes-do-natal/",
   "quando": "23/12 03:24",
   "fonte": "Exame"
- },
- {
-  "t": "BC de Israel quer restaurar confiança externa e reduzir dívida a 60% do PIB",
-  "link": "https://valor.globo.com/financas/noticia/2026/12/23/presidente-do-bc-de-israel-pede-a-novo-governo-que-restabelea-laos-com-parceiros-comerciais.ghtml",
-  "quando": "23/12 00:18",
-  "fonte": "Valor Econômico"
  }
 ];
