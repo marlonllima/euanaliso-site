@@ -1,13 +1,19 @@
-/* coletado pela brapi.dev em 2026-12-23T13:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-23T14:40-03:00 */
 window.NOTICIAS = [
  {
-  "t": "Selic a 13,75% por período prolongado limita Bolsa brasileira, diz UBS",
+  "t": "Rui Costa assume Minas e Energia em janeiro com Petrobras e tarifas na pauta",
+  "link": "https://valor.globo.com/politica/noticia/2026/12/23/lula-anuncia-rui-costa-para-ministerio-de-minas-e-energia.ghtml",
+  "quando": "23/12 14:06",
+  "fonte": "Valor Econômico"
+ },
+ {
+  "t": "UBS mantém nota neutra para ações do Brasil e elege ativos globais para 2027",
   "link": "https://www.infomoney.com.br/mercados/ubs-ve-cenario-dificil-para-bolsa-brasileira-em-2027-e-prefere-ativos-globais/",
   "quando": "23/12 13:15",
   "fonte": "InfoMoney"
  },
  {
-  "t": "Salto no Tesouro e Pessôa na SPE: equipe de Trabuco mira superávit de 0,3% do PIB",
+  "t": "Trabuco confirma Salto no Tesouro e Pessôa na SPE com dívida em 83,7% do PIB",
   "link": "https://www.estadao.com.br/economia/equipe-de-trabuco-tera-george-santoro-samuel-pessoa-e-laura-carvalho/",
   "quando": "23/12 13:13",
   "fonte": "Estadão"
@@ -65,11 +71,5 @@ window.NOTICIAS = [
   "link": "https://www.infomoney.com.br/economia/impostometro-chega-a-marca-de-r-4-trilhoes-em-2026/",
   "quando": "23/12 08:47",
   "fonte": "InfoMoney"
- },
- {
-  "t": "Bolsas europeias avançam pela quinta sessão, puxadas por bancos; Stoxx 600 sobe 0,81%",
-  "link": "https://timesbrasil.com.br/investimentos/bolsa/bolsas-da-europa-sobem-com-bancos-e-buscam-quinta-alta-consecutiva/",
-  "quando": "23/12 08:25",
-  "fonte": "Times Brasil"
  }
 ];
