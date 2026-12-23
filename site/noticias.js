@@ -1,10 +1,28 @@
-/* coletado pela brapi.dev em 2026-12-23T09:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-23T10:40-03:00 */
 window.NOTICIAS = [
  {
-  "t": "IPCA-15 de serviços pressiona juros futuros e DI 2029 volta a 13,41%",
+  "t": "Ibovespa perde 0,22% com Petrobras em baixa e IPCA-15 em 5,08%",
+  "link": "https://bpmoney.com.br/economia/ibovespa-cai-com-petrobras-e-ipca-15-no-radar-dolar-oscila-a-r-564/",
+  "quando": "23/12 10:20",
+  "fonte": "BP Money"
+ },
+ {
+  "t": "Dólar fica perto de R$ 5,66 e DXY sobe 0,23% antes do PCE desta quarta",
+  "link": "https://valor.globo.com/financas/noticia/2026/12/23/dolar-a-vista-inicia-sessao-estavel-com-investidor-a-espera-de-pce.ghtml",
+  "quando": "23/12 09:35",
+  "fonte": "Valor Econômico"
+ },
+ {
+  "t": "DI para 2028 avança a 13,55% com serviços do IPCA-15 em 0,72%",
   "link": "https://valor.globo.com/financas/noticia/2026/12/23/juros-futuros-tem-alta-apos-ipca-15-mostrar-inflacao-de-servicos-pressionada.ghtml",
   "quando": "23/12 09:31",
   "fonte": "Valor Econômico"
+ },
+ {
+  "t": "Dólar sobe 0,09% a R$ 5.661 com IPCA-15 acima do esperado",
+  "link": "https://www.infomoney.com.br/mercados/dolar-hoje-abertura-fechamento-comercial-turismo-23122026/",
+  "quando": "23/12 09:19",
+  "fonte": "InfoMoney"
  },
  {
   "t": "Inflação semanal acelera a 0,82% em dezembro e soma 4,91% em 12 meses",
@@ -53,23 +71,5 @@ window.NOTICIAS = [
   "link": "https://www.infomoney.com.br/mercados/dow-jones-futuro-sobe-a-espera-de-indicador-de-inflacao-preferido-do-fed/",
   "quando": "23/12 05:49",
   "fonte": "InfoMoney"
- },
- {
-  "t": "Investimento direto no país sobe 53% em novembro e chega a US$ 11,3 bilhões",
-  "link": "https://valor.globo.com/opiniao/coluna/investimento-direto-sobe-com-forca-mas-com-fatia-menor-de-aportes-para-novos-projetos.ghtml",
-  "quando": "23/12 05:00",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "Auditoria não confirma números de 18,9% dos fundos de participações",
-  "link": "https://valor.globo.com/impresso/noticia/2026/12/23/quase-19-dos-fips-nao-tem-o-aval-da-auditoria.ghtml",
-  "quando": "23/12 05:00",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "China deve crescer 4,5% em 2027 com exportações compensando imobiliário",
-  "link": "https://valor.globo.com/opiniao/coluna/china-exportacoes-no-lugar-de-imoveis.ghtml",
-  "quando": "23/12 05:00",
-  "fonte": "Valor Econômico"
  }
 ];
