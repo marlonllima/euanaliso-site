@@ -1,9 +1,39 @@
-/* coletado pela brapi.dev em 2026-12-23T12:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-23T13:40-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "Selic a 13,75% por período prolongado limita Bolsa brasileira, diz UBS",
+  "link": "https://www.infomoney.com.br/mercados/ubs-ve-cenario-dificil-para-bolsa-brasileira-em-2027-e-prefere-ativos-globais/",
+  "quando": "23/12 13:15",
+  "fonte": "InfoMoney"
+ },
+ {
+  "t": "Salto no Tesouro e Pessôa na SPE: equipe de Trabuco mira superávit de 0,3% do PIB",
+  "link": "https://www.estadao.com.br/economia/equipe-de-trabuco-tera-george-santoro-samuel-pessoa-e-laura-carvalho/",
+  "quando": "23/12 13:13",
+  "fonte": "Estadão"
+ },
+ {
+  "t": "Estrangeiros tiram R$ 408 milhões da B3 em dia de alta do Ibovespa",
+  "link": "https://valor.globo.com/financas/noticia/2026/12/23/estrangeiros-retiram-r-408-milhes-em-aes-na-b3-em-21-de-dezembro.ghtml",
+  "quando": "23/12 13:03",
+  "fonte": "Valor Econômico"
+ },
+ {
+  "t": "Commerzbank projeta dólar a R$ 5,30 no fim de 2027",
+  "link": "https://valor.globo.com/financas/noticia/2026/12/23/real-deve-seguir-com-algum-prmio-de-risco-mesmo-com-esforo-fiscal-do-governo-diz-commerzbank.ghtml",
+  "quando": "23/12 12:41",
+  "fonte": "Valor Econômico"
+ },
  {
   "t": "Investimento em equipamentos salta 22% e sustenta PIB dos EUA de 4,3%",
   "link": "https://www.infomoney.com.br/economia/pib-eua-terceiro-trimestre-2026-estimativa-final/",
   "quando": "23/12 10:33",
+  "fonte": "InfoMoney"
+ },
+ {
+  "t": "Núcleo do PCE acelera a 3,4% e juros futuros dos EUA veem 85% de chance de alta em janeiro",
+  "link": "https://www.infomoney.com.br/economia/inflacao-nos-eua-nucleo-pce-novembro-2026/",
+  "quando": "23/12 10:32",
   "fonte": "InfoMoney"
  },
  {
@@ -41,35 +71,5 @@ window.NOTICIAS = [
   "link": "https://timesbrasil.com.br/investimentos/bolsa/bolsas-da-europa-sobem-com-bancos-e-buscam-quinta-alta-consecutiva/",
   "quando": "23/12 08:25",
   "fonte": "Times Brasil"
- },
- {
-  "t": "Dólar perto de R$ 6 segura preços da reciclagem de papel no fim do ano",
-  "link": "https://valor.globo.com/empresas/noticia/2026/12/23/dolar-alto-ajudou-mercado-de-reciclagem-de-papel-no-fim-do-ano.ghtml",
-  "quando": "23/12 08:00",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "Minidólar sobe 0,28% e fecha a 5.664 pontos, mas viés vendedor segue no curto prazo",
-  "link": "https://www.infomoney.com.br/mercados/minidolar-hoje-futuro-do-dolar-wdof27-23122026/",
-  "quando": "23/12 07:12",
-  "fonte": "InfoMoney"
- },
- {
-  "t": "BC decreta 25 liquidações extrajudiciais em 2026, maior número em 20 anos",
-  "link": "https://www.seudinheiro.com/2026/economia/a-conta-do-banco-master-banco-central-liquidou-25-instituicoes-financeiras-em-2026-mas-ainda-tem-trabalho-pela-frente-entenda-miql/",
-  "quando": "23/12 06:22",
-  "fonte": "Seu Dinheiro"
- },
- {
-  "t": "IPCA-15 a 5,08% no ano pressiona juros futuros e derruba varejo e saneamento",
-  "link": "https://www.moneytimes.com.br/tempo-real-ibovespa-23-12-26-lils/",
-  "quando": "23/12 06:00",
-  "fonte": "Money Times"
- },
- {
-  "t": "Futuros dos EUA sobem com PCE no radar e aposta de alta de juros em janeiro",
-  "link": "https://www.infomoney.com.br/mercados/dow-jones-futuro-sobe-a-espera-de-indicador-de-inflacao-preferido-do-fed/",
-  "quando": "23/12 05:49",
-  "fonte": "InfoMoney"
  }
 ];
