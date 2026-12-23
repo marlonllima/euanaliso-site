@@ -1,9 +1,9 @@
-/* coletado pela brapi.dev em 2026-12-23T11:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-23T12:40-03:00 */
 window.NOTICIAS = [
  {
-  "t": "PCE dos EUA sobe 0,1% em novembro e inflação anual fica em 3,8%",
-  "link": "https://www.infomoney.com.br/economia/inflacao-nos-eua-nucleo-pce-novembro-2026/",
-  "quando": "23/12 10:32",
+  "t": "Investimento em equipamentos salta 22% e sustenta PIB dos EUA de 4,3%",
+  "link": "https://www.infomoney.com.br/economia/pib-eua-terceiro-trimestre-2026-estimativa-final/",
+  "quando": "23/12 10:33",
   "fonte": "InfoMoney"
  },
  {
@@ -43,12 +43,6 @@ window.NOTICIAS = [
   "fonte": "Times Brasil"
  },
  {
-  "t": "Petrobras cai 1,10% e puxa Ibovespa para 165.419 pontos antes do Natal",
-  "link": "https://exame.com/invest/mercados/ibovespa-hoje-23-12-2026/",
-  "quando": "23/12 08:02",
-  "fonte": "Exame"
- },
- {
   "t": "Dólar perto de R$ 6 segura preços da reciclagem de papel no fim do ano",
   "link": "https://valor.globo.com/empresas/noticia/2026/12/23/dolar-alto-ajudou-mercado-de-reciclagem-de-papel-no-fim-do-ano.ghtml",
   "quando": "23/12 08:00",
@@ -67,9 +61,15 @@ window.NOTICIAS = [
   "fonte": "Seu Dinheiro"
  },
  {
-  "t": "Ibovespa cai 0,12% no último pregão antes do Natal com IPCA-15 em foco",
+  "t": "IPCA-15 a 5,08% no ano pressiona juros futuros e derruba varejo e saneamento",
   "link": "https://www.moneytimes.com.br/tempo-real-ibovespa-23-12-26-lils/",
   "quando": "23/12 06:00",
   "fonte": "Money Times"
+ },
+ {
+  "t": "Futuros dos EUA sobem com PCE no radar e aposta de alta de juros em janeiro",
+  "link": "https://www.infomoney.com.br/mercados/dow-jones-futuro-sobe-a-espera-de-indicador-de-inflacao-preferido-do-fed/",
+  "quando": "23/12 05:49",
+  "fonte": "InfoMoney"
  }
 ];
