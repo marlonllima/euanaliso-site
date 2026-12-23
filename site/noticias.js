@@ -1,75 +1,75 @@
-/* coletado pela brapi.dev em 2026-12-22T23:02-03:00 */
+/* coletado pela brapi.dev em 2026-12-23T07:40-03:00 */
 window.NOTICIAS = [
  {
-  "t": "Famílias gastam 11,01% da renda com juros, recorde da série do BC",
-  "link": "https://www.estadao.com.br/economia/familias-nao-devem-mais-pagam-mais-caro/",
-  "quando": "22/12 22:00",
-  "fonte": "Estadão"
- },
- {
-  "t": "Trump e IA são os maiores riscos para os mercados globais em 2027, com dólar e Fed em xeque",
-  "link": "https://www.estadao.com.br/economia/fabio-alves/bagunceiros-2027-trump-ia-proximo-ano-imprevisivel-volatil/",
-  "quando": "22/12 20:00",
-  "fonte": "Estadão"
- },
- {
-  "t": "Minicontrato de Ibovespa passa a aceitar até 20% do fluxo via RLP em teste da CVM",
-  "link": "https://valor.globo.com/financas/noticia/2026/12/22/cvm-amplia-limite-de-rlp-de-15percent-para-20percent-em-minicontrato-de-ibovespa-em-carater-experimental.ghtml",
-  "quando": "22/12 19:43",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "Rio projeta R$ 7 bilhões da Petrobras em 2027 com aval pendente da ANP",
-  "link": "https://valor.globo.com/politica/noticia/2026/12/22/acordo-envolvendo-petrobras-pode-render-r-7-bi-ao-rio-no-incio-de-2027-diz-ricardo-couto.ghtml",
-  "quando": "22/12 18:04",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "Exportações da Maquila paraguaia sobem 25,8% e superam recorde de 2025",
-  "link": "https://forbes.com.br/forbes-money/2026/12/mesmo-com-crise-politica-paraguai-bate-recorde-de-exportacoes-e-novos-projetos-de-maquila/",
-  "quando": "22/12 17:36",
-  "fonte": "Forbes Brasil"
- },
- {
-  "t": "Agro pode desacelerar em 2027 com dívida e crédito mais caro",
-  "link": "https://timesbrasil.com.br/empresas-e-negocios/agro/apos-safra-recorde-juros-altos-e-endividamento-ameacam-desempenho-do-agro-em-2027/",
-  "quando": "22/12 17:08",
-  "fonte": "Times Brasil"
- },
- {
-  "t": "Dólar fecha a R$ 5,65 com liquidez fraca e definição da equipe da Fazenda",
-  "link": "https://www.moneytimes.com.br/dolar-22-12-26-lils/",
-  "quando": "22/12 17:05",
-  "fonte": "Money Times"
- },
- {
-  "t": "DI para 2028 fecha a 13,54% com liquidez baixa antes do IPCA-15",
-  "link": "https://www.infomoney.com.br/mercados/taxas-dos-dis-recuam-de-olho-em-dados-de-inflacao/",
-  "quando": "22/12 17:05",
+  "t": "Minidólar sobe 0,28% e fecha a 5.664 pontos, mas viés vendedor segue no curto prazo",
+  "link": "https://www.infomoney.com.br/mercados/minidolar-hoje-futuro-do-dolar-wdof27-23122026/",
+  "quando": "23/12 07:12",
   "fonte": "InfoMoney"
  },
  {
-  "t": "Nova lei libera R$ 160 bi em créditos fiscais de bancos para abater tributos",
-  "link": "https://neofeed.com.br/insiders/credito-compensavel-bancos-ganham-folego-para-emprestar/",
-  "quando": "22/12 17:00",
-  "fonte": "NeoFeed"
+  "t": "Bolsas asiáticas fecham sem direção única com impasse sobre chips nos EUA",
+  "link": "https://www.moneytimes.com.br/bolsas-da-asia-fecham-mistas-apos-ceticismo-de-trump-sobre-lei-para-restringir-exportacao-de-chip-fets/",
+  "quando": "23/12 06:39",
+  "fonte": "Money Times"
  },
  {
-  "t": "Fusões em bens de consumo caem 53% com 69 operações até setembro",
-  "link": "https://valor.globo.com/empresas/noticia/2026/12/22/juros-altos-limitam-retomada-de-fuses-e-aquisies-em-bens-de-consumo-em-2027.ghtml",
-  "quando": "22/12 14:22",
+  "t": "Banco Central liquida 25 instituições financeiras em 2026 e bate recorde",
+  "link": "https://www.seudinheiro.com/2026/economia/a-conta-do-banco-master-banco-central-liquidou-25-instituicoes-financeiras-em-2026-mas-ainda-tem-trabalho-pela-frente-entenda-miql/",
+  "quando": "23/12 06:22",
+  "fonte": "Seu Dinheiro"
+ },
+ {
+  "t": "Ibovespa cai 0,86% e interrompe quatro altas antes do IPCA-15",
+  "link": "https://www.moneytimes.com.br/tempo-real-ibovespa-23-12-26-lils/",
+  "quando": "23/12 06:00",
+  "fonte": "Money Times"
+ },
+ {
+  "t": "Futuros dos EUA sobem com PCE no radar e aposta de alta de juros em janeiro",
+  "link": "https://www.infomoney.com.br/mercados/dow-jones-futuro-sobe-a-espera-de-indicador-de-inflacao-preferido-do-fed/",
+  "quando": "23/12 05:49",
+  "fonte": "InfoMoney"
+ },
+ {
+  "t": "Investimento direto no país sobe 53% em novembro e chega a US$ 11,3 bilhões",
+  "link": "https://valor.globo.com/opiniao/coluna/investimento-direto-sobe-com-forca-mas-com-fatia-menor-de-aportes-para-novos-projetos.ghtml",
+  "quando": "23/12 05:00",
   "fonte": "Valor Econômico"
  },
  {
-  "t": "PIB do Reino Unido sobe 0,6% no 3º tri, abaixo da estimativa inicial de 0,7%",
-  "link": "https://forbes.com.br/forbes-money/2026/12/crescimento-economico-do-reino-unido-no-3o-tri-e-revisado-para-baixo/",
-  "quando": "22/12 14:04",
-  "fonte": "Forbes Brasil"
+  "t": "Auditoria não confirma números de 18,9% dos fundos de participações",
+  "link": "https://valor.globo.com/impresso/noticia/2026/12/23/quase-19-dos-fips-nao-tem-o-aval-da-auditoria.ghtml",
+  "quando": "23/12 05:00",
+  "fonte": "Valor Econômico"
  },
  {
-  "t": "Confecções devem investir R$ 1,4 bilhão em tecnologia em 2027, sem crescimento real",
-  "link": "https://valor.globo.com/empresas/noticia/2026/12/22/confeccoes-buscam-tecnologia-mas-investimentos-devem-estagnar-em-2027.ghtml",
-  "quando": "22/12 13:15",
+  "t": "China deve crescer 4,5% em 2027 com exportações compensando imobiliário",
+  "link": "https://valor.globo.com/opiniao/coluna/china-exportacoes-no-lugar-de-imoveis.ghtml",
+  "quando": "23/12 05:00",
+  "fonte": "Valor Econômico"
+ },
+ {
+  "t": "Selic deve cair a 12,75% em 2027, projetam 103 instituições",
+  "link": "https://valor.globo.com/financas/noticia/2026/12/23/inflacao-e-fragilidade-fiscal-limitam-espaco-para-queda-da-selic-em-2027.ghtml",
+  "quando": "23/12 05:00",
+  "fonte": "Valor Econômico"
+ },
+ {
+  "t": "Uma em cada oito ações contra bancos tem indício de litigância predatória",
+  "link": "https://valor.globo.com/legislacao/noticia/2026/12/23/bancos-enfrentam-suspeita-de-litigancia-predatoria.ghtml",
+  "quando": "23/12 05:00",
+  "fonte": "Valor Econômico"
+ },
+ {
+  "t": "IPCA-15 deve acelerar para 0,67% e ficar acima do teto da meta",
+  "link": "https://exame.com/invest/mercados/inflacao-no-brasil-e-nos-eua-e-pib-americano-o-que-move-os-mercados-antes-do-natal/",
+  "quando": "23/12 03:24",
+  "fonte": "Exame"
+ },
+ {
+  "t": "BC de Israel quer restaurar confiança externa e reduzir dívida a 60% do PIB",
+  "link": "https://valor.globo.com/financas/noticia/2026/12/23/presidente-do-bc-de-israel-pede-a-novo-governo-que-restabelea-laos-com-parceiros-comerciais.ghtml",
+  "quando": "23/12 00:18",
   "fonte": "Valor Econômico"
  }
 ];
