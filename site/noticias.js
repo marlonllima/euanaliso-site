@@ -1,5 +1,11 @@
-/* coletado pela brapi.dev em 2026-12-22T21:02-03:00 */
+/* coletado pela brapi.dev em 2026-12-22T23:02-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "Famílias gastam 11,01% da renda com juros, recorde da série do BC",
+  "link": "https://www.estadao.com.br/economia/familias-nao-devem-mais-pagam-mais-caro/",
+  "quando": "22/12 22:00",
+  "fonte": "Estadão"
+ },
  {
   "t": "Trump e IA são os maiores riscos para os mercados globais em 2027, com dólar e Fed em xeque",
   "link": "https://www.estadao.com.br/economia/fabio-alves/bagunceiros-2027-trump-ia-proximo-ano-imprevisivel-volatil/",
@@ -65,11 +71,5 @@ window.NOTICIAS = [
   "link": "https://valor.globo.com/empresas/noticia/2026/12/22/confeccoes-buscam-tecnologia-mas-investimentos-devem-estagnar-em-2027.ghtml",
   "quando": "22/12 13:15",
   "fonte": "Valor Econômico"
- },
- {
-  "t": "Juros altos e crédito seletivo pressionam a safra 2026/27",
-  "link": "https://www.moneytimes.com.br/agro-em-2026-juros-credito-restrito-e-fertilizantes-colocaram-produtores-contra-a-parede/",
-  "quando": "22/12 13:00",
-  "fonte": "Money Times"
  }
 ];
