@@ -1,7 +1,13 @@
-/* coletado pela brapi.dev em 2026-12-22T20:02-03:00 */
+/* coletado pela brapi.dev em 2026-12-22T21:02-03:00 */
 window.NOTICIAS = [
  {
-  "t": "CVM eleva de 15% para 20% limite de RLP em minicontratos do Ibovespa",
+  "t": "Trump e IA são os maiores riscos para os mercados globais em 2027, com dólar e Fed em xeque",
+  "link": "https://www.estadao.com.br/economia/fabio-alves/bagunceiros-2027-trump-ia-proximo-ano-imprevisivel-volatil/",
+  "quando": "22/12 20:00",
+  "fonte": "Estadão"
+ },
+ {
+  "t": "Minicontrato de Ibovespa passa a aceitar até 20% do fluxo via RLP em teste da CVM",
   "link": "https://valor.globo.com/financas/noticia/2026/12/22/cvm-amplia-limite-de-rlp-de-15percent-para-20percent-em-minicontrato-de-ibovespa-em-carater-experimental.ghtml",
   "quando": "22/12 19:43",
   "fonte": "Valor Econômico"
@@ -65,11 +71,5 @@ window.NOTICIAS = [
   "link": "https://www.moneytimes.com.br/agro-em-2026-juros-credito-restrito-e-fertilizantes-colocaram-produtores-contra-a-parede/",
   "quando": "22/12 13:00",
   "fonte": "Money Times"
- },
- {
-  "t": "Bitcoin sobe 6% com US$ 400 milhões em liquidações de apostas na queda",
-  "link": "https://bpmoney.com.br/economia/bitcoin-liquidacoes-impulsionam-recuperacao-diz-analista/",
-  "quando": "22/12 12:58",
-  "fonte": "BP Money"
  }
 ];
