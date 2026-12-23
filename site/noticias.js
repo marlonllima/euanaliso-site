@@ -1,5 +1,29 @@
-/* coletado pela brapi.dev em 2026-12-23T08:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-23T09:40-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "IPCA-15 de serviços pressiona juros futuros e DI 2029 volta a 13,41%",
+  "link": "https://valor.globo.com/financas/noticia/2026/12/23/juros-futuros-tem-alta-apos-ipca-15-mostrar-inflacao-de-servicos-pressionada.ghtml",
+  "quando": "23/12 09:31",
+  "fonte": "Valor Econômico"
+ },
+ {
+  "t": "Inflação semanal acelera a 0,82% em dezembro e soma 4,91% em 12 meses",
+  "link": "https://valor.globo.com/brasil/noticia/2026/12/23/ipc-s-sobe-082-pontos-percentuais-na-terceira-quadrissemana-de-dezembro-informa-fgv.ghtml",
+  "quando": "23/12 08:52",
+  "fonte": "Valor Econômico"
+ },
+ {
+  "t": "Brasil supera R$ 4 trilhões em impostos pagos e antecipa recorde do ano",
+  "link": "https://www.infomoney.com.br/economia/impostometro-chega-a-marca-de-r-4-trilhoes-em-2026/",
+  "quando": "23/12 08:47",
+  "fonte": "InfoMoney"
+ },
+ {
+  "t": "Bolsas europeias avançam pela quinta sessão, puxadas por bancos; Stoxx 600 sobe 0,81%",
+  "link": "https://timesbrasil.com.br/investimentos/bolsa/bolsas-da-europa-sobem-com-bancos-e-buscam-quinta-alta-consecutiva/",
+  "quando": "23/12 08:25",
+  "fonte": "Times Brasil"
+ },
  {
   "t": "Dólar perto de R$ 6 segura preços da reciclagem de papel no fim do ano",
   "link": "https://valor.globo.com/empresas/noticia/2026/12/23/dolar-alto-ajudou-mercado-de-reciclagem-de-papel-no-fim-do-ano.ghtml",
@@ -11,12 +35,6 @@ window.NOTICIAS = [
   "link": "https://www.infomoney.com.br/mercados/minidolar-hoje-futuro-do-dolar-wdof27-23122026/",
   "quando": "23/12 07:12",
   "fonte": "InfoMoney"
- },
- {
-  "t": "Bolsas asiáticas fecham sem direção única com impasse sobre chips nos EUA",
-  "link": "https://www.moneytimes.com.br/bolsas-da-asia-fecham-mistas-apos-ceticismo-de-trump-sobre-lei-para-restringir-exportacao-de-chip-fets/",
-  "quando": "23/12 06:39",
-  "fonte": "Money Times"
  },
  {
   "t": "Banco Central liquida 25 instituições financeiras em 2026 e bate recorde",
@@ -53,23 +71,5 @@ window.NOTICIAS = [
   "link": "https://valor.globo.com/opiniao/coluna/china-exportacoes-no-lugar-de-imoveis.ghtml",
   "quando": "23/12 05:00",
   "fonte": "Valor Econômico"
- },
- {
-  "t": "Selic deve cair a 12,75% em 2027, projetam 103 instituições",
-  "link": "https://valor.globo.com/financas/noticia/2026/12/23/inflacao-e-fragilidade-fiscal-limitam-espaco-para-queda-da-selic-em-2027.ghtml",
-  "quando": "23/12 05:00",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "Uma em cada oito ações contra bancos tem indício de litigância predatória",
-  "link": "https://valor.globo.com/legislacao/noticia/2026/12/23/bancos-enfrentam-suspeita-de-litigancia-predatoria.ghtml",
-  "quando": "23/12 05:00",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "IPCA-15 deve acelerar para 0,67% em dezembro, no último pregão antes do Natal",
-  "link": "https://exame.com/invest/mercados/inflacao-no-brasil-e-nos-eua-e-pib-americano-o-que-move-os-mercados-antes-do-natal/",
-  "quando": "23/12 03:24",
-  "fonte": "Exame"
  }
 ];
