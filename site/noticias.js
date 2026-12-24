@@ -1,5 +1,11 @@
-/* coletado pela brapi.dev em 2026-12-24T17:18-03:00 */
+/* coletado pela brapi.dev em 2026-12-24T19:18-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "Economista vê crise das empresas se prolongando em 2027 mesmo com corte gradual da Selic",
+  "link": "https://timesbrasil.com.br/brasil/economia-brasileira/queda-gradual-dos-juros-pode-prolongar-crise-das-empresas-em-2027/",
+  "quando": "24/12 18:30",
+  "fonte": "Times Brasil"
+ },
  {
   "t": "CEO do LAWINFRA vê previsibilidade regulatória como chave para investir no setor elétrico",
   "link": "https://timesbrasil.com.br/empresas-e-negocios/energia/times-cnbc-lawinfra-energia-limpa-nao-basta-para-atrair-investimentos-ao-brasil-afirma-sergio-leverdi/",
@@ -65,11 +71,5 @@ window.NOTICIAS = [
   "link": "https://timesbrasil.com.br/brasil/economia-brasileira/ajuste-fiscal-superavit-4-pib-gesner-oliveira/",
   "quando": "24/12 11:20",
   "fonte": "Times Brasil"
- },
- {
-  "t": "Febraban aponta R$ 3 bi em IA pelos bancos e avanço freado por segurança",
-  "link": "https://www.estadao.com.br/economia/seguranca-mantem-bancos-dois-passos-atras-na-ia-com-clientes-diz-diretor-da-febraban/",
-  "quando": "24/12 11:00",
-  "fonte": "Estadão"
  }
 ];
