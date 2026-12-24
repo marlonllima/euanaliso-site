@@ -1,5 +1,17 @@
-/* coletado pela brapi.dev em 2026-12-24T14:18-03:00 */
+/* coletado pela brapi.dev em 2026-12-24T15:18-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "Fachin defende apurar origem de precatórios antes de olhar circulação no mercado",
+  "link": "https://valor.globo.com/politica/noticia/2026/12/24/caso-master-demonstrou-necessidade-de-apurar-origem-de-precatrios-fiz-fachin.ghtml",
+  "quando": "24/12 15:04",
+  "fonte": "Valor Econômico"
+ },
+ {
+  "t": "FIDCs puxam expansão do crédito privado até 2027, com Selic perto de 10%",
+  "link": "https://timesbrasil.com.br/brasil/economia-brasileira/credito-privado-crescimento-2027-juros-altos/",
+  "quando": "24/12 14:10",
+  "fonte": "Times Brasil"
+ },
  {
   "t": "Estudo liga queda do Ibovespa a alta do dólar em 12 piores meses desde 2000",
   "link": "https://www.estadao.com.br/economia/nos-12-piores-meses-da-bolsa-desde-2000-dolar-subiu-em-todos-veja-os-efeitos-na-sua-carteira/",
@@ -13,7 +25,7 @@ window.NOTICIAS = [
   "fonte": "Times Brasil"
  },
  {
-  "t": "Milei nega recessão na Argentina após dois trimestres de queda do PIB",
+  "t": "PIB argentino encolhe por dois trimestres, mas Milei nega recessão técnica",
   "link": "https://www.estadao.com.br/economia/milei-admite-queda-pib-descarta-recessao-argentina/",
   "quando": "24/12 13:00",
   "fonte": "Estadão"
@@ -59,17 +71,5 @@ window.NOTICIAS = [
   "link": "https://www.estadao.com.br/economia/pedro-fernando-nery/o-que-falta-para-o-brasil-voltar-a-ser-considerado-um-bom-pagador/",
   "quando": "24/12 10:28",
   "fonte": "Estadão"
- },
- {
-  "t": "Bitcoin passa de US$ 48 mil e puxa ações de cripto antes de NY",
-  "link": "https://timesbrasil.com.br/investimentos/bolsa/bitcoin-acoes-criptomoedas-pre-mercado-nova-york/",
-  "quando": "24/12 10:21",
-  "fonte": "Times Brasil"
- },
- {
-  "t": "GMO corta exposição ao real e vê moeda mais dependente de juros em 2027",
-  "link": "https://valor.globo.com/financas/intraday/post/2026/12/real-entra-em-2027-mais-dependente-dos-juros-elevados-avalia-gmo.ghtml",
-  "quando": "24/12 10:01",
-  "fonte": "Valor Econômico"
  }
 ];
