@@ -1,7 +1,13 @@
-/* coletado pela brapi.dev em 2026-12-24T15:18-03:00 */
+/* coletado pela brapi.dev em 2026-12-24T16:18-03:00 */
 window.NOTICIAS = [
  {
-  "t": "Fachin defende apurar origem de precatórios antes de olhar circulação no mercado",
+  "t": "Dólar mais fraco empurra ouro para alta de 0,81%, mas metal cai 2,06% na semana",
+  "link": "https://valor.globo.com/financas/noticia/2026/12/24/ouro-fecha-em-alta-com-dolar-fraco-mas-acumula-queda-na-semana.ghtml",
+  "quando": "24/12 15:14",
+  "fonte": "Valor Econômico"
+ },
+ {
+  "t": "Fachin cobra apuração da origem de precatórios antes de olhar o mercado",
   "link": "https://valor.globo.com/politica/noticia/2026/12/24/caso-master-demonstrou-necessidade-de-apurar-origem-de-precatrios-fiz-fachin.ghtml",
   "quando": "24/12 15:04",
   "fonte": "Valor Econômico"
@@ -43,6 +49,12 @@ window.NOTICIAS = [
   "fonte": "InfoMoney"
  },
  {
+  "t": "BTG projeta alta de 0,25 ponto nos juros do Chile em janeiro",
+  "link": "https://exame.com/invest/mercados/inflacao-de-servicos-pressiona-o-fed-e-chile-deve-subir-juros-de-novo-em-janeiro/",
+  "quando": "24/12 12:15",
+  "fonte": "Exame"
+ },
+ {
   "t": "CVM aceita três novas certificações para consultor de investimentos",
   "link": "https://valor.globo.com/financas/noticia/2026/12/24/cvm-amplia-lista-de-certificaes-para-atividade-de-consultoria-de-investimentos.ghtml",
   "quando": "24/12 11:36",
@@ -58,18 +70,6 @@ window.NOTICIAS = [
   "t": "Febraban aponta R$ 3 bi em IA pelos bancos e avanço freado por segurança",
   "link": "https://www.estadao.com.br/economia/seguranca-mantem-bancos-dois-passos-atras-na-ia-com-clientes-diz-diretor-da-febraban/",
   "quando": "24/12 11:00",
-  "fonte": "Estadão"
- },
- {
-  "t": "Argentina entra em 2027 em recessão com dólar a 1.600 pesos e eleição à vista",
-  "link": "https://www.infomoney.com.br/economia/economia-argentina-2026-recessao-perspectivas-2027/",
-  "quando": "24/12 11:00",
-  "fonte": "InfoMoney"
- },
- {
-  "t": "Brasil segue sem grau de investimento; Previdência é principal obstáculo à dívida pública",
-  "link": "https://www.estadao.com.br/economia/pedro-fernando-nery/o-que-falta-para-o-brasil-voltar-a-ser-considerado-um-bom-pagador/",
-  "quando": "24/12 10:28",
   "fonte": "Estadão"
  }
 ];
