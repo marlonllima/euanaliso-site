@@ -8,7 +8,7 @@ categoria: Fundos imobiliários
 ativos: [RBRP11]
 foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-24-rbrp11-escritura-desapropriacao-patio-maua.jpg
 foto_credito: Diego Baravelli / Wikimedia Commons, CC BY-SA 4.0
-foto_alt: Imagem ilustrativa: Praça Mauá, Rio de Janeiro
+foto_alt: Imagem ilustrativa: Praça Mauá, no Rio de Janeiro
 foto_busca: Porto Maravilha Rio de Janeiro prédios | Praça Mauá Rio de Janeiro | centro do Rio de Janeiro edifícios
 ---
 O fundo imobiliário RBRP11 assinou em 23 de dezembro a escritura que passa o Edifício Pátio Mauá, no Rio de Janeiro, ao Instituto Estadual do Ambiente (Inea). É uma desapropriação amigável, em que o poder público fica com o imóvel e paga por ele.

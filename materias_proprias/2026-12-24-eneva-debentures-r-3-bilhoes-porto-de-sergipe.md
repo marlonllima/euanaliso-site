@@ -8,7 +8,7 @@ categoria: Empresas
 ativos: [ENEV3]
 foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-24-eneva-debentures-r-3-bilhoes-porto-de-sergipe.jpg
 foto_credito: Arthur Victor / Wikimedia Commons, CC BY-SA 4.0
-foto_alt: Imagem ilustrativa: Usina Termelétrica Gera Maranhão 1
+foto_alt: Imagem ilustrativa: tanques de uma usina termelétrica
 foto_busca: Usina Termelétrica Porto de Sergipe | termelétrica a gás Sergipe | usina termelétrica Brasil
 ---
 A Eneva (ENEV3) aprovou a emissão de R$ 3.000.000.000,00 em debêntures, títulos de dívida que a empresa vende para captar dinheiro. A decisão foi comunicada em 23 de dezembro.

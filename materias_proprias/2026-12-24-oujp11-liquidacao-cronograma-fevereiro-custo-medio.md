@@ -8,7 +8,7 @@ categoria: Fundos imobiliários
 ativos: [OUJP11, RBIC11, FTRR11]
 foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-24-oujp11-liquidacao-cronograma-fevereiro-custo-medio.jpg
 foto_credito: Wilfredo Rodríguez (Wilfredor) / Wikimedia Commons, CC0
-foto_alt: Imagem ilustrativa: Curved residential building with pink balconies and a mural, São Paulo
+foto_alt: Imagem ilustrativa: prédio residencial em São Paulo
 foto_busca: Avenida Faria Lima edifícios comerciais São Paulo | calculadora e documentos | declaração de imposto de renda
 ---
 Os cotistas do fundo imobiliário OUJP11 têm até 23h59 de 26 de janeiro de 2027 para informar à administradora, a Rio Bravo, o preço médio que pagaram pelas cotas. O dado serve para calcular o Imposto de Renda no encerramento do fundo.

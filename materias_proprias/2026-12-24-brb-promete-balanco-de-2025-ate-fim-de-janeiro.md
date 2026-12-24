@@ -8,7 +8,7 @@ categoria: Empresas
 ativos: [BSLI3]
 foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-24-brb-promete-balanco-de-2025-ate-fim-de-janeiro.jpg
 foto_credito: Agência Brasília from Brasília, Brasil / Wikimedia Commons, CC BY 2.0
-foto_alt: Agência do BRB (48991028416)
+foto_alt: Fachada de agência do BRB em Brasília
 foto_busca: Banco de Brasília edifício sede | BRB agência Brasília | Banco de Brasília
 ---
 O Banco de Brasília (BRB) pretende publicar o balanço de 2025, que está atrasado, até o fim de janeiro de 2027. A informação foi dada pelo presidente do banco, Nelson Souza, em entrevista coletiva nesta quinta-feira (24).

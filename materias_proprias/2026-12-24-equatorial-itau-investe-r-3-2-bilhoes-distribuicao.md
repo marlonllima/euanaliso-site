@@ -8,7 +8,7 @@ categoria: Empresas
 ativos: [EQTL3, ITUB4]
 foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-24-equatorial-itau-investe-r-3-2-bilhoes-distribuicao.jpg
 foto_credito: Wilfredo Rodríguez (Wilfredor) / Wikimedia Commons, CC0
-foto_alt: Imagem ilustrativa: Electricity transmission pylons crossing arid scrub in Margarita Island, Venezuela
+foto_alt: Imagem ilustrativa: torres e linhas de transmissão de energia
 foto_busca: Equatorial Energia | subestação de energia elétrica Brasil | linhas de transmissão Maranhão
 ---
 A Equatorial (EQTL3) aprovou um acordo para o Itaú Unibanco investir R$ 3.200.000.000,00 na Equatorial Distribuição, sua empresa de distribuição de energia. A decisão foi tomada pelo conselho de administração em 23 de dezembro.

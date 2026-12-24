@@ -8,7 +8,7 @@ categoria: Fundos imobiliários
 ativos: [GANT11]
 foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-24-gant11-erro-oferta-desistencia-ate-31-dezembro.jpg
 foto_credito: Wilfredo Rodríguez (Wilfredor) / Wikimedia Commons, CC BY-SA 4.0
-foto_alt: Imagem ilustrativa: Residential block with balconies in Sao Paulo
+foto_alt: Imagem ilustrativa: fachada de prédio residencial com varandas
 foto_busca: prédio residencial em São Paulo | edifícios residenciais Brasil | chaves de apartamento
 ---
 O fundo imobiliário GANT11 informou em 23 de dezembro um erro no preço usado na sua oferta de novas cotas, de até R$ 10.000.000,00. Quem aderiu poderá desistir entre 24 e 31 de dezembro.
