@@ -1,5 +1,5 @@
 ---
-status: pronto
+status: corrigido
 titulo: "Sabesp diz que cumpriu as metas de água e esgoto de 2024 a 2026"
 linha_fina: "A empresa informou 1,12 milhão de novas ligações de água, 130% do previsto. Os números ainda passam por auditoria."
 slug: sabesp-cumpre-metas-agua-esgoto-2024-2026

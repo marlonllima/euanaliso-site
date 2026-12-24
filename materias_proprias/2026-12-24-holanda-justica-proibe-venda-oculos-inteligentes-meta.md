@@ -1,5 +1,5 @@
 ---
-status: pronto
+status: corrigido
 titulo: "Justiça da Holanda proíbe a venda dos óculos com câmera da Meta"
 linha_fina: "A empresa pode pagar multa diária a partir de 18 de janeiro e informou que vai recorrer."
 slug: holanda-justica-proibe-venda-oculos-inteligentes-meta

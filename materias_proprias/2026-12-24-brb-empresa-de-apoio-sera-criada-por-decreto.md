@@ -1,5 +1,5 @@
 ---
-status: pronto
+status: corrigido
 titulo: "Empresa que vai apoiar o BRB será criada por decreto até o fim do ano"
 linha_fina: "Segundo a governadora do Distrito Federal, o texto depende de avais do governo local e da Caixa."
 slug: brb-empresa-de-apoio-sera-criada-por-decreto

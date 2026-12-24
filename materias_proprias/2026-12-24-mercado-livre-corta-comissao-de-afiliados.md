@@ -1,5 +1,5 @@
 ---
-status: pronto
+status: corrigido
 titulo: "Mercado Livre vai pagar menos a quem indica produtos a partir de 11 de janeiro"
 linha_fina: "Em moda, beleza e esportes, a comissão máxima cai de 16% para 8%."
 slug: mercado-livre-corta-comissao-de-afiliados
