@@ -1,75 +1,75 @@
-/* coletado pela brapi.dev em 2026-12-23T14:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-24T11:18-03:00 */
 window.NOTICIAS = [
  {
-  "t": "Rui Costa assume Minas e Energia em janeiro com Petrobras e tarifas na pauta",
-  "link": "https://valor.globo.com/politica/noticia/2026/12/23/lula-anuncia-rui-costa-para-ministerio-de-minas-e-energia.ghtml",
-  "quando": "23/12 14:06",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "UBS mantém nota neutra para ações do Brasil e elege ativos globais para 2027",
-  "link": "https://www.infomoney.com.br/mercados/ubs-ve-cenario-dificil-para-bolsa-brasileira-em-2027-e-prefere-ativos-globais/",
-  "quando": "23/12 13:15",
-  "fonte": "InfoMoney"
- },
- {
-  "t": "Trabuco confirma Salto no Tesouro e Pessôa na SPE com dívida em 83,7% do PIB",
-  "link": "https://www.estadao.com.br/economia/equipe-de-trabuco-tera-george-santoro-samuel-pessoa-e-laura-carvalho/",
-  "quando": "23/12 13:13",
+  "t": "Febraban aponta R$ 3 bi em IA pelos bancos e avanço freado por segurança",
+  "link": "https://www.estadao.com.br/economia/seguranca-mantem-bancos-dois-passos-atras-na-ia-com-clientes-diz-diretor-da-febraban/",
+  "quando": "24/12 11:00",
   "fonte": "Estadão"
  },
  {
-  "t": "Estrangeiros tiram R$ 408 milhões da B3 em dia de alta do Ibovespa",
-  "link": "https://valor.globo.com/financas/noticia/2026/12/23/estrangeiros-retiram-r-408-milhes-em-aes-na-b3-em-21-de-dezembro.ghtml",
-  "quando": "23/12 13:03",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "Commerzbank projeta dólar a R$ 5,30 no fim de 2027",
-  "link": "https://valor.globo.com/financas/noticia/2026/12/23/real-deve-seguir-com-algum-prmio-de-risco-mesmo-com-esforo-fiscal-do-governo-diz-commerzbank.ghtml",
-  "quando": "23/12 12:41",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "Investimento em equipamentos salta 22% e sustenta PIB dos EUA de 4,3%",
-  "link": "https://www.infomoney.com.br/economia/pib-eua-terceiro-trimestre-2026-estimativa-final/",
-  "quando": "23/12 10:33",
+  "t": "Argentina entra em 2027 em recessão, com inflação perto de 33% e teste da dívida",
+  "link": "https://www.infomoney.com.br/economia/economia-argentina-2026-recessao-perspectivas-2027/",
+  "quando": "24/12 11:00",
   "fonte": "InfoMoney"
  },
  {
-  "t": "Núcleo do PCE acelera a 3,4% e juros futuros dos EUA veem 85% de chance de alta em janeiro",
-  "link": "https://www.infomoney.com.br/economia/inflacao-nos-eua-nucleo-pce-novembro-2026/",
-  "quando": "23/12 10:32",
-  "fonte": "InfoMoney"
+  "t": "Brasil segue sem grau de investimento; Previdência é principal obstáculo à dívida pública",
+  "link": "https://www.estadao.com.br/economia/pedro-fernando-nery/o-que-falta-para-o-brasil-voltar-a-ser-considerado-um-bom-pagador/",
+  "quando": "24/12 10:28",
+  "fonte": "Estadão"
  },
  {
-  "t": "Dólar fica perto de R$ 5,66 e DXY sobe 0,23% antes do PCE desta quarta",
-  "link": "https://valor.globo.com/financas/noticia/2026/12/23/dolar-a-vista-inicia-sessao-estavel-com-investidor-a-espera-de-pce.ghtml",
-  "quando": "23/12 09:35",
+  "t": "Bitcoin passa de US$ 48 mil e puxa ações de cripto antes de NY",
+  "link": "https://timesbrasil.com.br/investimentos/bolsa/bitcoin-acoes-criptomoedas-pre-mercado-nova-york/",
+  "quando": "24/12 10:21",
+  "fonte": "Times Brasil"
+ },
+ {
+  "t": "GMO corta exposição ao real e vê moeda mais dependente de juros em 2027",
+  "link": "https://valor.globo.com/financas/intraday/post/2026/12/real-entra-em-2027-mais-dependente-dos-juros-elevados-avalia-gmo.ghtml",
+  "quando": "24/12 10:01",
   "fonte": "Valor Econômico"
  },
  {
-  "t": "DI para 2028 avança a 13,55% com serviços do IPCA-15 em 0,72%",
-  "link": "https://valor.globo.com/financas/noticia/2026/12/23/juros-futuros-tem-alta-apos-ipca-15-mostrar-inflacao-de-servicos-pressionada.ghtml",
-  "quando": "23/12 09:31",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "Dólar sobe 0,09% a R$ 5.661 com IPCA-15 acima do esperado",
-  "link": "https://www.infomoney.com.br/mercados/dolar-hoje-abertura-fechamento-comercial-turismo-23122026/",
-  "quando": "23/12 09:19",
+  "t": "Mapa encerra controle da Newcastle em cinco granjas de SC e prepara exportações",
+  "link": "https://www.infomoney.com.br/economia/newcastle-governo-conclui-controle-da-doenca-em-sc-e-prepara-retomada-de-exportacoes/",
+  "quando": "24/12 09:02",
   "fonte": "InfoMoney"
  },
  {
-  "t": "Inflação semanal acelera a 0,82% em dezembro e soma 4,91% em 12 meses",
-  "link": "https://valor.globo.com/brasil/noticia/2026/12/23/ipc-s-sobe-082-pontos-percentuais-na-terceira-quadrissemana-de-dezembro-informa-fgv.ghtml",
-  "quando": "23/12 08:52",
+  "t": "Dólar ronda máxima de 21 meses com aposta em Fed duro e liquidez fraca",
+  "link": "https://valor.globo.com/financas/noticia/2026/12/24/dlar-tem-leve-vis-de-queda-mas-ronda-mximas-de-21-meses-com-apostas-de-fed-restritivo.ghtml",
+  "quando": "24/12 08:47",
   "fonte": "Valor Econômico"
  },
  {
-  "t": "Brasil supera R$ 4 trilhões em impostos pagos e antecipa recorde do ano",
-  "link": "https://www.infomoney.com.br/economia/impostometro-chega-a-marca-de-r-4-trilhoes-em-2026/",
-  "quando": "23/12 08:47",
+  "t": "Gecex prorroga por 60 dias imposto de 12% sobre exportação de petróleo",
+  "link": "https://www.infomoney.com.br/mercados/dou-oficializa-prorrogacao-por-mais-60-dias-imposto-de-12-de-exportacoes-de-petroleo/",
+  "quando": "24/12 08:43",
   "fonte": "InfoMoney"
+ },
+ {
+  "t": "Bolsas europeias sobem a maior nível em cinco semanas com trégua EUA-China",
+  "link": "https://valor.globo.com/financas/noticia/2026/12/24/bolsas-europeias-atingem-mxima-de-cinco-semanas-em-prego-com-baixo-volume-devido-a-feriados.ghtml",
+  "quando": "24/12 08:22",
+  "fonte": "Valor Econômico"
+ },
+ {
+  "t": "Resolução cria CMCIBER com 22 integrantes para fiscalizar dados, IA e cibersegurança",
+  "link": "https://www.infomoney.com.br/politica/congresso-cria-comissao-para-monitorar-protecao-de-dados-ia-e-seguranca-cibernetica/",
+  "quando": "24/12 08:19",
+  "fonte": "InfoMoney"
+ },
+ {
+  "t": "BoJ vê IA pressionando preços e sinaliza novos aumentos de juros no Japão",
+  "link": "https://timesbrasil.com.br/mundo/banco-do-japao-diz-que-ia-pressiona-precos-e-pode-influenciar-novas-altas-de-juros-que-ja-estao-no-maior-patamar-em-31-anos/",
+  "quando": "24/12 08:15",
+  "fonte": "Times Brasil"
+ },
+ {
+  "t": "Standard Chartered projeta dólar a R$ 5,40 no fim de 2027",
+  "link": "https://valor.globo.com/financas/noticia/2026/12/24/otimista-com-o-real-standard-chartered-enfatiza-necessidade-de-ajuste-fiscal.ghtml",
+  "quando": "24/12 07:01",
+  "fonte": "Valor Econômico"
  }
 ];
