@@ -1,5 +1,5 @@
 ---
-status: pronto
+status: corrigido
 titulo: "SpaceX teria plano de comprar US$ 250 bilhões em chips da Nvidia"
 linha_fina: "O valor seria para 2027. Nenhuma das duas empresas confirmou."
 slug: spacex-teria-plano-comprar-250-bilhoes-chips-nvidia
@@ -8,7 +8,7 @@ categoria: Internacional
 ativos: [NVDC34]
 foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-24-spacex-teria-plano-comprar-250-bilhoes-chips-nvidia.jpg
 foto_credito: Jenny Hautmann / Wikimedia Commons, CC BY-SA 4.0
-foto_alt: Starbase
+foto_alt: Imagem ilustrativa: Starbase, base da SpaceX
 foto_busca: Nvidia headquarters | SpaceX
 ---
 A SpaceX, empresa de foguetes e tecnologia de Elon Musk, estaria a caminho de gastar cerca de US$ 250 bilhões em chips da Nvidia (NVDC34) em 2027, segundo uma fonte não identificada ouvida pela imprensa americana. A SpaceX e a Nvidia não confirmaram o número.

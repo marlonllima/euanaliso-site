@@ -1,5 +1,5 @@
 ---
-status: pronto
+status: corrigido
 titulo: "Bolsas dos Estados Unidos fecham em alta na véspera de Natal"
 linha_fina: "O Dow Jones subiu 0,86% em um pregão mais curto, um dia depois de superar os 50 mil pontos."
 slug: bolsas-americanas-fecham-em-alta-vespera-natal
@@ -8,7 +8,7 @@ categoria: Internacional
 ativos: []
 foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-24-bolsas-americanas-fecham-em-alta-vespera-natal.jpg
 foto_credito: MarshalN20 / Wikimedia Commons, CC BY-SA 3.0
-foto_alt: Photos NewYork1 032
+foto_alt: Fachada da Bolsa de Nova York, em Wall Street
 foto_busca: New York Stock Exchange | Wall Street
 ---
 As bolsas dos Estados Unidos fecharam em alta nesta quinta-feira (24), em um pregão encerrado mais cedo por causa do feriado de Natal.
