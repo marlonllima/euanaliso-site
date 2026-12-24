@@ -1,7 +1,19 @@
-/* coletado pela brapi.dev em 2026-12-24T13:18-03:00 */
+/* coletado pela brapi.dev em 2026-12-24T14:18-03:00 */
 window.NOTICIAS = [
  {
-  "t": "Milei afasta recessão argentina e vê crescimento menor com inflação em queda",
+  "t": "Estudo liga queda do Ibovespa a alta do dólar em 12 piores meses desde 2000",
+  "link": "https://www.estadao.com.br/economia/nos-12-piores-meses-da-bolsa-desde-2000-dolar-subiu-em-todos-veja-os-efeitos-na-sua-carteira/",
+  "quando": "24/12 13:37",
+  "fonte": "Estadão"
+ },
+ {
+  "t": "Economista vê espaço para Brasil ampliar exportações em meio à disputa EUA-China",
+  "link": "https://timesbrasil.com.br/mundo/disputa-eua-china-oportunidades-comerciais-brasil/",
+  "quando": "24/12 13:10",
+  "fonte": "Times Brasil"
+ },
+ {
+  "t": "Milei nega recessão na Argentina após dois trimestres de queda do PIB",
   "link": "https://www.estadao.com.br/economia/milei-admite-queda-pib-descarta-recessao-argentina/",
   "quando": "24/12 13:00",
   "fonte": "Estadão"
@@ -58,18 +70,6 @@ window.NOTICIAS = [
   "t": "GMO corta exposição ao real e vê moeda mais dependente de juros em 2027",
   "link": "https://valor.globo.com/financas/intraday/post/2026/12/real-entra-em-2027-mais-dependente-dos-juros-elevados-avalia-gmo.ghtml",
   "quando": "24/12 10:01",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "Mapa conclui controle de Newcastle em cinco unidades de SC e prepara exportações",
-  "link": "https://www.infomoney.com.br/economia/newcastle-governo-conclui-controle-da-doenca-em-sc-e-prepara-retomada-de-exportacoes/",
-  "quando": "24/12 09:02",
-  "fonte": "InfoMoney"
- },
- {
-  "t": "Dólar ronda máxima de 21 meses com Fed mais duro e B3 sem pregão",
-  "link": "https://valor.globo.com/financas/noticia/2026/12/24/dlar-tem-leve-vis-de-queda-mas-ronda-mximas-de-21-meses-com-apostas-de-fed-restritivo.ghtml",
-  "quando": "24/12 08:47",
   "fonte": "Valor Econômico"
  }
 ];
