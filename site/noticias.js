@@ -1,10 +1,10 @@
-/* coletado pela brapi.dev em 2026-12-24T16:18-03:00 */
+/* coletado pela brapi.dev em 2026-12-24T17:18-03:00 */
 window.NOTICIAS = [
  {
-  "t": "Dólar mais fraco empurra ouro para alta de 0,81%, mas metal cai 2,06% na semana",
-  "link": "https://valor.globo.com/financas/noticia/2026/12/24/ouro-fecha-em-alta-com-dolar-fraco-mas-acumula-queda-na-semana.ghtml",
-  "quando": "24/12 15:14",
-  "fonte": "Valor Econômico"
+  "t": "CEO do LAWINFRA vê previsibilidade regulatória como chave para investir no setor elétrico",
+  "link": "https://timesbrasil.com.br/empresas-e-negocios/energia/times-cnbc-lawinfra-energia-limpa-nao-basta-para-atrair-investimentos-ao-brasil-afirma-sergio-leverdi/",
+  "quando": "24/12 16:56",
+  "fonte": "Times Brasil"
  },
  {
   "t": "Fachin cobra apuração da origem de precatórios antes de olhar o mercado",
