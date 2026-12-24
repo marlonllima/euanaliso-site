@@ -1,5 +1,17 @@
-/* coletado pela brapi.dev em 2026-12-24T11:18-03:00 */
+/* coletado pela brapi.dev em 2026-12-24T12:18-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "CVM aceita três novas certificações para consultor de investimentos",
+  "link": "https://valor.globo.com/financas/noticia/2026/12/24/cvm-amplia-lista-de-certificaes-para-atividade-de-consultoria-de-investimentos.ghtml",
+  "quando": "24/12 11:36",
+  "fonte": "Valor Econômico"
+ },
+ {
+  "t": "Gesner Oliveira vê superávit de 4% do PIB para estabilizar a dívida",
+  "link": "https://timesbrasil.com.br/brasil/economia-brasileira/ajuste-fiscal-superavit-4-pib-gesner-oliveira/",
+  "quando": "24/12 11:20",
+  "fonte": "Times Brasil"
+ },
  {
   "t": "Febraban aponta R$ 3 bi em IA pelos bancos e avanço freado por segurança",
   "link": "https://www.estadao.com.br/economia/seguranca-mantem-bancos-dois-passos-atras-na-ia-com-clientes-diz-diretor-da-febraban/",
@@ -7,7 +19,7 @@ window.NOTICIAS = [
   "fonte": "Estadão"
  },
  {
-  "t": "Argentina entra em 2027 em recessão, com inflação perto de 33% e teste da dívida",
+  "t": "Argentina entra em 2027 em recessão com dólar a 1.600 pesos e eleição à vista",
   "link": "https://www.infomoney.com.br/economia/economia-argentina-2026-recessao-perspectivas-2027/",
   "quando": "24/12 11:00",
   "fonte": "InfoMoney"
@@ -31,7 +43,7 @@ window.NOTICIAS = [
   "fonte": "Valor Econômico"
  },
  {
-  "t": "Mapa encerra controle da Newcastle em cinco granjas de SC e prepara exportações",
+  "t": "Mapa conclui controle de Newcastle em cinco unidades de SC e prepara exportações",
   "link": "https://www.infomoney.com.br/economia/newcastle-governo-conclui-controle-da-doenca-em-sc-e-prepara-retomada-de-exportacoes/",
   "quando": "24/12 09:02",
   "fonte": "InfoMoney"
@@ -43,7 +55,7 @@ window.NOTICIAS = [
   "fonte": "Valor Econômico"
  },
  {
-  "t": "Gecex prorroga por 60 dias imposto de 12% sobre exportação de petróleo",
+  "t": "Gecex prorroga imposto de 12% sobre exportação de petróleo por mais 60 dias",
   "link": "https://www.infomoney.com.br/mercados/dou-oficializa-prorrogacao-por-mais-60-dias-imposto-de-12-de-exportacoes-de-petroleo/",
   "quando": "24/12 08:43",
   "fonte": "InfoMoney"
@@ -59,17 +71,5 @@ window.NOTICIAS = [
   "link": "https://www.infomoney.com.br/politica/congresso-cria-comissao-para-monitorar-protecao-de-dados-ia-e-seguranca-cibernetica/",
   "quando": "24/12 08:19",
   "fonte": "InfoMoney"
- },
- {
-  "t": "BoJ vê IA pressionando preços e sinaliza novos aumentos de juros no Japão",
-  "link": "https://timesbrasil.com.br/mundo/banco-do-japao-diz-que-ia-pressiona-precos-e-pode-influenciar-novas-altas-de-juros-que-ja-estao-no-maior-patamar-em-31-anos/",
-  "quando": "24/12 08:15",
-  "fonte": "Times Brasil"
- },
- {
-  "t": "Standard Chartered projeta dólar a R$ 5,40 no fim de 2027",
-  "link": "https://valor.globo.com/financas/noticia/2026/12/24/otimista-com-o-real-standard-chartered-enfatiza-necessidade-de-ajuste-fiscal.ghtml",
-  "quando": "24/12 07:01",
-  "fonte": "Valor Econômico"
  }
 ];
