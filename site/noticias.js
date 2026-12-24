@@ -1,5 +1,23 @@
-/* coletado pela brapi.dev em 2026-12-24T12:18-03:00 */
+/* coletado pela brapi.dev em 2026-12-24T13:18-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "Milei afasta recessão argentina e vê crescimento menor com inflação em queda",
+  "link": "https://www.estadao.com.br/economia/milei-admite-queda-pib-descarta-recessao-argentina/",
+  "quando": "24/12 13:00",
+  "fonte": "Estadão"
+ },
+ {
+  "t": "Barris a US$ 85 em 2027 podem aliviar Tesouro com fim gradual de benefícios a combustíveis",
+  "link": "https://timesbrasil.com.br/mundo/petroleo/queda-petroleo-reducao-subsidios-combustiveis-2027/",
+  "quando": "24/12 12:30",
+  "fonte": "Times Brasil"
+ },
+ {
+  "t": "Portaria do Propag permite abater dívida estadual com ativos e recebíveis do FNDR",
+  "link": "https://www.infomoney.com.br/mercados/fazenda-consolida-regras-e-detalha-normas-para-estados-abaterem-dividas-com-uniao/",
+  "quando": "24/12 12:20",
+  "fonte": "InfoMoney"
+ },
  {
   "t": "CVM aceita três novas certificações para consultor de investimentos",
   "link": "https://valor.globo.com/financas/noticia/2026/12/24/cvm-amplia-lista-de-certificaes-para-atividade-de-consultoria-de-investimentos.ghtml",
@@ -49,27 +67,9 @@ window.NOTICIAS = [
   "fonte": "InfoMoney"
  },
  {
-  "t": "Dólar ronda máxima de 21 meses com aposta em Fed duro e liquidez fraca",
+  "t": "Dólar ronda máxima de 21 meses com Fed mais duro e B3 sem pregão",
   "link": "https://valor.globo.com/financas/noticia/2026/12/24/dlar-tem-leve-vis-de-queda-mas-ronda-mximas-de-21-meses-com-apostas-de-fed-restritivo.ghtml",
   "quando": "24/12 08:47",
   "fonte": "Valor Econômico"
- },
- {
-  "t": "Gecex prorroga imposto de 12% sobre exportação de petróleo por mais 60 dias",
-  "link": "https://www.infomoney.com.br/mercados/dou-oficializa-prorrogacao-por-mais-60-dias-imposto-de-12-de-exportacoes-de-petroleo/",
-  "quando": "24/12 08:43",
-  "fonte": "InfoMoney"
- },
- {
-  "t": "Bolsas europeias sobem a maior nível em cinco semanas com trégua EUA-China",
-  "link": "https://valor.globo.com/financas/noticia/2026/12/24/bolsas-europeias-atingem-mxima-de-cinco-semanas-em-prego-com-baixo-volume-devido-a-feriados.ghtml",
-  "quando": "24/12 08:22",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "Resolução cria CMCIBER com 22 integrantes para fiscalizar dados, IA e cibersegurança",
-  "link": "https://www.infomoney.com.br/politica/congresso-cria-comissao-para-monitorar-protecao-de-dados-ia-e-seguranca-cibernetica/",
-  "quando": "24/12 08:19",
-  "fonte": "InfoMoney"
  }
 ];
