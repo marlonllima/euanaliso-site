@@ -1,4 +1,4 @@
-/* coletado pela brapi.dev em 2026-12-24T22:18-03:00 */
+/* coletado pela brapi.dev em 2026-12-25T00:18-03:00 */
 window.NOTICIAS = [
  {
   "t": "Bancos preveem captação externa de até US$ 30 bi para o Brasil em 2027",
