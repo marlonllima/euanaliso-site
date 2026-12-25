@@ -1,5 +1,11 @@
-/* coletado pela brapi.dev em 2026-12-24T21:18-03:00 */
+/* coletado pela brapi.dev em 2026-12-24T22:18-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "Bancos preveem captação externa de até US$ 30 bi para o Brasil em 2027",
+  "link": "https://www.estadao.com.br/economia/coluna-da-broad/captacoes-externas-devem-somar-ate-us-30-bi-em-2027-e-panda-bond-pode-atrair-empresas/",
+  "quando": "24/12 21:50",
+  "fonte": "Estadão"
+ },
  {
   "t": "MB Associados vê estagflação em 2027, com dólar podendo chegar a R$ 6,50",
   "link": "https://timesbrasil.com.br/brasil/sem-ajuste-fiscal-dolar-pode-chegar-a-r-650-e-agravar-inflacao-em-2027-avalia-sergio-vale/",
@@ -65,11 +71,5 @@ window.NOTICIAS = [
   "link": "https://exame.com/invest/mercados/inflacao-de-servicos-pressiona-o-fed-e-chile-deve-subir-juros-de-novo-em-janeiro/",
   "quando": "24/12 12:15",
   "fonte": "Exame"
- },
- {
-  "t": "CVM aceita três novas certificações para consultor de investimentos",
-  "link": "https://valor.globo.com/financas/noticia/2026/12/24/cvm-amplia-lista-de-certificaes-para-atividade-de-consultoria-de-investimentos.ghtml",
-  "quando": "24/12 11:36",
-  "fonte": "Valor Econômico"
  }
 ];
