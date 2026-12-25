@@ -1,5 +1,11 @@
-/* coletado pela brapi.dev em 2026-12-24T19:18-03:00 */
+/* coletado pela brapi.dev em 2026-12-24T21:18-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "MB Associados vê estagflação em 2027, com dólar podendo chegar a R$ 6,50",
+  "link": "https://timesbrasil.com.br/brasil/sem-ajuste-fiscal-dolar-pode-chegar-a-r-650-e-agravar-inflacao-em-2027-avalia-sergio-vale/",
+  "quando": "24/12 20:49",
+  "fonte": "Times Brasil"
+ },
  {
   "t": "Economista vê crise das empresas se prolongando em 2027 mesmo com corte gradual da Selic",
   "link": "https://timesbrasil.com.br/brasil/economia-brasileira/queda-gradual-dos-juros-pode-prolongar-crise-das-empresas-em-2027/",
@@ -65,11 +71,5 @@ window.NOTICIAS = [
   "link": "https://valor.globo.com/financas/noticia/2026/12/24/cvm-amplia-lista-de-certificaes-para-atividade-de-consultoria-de-investimentos.ghtml",
   "quando": "24/12 11:36",
   "fonte": "Valor Econômico"
- },
- {
-  "t": "Gesner Oliveira vê superávit de 4% do PIB para estabilizar a dívida",
-  "link": "https://timesbrasil.com.br/brasil/economia-brasileira/ajuste-fiscal-superavit-4-pib-gesner-oliveira/",
-  "quando": "24/12 11:20",
-  "fonte": "Times Brasil"
  }
 ];
