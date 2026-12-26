@@ -1,11 +1,5 @@
-/* coletado pela brapi.dev em 2026-12-26T10:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-26T11:40-03:00 */
 window.NOTICIAS = [
- {
-  "t": "Estrangeiro retira US$ 666 milhões da Bolsa em uma semana, mas ano segue positivo",
-  "link": "https://www.moneytimes.com.br/investidor-estrangeiro-bolsa-brasileira-em-uma-semana-aponta-goldman-sachs-lils/",
-  "quando": "26/12 10:19",
-  "fonte": "Money Times"
- },
  {
   "t": "Morgan Stanley vê real barato e projeta dólar a R$ 5,25 na mínima de 2027",
   "link": "https://valor.globo.com/financas/noticia/2026/12/26/morgan-stanley-aposta-no-real-em-2027-mas-alerta-para-fragilidade-fiscal.ghtml",
@@ -71,5 +65,11 @@ window.NOTICIAS = [
   "link": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/perdao-de-dividas-do-mei-entenda-quais-debitos-serao-zerados-em-2027",
   "quando": "25/12 17:05",
   "fonte": "Agência Brasil"
+ },
+ {
+  "t": "Milei vê inflação argentina perto do fim, mas acumulado de 2026 já chega a 28,3%",
+  "link": "https://timesbrasil.com.br/mundo/milei-diz-que-inflacao-na-argentina-esta-proxima-do-fim/",
+  "quando": "25/12 16:47",
+  "fonte": "Times Brasil"
  }
 ];
