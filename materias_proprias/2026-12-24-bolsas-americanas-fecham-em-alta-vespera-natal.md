@@ -11,6 +11,12 @@ foto_credito: MarshalN20 / Wikimedia Commons, CC BY-SA 3.0
 foto_alt: Fachada da Bolsa de Nova York, em Wall Street
 foto_busca: New York Stock Exchange | Wall Street
 ---
+## Em resumo
+
+- As bolsas dos Estados Unidos fecharam em alta nesta quinta-feira (24)
+- O S&P 500 subiu 0,71%, o Dow Jones 0,86% e o Nasdaq 0,63%
+- Os mercados americanos não abrem nesta sexta-feira (25)
+
 As bolsas dos Estados Unidos fecharam em alta nesta quinta-feira (24), em um pregão encerrado mais cedo por causa do feriado de Natal.
 
 O índice Dow Jones subiu 0,86%, para 50.539,15 pontos. O S&P 500, que reúne 500 grandes empresas, avançou 0,71%, para 7.430,93 pontos. O Nasdaq, com forte peso de tecnologia, ganhou 0,63%, para 25.187,15 pontos.

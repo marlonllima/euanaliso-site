@@ -11,6 +11,12 @@ foto_credito: Daniel Torok / Wikimedia Commons, Public domain
 foto_alt: Official Presidential Portrait of President Donald J. Trump (2025)
 foto_busca: Donald Trump | United States Capitol
 ---
+## Em resumo
+
+- Donald Trump disse que vai assinar o projeto que restringe a venda de chips de IA à China
+- O pacote limita chips avançados e equipamentos usados para fabricá-los
+- A data da assinatura não foi informada
+
 O presidente dos Estados Unidos, Donald Trump, disse nesta quinta-feira (24) que vai assinar o projeto que restringe a venda de chips de inteligência artificial à China. Ele afirmou que não vai vetar o texto, embora avalie que a medida pode causar problemas. Não informou a data da assinatura.
 
 O pacote limita a venda de chips avançados e de equipamentos usados para fabricar semicondutores. A Câmara dos Representantes aprovou o texto por 331 votos a 0, depois de o Senado aprová-lo por unanimidade.

@@ -11,6 +11,12 @@ foto_credito: Wilfredo Rodríguez (Wilfredor) / Wikimedia Commons, CC0
 foto_alt: Imagem ilustrativa: prédio residencial em São Paulo
 foto_busca: Avenida Faria Lima edifícios comerciais São Paulo | calculadora e documentos | declaração de imposto de renda
 ---
+## Em resumo
+
+- Cotistas do OUJP11 têm até 26 de janeiro de 2027 para informar o preço médio das cotas
+- Quem não informar terá o imposto calculado com o menor preço da história das cotas
+- As novas cotas, de RBIC11 e FTRR11, ficam disponíveis em 12 de fevereiro
+
 Os cotistas do fundo imobiliário OUJP11 têm até 23h59 de 26 de janeiro de 2027 para informar à administradora, a Rio Bravo, o preço médio que pagaram pelas cotas. O dado serve para calcular o Imposto de Renda no encerramento do fundo.
 
 A alíquota é de 20% sobre o que passar do custo de compra. Quem não enviar a informação terá o imposto calculado com o menor preço de negociação da história das cotas na bolsa, o que pode aumentar o valor retido.

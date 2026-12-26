@@ -11,6 +11,12 @@ foto_credito: Erik Drost / Wikimedia Commons, CC BY 2.0
 foto_alt: LeBron James em jogo de basquete pelo Los Angeles Lakers, em foto de arquivo
 foto_busca: LeBron James | Nike, Inc.
 ---
+## Em resumo
+
+- A Nike vai manter o contrato vitalício com LeBron James
+- O jogador vendeu sua participação em uma liga juvenil que a empresa vê como concorrente
+- No trimestre encerrado em 30 de novembro, a receita da Nike caiu 11%
+
 A Nike (NIKE34) vai manter o contrato vitalício com o jogador de basquete LeBron James. A empresa informou que James já vendeu sua participação na Futures Basketball League e não terá mais ligação com ela.
 
 A Nike vê a liga juvenil como concorrente do próprio circuito de basquete para jovens. Na segunda-feira (21), a empresa encerrou o contrato com o jogador Kevin Durant, que manteve o investimento na liga.

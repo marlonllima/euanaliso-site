@@ -11,6 +11,12 @@ foto_credito: Portal da Copa/Governo Brasileiro (Brazilian Government) / Wikimed
 foto_alt: Terminal 3 de Guarulhos
 foto_busca: Aeroporto de Guarulhos | São Paulo/Guarulhos International Airport
 ---
+## Em resumo
+
+- Voos atrasaram e foram cancelados no aeroporto de Guarulhos na véspera de Natal
+- Os problemas começaram na noite de quarta-feira (23), por causa do mau tempo
+- A GRU Airport estima 833 mil passageiros no período do Natal
+
 Atrasos e cancelamentos de voos provocaram filas no Aeroporto Internacional de São Paulo, em Guarulhos, nesta quinta-feira (24), véspera de Natal.
 
 Os problemas começaram na noite de quarta-feira (23), por causa do mau tempo. Segundo a GRU Airport, empresa que administra o aeroporto, cinco voos foram cancelados e outros 14 sofreram alterações naquele dia.

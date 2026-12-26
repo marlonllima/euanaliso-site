@@ -11,6 +11,12 @@ foto_credito: HHahn / Wikimedia Commons, CC BY-SA 3.0
 foto_alt: 20080825 Veldhoven ASML DSCF0350
 foto_busca: ASML Veldhoven | ASML Holding
 ---
+## Em resumo
+
+- A ASML quer mudar a forma de aplicar uma lei dos EUA que restringe negócios com a China, segundo uma pessoa que conhece o assunto
+- Como está, a lei impediria a venda de parte das máquinas menos avançadas e a manutenção das já instaladas na China
+- A empresa diz que a votação não muda as operações de imediato
+
 A ASML, empresa holandesa que fabrica máquinas usadas para produzir chips, pretende pedir aos parlamentares dos Estados Unidos mudanças na forma de aplicar uma lei que restringe negócios com a China. A informação é de uma pessoa com conhecimento do assunto.
 
 O projeto, chamado MATCH Act, foi aprovado pelo Congresso americano. Como está, ele impediria a ASML de vender parte das máquinas menos avançadas à China e de dar manutenção aos equipamentos já instalados no país.

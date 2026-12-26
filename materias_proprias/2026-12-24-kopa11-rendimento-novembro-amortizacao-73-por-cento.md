@@ -11,6 +11,12 @@ foto_credito: José Reynaldo da Fonseca / Wikimedia Commons, CC BY 2.5
 foto_alt: Imagem ilustrativa: lavoura de milho em fase inicial
 foto_busca: colheita de milho Brasil | colheitadeira lavoura Brasil
 ---
+## Em resumo
+
+- O KOPA11 pagou R$ 1,00 por cota de rendimento referente a novembro, contra R$ 2,50 no mês anterior
+- O fundo informa já ter devolvido 73,59% do patrimônio de referência
+- Os próximos pagamentos devem ser, na maior parte, devolução de capital
+
 O fundo do agronegócio Kinea Oportunidades Agro I (KOPA11) distribuiu R$ 1,00 por cota de rendimento referente a novembro. No mês anterior tinham sido R$ 2,50. O pagamento incluiu ainda R$ 1,00 por cota de amortização, que é a devolução de parte do capital investido.
 
 Com essa 20ª amortização, de R$ 354.677,00 no total, o fundo informa já ter devolvido 73,59% do patrimônio de referência, de R$ 358,3 milhões. O resultado gerado em novembro foi de R$ 3,89 por cota.

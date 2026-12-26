@@ -11,6 +11,12 @@ foto_credito: Paulo rsmenezes / Wikimedia Commons, CC BY-SA 3.0 br
 foto_alt: Imagem ilustrativa: parque eólico em Osório, no Rio Grande do Sul
 foto_busca: Parque eólico Bahia | aerogeradores Bahia | Petrobras
 ---
+## Em resumo
+
+- Petrobras e EDF vão construir uma usina eólica de 167,4 MW na Bahia, com 50% para cada
+- O investimento total é estimado em cerca de R$ 1,20 bilhão
+- A operação está prevista para começar em 2029
+
 A Petrobras (PETR3, PETR4) fechou acordo com a EDF power solutions para construir uma usina eólica na Bahia, segundo comunicado de quarta-feira (23). O projeto terá 167,4 megawatts (MW) de capacidade e deve começar a operar em 2029.
 
 Cada sócia terá 50% do empreendimento. A Petrobras vai pagar R$ 82,00 milhões à EDF pelo desenvolvimento do projeto até aqui, valor sujeito a ajustes.

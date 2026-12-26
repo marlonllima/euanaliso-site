@@ -11,6 +11,12 @@ foto_credito: Helar Lukats / Wikimedia Commons, CC BY-SA 4.0
 foto_alt: Whatsapp texting
 foto_busca: Whatsapp app icon on smartphone screen | Whatsapp texting | WhatsApp chatting
 ---
+## Em resumo
+
+- Autoridades de vários países contestam a restrição da Meta a assistentes de IA de rivais no WhatsApp
+- No Brasil, o Cade abriu processo contra empresas do grupo
+- Ainda não há decisão final do Cade nem da autoridade britânica
+
 A restrição da Meta, dona do WhatsApp, a assistentes de inteligência artificial (IA) de outras empresas no aplicativo é contestada por autoridades em vários países. A companhia oferece no WhatsApp o seu próprio assistente.
 
 No Brasil, a Superintendência-Geral do Conselho Administrativo de Defesa Econômica (Cade), órgão que cuida da concorrência, abriu em 11 de dezembro um processo administrativo contra empresas do grupo. O Cade já havia determinado, em medida preventiva, a volta das condições de acesso anteriores. A superintendência também autuou a empresa por entender que uma cobrança criada para provedores de IA descumpriu essa ordem. A decisão final caberá ao Tribunal do Cade.

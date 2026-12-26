@@ -11,6 +11,12 @@ foto_credito: Marcus Wong Wongm / Wikimedia Commons, CC BY-SA 3.0
 foto_alt: Imagem ilustrativa: Jeeralang Power Station, Victoria
 foto_busca: usina termelétrica a gás | gasoduto gás natural Brasil
 ---
+## Em resumo
+
+- A Edge, empresa de gás da Compass, vai abastecer a usina Tacaimbó, em Pernambuco, por 15 anos
+- O contrato prevê até 530 mil metros cúbicos de gás por dia
+- O fornecimento deve começar em outubro de 2028
+
 A Edge, empresa de gás da Compass (PASS3), controlada pela Cosan (CSAN3), fechou contrato de 15 anos para abastecer a usina termelétrica Tacaimbó, no Agreste de Pernambuco. O acordo com a Aggreko foi anunciado na quarta-feira (23).
 
 O contrato prevê até 530 mil metros cúbicos de gás natural por dia. O fornecimento deve começar em outubro de 2028, e a Edge será a única fornecedora da usina.

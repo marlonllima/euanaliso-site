@@ -11,6 +11,12 @@ foto_credito: CaptainDarwin / Wikimedia Commons, CC BY-SA 4.0
 foto_alt: Imagem ilustrativa: plataforma de petróleo no mar, na Bacia de Campos
 foto_busca: FPSO Petrobras pré-sal | plataforma Petrobras Búzios
 ---
+## Em resumo
+
+- A plataforma P-79, em Búzios, atingiu a capacidade de 180 mil barris de petróleo por dia
+- O marco veio mais de dois meses antes do prazo do plano de negócios
+- A Petrobras avalia aumentar a capacidade da unidade
+
 A Petrobras (PETR4) informou que a plataforma P-79, no campo de Búzios, atingiu em 23 de dezembro sua capacidade de produção, de 180 mil barris de petróleo por dia. O marco veio com a entrada do quarto poço produtor.
 
 O resultado chegou pouco mais de sete meses depois do primeiro óleo e mais de dois meses antes do prazo do plano de negócios 2027-2031. Segundo a empresa, é o segundo melhor tempo entre as plataformas que ela opera.

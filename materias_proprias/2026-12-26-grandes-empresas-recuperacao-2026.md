@@ -14,6 +14,12 @@ foto_credito: Eduardo P / Wikimedia Commons, CC BY-SA 3.0
 foto_alt: Lojas Americanas - Centro, Curitiba
 foto_busca: Lojas Americanas | Brazilian real banknotes | Cédulas de real | Real banknotes Brazil
 ---
+## Em resumo
+
+- Casas Bahia, GPA, Oncoclínicas, Braskem e Raízen renegociaram dívidas em processos de recuperação em 2026
+- Light e Americanas encerraram a recuperação judicial
+- A recuperação judicial corre na Justiça; a extrajudicial é negociada com parte dos credores
+
 Várias companhias conhecidas recorreram em 2026 à recuperação judicial ou extrajudicial para renegociar dívidas. Na recuperação judicial, o processo corre sob supervisão da Justiça. Na extrajudicial, a empresa negocia um plano direto com parte dos credores e o leva à Justiça para homologação.
 
 A Casas Bahia (BHIA3) pediu recuperação judicial em agosto, após registrar prejuízo de R$ 10,1 bilhões no segundo trimestre. O GPA (PCAR3), dono das redes Pão de Açúcar e Extra, buscou em março a recuperação extrajudicial para cerca de R$ 4,5 bilhões em dívidas. A Oncoclínicas (ONCO3) pediu a sua em julho, para renegociar R$ 5,1 bilhões.

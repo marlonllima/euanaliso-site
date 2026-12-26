@@ -11,6 +11,12 @@ foto_credito: José Cruz/ABr / Wikimedia Commons, CC BY 3.0 br
 foto_alt: O empresário Carlos Slim, em foto de arquivo
 foto_busca: Carlos Slim | Braskem | polo petroquímico
 ---
+## Em resumo
+
+- O grupo de Carlos Slim passou a deter 7,4% das ações preferenciais classe A da Braskem
+- São 25,5 milhões de ações, compradas por cerca de US$ 18,5 milhões
+- O percentual se refere só a essa classe de ação, e não ao capital total
+
 O grupo ligado ao empresário mexicano Carlos Slim passou a deter 7,4% das ações preferenciais classe A da Braskem (BRKM5). A informação está em documento entregue à SEC, o órgão que regula o mercado de capitais nos Estados Unidos.
 
 São 25,5 milhões de ações, detidas por meio de ADSs, que são recibos de ações negociados em Nova York. Pelo documento, o preço total de compra foi de cerca de US$ 18,5 milhões, incluindo corretagem.

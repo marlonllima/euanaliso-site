@@ -11,6 +11,12 @@ foto_credito: Agência Brasília from Brasília, Brasil / Wikimedia Commons, CC 
 foto_alt: Fachada de agência do BRB em Brasília
 foto_busca: Banco de Brasília edifício sede | BRB agência Brasília | Banco de Brasília
 ---
+## Em resumo
+
+- O BRB pretende publicar o balanço de 2025 até o fim de janeiro de 2027
+- A divulgação vem depois da separação dos ativos que vieram do Banco Master
+- O acordo com a União prevê empréstimo de R$ 3.000.000.000,00 da Caixa ao banco
+
 O Banco de Brasília (BRB) pretende publicar o balanço de 2025, que está atrasado, até o fim de janeiro de 2027. A informação foi dada pelo presidente do banco, Nelson Souza, em entrevista coletiva nesta quinta-feira (24).
 
 Segundo ele, os resultados serão divulgados depois da separação dos ativos que vieram do Banco Master. Esses ativos vão para uma empresa pública, que poderá vendê-los e que também assumirá obrigações com depósitos judiciais.

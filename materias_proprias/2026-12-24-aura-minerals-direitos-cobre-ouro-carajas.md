@@ -11,6 +11,12 @@ foto_credito: Cephas / Wikimedia Commons, CC BY-SA 3.0
 foto_alt: Imagem ilustrativa: amostra de minério de cobre
 foto_busca: Carajás mina Parauapebas | Serra dos Carajás mineração | minério de cobre
 ---
+## Em resumo
+
+- A Aura Minerals fechou contrato com a Ligga para explorar cobre e ouro em quatro áreas de Carajás
+- A Aura vai pagar royalty de 2,5% sobre o que for produzido e vendido, sem pagamento inicial
+- A empresa prevê perfurar mais 8.000 metros em 2027, o que depende de autorizações ambientais
+
 A Aura Minerals (AURA33) fechou contrato definitivo com a Ligga para ter direitos exclusivos sobre cobre, ouro e metais associados em quatro áreas na Província Mineral de Carajás, no Pará. As áreas somam cerca de 17.694,49 hectares e ficam a cerca de 30 quilômetros do projeto Serra da Estrela, da própria Aura.
 
 Em troca, a empresa pagará um royalty (percentual sobre a receita) de 2,5% sobre o que vier a ser produzido e vendido no futuro. Não há pagamento inicial, compromisso mínimo de trabalho nem royalty mínimo. A Ligga continua com os direitos sobre o minério de ferro.

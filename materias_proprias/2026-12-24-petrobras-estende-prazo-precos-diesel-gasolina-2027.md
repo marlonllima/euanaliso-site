@@ -11,6 +11,12 @@ foto_credito: enioprado / Wikimedia Commons, CC BY-SA 3.0
 foto_alt: Imagem ilustrativa: vista aérea de uma refinaria da Petrobras em Cubatão
 foto_busca: Petrobras refinaria REPLAN | Petrobras refinaria | refinaria de petróleo Brasil
 ---
+## Em resumo
+
+- A Petrobras estendeu até 30 de junho de 2027 o prazo para fechar a conta de preços de diesel e gasolina de 2026
+- A medida é excepcional e temporária
+- A estratégia comercial de maio de 2023 continua a mesma
+
 A Petrobras (PETR4) vai ter até seis meses a mais para fechar a conta de 2026 da sua estratégia de preços para diesel e gasolina. O limite passa a ser 30 de junho de 2027. A aprovação foi feita pela Diretoria Executiva, em caráter excepcional e temporário.
 
 A conta considera os valores acumulados desde 1º de janeiro de 2026, com verificações mensais. A extensão pode terminar antes, para cada combustível em separado, se o parâmetro de comparação for alcançado.

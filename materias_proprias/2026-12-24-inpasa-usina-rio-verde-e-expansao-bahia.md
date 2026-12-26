@@ -11,6 +11,12 @@ foto_credito: Paulo rsmenezes / Wikimedia Commons, CC BY-SA 3.0 br
 foto_alt: Imagem ilustrativa: plantação de milho no Brasil
 foto_busca: usina de etanol de milho | usina de etanol Goiás
 ---
+## Em resumo
+
+- A Inpasa começou a operar a usina de Rio Verde (GO), um investimento de R$ 2,4 bilhões
+- A empresa anunciou R$ 800 milhões para dobrar a capacidade de etanol na Bahia
+- Uma usina em Mato Grosso, de R$ 2,77 bilhões, está em construção
+
 A Inpasa, que produz etanol de grãos, começou a operar em 23 de dezembro sua usina de Rio Verde (GO), um investimento de R$ 2,4 bilhões. O projeto prevê processar 2 milhões de toneladas de milho e sorgo por ano e produzir até 1 bilhão de litros de etanol.
 
 A primeira linha de produção já funciona. A segunda é esperada para fevereiro de 2027. A usina também fará ração animal, óleo vegetal e energia elétrica, e terá 420 empregos fixos.

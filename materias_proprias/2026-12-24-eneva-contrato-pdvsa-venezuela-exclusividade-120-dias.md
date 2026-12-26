@@ -11,6 +11,12 @@ foto_credito: Breddyjgalvis / Wikimedia Commons, CC BY-SA 3.0
 foto_alt: Imagem ilustrativa: torres de petróleo no Lago de Maracaibo, na Venezuela
 foto_busca: campo de petróleo Venezuela | poço de petróleo Venezuela
 ---
+## Em resumo
+
+- A Eneva ganhou 120 dias de exclusividade, prorrogáveis, para avaliar um campo de petróleo e gás na Venezuela
+- O contrato com a estatal PDVSA não obriga as partes a fechar negócio
+- Os desembolsos maiores só devem ocorrer a partir de 2029, se tudo der certo
+
 A Eneva (ENEV3) assinou com a PDVSA, estatal de petróleo da Venezuela, um contrato não vinculante, ou seja, que não obriga as partes a concluir o negócio. Ele dá à empresa exclusividade de 120 dias, prorrogável por mais 120, para avaliar um campo de petróleo e gás em terra, já em operação.
 
 Agora começam conversas mais detalhadas para um possível acordo definitivo. O diretor financeiro, Marcelo Habibe, afirmou que o acordo pode não dar em nada.

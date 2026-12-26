@@ -11,6 +11,12 @@ foto_credito: Peter Griffin / Wikimedia Commons, CC0
 foto_alt: Imagem ilustrativa: arara com calças jeans
 foto_busca: Arezzo loja | Farm Rio loja | loja de roupas shopping Brasil
 ---
+## Em resumo
+
+- Os acionistas da Azzas 2154 aprovaram a separação do Grupo de Moda Soma
+- A reorganização cria duas companhias abertas, Arezzo&Co e SOMA
+- A cisão passa a valer em 1º de janeiro de 2027, se cumprida uma condição do protocolo
+
 Os acionistas da Azzas 2154 (AZZA3) aprovaram, em assembleia extraordinária, a cisão parcial do Grupo de Moda Soma, ou seja, a separação de parte dos negócios. As parcelas separadas serão incorporadas pela própria Azzas e pela Alma Carioca Fashion & Lifestyle.
 
 A assembleia reuniu cerca de 74,07% do capital com direito a voto, sem contar as ações que a própria empresa detém.

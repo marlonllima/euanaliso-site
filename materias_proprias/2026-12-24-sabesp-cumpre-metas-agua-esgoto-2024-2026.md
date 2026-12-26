@@ -11,6 +11,12 @@ foto_credito: Prefeitura de Itapevi from Itapevi, Brasil / Wikimedia Commons, CC
 foto_alt: Imagem ilustrativa: (2017.06.07) Ampliação da ETE Barueri Projeto Tietê (34351995233)
 foto_busca: Sabesp estação de tratamento | Sabesp
 ---
+## Em resumo
+
+- A Sabesp informou ter cumprido as metas de água e esgoto de 2024 a 2026
+- Foram 1,12 milhão de novas economias de água e 1,29 milhão de esgoto
+- Os números ainda dependem de auditoria da agência reguladora
+
 A Sabesp (SBSP3) informou que cumpriu todas as metas de expansão previstas em contrato para o período de 2024 a 2026. Os números ainda dependem de auditoria da agência reguladora.
 
 A companhia contou 1,12 milhão de novas economias de água, o equivalente a 130% da meta. Economia é cada imóvel atendido, como uma casa ou um apartamento. No esgoto, foram 1,29 milhão de novas economias, ou 115% do objetivo.

@@ -11,6 +11,12 @@ foto_credito: TSE - Tribunal Superior Eleitoral / Wikimedia Commons, Public doma
 foto_alt: Paulo Gonet em sessão do TSE no dia 14.02.2023 (cropped)
 foto_busca: Paulo Gonet | Procuradoria-Geral da República
 ---
+## Em resumo
+
+- O procurador-geral da República é contra devolver agora R$ 12,2 bilhões ao BRB
+- Segundo ele, o prejuízo do banco ainda não foi medido com precisão
+- O Supremo Tribunal Federal ainda vai analisar a manifestação
+
 O procurador-geral da República, Paulo Gonet, se posicionou contra o pedido do governo do Distrito Federal para que R$ 12,2 bilhões voltem de imediato ao BRB, o banco público de Brasília. O valor se refere a operações feitas com o Banco Master.
 
 Segundo Gonet, o total do prejuízo do BRB ainda não foi medido com precisão, e por isso é cedo para pedir a devolução de um valor determinado. Ele também afirmou que o BRB não tem prioridade sobre os demais credores do Master.

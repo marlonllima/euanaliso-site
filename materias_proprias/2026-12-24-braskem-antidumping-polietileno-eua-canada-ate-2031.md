@@ -11,6 +11,12 @@ foto_credito: ISIPLAST S.A de C.V / Wikimedia Commons, CC BY-SA 4.0
 foto_alt: Imagem ilustrativa: grãos de resina plástica
 foto_busca: Braskem | polo petroquímico Camaçari
 ---
+## Em resumo
+
+- O governo restabeleceu a cobrança integral da taxa antidumping sobre o polietileno dos EUA e do Canadá
+- Para a maioria dos exportadores americanos, a taxa sobe de US$ 199,04 para US$ 711,39 por tonelada
+- A medida vale até abril de 2031
+
 O governo restabeleceu a cobrança integral do direito antidumping sobre o polietileno importado dos Estados Unidos e do Canadá. A Braskem (BRKM3, BRKM5) informou a decisão em fato relevante. A medida vale até abril de 2031.
 
 Antidumping é uma taxa extra sobre importados vendidos abaixo do preço praticado no país de origem, quando isso prejudica a indústria local. O polietileno é uma resina usada na fabricação de plásticos.

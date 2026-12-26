@@ -11,6 +11,12 @@ foto_credito: Túllio F / Wikimedia Commons, CC BY-SA 4.0
 foto_alt: Instalação da Copasa em Rubim, Minas Gerais
 foto_busca: Copasa | estação de tratamento de água Minas Gerais
 ---
+## Em resumo
+
+- A agência reguladora de Minas Gerais aprovou reajuste médio de 7,74% nas tarifas da Copasa
+- Os novos valores passam a valer em 22 de janeiro de 2027
+- A companhia informou a decisão na terça-feira (22)
+
 A agência reguladora de Minas Gerais (Arsae-MG) aprovou reajuste médio de 7,74% nas tarifas da Companhia de Saneamento de Minas Gerais, a Copasa (CSMG3).
 
 Os novos valores passam a valer em 22 de janeiro de 2027. A própria companhia informou a decisão na terça-feira (22).

@@ -11,6 +11,12 @@ foto_credito: Boaventuravinicius / Wikimedia Commons, CC BY-SA 4.0
 foto_alt: Imagem ilustrativa: prédio em construção com guindaste
 foto_busca: Cury construtora | prédio residencial em construção São Paulo | canteiro de obras Brasil
 ---
+## Em resumo
+
+- A Cury vai pagar R$ 120,00 milhões em dividendos, ou R$ 0,3922410869 por ação
+- Tem direito quem tiver as ações em 30 de dezembro de 2026
+- O depósito será feito em 14 de janeiro de 2027
+
 A Cury (CURY3) aprovou o pagamento de R$ 120,00 milhões em dividendos intercalares, a parte do lucro distribuída antes do fim do exercício. O valor é de R$ 0,3922410869 por ação ordinária, sem contar as ações que a própria empresa detém.
 
 Tem direito quem tiver as ações em 30 de dezembro de 2026. A partir de 4 de janeiro de 2027, os papéis passam a ser negociados sem o direito a esse pagamento, o chamado "ex-dividendos".

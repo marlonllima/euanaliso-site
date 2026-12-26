@@ -11,6 +11,12 @@ foto_credito: Bill Branson (Photographer) / Wikimedia Commons, Public domain
 foto_alt: Imagem ilustrativa: frascos e ampolas de medicamentos
 foto_busca: Oncoclínicas | hospital oncológico fachada
 ---
+## Em resumo
+
+- A apuração interna da Oncoclínicas deve terminar até a primeira semana de março de 2027
+- A empresa considera possível divulgar o balanço do terceiro trimestre em 26 de janeiro
+- Quem quiser mudar o voto na assembleia pode enviar novo boletim até 11 de janeiro
+
 A Oncoclínicas (ONCO3) informou que o comitê independente criado para uma apuração interna deve concluir o trabalho até a primeira semana de março de 2027. A previsão anterior era dezembro.
 
 A companhia disse que, até agora, não foi comunicada de nenhum achado negativo. Também afirmou que considera possível divulgar o balanço do terceiro trimestre de 2026 em 26 de janeiro de 2027.

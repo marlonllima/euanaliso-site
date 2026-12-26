@@ -11,6 +11,12 @@ foto_credito: Fabiogurgelamaral / Wikimedia Commons, CC BY-SA 3.0
 foto_alt: Imagem ilustrativa: parque eólico em Rio do Fogo, no Rio Grande do Norte
 foto_busca: parque eólico Rio Grande do Norte | parque eólico Brasil
 ---
+## Em resumo
+
+- O PICE11 vendeu à Qair International todas as debêntures que tinha em carteira
+- O pagamento virá em maio e novembro de 2027 e será repassado aos cotistas
+- A projeção é de R$ 22,60 por cota na primeira parcela e R$ 53,00 na segunda, sujeita a variação
+
 O fundo Patria Infraestrutura Energia Core (PICE11) assinou em 22 de dezembro a venda de todas as debêntures (títulos de dívida de empresas) que tinha em carteira. Os títulos são das usinas eólicas Açu, Serrote e Serra do Mato. A compradora é a francesa Qair International, que controla o grupo dono dessas usinas.
 
 O pagamento virá em duas parcelas, em 17 de maio e em 16 de novembro de 2027. Segundo o fundo, o dinheiro, descontadas taxas e custos, será repassado aos cotistas por amortização, que é a devolução de capital. Para o PICE11, a projeção é de R$ 22,60 por cota na primeira parcela e R$ 53,00 na segunda, valores que podem variar para mais ou para menos.

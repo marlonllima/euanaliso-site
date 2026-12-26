@@ -11,6 +11,12 @@ foto_credito: Cjp24 / Wikimedia Commons, CC BY-SA 3.0
 foto_alt: Imagem ilustrativa: interior de um armazém
 foto_busca: galpão logístico Brasil | centro de distribuição galpão
 ---
+## Em resumo
+
+- O HRDF11 teve alta de 16,54% no valor patrimonial da cota depois de nova avaliação
+- No HLOG11, a alta foi de cerca de 13,11%
+- A reavaliação não coloca dinheiro no caixa e não houve anúncio de mudança nos dividendos
+
 Dois fundos imobiliários da Hedge Investments informaram alta no valor patrimonial da cota depois de novas avaliações dos imóveis.
 
 No Hedge Realty Development (HRDF11), a alta foi de 16,54%, com laudo da consultoria CBRE, comunicado na segunda-feira (21). No Hedge Logística (HLOG11), foi de cerca de 13,11%, informada na terça-feira (22). Os imóveis desse fundo passaram a valer 11,35% mais que o registrado na contabilidade, segundo laudos da CBRE e da Capright Brasil.

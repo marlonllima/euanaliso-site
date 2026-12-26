@@ -11,6 +11,12 @@ foto_credito: Heuler.silva / Wikimedia Commons, CC BY-SA 4.0
 foto_alt: ARENA MRV
 foto_busca: Arena MRV Belo Horizonte | Arena MRV estádio
 ---
+## Em resumo
+
+- O Atlético-MG captou R$ 450 milhões com investidores por meio de um fundo imobiliário
+- Cerca de R$ 200 milhões quitaram os certificados que pagaram a conclusão da Arena MRV
+- O custo dessa dívida caiu de CDI mais 5,25% para CDI mais 4,5% ao ano, com prazo de sete anos
+
 O Atlético-MG captou R$ 450 milhões com investidores por meio de um fundo imobiliário. A operação foi liquidada na terça-feira (22).
 
 Cerca de R$ 200 milhões quitaram os certificados de recebíveis imobiliários que pagaram a conclusão da Arena MRV. O restante vai para dívidas bancárias de curto prazo, segundo o clube.

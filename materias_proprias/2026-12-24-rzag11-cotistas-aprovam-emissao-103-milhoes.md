@@ -11,6 +11,12 @@ foto_credito: Leandro Kibisz / Wikimedia Commons, CC BY-SA 4.0
 foto_alt: Imagem ilustrativa: plantação de soja no Rio Grande do Sul
 foto_busca: plantação de soja Brasil | lavoura Mato Grosso
 ---
+## Em resumo
+
+- Os cotistas do RZAG11 aprovaram emissão de até R$ 103,7 milhões
+- As novas cotas vão para o LSAG11, que pagará com ativos da carteira
+- A operação ainda depende da aprovação dos cotistas do LSAG11
+
 Os cotistas do Riza Agro (RZAG11), fundo do agronegócio, aprovaram a quarta emissão de cotas, de até R$ 103,7 milhões. A decisão está na ata de 21 de dezembro, com participação de 35,39% das cotas.
 
 A oferta é privada. As novas cotas vão para o fundo Riza Agro II (LSAG11), que pagará com ativos da sua carteira. O preço será o valor patrimonial (o valor contábil da cota) do dia útil anterior à entrega. A emissão será cancelada se os cotistas do LSAG11 não aprovarem a operação.

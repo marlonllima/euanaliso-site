@@ -11,6 +11,12 @@ foto_credito: Methem (Mikko J. Putkonen) / Wikimedia Commons, CC BY 3.0
 foto_alt: Imagem ilustrativa: bobinas de aço em vagões de trem
 foto_busca: CSN Companhia Siderúrgica Nacional | Volta Redonda usina siderúrgica
 ---
+## Em resumo
+
+- A CSN assinou a venda da siderúrgica Stahlwerk Thüringen, na Alemanha, para a controladora do grupo espanhol Megasa
+- O valor da firma é de € 550,00 milhões, incluindo dívidas, e ainda sujeito a ajustes
+- A conclusão depende de uma aprovação regulatória
+
 A CSN (CSNA3) assinou contrato para vender todas as ações da Stahlwerk Thüringen, siderúrgica que tem na Alemanha. A informação está em fato relevante divulgado na quarta-feira (23).
 
 A compradora é a Bipadosa, controladora do grupo espanhol Megasa, que atua em aços longos e tem unidades na Espanha, em Portugal e na França.

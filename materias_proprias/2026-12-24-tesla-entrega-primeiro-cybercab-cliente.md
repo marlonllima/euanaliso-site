@@ -11,6 +11,12 @@ foto_credito: 9yz / Wikimedia Commons, CC BY 4.0
 foto_alt: Tesla Cybercab - San Francisco - June 2026
 foto_busca: Tesla Cybercab | Tesla, Inc.
 ---
+## Em resumo
+
+- A Tesla entregou o primeiro Cybercab a um cliente nos Estados Unidos
+- O carro tem dois lugares e não tem volante nem pedais
+- O preço estimado é de US$ 29.990,00, antes de impostos e taxas
+
 A Tesla (TSLA34) entregou na quarta-feira (23) o primeiro Cybercab a um cliente nos Estados Unidos. O carro tem dois lugares e não tem volante nem pedais.
 
 O preço estimado é de US$ 29.990,00, antes de impostos e taxas. A empresa começou a convidar clientes selecionados para fazer pedidos em 13 de novembro, com depósito de US$ 1.000,00 não reembolsável.

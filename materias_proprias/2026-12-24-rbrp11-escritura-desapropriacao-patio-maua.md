@@ -11,6 +11,12 @@ foto_credito: Diego Baravelli / Wikimedia Commons, CC BY-SA 4.0
 foto_alt: Imagem ilustrativa: Praça Mauá, no Rio de Janeiro
 foto_busca: Porto Maravilha Rio de Janeiro prédios | Praça Mauá Rio de Janeiro | centro do Rio de Janeiro edifícios
 ---
+## Em resumo
+
+- O RBRP11 passou o Edifício Pátio Mauá, no Rio, ao Instituto Estadual do Ambiente
+- O fundo receberá R$ 46.820.000,00 pela desapropriação amigável
+- Com despesas e obras, o resultado em caixa ficou negativo em R$ 0,12 por cota
+
 O fundo imobiliário RBRP11 assinou em 23 de dezembro a escritura que passa o Edifício Pátio Mauá, no Rio de Janeiro, ao Instituto Estadual do Ambiente (Inea). É uma desapropriação amigável, em que o poder público fica com o imóvel e paga por ele.
 
 O fundo receberá R$ 46.820.000,00. São R$ 43.895.950,54 por 13 das 14 unidades do prédio e R$ 2.924.049,46 pela sala restante, quando as condições para a transferência dela forem cumpridas.

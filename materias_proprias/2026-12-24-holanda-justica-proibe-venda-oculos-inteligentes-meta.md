@@ -11,6 +11,12 @@ foto_credito: CCadio / Wikimedia Commons, CC BY 4.0
 foto_alt: Imagem ilustrativa: Ray-Ban Meta Gen 1 smart glasses with charging case
 foto_busca: óculos inteligentes Ray-Ban Meta | Meta Platforms
 ---
+## Em resumo
+
+- Um tribunal de Amsterdã proibiu a venda dos óculos inteligentes da Meta na Holanda
+- A multa pode ser de 100 mil euros por dia a partir de 18 de janeiro, até 10 milhões de euros
+- A empresa informou que vai recorrer
+
 Um tribunal de Amsterdã proibiu nesta quinta-feira (24) a venda dos óculos inteligentes da Meta na Holanda. A decisão vale de imediato, e a empresa informou que vai recorrer.
 
 Os juízes entenderam que os óculos, que têm câmera, podem gravar pessoas sem que elas percebam e violar a privacidade em larga escala. A ação foi movida por organizações de defesa da privacidade e dos consumidores.

@@ -11,6 +11,12 @@ foto_credito: User:OS2Warp / Wikimedia Commons, Public domain
 foto_alt: Represa Paulo de Paiva Castro
 foto_busca: Sabesp | Sistema Cantareira | represa Jaguari Cantareira
 ---
+## Em resumo
+
+- A Sabesp pediu economia de água em São Paulo durante a onda de calor
+- O rompimento de uma adutora em Guarulhos afetou cerca de 80 mil imóveis
+- O Sistema Cantareira estava com 75,9% do volume útil no Natal
+
 A Sabesp (SBSP3) pediu nesta sexta-feira (25) que a população economize água. Segundo a empresa, temperaturas acima de 35°C fizeram o consumo subir, e caminhões-pipa foram enviados para reforçar o atendimento.
 
 A companhia pede prioridade para atividades essenciais e que o desperdício seja evitado durante as festas. Em São Paulo, a capital registrou 36,9°C na quinta-feira (24).

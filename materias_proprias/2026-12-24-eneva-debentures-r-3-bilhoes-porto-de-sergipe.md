@@ -11,6 +11,12 @@ foto_credito: Arthur Victor / Wikimedia Commons, CC BY-SA 4.0
 foto_alt: Imagem ilustrativa: tanques de uma usina termelétrica
 foto_busca: Usina Termelétrica Porto de Sergipe | termelétrica a gás Sergipe | usina termelétrica Brasil
 ---
+## Em resumo
+
+- A Eneva aprovou a emissão de R$ 3.000.000.000,00 em debêntures, em duas séries
+- O dinheiro vai para usinas termelétricas em Sergipe e suas linhas de transmissão
+- A compra é restrita a investidores profissionais
+
 A Eneva (ENEV3) aprovou a emissão de R$ 3.000.000.000,00 em debêntures, títulos de dívida que a empresa vende para captar dinheiro. A decisão foi comunicada em 23 de dezembro.
 
 A oferta tem duas séries, de R$ 1.350.000.000,00 e R$ 1.650.000.000,00, com vencimento em 15 de outubro de 2043. A compra é restrita a investidores profissionais, e a intermediação é do Banco Nacional de Desenvolvimento Econômico e Social (BNDES).

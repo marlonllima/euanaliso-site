@@ -11,6 +11,12 @@ foto_credito: Josue Marinho / Wikimedia Commons, CC BY 3.0
 foto_alt: Sede da Câmara Legislativa do Distrito Federal
 foto_busca: Câmara Legislativa do Distrito Federal | Banco de Brasília
 ---
+## Em resumo
+
+- A Câmara Legislativa do DF aprovou a empresa pública que vai assumir parte das obrigações do BRB
+- As obrigações transferidas somam cerca de R$ 24,00 bilhões
+- O texto também autoriza garantia para crédito de até R$ 3,00 bilhões da Caixa ao banco
+
 A Câmara Legislativa do Distrito Federal aprovou, em dois turnos, o projeto que cria uma empresa pública para assumir parte das obrigações do Banco de Brasília (BRB). A votação foi na quarta-feira (23), com 17 votos a 7, e o texto segue para sanção.
 
 A nova empresa será temporária. Ela vai receber do banco obrigações como depósitos judiciais e precatórios, que somam cerca de R$ 24,00 bilhões. Em troca, ficará com ativos originados em operações do BRB com o conglomerado Banco Master.

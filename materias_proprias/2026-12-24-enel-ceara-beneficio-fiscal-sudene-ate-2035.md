@@ -11,6 +11,12 @@ foto_credito: Marcos Elias de Oliveira Júnior / Wikimedia Commons, CC0
 foto_alt: Imagem ilustrativa: Subestação de Marcelino Vieira (RN)
 foto_busca: Enel Distribuição Ceará | Coelce
 ---
+## Em resumo
+
+- A Receita Federal reconheceu o desconto de Imposto de Renda da Enel Ceará na distribuição de energia
+- O incentivo da Sudene vale de 2026 a 2035
+- A distribuidora atende os 184 municípios do Ceará
+
 A Enel Distribuição Ceará, registrada como Coelce (COCE3), informou que a Receita Federal reconheceu o direito da empresa a pagar menos Imposto de Renda sobre a distribuição de energia.
 
 O benefício é um incentivo da Superintendência do Desenvolvimento do Nordeste (Sudene). Vale por 10 anos, de 1º de janeiro de 2026 a 31 de dezembro de 2035.

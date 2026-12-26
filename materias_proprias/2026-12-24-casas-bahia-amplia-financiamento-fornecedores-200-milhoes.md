@@ -11,6 +11,12 @@ foto_credito: Vitorperrut555 / Wikimedia Commons, CC BY-SA 4.0
 foto_alt: Loja da Casas Bahia em Nova Friburgo
 foto_busca: Casas Bahia loja | Grupo Casas Bahia
 ---
+## Em resumo
+
+- A Casas Bahia aprovou uma segunda etapa de compras a prazo com fornecedores, de até R$ 200,00 milhões
+- Os limites são para Samsung, Electrolux e Whirlpool, com pagamento 90 dias depois da nota fiscal
+- O total de obrigações com garantia pode chegar a R$ 360,90 milhões
+
 O conselho de administração do Grupo Casas Bahia (BHIA3) aprovou na quarta-feira (23) uma segunda etapa do financiamento de compras com fornecedores, de até R$ 200,00 milhões. O pagamento é feito 90 dias depois de cada nota fiscal.
 
 Os limites são de R$ 50,00 milhões para a Samsung, R$ 60,00 milhões para a Electrolux e R$ 90,00 milhões para a Whirlpool. A etapa vale até 29 de dezembro de 2026.

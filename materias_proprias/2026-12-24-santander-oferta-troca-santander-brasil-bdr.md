@@ -11,6 +11,12 @@ foto_credito: Eduardo P / Wikimedia Commons, CC BY-SA 3.0
 foto_alt: Imagem ilustrativa: entrada de uma agência do Santander
 foto_busca: Santander Brasil sede São Paulo | Banco Santander agência | Banco Santander
 ---
+## Em resumo
+
+- O Santander abriu oferta para trocar ações e units do Santander Brasil por BDRs do banco espanhol
+- Cada unit (SANB11) vale 0,4246 BDR, sem pagamento em dinheiro
+- O leilão está marcado para 28 de janeiro de 2027, e a adesão não é obrigatória
+
 O Santander abriu a oferta para trocar ações e units (pacotes com uma ação ordinária e uma preferencial) do Santander Brasil por BDRs do banco espanhol. BDR é um recibo, negociado no Brasil, que representa ações de uma empresa estrangeira. A oferta alcança cerca de 10% do capital do banco no Brasil e pode somar até € 1,7 bilhão.
 
 Cada unit (SANB11) vale 0,4246 BDR. Cada ação ordinária (SANB3) vale 0,2124 e cada preferencial (SANB4), 0,2122. Não há pagamento em dinheiro, e a relação ainda pode ser ajustada em caso de eventos como dividendos ou desdobramentos.

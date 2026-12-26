@@ -11,6 +11,12 @@ foto_credito: Wilfredo Rodríguez (Wilfredor) / Wikimedia Commons, CC0
 foto_alt: Imagem ilustrativa: torres e linhas de transmissão de energia
 foto_busca: Equatorial Energia | subestação de energia elétrica Brasil | linhas de transmissão Maranhão
 ---
+## Em resumo
+
+- O Itaú Unibanco vai investir R$ 3.200.000.000,00 na distribuidora de energia da Equatorial
+- O banco vai ficar com ações preferenciais equivalentes a 14,0674% do capital da distribuidora
+- A Equatorial também aprovou juros sobre capital próprio de R$ 0,07873102585 por ação
+
 A Equatorial (EQTL3) aprovou um acordo para o Itaú Unibanco investir R$ 3.200.000.000,00 na Equatorial Distribuição, sua empresa de distribuição de energia. A decisão foi tomada pelo conselho de administração em 23 de dezembro.
 
 O banco vai comprar 799.585.007 ações preferenciais novas, o equivalente a 14,0674% do capital da distribuidora. O negócio ainda depende do cumprimento de condições previstas no acordo.

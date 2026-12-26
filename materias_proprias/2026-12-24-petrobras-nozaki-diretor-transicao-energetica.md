@@ -11,6 +11,12 @@ foto_credito: Marinelson Almeida - Traveling through Brazil from Niteroi, Brasil
 foto_alt: Sede da Petrobras, no Rio de Janeiro
 foto_busca: sede da Petrobras Rio de Janeiro | edifício Petrobras
 ---
+## Em resumo
+
+- William Nozaki foi efetivado na diretoria de Transição Energética e Sustentabilidade da Petrobras
+- A posse vale desde 22 de dezembro
+- O mandato vai até 13 de abril de 2027
+
 O conselho de administração da Petrobras (PETR4) aprovou a eleição de William Vella Nozaki como diretor executivo de Transição Energética e Sustentabilidade, agora de forma definitiva. A posse vale desde 22 de dezembro.
 
 Nozaki ocupava o cargo de forma interina desde agosto de 2026. O mandato vai até 13 de abril de 2027.

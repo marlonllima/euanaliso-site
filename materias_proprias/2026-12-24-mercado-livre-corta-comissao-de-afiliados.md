@@ -11,6 +11,12 @@ foto_credito: José Ignacio Gallardo / Wikimedia Commons, CC BY-SA 4.0
 foto_alt: Furgón de reparto eléctrico de MercadoLibre Chile
 foto_busca: Mercado Livre centro de distribuição | Mercado Livre
 ---
+## Em resumo
+
+- O Mercado Livre vai reduzir a comissão paga a afiliados no Brasil a partir de 11 de janeiro
+- Em moda, beleza e esportes, o teto cai de 16% para 8%
+- Vendedores e marcas poderão completar o valor pago pela plataforma
+
 O Mercado Livre (MELI34) vai reduzir, a partir de 11 de janeiro, a comissão paga a afiliados no Brasil. Afiliado é quem divulga o link de um produto e recebe parte do valor quando alguém compra.
 
 Em moda, beleza e esportes, o teto cai de 16% para 8%. Em casa, bebês e brinquedos, passa de 12% para 8%.
