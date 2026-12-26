@@ -1,5 +1,17 @@
-/* coletado pela brapi.dev em 2026-12-26T08:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-26T09:40-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "Bolsa a 7,7 vezes o lucro e Selic a 13,75% sustentam tese para 2027, dizem gestoras",
+  "link": "https://valor.globo.com/publicacoes/especiais/tendencias-do-futuro/noticia/2026/12/26/ativos-descontados-abrem-oportunidades-para-investir-em-2027.ghtml",
+  "quando": "26/12 09:00",
+  "fonte": "Valor Econômico"
+ },
+ {
+  "t": "Ibovespa sobe 1,17% na semana em 3 pregões e quebra série negativa de dezembro",
+  "link": "https://www.moneytimes.com.br/ibovespa-destaques-da-semana-52-lils/",
+  "quando": "26/12 08:42",
+  "fonte": "Money Times"
+ },
  {
   "t": "Calor extremo eleva previsão de inflação dos alimentos para 6,86%",
   "link": "https://timesbrasil.com.br/brasil/o-preco-do-calor-como-o-verao-extremo-pode-afetar-a-economia-brasileira-em-2027/",
@@ -59,17 +71,5 @@ window.NOTICIAS = [
   "link": "https://bpmoney.com.br/economia/por-que-o-dolar-influencia-tanto-a-economia-brasileira/",
   "quando": "25/12 16:00",
   "fonte": "BP Money"
- },
- {
-  "t": "Cosméticos brasileiros ganham acesso a mercado de US$ 55 bi sem certificado",
-  "link": "https://timesbrasil.com.br/brasil/brasil-simplifica-exportacao-de-cosmeticos-e-abre-oportunidades-para-industria-na-america-latina/",
-  "quando": "25/12 16:00",
-  "fonte": "Times Brasil"
- },
- {
-  "t": "Recuperações judiciais batem recorde de 8.478 empresas, alta de 21% em um ano",
-  "link": "https://investnews.com.br/negocios/recuperacao-judicial-ou-extrajudicial/",
-  "quando": "25/12 13:38",
-  "fonte": "InvestNews"
  }
 ];
