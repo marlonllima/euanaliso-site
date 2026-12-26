@@ -1,75 +1,75 @@
-/* coletado pela brapi.dev em 2026-12-25T00:18-03:00 */
+/* coletado pela brapi.dev em 2026-12-26T00:12-03:00 */
 window.NOTICIAS = [
  {
-  "t": "Bancos preveem captação externa de até US$ 30 bi para o Brasil em 2027",
-  "link": "https://www.estadao.com.br/economia/coluna-da-broad/captacoes-externas-devem-somar-ate-us-30-bi-em-2027-e-panda-bond-pode-atrair-empresas/",
-  "quando": "24/12 21:50",
-  "fonte": "Estadão"
- },
- {
-  "t": "MB Associados vê estagflação em 2027, com dólar podendo chegar a R$ 6,50",
-  "link": "https://timesbrasil.com.br/brasil/sem-ajuste-fiscal-dolar-pode-chegar-a-r-650-e-agravar-inflacao-em-2027-avalia-sergio-vale/",
-  "quando": "24/12 20:49",
+  "t": "Gensler vê bolha na IA com pico até 2028 e alerta para falhas em bancos digitais",
+  "link": "https://timesbrasil.com.br/empresas-e-negocios/tecnologia-e-inovacao/exclusivo-cnbc-boom-da-inteligencia-artificial-e-uma-bolha-e-havera-recuo-diz-ex-presidente-da-sec-gary-gensler/",
+  "quando": "25/12 21:25",
   "fonte": "Times Brasil"
  },
  {
-  "t": "Economista vê crise das empresas se prolongando em 2027 mesmo com corte gradual da Selic",
-  "link": "https://timesbrasil.com.br/brasil/economia-brasileira/queda-gradual-dos-juros-pode-prolongar-crise-das-empresas-em-2027/",
-  "quando": "24/12 18:30",
+  "t": "Troster vê inflação de 5% como piso até junho e Selic a 13,75% em 2027",
+  "link": "https://timesbrasil.com.br/brasil/mercados-estao-subestimando-o-poder-de-trabuco-diz-roberto-troster/",
+  "quando": "25/12 20:45",
   "fonte": "Times Brasil"
  },
  {
-  "t": "CEO do LAWINFRA vê previsibilidade regulatória como chave para investir no setor elétrico",
-  "link": "https://timesbrasil.com.br/empresas-e-negocios/energia/times-cnbc-lawinfra-energia-limpa-nao-basta-para-atrair-investimentos-ao-brasil-afirma-sergio-leverdi/",
-  "quando": "24/12 16:56",
+  "t": "Financiamento agrícola recua 17,3% e produtores cortam investimentos",
+  "link": "https://timesbrasil.com.br/empresas-e-negocios/agro/credito-rural-restrito-freia-investimentos/",
+  "quando": "25/12 17:51",
   "fonte": "Times Brasil"
  },
  {
-  "t": "Fachin cobra apuração da origem de precatórios antes de olhar o mercado",
-  "link": "https://valor.globo.com/politica/noticia/2026/12/24/caso-master-demonstrou-necessidade-de-apurar-origem-de-precatrios-fiz-fachin.ghtml",
-  "quando": "24/12 15:04",
+  "t": "PGFN zera dívidas previdenciárias de cerca de 4 milhões de MEIs em 2027",
+  "link": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/perdao-de-dividas-do-mei-entenda-quais-debitos-serao-zerados-em-2027",
+  "quando": "25/12 17:05",
+  "fonte": "Agência Brasil"
+ },
+ {
+  "t": "Milei vê inflação argentina perto do fim, mas acumulado de 2026 já chega a 28,3%",
+  "link": "https://timesbrasil.com.br/mundo/milei-diz-que-inflacao-na-argentina-esta-proxima-do-fim/",
+  "quando": "25/12 16:47",
+  "fonte": "Times Brasil"
+ },
+ {
+  "t": "Câmbio pressiona custos, chega ao IPCA e entra no radar do Copom para a Selic",
+  "link": "https://bpmoney.com.br/economia/por-que-o-dolar-influencia-tanto-a-economia-brasileira/",
+  "quando": "25/12 16:00",
+  "fonte": "BP Money"
+ },
+ {
+  "t": "Cosméticos brasileiros ganham acesso a mercado de US$ 55 bi sem certificado",
+  "link": "https://timesbrasil.com.br/brasil/brasil-simplifica-exportacao-de-cosmeticos-e-abre-oportunidades-para-industria-na-america-latina/",
+  "quando": "25/12 16:00",
+  "fonte": "Times Brasil"
+ },
+ {
+  "t": "Recuperações judiciais batem recorde de 8.478 empresas, alta de 21% em um ano",
+  "link": "https://investnews.com.br/negocios/recuperacao-judicial-ou-extrajudicial/",
+  "quando": "25/12 13:38",
+  "fonte": "InvestNews"
+ },
+ {
+  "t": "Banco suíço condiciona valor do real em 2027 a contas públicas",
+  "link": "https://valor.globo.com/financas/noticia/2026/12/25/maior-seletividade-de-investidor-pode-deixar-real-mais-dependente-da-politica-fiscal-diz-banco-suico.ghtml",
+  "quando": "25/12 12:36",
   "fonte": "Valor Econômico"
  },
  {
-  "t": "FIDCs puxam expansão do crédito privado até 2027, com Selic perto de 10%",
-  "link": "https://timesbrasil.com.br/brasil/economia-brasileira/credito-privado-crescimento-2027-juros-altos/",
-  "quando": "24/12 14:10",
+  "t": "Inflação na Grande SP desacelera a 5,11% em 12 meses, mas alimentos sobem 6,29%",
+  "link": "https://timesbrasil.com.br/brasil/economia-brasileira/custo-de-vida-na-grande-sao-paulo-sobe-511-em-12-meses-mostra-pesquisa/",
+  "quando": "25/12 11:34",
   "fonte": "Times Brasil"
  },
  {
-  "t": "Estudo liga queda do Ibovespa a alta do dólar em 12 piores meses desde 2000",
-  "link": "https://www.estadao.com.br/economia/nos-12-piores-meses-da-bolsa-desde-2000-dolar-subiu-em-todos-veja-os-efeitos-na-sua-carteira/",
-  "quando": "24/12 13:37",
-  "fonte": "Estadão"
+  "t": "Ibovespa subiu em 16 de 23 dezembros, mas 2026 tem juros e fiscal no caminho",
+  "link": "https://bpmoney.com.br/economia/rali-de-natal-por-que-o-fenomeno-chama-atencao-na-bolsa/",
+  "quando": "25/12 09:00",
+  "fonte": "BP Money"
  },
  {
-  "t": "Economista vê espaço para Brasil ampliar exportações em meio à disputa EUA-China",
-  "link": "https://timesbrasil.com.br/mundo/disputa-eua-china-oportunidades-comerciais-brasil/",
-  "quando": "24/12 13:10",
-  "fonte": "Times Brasil"
- },
- {
-  "t": "PIB argentino encolhe por dois trimestres, mas Milei nega recessão técnica",
-  "link": "https://www.estadao.com.br/economia/milei-admite-queda-pib-descarta-recessao-argentina/",
-  "quando": "24/12 13:00",
-  "fonte": "Estadão"
- },
- {
-  "t": "Barris a US$ 85 em 2027 podem aliviar Tesouro com fim gradual de benefícios a combustíveis",
-  "link": "https://timesbrasil.com.br/mundo/petroleo/queda-petroleo-reducao-subsidios-combustiveis-2027/",
-  "quando": "24/12 12:30",
-  "fonte": "Times Brasil"
- },
- {
-  "t": "Portaria do Propag permite abater dívida estadual com ativos e recebíveis do FNDR",
-  "link": "https://www.infomoney.com.br/mercados/fazenda-consolida-regras-e-detalha-normas-para-estados-abaterem-dividas-com-uniao/",
-  "quando": "24/12 12:20",
-  "fonte": "InfoMoney"
- },
- {
-  "t": "BTG projeta alta de 0,25 ponto nos juros do Chile em janeiro",
-  "link": "https://exame.com/invest/mercados/inflacao-de-servicos-pressiona-o-fed-e-chile-deve-subir-juros-de-novo-em-janeiro/",
-  "quando": "24/12 12:15",
-  "fonte": "Exame"
+  "t": "Diferencial de juros menor com EUA reduz prêmio do carry trade em 2027",
+  "link": "https://valor.globo.com/financas/intraday/post/2026/12/neuberger-prejuizo-em-2026-deixa-investidor-cauteloso-com-carry-trade-do-real.ghtml",
+  "quando": "25/12 08:02",
+  "fonte": "Valor Econômico"
  }
 ];
