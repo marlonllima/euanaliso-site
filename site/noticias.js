@@ -1,5 +1,17 @@
-/* coletado pela brapi.dev em 2026-12-26T07:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-26T08:40-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "Calor extremo eleva previsão de inflação dos alimentos para 6,86%",
+  "link": "https://timesbrasil.com.br/brasil/o-preco-do-calor-como-o-verao-extremo-pode-afetar-a-economia-brasileira-em-2027/",
+  "quando": "26/12 07:58",
+  "fonte": "Times Brasil"
+ },
+ {
+  "t": "Indústria deve adiar investimentos e aquisições com Selic a 13,75% em 2027",
+  "link": "https://timesbrasil.com.br/brasil/juros-altos-e-corte-de-incentivos-fiscais-devem-adiar-investimentos-e-aquisicoes-na-industria-em-2027/",
+  "quando": "26/12 07:55",
+  "fonte": "Times Brasil"
+ },
  {
   "t": "Financiamento imobiliário deve seguir caro em 2027 com Selic a 13,75%",
   "link": "https://www.infomoney.com.br/minhas-financas/2027-sera-o-ano-para-comprar-seu-imovel-veja-o-que-esperar-dos-precos-e-juros/",
@@ -59,17 +71,5 @@ window.NOTICIAS = [
   "link": "https://investnews.com.br/negocios/recuperacao-judicial-ou-extrajudicial/",
   "quando": "25/12 13:38",
   "fonte": "InvestNews"
- },
- {
-  "t": "Banco suíço condiciona valor do real em 2027 a contas públicas",
-  "link": "https://valor.globo.com/financas/noticia/2026/12/25/maior-seletividade-de-investidor-pode-deixar-real-mais-dependente-da-politica-fiscal-diz-banco-suico.ghtml",
-  "quando": "25/12 12:36",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "Inflação na Grande SP desacelera a 5,11% em 12 meses, mas alimentos sobem 6,29%",
-  "link": "https://timesbrasil.com.br/brasil/economia-brasileira/custo-de-vida-na-grande-sao-paulo-sobe-511-em-12-meses-mostra-pesquisa/",
-  "quando": "25/12 11:34",
-  "fonte": "Times Brasil"
  }
 ];
