@@ -1,5 +1,17 @@
-/* coletado pela brapi.dev em 2026-12-26T00:12-03:00 */
+/* coletado pela brapi.dev em 2026-12-26T07:40-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "Financiamento imobiliário deve seguir caro em 2027 com Selic a 13,75%",
+  "link": "https://www.infomoney.com.br/minhas-financas/2027-sera-o-ano-para-comprar-seu-imovel-veja-o-que-esperar-dos-precos-e-juros/",
+  "quando": "26/12 05:00",
+  "fonte": "InfoMoney"
+ },
+ {
+  "t": "Calor extremo pode custar 0,8% do PIB em renda perdida, aponta Lancet Countdown",
+  "link": "https://g1.globo.com/trabalho-e-carreira/noticia/2026/12/26/como-o-calor-extremo-afeta-a-saude-dos-trabalhadores-e-a-economia.ghtml",
+  "quando": "26/12 04:00",
+  "fonte": "g1"
+ },
  {
   "t": "Gensler vê bolha na IA com pico até 2028 e alerta para falhas em bancos digitais",
   "link": "https://timesbrasil.com.br/empresas-e-negocios/tecnologia-e-inovacao/exclusivo-cnbc-boom-da-inteligencia-artificial-e-uma-bolha-e-havera-recuo-diz-ex-presidente-da-sec-gary-gensler/",
@@ -59,17 +71,5 @@ window.NOTICIAS = [
   "link": "https://timesbrasil.com.br/brasil/economia-brasileira/custo-de-vida-na-grande-sao-paulo-sobe-511-em-12-meses-mostra-pesquisa/",
   "quando": "25/12 11:34",
   "fonte": "Times Brasil"
- },
- {
-  "t": "Ibovespa subiu em 16 de 23 dezembros, mas 2026 tem juros e fiscal no caminho",
-  "link": "https://bpmoney.com.br/economia/rali-de-natal-por-que-o-fenomeno-chama-atencao-na-bolsa/",
-  "quando": "25/12 09:00",
-  "fonte": "BP Money"
- },
- {
-  "t": "Diferencial de juros menor com EUA reduz prêmio do carry trade em 2027",
-  "link": "https://valor.globo.com/financas/intraday/post/2026/12/neuberger-prejuizo-em-2026-deixa-investidor-cauteloso-com-carry-trade-do-real.ghtml",
-  "quando": "25/12 08:02",
-  "fonte": "Valor Econômico"
  }
 ];
