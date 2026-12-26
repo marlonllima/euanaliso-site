@@ -223,7 +223,7 @@ main .dst-u small{margin-top:2px}
 
 /* ---------- alinhamento e distâncias (16/12/2026) ----------
    uma distância só entre blocos (--vao) e uma grade só de três colunas: as tabelas param nas mesmas bordas das listas */
-:root{--vao:56px;--entre:3.73%}
+:root{--vao:28px;--entre:3.73%}
 main section{padding-bottom:var(--vao)}
 .solto,.tres+.rola,.rola+.tres{margin-top:var(--vao)}
 .seis{row-gap:var(--vao)}
@@ -245,7 +245,7 @@ main section:last-of-type{padding-bottom:0}
   main .rola>.tb th:nth-child(n+6){width:11.524%}
   main .rola>.tb td:first-child .at{min-width:0}main .rola>.tb .at small{overflow:hidden;text-overflow:ellipsis}
 }
-@media(max-width:980px){:root{--vao:44px}.tres{row-gap:32px}}
+@media(max-width:980px){.tres{row-gap:32px}}
 /* termômetro: três títulos na mesma linha */
 .ter{align-items:start}
 .ter :is(h2,h3){margin:0 0 16px;line-height:22px}
@@ -295,3 +295,5 @@ main section#mercado{padding-top:32px}
 
 /* Blocos da home separados por moldura discreta (18/12) */
 #exte>div,#rkacoes>div,#rkfiis>div,#mercado .tres.solto>div{border:1px solid var(--fio);border-radius:12px;padding:16px 18px 8px;background:#fff;min-width:0}
+#exte,#rkacoes,#rkfiis,#mercado .tres.solto{gap:var(--fresta)}
+#mercado .tres.solto,#rkacoes+.rola,#rkfiis+.rola{margin-top:var(--fresta)}

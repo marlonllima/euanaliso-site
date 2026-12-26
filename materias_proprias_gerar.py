@@ -249,7 +249,7 @@ def pagina(m, lista=()):
 <link rel="stylesheet" href="../../materias.css?v=3">
 <style>
 {CSS}</style>
-<link rel="stylesheet" href="../../padrao.css?v=53">
+<link rel="stylesheet" href="../../padrao.css?v=54">
 <link rel="stylesheet" href="../../limpo.css?v=12">
 <script type="application/ld+json">{ld_txt}</script>
 </head>

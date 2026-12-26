@@ -1,10 +1,10 @@
 /* Juros, inflação e Tesouro: bloco da página inicial (antes era a tela Mercado) */
-#juros-tesouro .jt-num{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:0 0 16px}
+#juros-tesouro .jt-num{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--fresta);margin:0 0 var(--fresta)}
 #juros-tesouro .jt-num .card{padding:16px 18px}
 #juros-tesouro .jt-num .card span{display:block;font-size:13.5px;font-weight:700}
 #juros-tesouro .jt-num .card b{display:block;margin:6px 0 4px;font-size:clamp(22px,2vw,28px);letter-spacing:-.02em;white-space:nowrap}
 #juros-tesouro .jt-num .card small{display:block;color:var(--stone);font-size:12.5px;line-height:1.5}
-#juros-tesouro .jt-duas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px;align-items:start}
+#juros-tesouro .jt-duas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:var(--fresta);align-items:start}
 #juros-tesouro .jt-duas>.card{min-width:0;padding:18px 18px 14px}
 #juros-tesouro .jt-duas h3{margin:0 0 6px;font-size:16px}
 #juros-tesouro .jt-graf{position:relative;padding:6px 0 0}
@@ -34,7 +34,7 @@
 /* bloco ampliado: 7 números, 3 gráficos, tabela + destaques e simulador */
 #juros-tesouro .jt-num{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(min-width:1280px){#juros-tesouro .jt-num{grid-template-columns:repeat(7,minmax(0,1fr))}#juros-tesouro .jt-num .card b{font-size:clamp(20px,1.6vw,26px)}}
-#juros-tesouro .jt-tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0 0 16px}
+#juros-tesouro .jt-tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--fresta);margin:0 0 var(--fresta)}
 #juros-tesouro .jt-tres>.card{min-width:0;padding:18px 18px 14px}
 #juros-tesouro .jt-tres h3,#juros-tesouro .jt-col h3{margin:0 0 6px;font-size:16px}
 #juros-tesouro .jt-ch{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px}
@@ -45,7 +45,7 @@
 #juros-tesouro .jt-leg i{display:inline-block;width:18px;height:0;border-top:2.4px solid #2D5A4C}
 #juros-tesouro .jt-leg i.b{border-top:2px dashed #A3A9B1;margin-left:10px}
 #juros-tesouro .jt-duas{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:stretch}
-#juros-tesouro .jt-col{display:grid;gap:16px;align-content:start;min-width:0}
+#juros-tesouro .jt-col{display:grid;gap:var(--fresta);align-content:start;min-width:0}
 #juros-tesouro .jt-col>.card{min-width:0;padding:18px 18px 14px}
 #juros-tesouro .jt-lin{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-top:1px solid var(--line)}
 #juros-tesouro .jt-lin:first-of-type{border-top:0}
@@ -73,7 +73,7 @@
 #mercado .tres.solto>div>.cab,#mercado .col-set>.cab{min-height:30px;display:flex;align-items:center}
 
 /* página inicial: faixas de fundo verde-névoa, uma sim e outra não (Ações, Juros e Tesouro, No Exterior, Carteira), que nascem do branco, com fumaça bem discreta, e os quadros brancos por cima */
-html.limpo main>section:not(.fx):not(#noticias){padding-top:36px!important}
+html.limpo main>section:not(.fx):not(#noticias){padding-top:24px!important}
 html.limpo #acoes,html.limpo #juros-tesouro,html.limpo #exterior,html.limpo #carteira{--f:min(300px,46%);background-color:#D2DDD7;background-image:linear-gradient(rgba(255,255,255,1) 0,rgba(255,255,255,0.9) calc(var(--f)*0.12),rgba(255,255,255,0.72) calc(var(--f)*0.3),rgba(255,255,255,0.45) calc(var(--f)*0.55),rgba(255,255,255,0.2) calc(var(--f)*0.8),rgba(255,255,255,0) calc(var(--f)*1)),linear-gradient(to top,rgba(255,255,255,1) 0,rgba(255,255,255,0.9) calc(var(--f)*0.12),rgba(255,255,255,0.72) calc(var(--f)*0.3),rgba(255,255,255,0.45) calc(var(--f)*0.55),rgba(255,255,255,0.2) calc(var(--f)*0.8),rgba(255,255,255,0) calc(var(--f)*1)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='900'%3E%3Cfilter id='f' x='0' y='0' width='100%' height='100%'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.003 .008' numOctaves='4' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 .25 0 0 0 0 .38 0 0 0 0 .32 0 0 0 .9 -.28'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23f)'/%3E%3C/svg%3E");background-size:100% 100%,100% 100%,cover;background-repeat:no-repeat;padding-top:48px!important;padding-bottom:52px!important}
 html.limpo #acoes h2,html.limpo #juros-tesouro h2,html.limpo #exterior h2{color:#14211C}
 html.limpo #acoes>.w>.cab .vt,html.limpo #exterior>.w>.cab .vt{color:#2D5A4C}

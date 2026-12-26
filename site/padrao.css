@@ -88,9 +88,9 @@ body:has(>.main){background:#fff;--bg:#fff;--ln:#E8EBEA;--tx:#111214;--t2:#2A2C3
 .main .card>header+.cb{padding-top:2px}
 .main h4,.main .grp h4,.main .roscas h4,.main .dst-u h4{font-size:var(--t-sub);font-weight:600;letter-spacing:0;color:var(--p-cinza)}
 .main .grp h4{border-left:0;padding-left:0}
-.main .two-c,.main .three,.main .painel-c,.main .cols3{gap:16px}
-.main .tiles,.main .gridc,.main .kps{gap:12px}
-.main .tiles,.main .gridc,.main .kps.topo,.main .kps.topo4,.main .kps.k4{margin-bottom:16px}
+.main .two-c,.main .three,.main .painel-c,.main .cols3{gap:var(--fresta)}
+.main .tiles,.main .gridc,.main .kps{gap:var(--fresta)}
+.main .tiles,.main .gridc,.main .kps.topo,.main .kps.topo4,.main .kps.k4{margin-bottom:var(--fresta)}
 .main .mais{font-size:14px;font-weight:600}
 .main .mais:hover{text-decoration:underline;text-underline-offset:3px}
 .main .aviso,.main .src,.main .foot,.main .leg,.main .leg2,.main .leg-g,.main .tgl,.main .rot:not(.dst .rot){font-size:12px}
@@ -236,13 +236,14 @@ main .dst-u small,main .ngr small{font-size:12px}
 @media (max-width:760px){.main select{padding-left:10px;padding-right:22px}.main .card input[type=search],.main .card input.filtro{width:100%;max-width:none}}
 
 /* ---------- distância única entre quadros nas telas internas (16/12/2026) ---------- */
-:root{--p-vao:20px}
+/* uma fresta só entre quadros, de lado e em cima e embaixo, no site todo (26/12/2026) */
+:root{--fresta:12px;--p-vao:var(--fresta)}
 .main .card,.main .card.fh,.main .tiles,.main .gridc,.main .kps.topo,.main .kps.topo4,.main .kps.k4,.main .tabs,.main .fnav.fixa,.main #ficha>.kps,.main #fg>.kps,.main .two-c,.main .three,.main .painel-c{margin-bottom:var(--p-vao)}
 .main .two-c,.main .three,.main .painel-c,.main .tiles,.main .gridc,.main .kps,.main #ficha>.kps,.main #fg>.kps{gap:var(--p-vao)}
 .main .card .kps{gap:12px}
 .main :is(.two-c,.three,.painel-c) .card{margin-bottom:0}
 .main :is(.two-c,.painel-c)>div:not(.card){display:flex;flex-direction:column;gap:var(--p-vao)}
-@media(max-width:860px){:root{--p-vao:16px}.main .kps,.main .tiles,.main #ficha>.kps,.main #fg>.kps{gap:10px}}
+@media(max-width:860px){.main .kps,.main .tiles,.main #ficha>.kps,.main #fg>.kps{gap:var(--fresta)}}
 .main .filt,.main .slots{margin-bottom:var(--p-vao)}
 .main .vl .pc{min-width:74px}
 button,input,select,textarea{font-family:var(--p-f)}
@@ -299,8 +300,8 @@ html.largo .fx{--meia:min(800px,50vw - 40px);--sai:0px}html.largo .abre{gap:80px
 
 /* página larga: mercado em painel (gráfico à esquerda, mapa à direita, moedas embaixo) */
 @media(min-width:1280px){
-  html.largo #mercado .w{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px;align-items:stretch}
-  html.largo #mercado .w>.tres.solto{grid-column:1/-1;margin-top:8px}
+  html.largo #mercado .w{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--fresta);align-items:stretch}
+  html.largo #mercado .w>.tres.solto{grid-column:1/-1;margin-top:0}
   html.largo #mercado .jan{display:flex;flex-direction:column}
   html.largo #mercado .jan .corpo{flex:1}
   html.largo #mapa{margin-top:0;display:flex;flex-direction:column;background:#fff;border:1px solid #DDE3E0;border-radius:14px;padding:14px 16px;box-shadow:0 26px 60px -38px rgba(17,18,20,.4)}
@@ -311,10 +312,10 @@ html.largo .fx{--meia:min(800px,50vw - 40px);--sai:0px}html.largo .abre{gap:80px
 
 /* página larga, bloco de mercado mais enxuto */
 @media(min-width:1280px){
-  html.largo{--vao:40px}
+  html.largo{--vao:28px}
   html.largo .lis #altas>*:nth-child(n+5),html.largo .lis #baixas>*:nth-child(n+5){display:none}
   html.largo #mapa #mm_mapa{min-height:380px}
-  html.largo #mercado .w>.tres.solto{grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin-top:4px}
+  html.largo #mercado .w>.tres.solto{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--fresta);margin-top:0}
   html.largo .li{height:32px}
   html.largo .col-set .set{display:block;border:0;padding:0;background:transparent}
   html.largo .col-set .set div{height:32px;align-items:center;padding:0;font-size:14px}
@@ -324,8 +325,8 @@ html.largo .fx{--meia:min(800px,50vw - 40px);--sai:0px}html.largo .abre{gap:80px
 /* página larga: as quatro colunas de baixo seguem a mesma grade das de cima (nome e valor perto, sem vão entre colunas) */
 #rkacoes>div:nth-child(4),#rkfiis>div:nth-child(4){display:none}
 @media(min-width:1280px){
-  html.largo #mercado .w>.tres.solto{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.4fr);gap:32px;justify-content:normal}
-  html.largo #rkacoes,html.largo #rkfiis{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.4fr);gap:32px;justify-content:normal}
+  html.largo #mercado .w>.tres.solto{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.4fr);gap:var(--fresta);justify-content:normal}
+  html.largo #rkacoes,html.largo #rkfiis{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.4fr);gap:var(--fresta);justify-content:normal}
   html.largo #rkacoes>div:nth-child(4),html.largo #rkfiis>div:nth-child(4){display:block}
   html.largo #tbacoes tr:nth-child(n+9),html.largo #tbfiis tr:nth-child(n+9){display:table-row}
 }
@@ -371,7 +372,7 @@ main .tb .ex{display:none}
   html.largo main .dst-a .dst-g .capa{aspect-ratio:16/10!important;flex:none!important;height:auto;min-height:0}
   html.largo main .dst-a .dst-g h3{font-size:14px;font-weight:600;line-height:1.35;letter-spacing:0;margin:0}
   html.largo main .dst-a .dst-g p,html.largo main .dst-p{display:none}
-  html.largo #exte{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.4fr);gap:32px}
+  html.largo #exte{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.4fr);gap:var(--fresta)}
   html.largo #exte>div:nth-child(8){order:1}
   html.largo #exte>div:nth-child(n+4):nth-child(-n+7){order:2;display:block}
   html.largo .painel4{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.4fr)}

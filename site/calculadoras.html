@@ -38,7 +38,7 @@
 .campos label{display:block;font-size:13px;font-weight:700}
 .campos input{display:block;width:100%;margin-top:6px;height:46px;border:1px solid var(--line);border-radius:12px;padding:0 14px;font:600 16px var(--f);color:var(--ink);background:#fff}
 .campos input:focus{border-color:var(--musgo2)}
-.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:16px}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:var(--fresta);margin-top:var(--fresta)}
 .res .card b{display:block;margin:6px 0 2px;font-size:clamp(20px,2.6vw,27px);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .res .card span{display:block;font-size:13px;font-weight:700}
 .res .card small{display:block;color:var(--stone);font-size:12.5px}
@@ -55,7 +55,7 @@
 .nota{margin:14px 0 0;color:var(--stone);font-size:13px;line-height:1.6}
 @media (max-width:560px){.campos{grid-template-columns:1fr}.res{grid-template-columns:1fr}}
 </style>
-<link rel="stylesheet" href="padrao.css?v=53">
+<link rel="stylesheet" href="padrao.css?v=54">
 <link rel="stylesheet" href="limpo.css?v=12">
 </head>
 <body>
@@ -113,7 +113,7 @@
       var v = {}; c.c.forEach(function (x) { v[x[0]] = lerNum($("campos").querySelector("[data-f=" + x[0] + "]").value) || 0; });
       var r = c.f(v);
       $("saida").innerHTML = '<div class="res">' + r.k.map(function (k) { return '<div class="card"><span>' + k[0] + '</span><b>' + k[1] + '</b>' + (k[2] ? '<small>' + k[2] + '</small>' : '') + '</div>'; }).join("") + '</div>' +
-        (r.extra ? '<div class="card" style="margin-top:14px">' + r.extra + '</div>' : '') + (r.nota ? '<p class="nota">' + r.nota + '</p>' : '');
+        (r.extra ? '<div class="card" style="margin-top:var(--fresta)">' + r.extra + '</div>' : '') + (r.nota ? '<p class="nota">' + r.nota + '</p>' : '');
     };
     $("campos").oninput = conta; conta();
   }
