@@ -1,5 +1,11 @@
-/* coletado pela brapi.dev em 2026-12-26T17:54-03:00 */
+/* coletado pela brapi.dev em 2026-12-26T18:40-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "STF tem 4 a 3 contra reunir processos do caso Banco Master; PGR pede troca de relator",
+  "link": "https://timesbrasil.com.br/brasil/caso-master-stf-placar-votos-ministros/",
+  "quando": "26/12 18:24",
+  "fonte": "Times Brasil"
+ },
  {
   "t": "Debate no Ministério da Fazenda gira em torno de ajuste fiscal e agenda tributária esgotada",
   "link": "https://www.estadao.com.br/economia/gustavo-hb-franco/travo-amargo-conciliacao/",
@@ -64,12 +70,6 @@ window.NOTICIAS = [
   "t": "Gensler vê bolha na IA com pico até 2028 e alerta para falhas em bancos digitais",
   "link": "https://timesbrasil.com.br/empresas-e-negocios/tecnologia-e-inovacao/exclusivo-cnbc-boom-da-inteligencia-artificial-e-uma-bolha-e-havera-recuo-diz-ex-presidente-da-sec-gary-gensler/",
   "quando": "25/12 21:25",
-  "fonte": "Times Brasil"
- },
- {
-  "t": "Troster vê inflação de 5% como piso até junho e Selic a 13,75% em 2027",
-  "link": "https://timesbrasil.com.br/brasil/mercados-estao-subestimando-o-poder-de-trabuco-diz-roberto-troster/",
-  "quando": "25/12 20:45",
   "fonte": "Times Brasil"
  }
 ];
