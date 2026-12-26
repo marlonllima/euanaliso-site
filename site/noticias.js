@@ -1,10 +1,16 @@
-/* coletado pela brapi.dev em 2026-12-26T14:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-26T17:54-03:00 */
 window.NOTICIAS = [
  {
-  "t": "Lula quer elevar investimento de 16% para 21% do PIB",
-  "link": "https://www.infomoney.com.br/politica/lula-quero-no-minimo-fazer-o-brasil-voltar-a-investir-21-do-pib-em-crescimento/",
-  "quando": "26/12 12:53",
-  "fonte": "InfoMoney"
+  "t": "Debate no Ministério da Fazenda gira em torno de ajuste fiscal e agenda tributária esgotada",
+  "link": "https://www.estadao.com.br/economia/gustavo-hb-franco/travo-amargo-conciliacao/",
+  "quando": "26/12 17:00",
+  "fonte": "Estadão"
+ },
+ {
+  "t": "Lula volta a Davos depois de 20 anos e promete investir 21% do PIB",
+  "link": "https://www.moneytimes.com.br/lula-confirma-retorno-ao-forum-de-davos-apos-20-anos-estou-voltando-ao-forum-dos-gra-finos/",
+  "quando": "26/12 12:41",
+  "fonte": "Money Times"
  },
  {
   "t": "Só 10% dos bancos orquestram agentes de IA em toda a operação, aponta Capgemini",
@@ -64,12 +70,6 @@ window.NOTICIAS = [
   "t": "Troster vê inflação de 5% como piso até junho e Selic a 13,75% em 2027",
   "link": "https://timesbrasil.com.br/brasil/mercados-estao-subestimando-o-poder-de-trabuco-diz-roberto-troster/",
   "quando": "25/12 20:45",
-  "fonte": "Times Brasil"
- },
- {
-  "t": "Financiamento agrícola recua 17,3% e produtores cortam investimentos",
-  "link": "https://timesbrasil.com.br/empresas-e-negocios/agro/credito-rural-restrito-freia-investimentos/",
-  "quando": "25/12 17:51",
   "fonte": "Times Brasil"
  }
 ];
