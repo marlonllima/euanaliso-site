@@ -1,5 +1,17 @@
-/* coletado pela brapi.dev em 2026-12-26T09:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-26T10:40-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "Estrangeiro retira US$ 666 milhões da Bolsa em uma semana, mas ano segue positivo",
+  "link": "https://www.moneytimes.com.br/investidor-estrangeiro-bolsa-brasileira-em-uma-semana-aponta-goldman-sachs-lils/",
+  "quando": "26/12 10:19",
+  "fonte": "Money Times"
+ },
+ {
+  "t": "Morgan Stanley vê real barato e projeta dólar a R$ 5,25 na mínima de 2027",
+  "link": "https://valor.globo.com/financas/noticia/2026/12/26/morgan-stanley-aposta-no-real-em-2027-mas-alerta-para-fragilidade-fiscal.ghtml",
+  "quando": "26/12 10:03",
+  "fonte": "Valor Econômico"
+ },
  {
   "t": "Bolsa a 7,7 vezes o lucro e Selic a 13,75% sustentam tese para 2027, dizem gestoras",
   "link": "https://valor.globo.com/publicacoes/especiais/tendencias-do-futuro/noticia/2026/12/26/ativos-descontados-abrem-oportunidades-para-investir-em-2027.ghtml",
@@ -7,7 +19,7 @@ window.NOTICIAS = [
   "fonte": "Valor Econômico"
  },
  {
-  "t": "Ibovespa sobe 1,17% na semana em 3 pregões e quebra série negativa de dezembro",
+  "t": "Com três pregões, Ibovespa sobe 1,17% e interrompe perdas de dezembro",
   "link": "https://www.moneytimes.com.br/ibovespa-destaques-da-semana-52-lils/",
   "quando": "26/12 08:42",
   "fonte": "Money Times"
@@ -59,17 +71,5 @@ window.NOTICIAS = [
   "link": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/perdao-de-dividas-do-mei-entenda-quais-debitos-serao-zerados-em-2027",
   "quando": "25/12 17:05",
   "fonte": "Agência Brasil"
- },
- {
-  "t": "Milei vê inflação argentina perto do fim, mas acumulado de 2026 já chega a 28,3%",
-  "link": "https://timesbrasil.com.br/mundo/milei-diz-que-inflacao-na-argentina-esta-proxima-do-fim/",
-  "quando": "25/12 16:47",
-  "fonte": "Times Brasil"
- },
- {
-  "t": "Câmbio pressiona custos, chega ao IPCA e entra no radar do Copom para a Selic",
-  "link": "https://bpmoney.com.br/economia/por-que-o-dolar-influencia-tanto-a-economia-brasileira/",
-  "quando": "25/12 16:00",
-  "fonte": "BP Money"
  }
 ];
