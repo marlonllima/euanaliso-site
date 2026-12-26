@@ -1,5 +1,11 @@
-/* coletado pela brapi.dev em 2026-12-26T12:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-26T13:40-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "Lula quer elevar investimento a 21% do PIB, ante 16% atuais",
+  "link": "https://timesbrasil.com.br/brasil/lula-quero-no-minimo-fazer-o-brasil-voltar-a-investir-21-do-pib-em-crescimento-economico/",
+  "quando": "26/12 13:06",
+  "fonte": "Times Brasil"
+ },
  {
   "t": "Só 10% dos bancos orquestram agentes de IA em toda a operação, aponta Capgemini",
   "link": "https://valor.globo.com/financas/noticia/2026/12/26/bancos-avanam-no-uso-de-ia-agntica-mas-esbarram-em-desafios-para-ganhar-escala-aponta-capgemini.ghtml",
@@ -65,11 +71,5 @@ window.NOTICIAS = [
   "link": "https://timesbrasil.com.br/empresas-e-negocios/agro/credito-rural-restrito-freia-investimentos/",
   "quando": "25/12 17:51",
   "fonte": "Times Brasil"
- },
- {
-  "t": "PGFN zera dívidas previdenciárias de cerca de 4 milhões de MEIs em 2027",
-  "link": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/perdao-de-dividas-do-mei-entenda-quais-debitos-serao-zerados-em-2027",
-  "quando": "25/12 17:05",
-  "fonte": "Agência Brasil"
  }
 ];
