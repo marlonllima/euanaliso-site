@@ -8,7 +8,7 @@ categoria: Internacional
 ativos: []
 foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-26-meta-whatsapp-agentes-de-ia-autoridades.jpg
 foto_credito: Helar Lukats / Wikimedia Commons, CC BY-SA 4.0
-foto_alt: Pessoa digitando no WhatsApp em um celular
+foto_alt: Whatsapp texting
 foto_busca: Whatsapp app icon on smartphone screen | Whatsapp texting | WhatsApp chatting
 ---
 A restrição da Meta, dona do WhatsApp, a assistentes de inteligência artificial (IA) de outras empresas no aplicativo é contestada por autoridades em vários países. A companhia oferece no WhatsApp o seu próprio assistente.
