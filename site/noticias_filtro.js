@@ -2,7 +2,10 @@
    O dado vem de noticias_arquivo.js (noticias_arquivo.py) e das matérias de mercado que abrem no site (materias.js).
    Com a página aberta, busca o arquivo de novo a cada 5 minutos. */
 (function () {
-  var F = { tema: "", fonte: "", q: "", per: "hoje", dia: "", por: 12, pag: 1 }, pedido = false, falhou = false, destaque = null;
+  /* a página de cada matéria manda para cá com ?aba= ou ?q= (ticker) */
+  var P = new URLSearchParams(location.search), ABAS = { mercado: ["Mercado", "Mercados", "Economia", "Internacional", "Juros e inflação"], empresas: ["Empresas", "Dividendos", "Fundos", "Fundos imobiliários"] };
+  var F = { tema: "", fonte: "", q: (P.get("q") || "").slice(0, 40), aba: ABAS.hasOwnProperty(P.get("aba")) ? P.get("aba") : "", per: "hoje", dia: "", por: 12, pag: 1 }, pedido = false, falhou = false, destaque = null;
+  if (F.q || F.aba) { F.per = F.q ? "tudo" : "semana"; F.escolheu = true; } /* ticker vindo da matéria procura no arquivo todo */
   var esc = window.EU_ESC;
   var semAcento = function (s) { return String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); };
   var ymd = function (d) { return d.toLocaleDateString("sv-SE", { timeZone: "America/Sao_Paulo" }); };
@@ -12,6 +15,7 @@
   function faixa() {
     var h = ymd(new Date());
     if (F.dia) return [F.dia, F.dia];
+    if (F.per === "tudo") return ["0000-01-01", h];
     if (F.per === "hoje") return [h, h];
     if (F.per === "ontem") return [soma(h, -1), soma(h, -1)];
     return [soma(h, -6), h];
@@ -48,7 +52,7 @@
   /* as matérias de mercado que abrem dentro do site entram na mesma lista */
   function doSite() {
     var proprias = (window.MATERIAS_PROPRIAS || []).map(function (m) {
-      return { id: m.id, t: m.t, link: "/noticias/" + encodeURIComponent(m.id) + "/", f: "Euanaliso", iso: m.iso, tema: m.cat, img: m.img, cred: m.img ? m.foto : "", src: m.lic || "", mesmo: 1, k: (m.resumo || "") };
+      return { id: m.id, t: m.t, link: "/noticias/" + encodeURIComponent(m.id) + "/", f: "Euanaliso", iso: m.iso, tema: m.cat, img: m.img, cred: m.img ? m.foto : "", src: m.lic || "", mesmo: 1, k: (m.resumo || "") + " " + (m.ativos || []).join(" ") };
     });
     return proprias.concat((window.MATERIAS || []).filter(function (n) { return /^(Mercados|Juros e inflação)$/.test(n.cat); }).map(function (n) {
       return { id: n.id, t: n.t, link: "#/noticias/" + encodeURIComponent(n.id), f: "Agência Brasil", iso: n.iso, tema: n.cat === "Mercados" ? "Mercado" : "Economia", img: n.img, cred: n.img ? n.foto : "", dentro: 1 };
@@ -82,7 +86,7 @@
     var arq = window.NOTICIAS_ARQ;
     if (!arq) { el.innerHTML = '<p class="nl-vz">' + (falhou ? "Não foi possível carregar as notícias. Atualize a página." : "Carregando…") + "</p>"; return; }
     var todas = arq.itens.concat(doSite()).sort(function (a, b) { return a.iso < b.iso ? 1 : a.iso > b.iso ? -1 : 0; }), f = faixa();
-    var noPeriodo = todas.filter(function (n) { var d = n.iso.slice(0, 10); return d >= f[0] && d <= f[1]; });
+    var noPeriodo = todas.filter(function (n) { var d = n.iso.slice(0, 10); return d >= f[0] && d <= f[1] && (!F.aba || ABAS[F.aba].indexOf(n.tema) >= 0); });
     /* de madrugada ou com o arquivo parado, "hoje" vem vazio: abre nos 7 dias */
     if (!noPeriodo.length && F.per === "hoje" && !F.dia && todas.length && !F.escolheu) { F.per = "semana"; desenha(); return; }
     var q = semAcento(F.q.trim());
@@ -90,7 +94,7 @@
     var porFonte = noPeriodo.filter(function (n) { return !F.fonte || n.f === F.fonte; });
     var l = porTema.filter(function (n) { return (!F.fonte || n.f === F.fonte) && (!q || semAcento(n.t + " " + n.f + " " + (n.k || "")).indexOf(q) >= 0); });
     /* sem filtro aplicado, os destaques aparecem acima da lista */
-    var padrao = !F.tema && !F.fonte && !q && !F.dia && (F.per === "hoje" || !F.escolheu);
+    var padrao = !F.aba && !F.tema && !F.fonte && !q && !F.dia && (F.per === "hoje" || !F.escolheu);
     var dst = document.getElementById("nfil-d");
     if (dst) dst.hidden = !padrao;
     /* as 4 mais novas viram cartões (as do site já estão nos destaques); o resto segue em lista */
@@ -101,9 +105,11 @@
     var v = resto.slice((F.pag - 1) * F.por, F.pag * F.por);
     var mais = todas.length ? todas[0].iso.slice(0, 10) : "", menos = todas.length ? todas[todas.length - 1].iso.slice(0, 10) : "";
     var digitando = document.activeElement && document.activeElement.id === "nlQ";
-    var html = '<div class="nl-fil"><select id="nlTema" aria-label="Tema">' + opcoes(porFonte, "tema", F.tema, "Todos os temas") + "</select>" +
+    var html = '<div class="nl-abas">' + [["", "Destaques"], ["mercado", "Mercado"], ["empresas", "Empresas"]].map(function (a) {
+        return '<button type="button" data-nlaba="' + a[0] + '" class="' + (F.aba === a[0] ? "on" : "") + '">' + a[1] + "</button>";
+      }).join("") + "</div>" + '<div class="nl-fil"><select id="nlTema" aria-label="Tema">' + opcoes(porFonte, "tema", F.tema, "Todos os temas") + "</select>" +
       '<select id="nlFonte" aria-label="Veículo">' + opcoes(porTema, "f", F.fonte, "Todos os veículos") + "</select>" +
-      '<input type="search" id="nlQ" placeholder="Buscar por palavra, ex.: dólar ou PETR4" aria-label="Buscar" value="' + esc(F.q) + '">' +
+      '<input type="search" id="nlQ" placeholder="Buscar por ticker ou palavra, ex.: PETR4" aria-label="Buscar" value="' + esc(F.q) + '">' +
       '<div class="nl-per">' + [["ontem", "Ontem"], ["hoje", "Hoje"], ["semana", "7 dias"]].map(function (p) {
         return '<button type="button" data-nlper="' + p[0] + '" class="' + (!F.dia && F.per === p[0] ? "on" : "") + '">' + p[1] + "</button>";
       }).join("") + "</div>" +
@@ -125,7 +131,8 @@
   document.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest("#nfil button, #nfil-f button");
     if (!b) return;
-    if (b.dataset.nlper) { F.per = b.dataset.nlper; F.dia = ""; F.pag = 1; F.escolheu = true; desenha(); }
+    if (b.dataset.nlaba != null) { F.aba = b.dataset.nlaba; F.tema = ""; F.pag = 1; if (F.aba && F.per === "hoje" && !F.dia) { F.per = "semana"; F.escolheu = true; } desenha(); }
+    else if (b.dataset.nlper) { F.per = b.dataset.nlper; F.dia = ""; F.pag = 1; F.escolheu = true; desenha(); }
     else if (b.dataset.nlpag) { F.pag = +b.dataset.nlpag; desenha(); var el = document.getElementById("nfil"); if (el) el.closest(".card").scrollIntoView({ block: "start" }); }
     else if (b.id === "nlCal") { var d = document.getElementById("nlDia"); try { d.showPicker(); } catch (x) { d.focus(); d.click(); } }
   });

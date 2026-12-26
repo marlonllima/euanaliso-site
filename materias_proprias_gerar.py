@@ -1,6 +1,7 @@
 """Gera, a partir dos arquivos em materias_proprias/*.md (escritos pela Redacao), tudo o que o site precisa:
   site/noticias/<slug>/index.html  uma pagina estatica por materia (texto no HTML, sem JavaScript para ler)
   site/materias_proprias.js        a lista, sem teto, que nenhum outro robo regrava (window.MATERIAS_PROPRIAS)
+  site/materias_lado.js            cotacao dos ativos citados e indicadores da lateral (window.MAT_LADO)
   site/sitemap.xml                 as materias para o Google
 Roda no workflow antes de publicar. Sem dependencias. Uso: python3 materias_proprias_gerar.py [pasta_md] [pasta_site]
 
@@ -12,6 +13,7 @@ Cabecalho de cada .md (campos que nao estao aqui sao ignorados; fontes e aviso d
 Corpo em Markdown simples: paragrafos, ##, ###, listas, **negrito**, *italico*, [texto](https://link), tabelas com |.
 """
 import datetime as dt, html, json, pathlib, re, sys
+from urllib.parse import quote
 
 RAIZ = pathlib.Path(__file__).resolve().parent
 DOMINIO = "https://www.euanaliso.com.br"
@@ -104,7 +106,73 @@ CSS = """.mat-pg{padding-top:34px;padding-bottom:64px}
 """
 
 
-def pagina(m):
+# ---------------------------------------------------------------- lateral, relacionadas e compartilhar
+ABA = {"Empresas": "empresas", "Dividendos": "empresas", "Fundos": "empresas", "Fundos imobiliários": "empresas",
+       "Economia": "mercado", "Internacional": "mercado", "Mercado": "mercado"}
+APP = "../../app/index.html"
+
+
+def js_obj(arq):
+    """Le o objeto JSON de um arquivo do site no formato `window.X={...};` ou `F("T",{...});`."""
+    try:
+        t = arq.read_text(encoding="utf-8")
+        return json.JSONDecoder().raw_decode(t, t.index("{"))[0]
+    except (OSError, ValueError):
+        return {}
+
+
+def lado(site, tickers):
+    """Numeros da lateral. Nada disto entra no HTML: vai para materias_lado.js, refeito a cada publicacao."""
+    br, pub, l = js_obj(site / "mercado.js"), js_obj(site / "publicos.js"), js_obj(site / "ativos" / "lista.js")
+    nomes = {}
+    for cl in ("acoes", "fiis", "etfs", "bdrs"):
+        cols = (l.get("cols") or {}).get(cl) or []
+        for v in l.get(cl) or []:
+            o = dict(zip(cols, v))
+            nomes[o.get("t")] = (cl, o.get("n") or "")
+    at = {}
+    for t in sorted(tickers):
+        cl, nome = nomes.get(t, ("", ""))
+        cand = [(br.get(g) or {}).get(t) for g in ("ativos", "fiis", "etfs", "bdrs", "stocks", "reits")]
+        cand.append(js_obj(site / "ativos" / f"{t}.js") if re.fullmatch(r"[A-Z0-9]+", t) else None)
+        if not cl:
+            cl = next((c for g, c in (("stocks", "stocks"), ("reits", "reits"), ("fiis", "fiis"), ("etfs", "etfs"), ("bdrs", "bdrs"), ("ativos", "acoes")) if t in (br.get(g) or {})), "")
+        cand = [c for c in cand if c and c.get("p") is not None]
+        o = max(cand, key=lambda c: str(c.get("quando") or "")) if cand else {}
+        at[t] = {"cl": cl, "n": nome, "p": o.get("p"), "d": o.get("d"), "quando": o.get("quando"), "us": cl in ("stocks", "reits")}
+    gv, ipca = br.get("gv") or {}, pub.get("ipca") or {}
+    ult = lambda k: ((br.get(k) or [[None]])[-1][0])
+    ind = {"ibov": (gv.get("ibov") or {}), "ifix": (gv.get("ifix") or {})}
+    return {"at": at, "coletado": br.get("coletado"),
+            "ibov": {"v": ind["ibov"].get("v"), "d": ind["ibov"].get("d"), "dia": ult("ibov")},
+            "ifix": {"v": ind["ifix"].get("v"), "d": ind["ifix"].get("d")},
+            "selic": (pub.get("selic") or {}).get("v"), "ipca": ipca.get("doze"), "ipca_ref": ipca.get("ref")}
+
+
+def relacionadas(m, lista):
+    meus = set(m.get("ativos") or [])
+    cat = m.get("categoria") or "Mercado"
+    outras = [o for o in lista if o["slug"] != m["slug"]]
+    mesmas = [o for o in outras if meus & set(o.get("ativos") or [])]
+    mesmas += [o for o in outras if (o.get("categoria") or "Mercado") == cat and o not in mesmas]
+    return mesmas[:3]
+
+
+def dia_curto(iso):
+    return com_fuso(iso).strftime("%d/%m")
+
+
+def compartilhar(url, titulo):
+    u, t = quote(url, safe=""), quote(titulo, safe="")
+    links = [("X", f"https://x.com/intent/post?url={u}&text={t}"),
+             ("WhatsApp", f"https://wa.me/?text={t}%20{u}"),
+             ("LinkedIn", f"https://www.linkedin.com/sharing/share-offsite/?url={u}")]
+    return ('<div class="mp-comp" aria-label="Compartilhar">'
+            + "".join(f'<a href="{esc(h)}" target="_blank" rel="noopener noreferrer">{n}</a>' for n, h in links)
+            + f'<button type="button" data-copiar="{esc(url)}">Copiar link</button></div>')
+
+
+def pagina(m, lista=()):
     url = f"{DOMINIO}/noticias/{m['slug']}/"
     titulo_tag = m.get("seo_title") or m["titulo"]
     meta = m.get("seo_meta") or m.get("linha_fina") or m["titulo"]
@@ -129,6 +197,28 @@ def pagina(m):
         corr = f'<p class="corr"><b>Correção{quando_c}:</b> {esc(m["correcao_texto"])}</p>'
     atualizado = f' · Atualizado em {quando(m["data_atualizacao"])}' if m.get("data_atualizacao") else ""
     robots = '<meta name="robots" content="index,follow,max-image-preview:large">' if INDEXAR else '<meta name="robots" content="noindex">'
+    corpo = m["_corpo_html"]
+    res = re.match(r"\s*<h2>Em resumo</h2>\s*(<ul>.*?</ul>)\s*", corpo, re.S)
+    if res:
+        corpo = f'<div class="mp-resumo"><strong>Em resumo</strong>{res.group(1)}</div>\n' + corpo[res.end():]
+    cat = m.get("categoria") or "Mercado"
+    aba = ABA.get(cat, "mercado")
+    abas = "".join(f'<a{" class=" + chr(34) + "on" + chr(34) if k == aba else ""} href="{APP}{"?aba=" + k if k else ""}#/noticias">{n}</a>'
+                   for n, k in (("Destaques", ""), ("Mercado", "mercado"), ("Empresas", "empresas")))
+    ativos = [t for t in (m.get("ativos") or []) if re.fullmatch(r"[A-Z0-9]+", t)]
+    cx_ativos = ('<div class="mp-cx"><h4>Ativos na notícia</h4><small data-l="at-data"></small>'
+                 + "".join(f'<a class="mp-at" data-at="{t}"><b>{t}</b><span data-l="n"></span><span class="mp-pr"><span data-l="p">—</span><em data-l="d"></em></span></a>' for t in ativos)
+                 + "</div>") if ativos else ""
+    cx_ind = ('<div class="mp-cx"><h4>Indicadores</h4><small data-l="ind-data"></small>'
+              + "".join(f'<div class="mp-ind"><span>{n}</span><b data-l="{k}">—</b></div>'
+                        for n, k in (("Ibovespa", "ibov"), ("IFIX", "ifix"), ("Selic", "selic"), ("IPCA 12 meses", "ipca")))
+              + "</div>")
+    ult = [o for o in lista if o["slug"] != m["slug"]][:6]
+    cx_ult = ('<div class="mp-cx"><h4>Últimas</h4>' + "".join(
+        f'<a class="mp-ult" href="../{o["slug"]}/"><small>{dia_curto(o["data_publicacao"])} · {com_fuso(o["data_publicacao"]).strftime("%H:%M")}</small><b>{esc(o["titulo"])}</b></a>' for o in ult) + "</div>") if ult else ""
+    rel = relacionadas(m, lista)
+    cx_rel = ('<section class="mp-rels"><h4>Relacionadas</h4>' + "".join(
+        f'<a class="mp-rel" href="../{o["slug"]}/"><img src="{esc(o["foto_url"])}" alt="" loading="lazy"><span><b>{esc(o["titulo"])}</b><small>{dia_curto(o["data_publicacao"])}</small></span></a>' for o in rel) + "</section>") if rel else ""
     return f"""<!doctype html>
 <html lang="pt-BR" class="limpo">
 <head>
@@ -156,7 +246,7 @@ def pagina(m):
 <link rel="icon" type="image/svg+xml" href="../../assets/icone-app-escuro.svg">
 <link rel="apple-touch-icon" href="../../assets/favicon.png">
 <link rel="stylesheet" href="../../site.css">
-<link rel="stylesheet" href="../../materias.css?v=2">
+<link rel="stylesheet" href="../../materias.css?v=3">
 <style>
 {CSS}</style>
 <link rel="stylesheet" href="../../padrao.css?v=53">
@@ -165,22 +255,29 @@ def pagina(m):
 </head>
 <body>
 <div id="topo"></div>
-<main class="w mat-pg"><article class="mat">
-<a class="voltar" href="../../app/index.html#/noticias">← Notícias</a><br>
-<span class="rot">{esc(m.get('categoria') or 'Mercado')}</span>
+<main class="w mat-pg mp">
+<nav class="mp-abas" aria-label="Notícias">{abas}
+<form action="{APP}#/noticias" method="get"><input type="search" name="q" placeholder="Buscar por ticker" aria-label="Buscar notícias por ticker" autocomplete="off"></form></nav>
+<div class="mp-col"><article class="mat">
+<span class="mp-trilha">{esc(cat)}</span>
 <h1>{esc(m['titulo'])}</h1>
 {('<p class="olho">' + esc(m['linha_fina']) + '</p>') if m.get('linha_fina') else ''}
 <div class="ass"><span>Redação Euanaliso</span> <time datetime="{pub.isoformat(timespec='minutes')}">{quando(m['data_publicacao'])}{atualizado}</time></div>
+{compartilhar(url, m['titulo'])}
 {corr}
 {foto}
 <div class="txt">
-{m['_corpo_html']}
+{corpo}
 </div>
-</article></main>
+</article>{cx_rel}</div>
+<aside class="mp-lado">{cx_ativos}{cx_ind}{cx_ult}</aside>
+</main>
 <div id="rodape"></div>
 <script src="../../dados.js"></script>
 <script>window.EU_CFG = {{ base: "../../", home: "index.html", app: "../../app/index.html", aviso: "Site em construção" }};</script>
 <script src="../../layout.js?v=28"></script>
+<script src="../../materias_lado.js"></script>
+<script src="../../materia_pg.js?v=1"></script>
 </body>
 </html>
 """
@@ -221,7 +318,14 @@ def main():
     for m in lista:
         d = saida / m["slug"]
         d.mkdir(exist_ok=True)
-        (d / "index.html").write_text(pagina(m), encoding="utf-8")
+        (d / "index.html").write_text(pagina(m, lista), encoding="utf-8")
+    # /noticias/ sem materia dava 404: leva para a lista
+    (saida / "index.html").write_text('<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">'
+                                      '<title>Euanaliso | Notícias</title><meta name="description" content="Notícias do mercado no Euanaliso."><meta name="theme-color" content="#111111">'
+                                      '<meta property="og:title" content="Euanaliso | Notícias"><meta property="og:description" content="Notícias do mercado no Euanaliso."><meta name="twitter:card" content="summary">'
+                                      '<meta http-equiv="refresh" content="0;url=../app/index.html#/noticias"><a href="../app/index.html#/noticias">Notícias</a></html>\n', encoding="utf-8")
+    dados = lado(site, {t for m in lista for t in (m.get("ativos") or [])})
+    (site / "materias_lado.js").write_text("window.MAT_LADO = " + json.dumps(dados, ensure_ascii=False).replace("</", "<\\/") + ";\n", encoding="utf-8")
 
     itens = [{"id": m["slug"], "t": m["titulo"], "iso": com_fuso(m["data_publicacao"]).isoformat(timespec="minutes"),
               "cat": m.get("categoria") or "Mercado", "resumo": m.get("linha_fina", ""), "img": m.get("foto_url", ""),
