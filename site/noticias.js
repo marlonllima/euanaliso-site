@@ -1,10 +1,10 @@
-/* coletado pela brapi.dev em 2026-12-26T13:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-26T14:40-03:00 */
 window.NOTICIAS = [
  {
-  "t": "Lula quer elevar investimento a 21% do PIB, ante 16% atuais",
-  "link": "https://timesbrasil.com.br/brasil/lula-quero-no-minimo-fazer-o-brasil-voltar-a-investir-21-do-pib-em-crescimento-economico/",
-  "quando": "26/12 13:06",
-  "fonte": "Times Brasil"
+  "t": "Lula quer elevar investimento de 16% para 21% do PIB",
+  "link": "https://www.infomoney.com.br/politica/lula-quero-no-minimo-fazer-o-brasil-voltar-a-investir-21-do-pib-em-crescimento/",
+  "quando": "26/12 12:53",
+  "fonte": "InfoMoney"
  },
  {
   "t": "Só 10% dos bancos orquestram agentes de IA em toda a operação, aponta Capgemini",
