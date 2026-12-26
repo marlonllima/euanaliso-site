@@ -1,11 +1,11 @@
 /* O que cada número quer dizer, num lugar só: usado nas dicas da área interna (app/dicas.js) e na
    página pública (glossario.html). Só diz o que é e como se calcula. Nada de "bom" ou "ruim". */
 window.EU_GLOSSARIO = {
-    "p/l": "Preço dividido pelo lucro por ação. Mostra quantos anos do lucro atual o preço representa.",
+    "p/l": "Preço dividido pelo lucro por ação. Mostra quantos anos do lucro atual o preço representa. Conta só o lucro dos acionistas da empresa, sem a parte dos sócios minoritários.",
     "p/vp": "Preço dividido pelo valor patrimonial por ação ou cota. Abaixo de 1, o mercado paga menos que o valor contábil.",
     "dividend yield": "Proventos pagos em 12 meses divididos pelo preço atual.",
     "dy": "Dividend yield: proventos pagos em 12 meses divididos pelo preço atual.",
-    "roe": "Lucro dividido pelo patrimônio líquido: quanto a empresa ganha sobre o dinheiro dos sócios.",
+    "roe": "Lucro dividido pelo patrimônio líquido: quanto a empresa ganha sobre o dinheiro dos sócios. Usa o lucro e o patrimônio dos acionistas da empresa.",
     "roa": "Lucro dividido pelo total de ativos da empresa.",
     "roic": "Lucro da operação, depois do imposto, dividido pelo capital investido nela.",
     "ev/ebitda": "Valor da empresa (mercado mais dívida líquida) dividido pelo EBITDA, a geração de caixa da operação.",
