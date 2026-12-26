@@ -340,6 +340,9 @@ function cap1(x) { x = String(x || ""); return x.charAt(0).toUpperCase() + x.sli
       }
       location.hash = "#/" + cl + "/" + encodeURIComponent(achado ? achado.t.toLowerCase() : t); $("#q").value = "";
     };
+    /* busca feita no cabeçalho de outra página do site: chega em ?busca=termo e é resolvida aqui */
+    var pb = /[?&]busca=([^&#]*)/.exec(location.search);
+    if (pb) { var termo = ""; try { termo = decodeURIComponent(pb[1].replace(/\+/g, " ")); } catch (e) {} history.replaceState(null, "", location.pathname + location.hash); if (termo) { $("#q").value = termo; $("#bsc").onsubmit({ preventDefault: function () {} }); } }
   }
   function limpaBarra() {
     var ap = document.getElementById("apbar"), topo = document.getElementById("topo");

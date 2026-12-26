@@ -1,0 +1,81 @@
+/* Juros, inflação e Tesouro: bloco da página inicial (antes era a tela Mercado) */
+#juros-tesouro .jt-num{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:0 0 16px}
+#juros-tesouro .jt-num .card{padding:16px 18px}
+#juros-tesouro .jt-num .card span{display:block;font-size:13.5px;font-weight:700}
+#juros-tesouro .jt-num .card b{display:block;margin:6px 0 4px;font-size:clamp(22px,2vw,28px);letter-spacing:-.02em;white-space:nowrap}
+#juros-tesouro .jt-num .card small{display:block;color:var(--stone);font-size:12.5px;line-height:1.5}
+#juros-tesouro .jt-duas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px;align-items:start}
+#juros-tesouro .jt-duas>.card{min-width:0;padding:18px 18px 14px}
+#juros-tesouro .jt-duas h3{margin:0 0 6px;font-size:16px}
+#juros-tesouro .jt-graf{position:relative;padding:6px 0 0}
+#juros-tesouro .jt-graf svg{display:block;width:100%;height:auto;touch-action:pan-y}
+#juros-tesouro .jt-graf text{font-family:var(--m);font-size:11px;fill:var(--stone)}
+#juros-tesouro .jt-dica{position:absolute;pointer-events:none;background:var(--ink);color:#fff;border-radius:8px;padding:6px 10px;font-size:12.5px;white-space:nowrap;transform:translate(-50%,-130%)}
+#juros-tesouro .jt-filtros{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+#juros-tesouro .jt-filtros button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font:700 13px var(--f);color:var(--ink);cursor:pointer}
+#juros-tesouro .jt-filtros button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+#juros-tesouro .jt-tt{max-height:432px;overflow:auto}
+#juros-tesouro .jt-tt .tb th{position:sticky;top:0;background:#fff;z-index:1}
+#juros-tesouro .jt-nota{margin:10px 0 0;color:var(--stone);font-size:12.5px;line-height:1.6}
+#juros-tesouro details summary{cursor:pointer;font-weight:700;font-size:13.5px;margin-top:10px}
+#juros-tesouro .tb small{display:block;color:var(--stone);font-size:12px;font-weight:500}
+@media(max-width:1200px){#juros-tesouro .jt-num{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:980px){#juros-tesouro .jt-duas{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){#juros-tesouro .jt-num{grid-template-columns:repeat(2,minmax(0,1fr))}#juros-tesouro .tb th,#juros-tesouro .tb td{padding-left:7px;padding-right:7px}#juros-tesouro .tb{font-size:13.5px}#juros-tesouro .tb .h1m{display:none}}
+/* o gráfico do Ibovespa ocupa a largura toda; altas e baixas foram para a linha de baixo */
+#mercado .corpo{grid-template-columns:minmax(0,1fr)}
+#altbx .cab{align-items:center}
+#altbx .seg button{padding:5px 12px}
+/* sem a coluna de altas e baixas, o Mapa do mercado ganha largura e altura */
+@media(min-width:1280px){html.largo #mercado .w{grid-template-columns:minmax(0,1fr) minmax(0,.92fr)}html.largo #mapa #mm_mapa{min-height:440px}}
+/* os quatro quadros da linha de baixo do Mercado, e os de Ações e FIIs logo abaixo, têm a mesma largura */
+@media(min-width:1280px){html.largo #mercado .w>.tres.solto,html.largo #rkacoes,html.largo #rkfiis{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* bloco ampliado: 7 números, 3 gráficos, tabela + destaques e simulador */
+#juros-tesouro .jt-num{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(min-width:1280px){#juros-tesouro .jt-num{grid-template-columns:repeat(7,minmax(0,1fr))}#juros-tesouro .jt-num .card b{font-size:clamp(20px,1.6vw,26px)}}
+#juros-tesouro .jt-tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0 0 16px}
+#juros-tesouro .jt-tres>.card{min-width:0;padding:18px 18px 14px}
+#juros-tesouro .jt-tres h3,#juros-tesouro .jt-col h3{margin:0 0 6px;font-size:16px}
+#juros-tesouro .jt-ch{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+#juros-tesouro .jt-ch h3{margin:0}
+#juros-tesouro .jt-cb{margin:0}
+#juros-tesouro .jt-cb button{padding:4px 12px;font-size:12.5px}
+#juros-tesouro .jt-leg{display:flex;align-items:center;gap:6px;margin-top:4px;font-size:12px;color:var(--stone)}
+#juros-tesouro .jt-leg i{display:inline-block;width:18px;height:0;border-top:2.4px solid #2D5A4C}
+#juros-tesouro .jt-leg i.b{border-top:2px dashed #A3A9B1;margin-left:10px}
+#juros-tesouro .jt-duas{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:stretch}
+#juros-tesouro .jt-col{display:grid;gap:16px;align-content:start;min-width:0}
+#juros-tesouro .jt-col>.card{min-width:0;padding:18px 18px 14px}
+#juros-tesouro .jt-lin{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-top:1px solid var(--line)}
+#juros-tesouro .jt-lin:first-of-type{border-top:0}
+#juros-tesouro .jt-lin span{display:block;font-size:12.5px;color:var(--stone)}
+#juros-tesouro .jt-lin b{display:block;font-size:14px}
+#juros-tesouro .jt-lin strong{white-space:nowrap;font-size:14px}
+#juros-tesouro .jt-s>div{flex:1;min-width:0}
+#juros-tesouro .jt-s i{display:block;height:6px;border-radius:3px;background:#2D5A4C;margin-top:6px}
+#juros-tesouro .jt-val{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;color:var(--stone);margin:0 0 4px}
+#juros-tesouro .jt-val input{width:130px;border:1px solid var(--line);border-radius:8px;padding:7px 10px;font:700 14px var(--f);text-align:right;color:var(--ink)}
+#juros-tesouro .jt-tt{max-height:520px}
+@media(max-width:1200px){#juros-tesouro .jt-num{grid-template-columns:repeat(4,minmax(0,1fr))}#juros-tesouro .jt-tres{grid-template-columns:repeat(2,minmax(0,1fr))}#juros-tesouro .jt-tres>.card:last-child{grid-column:1/-1}}
+@media(max-width:980px){#juros-tesouro .jt-duas{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){#juros-tesouro .jt-tres{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){#juros-tesouro .jt-num{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#juros-tesouro .jt-tres h3,#juros-tesouro .jt-ch{min-height:30px}#juros-tesouro .jt-tres>.card>h3{display:flex;align-items:center}
+
+#fiis .cab{align-items:center;gap:14px}
+#fiis .cab .seg{margin-right:auto}
+#mcbx .cab{align-items:center}
+#mcbx .seg button{padding:5px 12px}
+#mcbx .vt{display:inline-block;margin-top:8px}
+#etbx .cab{align-items:center}
+/* alinhamento: títulos e primeiras linhas dos quatro quadros do topo na mesma altura */
+#mercado .tres.solto>div>.cab,#mercado .col-set>.cab{min-height:30px;display:flex;align-items:center}
+
+/* página inicial: faixas de fundo verde-névoa, uma sim e outra não (Ações, Juros e Tesouro, No Exterior, Carteira), que nascem do branco, com fumaça bem discreta, e os quadros brancos por cima */
+html.limpo main>section:not(.fx):not(#noticias){padding-top:36px!important}
+html.limpo #acoes,html.limpo #juros-tesouro,html.limpo #exterior,html.limpo #carteira{--f:min(300px,46%);background-color:#D2DDD7;background-image:linear-gradient(rgba(255,255,255,1) 0,rgba(255,255,255,0.9) calc(var(--f)*0.12),rgba(255,255,255,0.72) calc(var(--f)*0.3),rgba(255,255,255,0.45) calc(var(--f)*0.55),rgba(255,255,255,0.2) calc(var(--f)*0.8),rgba(255,255,255,0) calc(var(--f)*1)),linear-gradient(to top,rgba(255,255,255,1) 0,rgba(255,255,255,0.9) calc(var(--f)*0.12),rgba(255,255,255,0.72) calc(var(--f)*0.3),rgba(255,255,255,0.45) calc(var(--f)*0.55),rgba(255,255,255,0.2) calc(var(--f)*0.8),rgba(255,255,255,0) calc(var(--f)*1)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='900'%3E%3Cfilter id='f' x='0' y='0' width='100%' height='100%'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.003 .008' numOctaves='4' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 .25 0 0 0 0 .38 0 0 0 0 .32 0 0 0 .9 -.28'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23f)'/%3E%3C/svg%3E");background-size:100% 100%,100% 100%,cover;background-repeat:no-repeat;padding-top:48px!important;padding-bottom:52px!important}
+html.limpo #acoes h2,html.limpo #juros-tesouro h2,html.limpo #exterior h2{color:#14211C}
+html.limpo #acoes>.w>.cab .vt,html.limpo #exterior>.w>.cab .vt{color:#2D5A4C}
+html.limpo #noticias{margin-bottom:0}
+html.limpo #fiis .rola,html.limpo #acoes .rola{background:#fff;border:1px solid var(--fio);border-radius:14px;padding:4px 16px 8px}

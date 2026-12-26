@@ -159,7 +159,7 @@ def pagina(m):
 <link rel="stylesheet" href="../../materias.css?v=2">
 <style>
 {CSS}</style>
-<link rel="stylesheet" href="../../padrao.css?v=52">
+<link rel="stylesheet" href="../../padrao.css?v=53">
 <link rel="stylesheet" href="../../limpo.css?v=12">
 <script type="application/ld+json">{ld_txt}</script>
 </head>
@@ -180,7 +180,7 @@ def pagina(m):
 <div id="rodape"></div>
 <script src="../../dados.js"></script>
 <script>window.EU_CFG = {{ base: "../../", home: "index.html", app: "../../app/index.html", aviso: "Site em construção" }};</script>
-<script src="../../layout.js?v=27"></script>
+<script src="../../layout.js?v=28"></script>
 </body>
 </html>
 """
@@ -229,7 +229,7 @@ def main():
               "ativos": m.get("ativos", [])} for m in lista]
     (site / "materias_proprias.js").write_text("window.MATERIAS_PROPRIAS = " + json.dumps(itens, ensure_ascii=False, indent=1).replace("</", "<\\/") + ";\n", encoding="utf-8")
 
-    fixas = "".join(f"<url><loc>{DOMINIO}/{pg}</loc></url>" for pg in ["", "sobre.html", "perguntas.html", "calculadoras.html", "glossario.html", "mercado-hoje.html", "contato.html", "aviso-legal.html", "privacidade.html", "termos.html"])
+    fixas = "".join(f"<url><loc>{DOMINIO}/{pg}</loc></url>" for pg in ["", "sobre.html", "perguntas.html", "calculadoras.html", "glossario.html", "contato.html", "aviso-legal.html", "privacidade.html", "termos.html"])
     urls = fixas + "".join(f"<url><loc>{DOMINIO}/noticias/{m['slug']}/</loc><lastmod>{com_fuso(m.get('data_atualizacao') or m['data_publicacao']).date().isoformat()}</lastmod></url>" for m in lista)
     (site / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + urls + "</urlset>\n", encoding="utf-8")
     print(len(lista), "materias proprias geradas")

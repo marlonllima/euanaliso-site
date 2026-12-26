@@ -105,7 +105,7 @@
     ]],
     ["mais", "Mais", "moedas", [
       ["Moedas", lst("moedas/", [["Dólar","dolar"],["Euro","euro"],["Libra esterlina","libra"],["Yuan chinês","yuan"],["Franco suíço","franco-suico"]]).concat([["Todas as moedas","moedas"]])],
-      ["Outros mercados", [["Mercado","/mercado-hoje.html"],["Fundos de investimento","fundos"],["REITs","reits"],["Próximos IPOs","ipos"],["Notícias","noticias"]]]
+      ["Outros mercados", [["Mercado","/index.html#mercado"],["Fundos de investimento","fundos"],["REITs","reits"],["Próximos IPOs","ipos"],["Notícias","noticias"]]]
     ]]
   ];
   /* menu "Ferramentas": seis atalhos em cima e quatro colunas de listas embaixo */
@@ -140,7 +140,7 @@
      ["Acompanhar", [["Meu preço-alvo","preco-alvo",IF["preco-alvo"]],["Fatos relevantes","fatos-relevantes",IF["fatos-relevantes"]],["Agenda de resultados","agenda-resultados",IF["agenda-resultados"]],["Carteiras recomendadas","carteiras-recomendadas",IF["carteiras-recomendadas"],BREVE],["Próximos IPOs","ipos",IF.ipos,BREVE]]]],
     [["Listas prontas", [["Nunca tiveram prejuízo","acoes/rankings/nunca-tiveram-prejuizo",IM.trofeu],["Conta de Graham","acoes/rankings/mais-baratas-graham",IM.balanca],["Conta de Bazin","acoes/rankings/mais-baratas-bazin",IM.teto],["ROE alto com dividendos","acoes/rankings/buy-and-hold",IM.escudo],["Maior valor de mercado","acoes/rankings/maiores-valor-de-mercado",IM.barras],["Maiores lucros","acoes/rankings/maiores-lucros",IM.pilha],["Maiores receitas","acoes/rankings/maiores-receitas",IM.curva],["Small caps","small-caps",IF["small-caps"]],["Rankings de FIIs","fiis/rankings",IC.fiis]]]],
     [["Calculadoras", [["Juros compostos","calculadoras/juros-compostos",IM.curva],["Primeiro milhão","calculadoras/primeiro-milhao",IM.bandeira],["Reserva de emergência","calculadoras/reserva-emergencia",IM.escudo],["Viver de renda","calculadoras/viver-de-renda",IM.casa],["CDB ou LCI e LCA","calculadoras/cdb-lci",IF.conversor],["Preço teto","calculadoras/preco-teto",IM.teto],["Imposto de renda","calculadoras/imposto-de-renda",IM.recibo],["Todas as calculadoras","calculadoras",IM.grade]]]],
-    [["Mercado", [["Resumo do dia","/mercado-hoje.html",IM.grade],["Ibovespa","indices/ibov",IC.indices],["Dólar","moedas/dolar",IM.moeda],["Ouro","commodities/ouro",IM.ouro],["Selic","indices/selic",IM.pct],["CDI","indices/cdi",IM.barras],["IPCA","indices/ipca",IM.curva],["Maiores altas do dia","acoes/rankings/maiores-altas",IM.altas],["Tesouro Direto","tesouro-direto",IC["tesouro-direto"]]]]]
+    [["Mercado", [["Resumo do dia","/index.html#mercado",IM.grade],["Ibovespa","indices/ibov",IC.indices],["Dólar","moedas/dolar",IM.moeda],["Ouro","commodities/ouro",IM.ouro],["Selic","indices/selic",IM.pct],["CDI","indices/cdi",IM.barras],["IPCA","indices/ipca",IM.curva],["Maiores altas do dia","acoes/rankings/maiores-altas",IM.altas],["Tesouro Direto","tesouro-direto",IC["tesouro-direto"]]]]]
   ];
   var CART = [["carteira","Resumo"],["carteira/rentabilidade","Rentabilidade"],["carteira/patrimonio","Patrimônio"],["carteira/lancamentos","Lançamentos"],["carteira/proventos","Proventos"],["carteira/rebalanceamento","Rebalanceamento"],["carteira/metas","Metas"],["carteira/imposto-de-renda","Imposto de renda"],["carteira/integracao-b3","Integração B3"],["carteira/favoritos","Favoritos"]];
   function vai(r){ return r.charAt(0) === "/" ? B + r.slice(1) : ir(r); }
@@ -158,8 +158,8 @@
   }
   function grande(ativo, nome){
     var de = ativo || "ideias";
-    return '<div class="mg" data-g="' + (ativo || "mercado") + '">' + a(ativo ? ir(ativo) : B + "mercado-hoje.html", nome) + '<div class="mega mm' + (ativo ? " cl" : "") + '">' +
-      '<div class="lst">' + PAINEIS.map(function(p){ return a(p[2] ? ir(p[2]) : B + "mercado-hoje.html", seta(IC[p[0]]) + p[1], ' data-p="' + p[0] + '"' + (p[0] === de ? ' data-d="1" class="on"' : "")); }).join("") + '</div>' +
+    return '<div class="mg" data-g="' + (ativo || "mercado") + '">' + a(ativo ? ir(ativo) : HOME + "#mercado", nome) + '<div class="mega mm' + (ativo ? " cl" : "") + '">' +
+      '<div class="lst">' + PAINEIS.map(function(p){ return a(p[2] ? ir(p[2]) : HOME + "#mercado", seta(IC[p[0]]) + p[1], ' data-p="' + p[0] + '"' + (p[0] === de ? ' data-d="1" class="on"' : "")); }).join("") + '</div>' +
       PAINEIS.map(function(p){
         var on = p[0] === de ? " on" : "";
         if (!Array.isArray(p[3])) return '<div class="pn cls' + on + '" data-p="' + p[0] + '">' + painelClasse(p[3]) + '</div>';
@@ -188,9 +188,10 @@
       '<a href="' + ir("carteira") + '" role="menuitem">Minha carteira</a><button id="usr-sair" type="button" role="menuitem">Sair</button></div></div></div>';
   }
   var cta = USR ? contaMenu() : '<div class="cta"><a class="btn p" href="' + B + 'entrar.html">Entrar</a></div>';
-  var direita = APP === ""
-    ? '<form class="bsc" id="bsc"><input id="q" placeholder="Código ou nome" autocomplete="off" aria-label="Pesquisar ativo"></form>' + cta
-    : cta;
+  /* a busca fica no cabeçalho de todas as páginas; na área interna ela mesma resolve o ativo, nas demais abre a área interna já com a busca feita */
+  var direita = (APP === null ? "" :
+    '<form class="bsc" id="bsc" role="search"><input id="' + (APP === "" ? "q" : "qt") + '" type="text" enterkeyhint="search" placeholder="Buscar ativo" autocomplete="off" aria-label="Pesquisar ativo"></form>' +
+    '<button class="lupa" id="lupa" type="button" aria-label="Pesquisar ativo" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>') + cta;
   var topo =
     (C.aviso ? '<div class="proto" role="note">' + C.aviso + '</div>' : '') +
     '<header class="top"><div class="w nav">' +
@@ -208,7 +209,7 @@
   var rodape =
     '<footer><div class="w"><div class="cols">' +
       '<div><img src="' + B + 'assets/logo-escuro.svg?v=2" alt="euanaliso"><p style="max-width:300px;margin:0">Dados de mercado e ferramentas para quem investe por conta própria.</p></div>' +
-      '<div><h6>Mercado</h6>' + col([["Ações", classeF("acoes")], ["FIIs", classeF("fiis")], ["ETFs", classeF("etfs")], APP === null ? ["Resumo do mercado", B + "mercado-hoje.html"] : ["BDRs", ir("bdrs")]]) + '</div>' +
+      '<div><h6>Mercado</h6>' + col([["Ações", classeF("acoes")], ["FIIs", classeF("fiis")], ["ETFs", classeF("etfs")], APP === null ? ["Resumo do mercado", HOME + "#mercado"] : ["BDRs", ir("bdrs")]]) + '</div>' +
       '<div><h6>Ferramentas</h6>' + col(APP === null ? [["Calculadoras", B + "calculadoras.html"], ["Glossário", B + "glossario.html"], ["Comparar", HOME + "#comparar"], ["Ferramentas", HOME + "#ferramentas"], ["Notícias", HOME + "#noticias"]] : [["Comparador", ir("comparador")], ["Calculadoras", ir("calculadoras")], ["Agenda de dividendos", ir("agenda-dividendos")], ["Carteira", ir("carteira")]]) + '</div>' +
       '<div><h6>euanaliso</h6>' + col([["Sobre", B + "sobre.html"], ["Contato", B + "contato.html"], ["Perguntas frequentes", B + "perguntas.html"]]) + '</div>' +
       '</div><div class="legal">O euanaliso tem caráter informativo e educativo, com dados de mercado e de fontes públicas, como CVM, Banco Central e Tesouro Nacional. Não é recomendação de investimento.</div>' +
@@ -218,7 +219,30 @@
   var t = document.getElementById("topo"), r = document.getElementById("rodape");
   if (t) t.innerHTML = topo;
   /* a busca fecha depois de pesquisar */
-  if (document.getElementById("bsc")) document.getElementById("bsc").addEventListener("submit", function(){ setTimeout(function(){ document.getElementById("q").blur(); }, 0); });
+  var fbsc = document.getElementById("bsc"), qbsc = fbsc && fbsc.querySelector("input"), lupa = document.getElementById("lupa");
+  if (fbsc) fbsc.addEventListener("submit", function(e){
+    if (APP !== "") { e.preventDefault(); var v = qbsc.value.trim(); if (v) location.href = APP + "?busca=" + encodeURIComponent(v) + "#/"; return; }
+    setTimeout(function(){ qbsc.blur(); }, 0);
+  });
+  /* no celular a busca fica numa lupa que abre a barra logo abaixo do cabeçalho */
+  if (lupa) lupa.addEventListener("click", function(e){
+    e.stopPropagation(); var ab = t.querySelector("header.top").classList.toggle("bs-ab"); lupa.setAttribute("aria-expanded", ab ? "true" : "false"); if (ab) qbsc.focus();
+  });
+  if (lupa) document.addEventListener("click", function(e){ if (!e.target.closest("#bsc")) { t.querySelector("header.top").classList.remove("bs-ab"); lupa.setAttribute("aria-expanded", "false"); } });
+  /* estilo da busca do cabeçalho: campo sempre à vista no computador, lupa no celular */
+  (function(){
+    var s = document.createElement("style"), L = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23D7DEE3' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='m16 16 4.5 4.5'/%3E%3C/svg%3E\")";
+    s.textContent =
+      "html body header.top .lupa{display:none;width:40px;height:40px;flex:none;border-radius:10px;border:1px solid #38434B;background:#222A2F;color:#D7DEE3;cursor:pointer;padding:0;place-items:center}html body header.top .lupa svg{width:18px;height:18px}" +
+      "@media(min-width:1081px){html body header.top .bsc{display:block;position:relative;flex:none;width:150px;max-width:150px;height:40px}" +
+      "html body header.top .bsc input{position:static;display:block;width:100%;height:40px;padding:0 10px 0 36px;color:#fff;cursor:text;border-radius:10px;border:1px solid #38434B;background:#222A2F " + L + " 11px 50%/16px no-repeat;font:500 13.5px var(--f-texto,'Euanaliso Rounded',sans-serif);outline:0;transition:border-color .15s}" +
+      "html body header.top .bsc input::placeholder{color:#8FA0AA}html body header.top .bsc input:hover,html body header.top .bsc input:focus{border-color:#6FA68F;width:100%}}" +
+      "@media(min-width:1241px){html body header.top .bsc{width:190px;max-width:190px}}@media(min-width:1380px){html body header.top .bsc{width:230px;max-width:230px}}" +
+      "@media(max-width:1080px){html body header.top .lupa{display:grid}html body header.top .bsc{display:none;position:absolute;left:0;right:0;top:100%;max-width:none;width:auto;padding:10px 16px 12px;background:rgba(21,25,28,.99);border-bottom:1px solid #263038;z-index:70}" +
+      "html body header.top.bs-ab .bsc{display:block}html body header.top .bsc input{width:100%;height:44px;padding:0 12px 0 38px;border-radius:10px;border:1px solid #38434B;background:#222A2F " + L + " 12px 50%/16px no-repeat;color:#fff;font:500 16px var(--f-texto,'Euanaliso Rounded',sans-serif);outline:0}html body header.top .bsc input::placeholder{color:#8FA0AA}}" +
+      "@media(max-width:480px){html body header.top .nav{padding-left:24px;padding-right:24px;gap:10px}html body header.top .lupa{width:38px;height:38px}html body header.top .hamb{width:40px;height:40px;padding:0 10px}html body header.top .nav .cta .btn{padding:10px 12px}}";
+    document.head.appendChild(s);
+  })();
   if (r) r.innerHTML = rodape;
 
   /* menu da conta: abre no clique, fecha fora dele e sai pela conta.js */

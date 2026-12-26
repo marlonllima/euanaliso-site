@@ -289,9 +289,12 @@ header.top .avt{background:#3F7A66}
 /* prévia: página larga em todo o site (liga com ?largo=1) */
 html.largo{--w:1680px}
 html.largo header.top .w,html.largo #rodape .w,html.largo main.w,html.largo .main,html.largo .w{max-width:1680px}
+/* margens de 40px só em tela larga: no celular valem as do próprio bloco (16 a 24px) */
+@media(min-width:1280px){
 html.largo .main{padding-left:40px;padding-right:40px}
 html.largo header.top .w,html.largo #rodape .w,html.largo main.w{padding-left:40px;padding-right:40px}
 html.largo .w{padding-left:40px;padding-right:40px}
+}
 html.largo .fx{--meia:min(800px,50vw - 40px);--sai:0px}html.largo .abre{gap:80px}
 
 /* página larga: mercado em painel (gráfico à esquerda, mapa à direita, moedas embaixo) */

@@ -26,9 +26,10 @@
 <link rel="apple-touch-icon" href="assets/favicon.png">
 <link rel="stylesheet" href="site.css?v=2">
 <link rel="stylesheet" href="materias.css?v=2">
-<link rel="stylesheet" href="padrao.css?v=52">
+<link rel="stylesheet" href="padrao.css?v=53">
 <link rel="stylesheet" href="limpa.css?v=31">
 <link rel="stylesheet" href="mapa_mercado.css?v=3">
+<link rel="stylesheet" href="juros_tesouro.css?v=26">
 <link rel="stylesheet" href="limpo.css?v=12">
 </head>
 <body>
@@ -50,7 +51,6 @@
       <div class="cab"><div><h2 id="gt"></h2><p id="gs"></p></div><div class="seg" id="per"></div></div>
       <div class="cv" id="cv"></div>
     </div>
-    <div class="lis"><h3>Maiores Altas</h3><div id="altas"></div><h3>Maiores Baixas</h3><div id="baixas"></div></div>
   </div>
   <div class="set" id="setores"></div>
 </div>
@@ -67,28 +67,39 @@
 </div>
 
 <div class="tres solto">
-  <div><div class="cab"><h3>Moedas</h3></div><div id="moedas"></div></div>
-  <div><div class="cab"><h3>Criptomoedas</h3><a class="vt" href="app/index.html#/criptomoedas">Ver todas</a></div><div id="cripto"></div></div>
-  <div><div class="cab"><h3>Juros e Inflação</h3></div><div id="juros"></div></div>
+  <div id="mcbx"><div class="cab"><h3>Moedas e cripto</h3><div class="seg" id="mc_tab"><button type="button" class="on" data-k="moedas">Moedas</button><button type="button" data-k="cripto">Cripto</button></div></div><div id="moedas"></div><div id="cripto" hidden></div><a class="vt" id="mc_vt" href="app/index.html#/criptomoedas" hidden>Ver todas as criptomoedas</a></div>
+  <div id="altbx"><div class="cab"><h3>Altas e baixas</h3><div class="seg" id="ab_tab"><button type="button" class="on" data-k="altas">Altas</button><button type="button" data-k="baixas">Baixas</button></div></div><div id="altas"></div><div id="baixas" hidden></div></div>
+  <div id="etbx"><div class="cab"><h3>ETFs</h3><a class="vt" href="app/index.html#/etfs">Ver todos</a></div><div id="etfs"></div></div>
 </div></div></section>
 
 <section id="acoes"><div class="w"><div class="cab"><h2>Ações</h2><a class="vt" href="app/index.html#/acoes/rankings">Ver todos os rankings</a></div><div class="tres" id="rkacoes"></div><div class="rola"><table class="tb" id="tbacoes"></table></div></div></section>
 
-<section id="noticias" class="faixa"><div class="w"><div class="cab"><h2>Notícias em destaque</h2><a class="vt" href="app/index.html#/noticias">Ver todas as notícias</a></div><div id="destaque"></div></div></section>
+<section id="fiis"><div class="w"><div class="cab"><h2>Fundos Imobiliários</h2><div class="seg" id="fi_tab"><button type="button" class="on" data-k="fiis">FIIs</button><button type="button" data-k="fiagros">Fiagros</button></div><a class="vt" href="app/index.html#/fiis/rankings">Ver todos os rankings</a></div><div class="rola"><table class="tb" id="tbfiis"></table></div><div class="tres" id="rkfiis"></div></div></section>
 
-<section id="fiis"><div class="w"><div class="cab"><h2>Fundos Imobiliários</h2><a class="vt" href="app/index.html#/fiis/rankings">Ver todos os rankings</a></div><div class="rola"><table class="tb" id="tbfiis"></table></div><div class="tres" id="rkfiis"></div></div></section>
+<section id="juros-tesouro"><div class="w">
+  <div class="cab"><h2>Juros, inflação e Tesouro</h2></div>
+  <div class="jt-num" id="jt-num"></div>
+  <div class="jt-tres">
+    <div class="card"><h3>Taxa Selic</h3><div class="jt-graf" id="jt-graf"></div>
+      <details><summary>Ver em tabela</summary><div class="rola"><table class="tb" id="jt-tselic"></table></div></details></div>
+    <div class="card"><h3>Inflação mês a mês</h3><div class="jt-graf" id="jt-ipca"></div></div>
+    <div class="card"><div class="jt-ch"><h3>Curva de juros do Tesouro</h3><div class="jt-filtros jt-cb" id="jt-cb"></div></div><div class="jt-graf" id="jt-curva"></div></div>
+  </div>
+  <div class="jt-duas">
+    <div class="card"><h3>Tesouro Direto</h3><div class="jt-filtros" id="jt-filtros"></div><div class="rola jt-tt"><table class="tb" id="jt-tesouro"></table></div><p class="jt-nota" id="jt-nota"></p></div>
+    <div class="jt-col">
+      <div class="card"><h3>Destaques do Tesouro hoje</h3><div id="jt-melhores"></div></div>
+      <div class="card"><h3>Quanto rende em 12 meses</h3><label class="jt-val">Valor investido <input id="jt-val" type="text" inputmode="decimal" value="10.000,00" aria-label="Valor investido em reais"></label><div id="jt-sim"></div><p class="jt-nota">Taxas de hoje mantidas por 12 meses, antes de imposto de renda e de taxas. Simulação, não promessa de rendimento.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="noticias" class="faixa"><div class="w"><div class="cab"><h2>Notícias em destaque</h2><a class="vt" href="app/index.html#/noticias">Ver todas as notícias</a></div><div id="destaque"></div></div></section>
 
 <section id="termometro"><div class="w"><div class="ter">
   <div class="pon"><h2>Termômetro do mercado</h2><div id="ponteiro"></div></div>
   <div class="tri"><h3>Ações acima da média de 200 dias</h3><div id="tribar"></div></div>
   <div class="his"><h3>Ibovespa em 12 meses</h3><div id="tlinha"></div></div>
-</div></div></section>
-
-<section id="renda"><div class="w"><div class="painel4">
-  <div><h2>Próximos Dividendos</h2><div id="agenda"></div><a class="vt" href="app/index.html#/agenda-dividendos">Ver a agenda</a></div>
-  <div><h2>Tesouro Direto</h2><div id="tesouro"></div><a class="vt" href="app/index.html#/tesouro-direto">Ver todos os títulos</a></div>
-  <div><h2>ETFs</h2><div id="etfs"></div><a class="vt" href="app/index.html#/etfs">Ver todos os ETFs</a></div>
-  <div><h2>Fiagros</h2><div id="fiagros"></div><a class="vt" href="app/index.html#/fiis/tipos/fiagros">Ver todos os Fiagros</a></div>
 </div></div></section>
 
 <section id="exterior"><div class="w"><div class="cab"><h2>No Exterior</h2><a class="vt" href="app/index.html#/stocks">Ver todas as Stocks</a></div><div class="tres seis" id="exte"></div></div></section>
@@ -118,7 +129,7 @@
 <script src="eua/topo.js"></script>
 <script src="dados.js"></script>
 <script src="app/brapi_liga.js"></script>
-<script src="brapi_home.js?v=14"></script>
+<script src="brapi_home.js?v=17"></script>
 <script src="materias_proprias.js"></script>
 <script src="materias_proprias_ui.js?v=1"></script>
 <script src="noticias.js"></script>
@@ -128,10 +139,13 @@
 <script src="publicos.js"></script>
 <script src="mercado_tela_dados.js"></script>
 <script>window.EU_AVISO = "Site em construção · alguns números ainda são <b>exemplo</b>";</script>
-<script src="layout.js?v=27"></script>
+<script src="layout.js?v=28"></script>
 <script src="magia.js?v=13"></script>
-<script src="limpa.js?v=25"></script>
+<script src="extras.js"></script>
+<script src="limpa.js?v=34"></script>
+<script src="altas_baixas.js?v=2"></script>
 <script src="mapa_mercado.js?v=1"></script>
+<script src="juros_tesouro.js?v=4"></script>
 <script>
 /* quem já entrou vê o atalho para a própria carteira no lugar do convite */
 (function(){ try {

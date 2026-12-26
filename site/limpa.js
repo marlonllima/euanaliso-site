@@ -102,38 +102,38 @@
   var rz; addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(grafico, 120); });
 
   /* listas abertas */
-  function poe(id, l) { $(id).innerHTML = l.map(li).join(""); }
+  function poe(id, l) { var el = $(id); if (el) el.innerHTML = l.map(li).join(""); }
   function tris(r) { return r.map(function (q) { return "<div><h3>" + q[0] + "</h3>" + q[1].map(function (x) { return li({ t: x[0], s: x[1], v: x[2] }); }).join("") + "</div>"; }).join(""); }
   function preco(k, t, c) { var o = (B[k] || {})[t] || {}; return { t: t, s: c, v: o.p ? "R$ " + n(o.p, 2) : "—", d: o.d }; }
   var AT = H.acoes || A, ac = Object.keys(AT).filter(function (t) { return AT[t].p && typeof AT[t].d === "number"; }).map(function (t) { return { t: t, v: "R$ " + n(AT[t].p, 2), d: AT[t].d }; }).sort(function (a, b) { return b.d - a.d; });
-  var NC = { BTC: "Bitcoin", ETH: "Ethereum", SOL: "Solana", XRP: "XRP", BNB: "BNB" };
-  poe("altas", ac.filter(function (a) { return a.d > 0; }).slice(0, 5));
-  poe("baixas", ac.filter(function (a) { return a.d < 0; }).reverse().slice(0, 5));
+  var NC = { BTC: "Bitcoin", ETH: "Ethereum", SOL: "Solana", XRP: "XRP", BNB: "BNB", ADA: "Cardano", DOGE: "Dogecoin" };
+  poe("altas", ac.filter(function (a) { return a.d > 0; }).slice(0, 7));
+  poe("baixas", ac.filter(function (a) { return a.d < 0; }).reverse().slice(0, 7));
   /* índices setoriais oficiais da B3, com a variação do dia que a brapi traz para cada um */
   function setores() {
     return [["Consumo", "icon", "ICON"], ["Energia", "ieex", "IEEX"], ["Materiais", "imat", "IMAT"], ["Industrial", "indx", "INDX"], ["Financeiro", "ifnc", "IFNC"], ["Imobiliário", "imob", "IMOB"], ["Util. Púb.", "util", "UTIL"]]
       .map(function (x) { return { n: x[0] + " (" + x[2] + ")", d: G[x[1]] && typeof G[x[1]].d === "number" ? G[x[1]].d : null }; });
   }
   $("setores").innerHTML = setores().map(function (x) { return "<div><span>" + x.n + '</span><b class="' + cor(x.d) + '">' + pc(x.d) + "</b></div>"; }).join("");
-  poe("moedas", [["Dólar", "dolar", "$"], ["Euro", "euro", "€"], ["Libra", "libra", "£"], ["Franco suíço", "franco-suico", "Fr"], ["Dólar canadense", "dolar-canadense", "C$"]].filter(function (m) { return G[m[1]]; }).map(function (m) { return { i: m[2], n: m[0], v: "R$ " + n(G[m[1]].v, 2), d: G[m[1]].d }; }));
+  poe("moedas", [["Dólar", "dolar", "$"], ["Euro", "euro", "€"], ["Libra", "libra", "£"], ["Franco suíço", "franco-suico", "Fr"], ["Dólar canadense", "dolar-canadense", "C$"], ["Dólar australiano", "dolar-australiano", "A$"]].filter(function (m) { return G[m[1]]; }).map(function (m) { return { i: m[2], n: m[0], v: "R$ " + n(G[m[1]].v, 2), d: G[m[1]].d }; }).concat(window.EU_EXTRA && EU_EXTRA.yuan && EU_EXTRA.yuan.v ? [{ i: "¥", n: "Yuan chinês", v: "R$ " + n(EU_EXTRA.yuan.v, 2), d: EU_EXTRA.yuan.d }] : []));
   if ($("cripto")) poe("cripto", Object.keys(NC).filter(function (k) { return B.criptomoedas[k] && B.criptomoedas[k].p; }).map(function (k) { var c = B.criptomoedas[k]; return { t: k, n: NC[k], v: "R$ " + n(c.p, c.p < 1000 ? 2 : 0), d: c.d }; }));
   /* mesmo desenho das colunas vizinhas: símbolo, nome, valor e, no lugar da variação, o prazo. Juro real é a mesma conta da tela Mercado */
   var IT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>';
   poe("juros", [{ i: "%", n: "Selic", v: n(P.selic.v, 2) + "%", u: "ao ano" }, { i: "%", n: "CDI", v: n(P.cdi.v, 2) + "%", u: "ao ano" }, { i: "%", n: "Selic acima da inflação", v: n(((1 + P.selic.v / 100) / (1 + P.ipca.doze / 100) - 1) * 100, 2) + "%", u: "ao ano" }, { i: IT, n: "IPCA de " + P.ipca.ref, v: n(P.ipca.mes, 2) + "%", u: "no mês" }, { i: IT, n: "IPCA acumulado", v: n(P.ipca.doze, 2) + "%", u: "12 meses" }]);
   $("rkacoes").innerHTML = tris(H.rank.acoes);
   $("rkfiis").innerHTML = tris(H.rank.fiis);
-  poe("etfs", ["IVVB11", "BOVA11", "GOLD11", "NASD11", "DIVO11"].map(function (x) { return preco("etfs", x); }));
-  poe("fiagros", H.fiagros.map(function (x) { return { t: x[0], s: "DY " + x[1], v: ((B.fiis || {})[x[0]] || {}).p ? "R$ " + n(B.fiis[x[0]].p, 2) : "—" }; }));
+  var NE = { IVVB11: "S&P 500", BOVA11: "Ibov", NASD11: "Nasdaq", GOLD11: "Ouro", DIVO11: "Divid.", SMAL11: "Small", HASH11: "Cripto" };
+  poe("etfs", Object.keys(NE).filter(function (x) { return (B.etfs || {})[x] && B.etfs[x].p; }).map(function (x) { return preco("etfs", x, NE[x]); }));
   /* tela larga: mais duas listas, com dados da lista da B3 (BDRs que mais subiram em 12 meses e ETFs com maior rendimento) */
   function maisExterior() {
     var L = window.EU_B3; if (!L) return [];
     function linhas(k) { var c = L.cols[k]; return L[k].map(function (v) { var o = {}; c.forEach(function (q, i) { o[q] = v[i]; }); return o; }); }
     var pt = function (v) { return (v > 0 ? "+" : "") + n(v, 1) + "%"; };
-    var bd = linhas("bdrs").filter(function (o) { return o.liq > 5 && o.a != null && o.p > 1; }).sort(function (a, b) { return b.a - a.a; }).slice(0, 5).map(function (o) { return [o.t, o.n.replace(/ (ON|PN|DRN?)$/, ""), pt(o.a)]; });
-    var et = linhas("etfs").filter(function (o) { return o.liq > 1 && o.dy > 0 && o.dy < 40; }).sort(function (a, b) { return b.dy - a.dy; }).slice(0, 5).map(function (o) { return [o.t, o.n, n(o.dy, 2) + "%"]; });
+    var bd = linhas("bdrs").filter(function (o) { return o.liq > 5 && o.a != null && o.p > 1; }).sort(function (a, b) { return b.a - a.a; }).slice(0, 7).map(function (o) { return [o.t, o.n.replace(/ (ON|PN|DRN?)$/, ""), pt(o.a)]; });
+    var et = linhas("etfs").filter(function (o) { return o.liq > 1 && o.dy > 0 && o.dy < 40; }).sort(function (a, b) { return b.dy - a.dy; }).slice(0, 7).map(function (o) { return [o.t, o.n, n(o.dy, 2) + "%"]; });
     return [["BDRs com maior alta em 12 meses", bd], ["ETFs da B3 com maior dividend yield", et]];
   }
-  $("exte").innerHTML = tris(H.rank.ext.concat([["ETFs", H.etfsFora], ["BDRs", H.bdrs]]).concat(maisExterior())) + "<div><h3>Commodities, variação em 12 meses</h3>" + H.commod.slice(0, 5).map(function (c) { return li({ i: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9"/></svg>', n: c[0], v: c[1], d: c[2] }); }).join("") + "</div>";
+  $("exte").innerHTML = tris(H.rank.ext.map(function (q) { return [q[0], q[1].slice(0, 7)]; }).concat([["ETFs", H.etfsFora], ["BDRs", H.bdrs]]).concat(maisExterior())) + "<div><h3>Commodities, variação em 12 meses</h3>" + H.commod.slice(0, 7).map(function (c) { return li({ i: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9"/></svg>', n: c[0], v: c[1], d: c[2] }); }).join("") + "</div>";
 
   window.EU_LISTA = { li: li, poe: poe, tris: tris, preco: preco, link: link, reais: reais, n: n, pc: pc, cor: cor };
 
@@ -231,28 +231,27 @@
   tabela("tbfiis", "fiis", ["Ativo", "Preço", "Dia", "DY 12m", "~Último rend.", "~DY 5 anos", "P/VP", "~Patrimônio", "Liquidez", "12 meses", "Segmento"], lista("fiis"));
 
   $("destaque").innerHTML = EU_NEWS.destaque("app/index.html#/noticias/", true);
-  $("agenda").innerHTML = H.agenda.slice(0, 5).map(function (d) { return li({ t: d[0], s: d[3], v: "R$ " + d[4] }); }).join("");
-  var TT = [["Tesouro Selic", "2031", "Selic + "], ["Tesouro Prefixado", "2032", ""], ["Tesouro IPCA+", "2035", "IPCA + "], ["Tesouro IPCA+", "2045", "IPCA + "], ["Tesouro Renda+ Aposentadoria Extra", "2049", "IPCA + "]];
-  $("tesouro").innerHTML = TT.map(function (q) { var t = P.tesouro.titulos.filter(function (t) { return t.tipo === q[0] && t.venc.slice(6) === q[1]; })[0]; return t ? li({ n: q[0].replace(" Aposentadoria Extra", "") + " " + q[1], v: q[2] + n(t.compra, 2) + "%" }) : ""; }).join("");
   $("ferr").innerHTML = [["Carteira", "Contra CDI e Ibovespa", "M4 19V5M4 19h16M8 15l4-5 3 3 5-7", "carteira"], ["Rankings de Ações", "Por qualquer indicador", "M6 20V10M12 20V4M18 20v-7", "acoes/rankings"], ["Rankings de FIIs", "Papel, tijolo e fundos", "M4 21V7l8-4 8 4v14M9 21v-6h6v6", "fiis/rankings"], ["Rastreador", "Filtre os papéis", "M4 6h16M7 12h10M10 18h4", "rastreador"],
     ["Comparador", "Ativos lado a lado", "M8 4v16M16 4v16M3 9h10M11 15h10", "comparador"], ["Agenda de Dividendos", "Quem paga e quando", "M3 7h18v13H3zM3 11h18M8 4v5M16 4v5", "agenda-dividendos"], ["Opções e Estruturas", "Em breve", "M3 17l5-6 4 4 4-8 5 6", null], ["DARF e Imposto", "Apuração mensal", "M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6", "carteira/imposto-de-renda"]]
     .map(function (f) { var t = f[3] ? "a" : "div"; return "<" + t + (f[3] ? ' href="app/index.html#/' + f[3] + '"' : "") + '><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + f[2] + '"/></svg><span>' + f[0] + "<small>" + f[1] + "</small></span></" + t + ">"; }).join("");
 
-  /* dividendos, Tesouro, ETFs e Fiagros: mesma linha dupla nas quatro colunas (nome e apoio à esquerda, número e apoio à direita) */
-  if ($("renda")) (function () {
-    var hoje = new Date(Date.now() - 108e5).toISOString().slice(0, 10), m = {}, visto = {};
-    function du(o) {
-      var h = o.h || (o.t && link(o.t)), tag = h ? "a" : "div";
-      return "<" + tag + ' class="du"' + (h ? ' href="' + h + '"' : "") + ">" + (o.t ? logo(o.t, "p") : '<i class="tes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10l8-6 8 6M6 10v8M12 10v8M18 10v8M4 20h16"/></svg></i>') +
-        "<span><b>" + (o.n || o.t) + "</b><small>" + o.s + '</small></span><span class="r"><b>' + o.v + "</b><small" + (o.c ? ' class="' + o.c + '"' : "") + ">" + o.x + "</small></span></" + tag + ">";
+  /* aba Fiagros da tabela de FIIs */
+  (function () {
+    var tf = $("fi_tab"); if (!tf) return;
+    var colF = ["Ativo", "Preço", "Dia", "DY 12m", "~Último rend.", "~DY 5 anos", "P/VP", "~Patrimônio", "Liquidez", "12 meses", "Segmento"];
+    function fiagros() {
+      var L = window.EU_B3; if (!L) return [];
+      var c = L.cols.fiis;
+      return L.fiis.map(function (v) { var o = {}; c.forEach(function (k, i) { o[k] = v[i]; }); return o; })
+        .filter(function (o) { return /Agroneg/.test(o.s) && o.p > 1 && o.liq > .3 && o.dy > 0; })
+        .sort(function (a, b) { return (b.patr || 0) - (a.patr || 0) || b.liq - a.liq; }).slice(0, 10)
+        .map(function (o) { return { t: o.t, n: o.n, p: o.p, c: o.d, dy: o.dy, pvp: o.pvp, s: o.s }; });
     }
-    ["ativos", "fiis"].forEach(function (g) { Object.keys(B[g]).forEach(function (t) { (B[g][t].prov || []).forEach(function (p) { if (p[2] > hoje) { var k = p[2] + t; m[k] = m[k] || { t: t, dia: p[2], v: 0, x: g === "fiis" ? "por cota" : "por ação" }; m[k].v += p[3]; } }); }); });
-    $("agenda").innerHTML = Object.keys(m).sort().map(function (k) { return m[k]; }).filter(function (x) { return visto[x.t] ? false : (visto[x.t] = 1); }).slice(0, 4).map(function (x) { return du({ t: x.t, s: "Paga em " + x.dia.slice(8) + "/" + x.dia.slice(5, 7), v: "R$ " + reais(x.v), x: x.x }); }).join("");
-    $("tesouro").innerHTML = TT.slice(0, 4).map(function (q) { var t = P.tesouro.titulos.filter(function (t) { return t.tipo === q[0] && t.venc.slice(6) === q[1]; })[0]; return t ? du({ n: q[0].replace("Tesouro ", "") + " " + q[1], s: "Vence " + MES[+t.venc.slice(3, 5) - 1] + "/" + t.venc.slice(6), v: q[2] + n(t.compra, 2) + "%", x: "ao ano", h: "app/index.html#/tesouro-direto" }) : ""; }).join("");
-    $("etfs").innerHTML = [["IVVB11", "S&amp;P 500"], ["BOVA11", "Ibovespa"], ["NASD11", "Nasdaq 100"], ["GOLD11", "Ouro"]].map(function (e) { var o = B.etfs[e[0]]; return du({ t: e[0], s: e[1], v: "R$ " + n(o.p, 2), x: pc(o.d), c: cor(o.d) }); }).join("");
-    var FG = { KNCA11: "Kinea", RURA11: "Itaú Asset", VGIA11: "Valora", SNAG11: "Suno", XPCA11: "XP" };
-    $("fiagros").innerHTML = H.fiagros.map(function (f) { var o = B.fiis[f[0]]; return du({ t: f[0], s: FG[f[0]], v: "R$ " + n(o.p, 2), x: "DY " + f[1] }); }).join("");
-    var kn = document.querySelector('#fiagros a[href$="/knca11"]'); if (kn) kn.removeAttribute("href"); /* ficha ainda não existe na área interna */
+    tf.addEventListener("click", function (e) {
+      var k = e.target.getAttribute && e.target.getAttribute("data-k"); if (!k) return;
+      [].forEach.call(tf.children, function (x) { x.classList.toggle("on", x === e.target); });
+      tabela("tbfiis", "fiis", colF, k === "fiagros" ? fiagros() : lista("fiis"));
+    });
   })();
 
   /* busca: ao clicar, aparecem os mais buscados; ao digitar, os resultados */

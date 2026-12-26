@@ -56,7 +56,7 @@
 
   function topo(obj, valor, sinal, formato) {
     return Object.keys(obj).filter(function (t) { return vivo(obj[t]) && valor(obj[t]) != null && isFinite(valor(obj[t])); })
-      .sort(function (a, b) { return sinal * (valor(obj[a]) - valor(obj[b])); }).slice(0, 5)
+      .sort(function (a, b) { return sinal * (valor(obj[a]) - valor(obj[b])); }).slice(0, 7)
       .map(function (t) { return [t, nomeDe(t), formato(valor(obj[t]))]; });
   }
   var porDy = function (o) { return o.dy > 0 ? o.dy : null; };
@@ -70,12 +70,12 @@
     E.l.forEach(function (v) { ONDE[v[0]] = [v[i.reit] ? "reits" : "stocks", v[i.n]]; LG[v[0]] = v[i.logo] || ""; });
   };
   H.rank = {
-    acoes: [["Maior Valor de Mercado", topo(empresas(AT), function (o) { return o.vm; }, -1, function (v) { return grande(v, "R$"); })],
-            ["Maior Dividend Yield", topo(AT, porDy, -1, dyTxt)],
+    acoes: [["Maior Dividend Yield", topo(AT, porDy, -1, dyTxt)],
+            ["Maior Valor de Mercado", topo(empresas(AT), function (o) { return o.vm; }, -1, function (v) { return grande(v, "R$"); })],
             ["Maiores Receitas", topo(empresas(AT), receita, -1, function (v) { return grande(v, "R$"); })],
             ["Maior Alta em 12 meses", topo(empresas(AT), function (o) { return o.vm >= 2 && typeof o.a === "number" ? o.a : null; }, -1, pctS)]],
-    fiis: [["Maior Patrimônio", topo(FT, function (o) { return o.patr; }, -1, function (v) { return grande(v, "R$"); })],
-           ["Maior Dividend Yield", topo(FT, porDy, -1, dyTxt)],
+    fiis: [["Maior Dividend Yield", topo(FT, porDy, -1, dyTxt)],
+           ["Maior Patrimônio", topo(FT, function (o) { return o.patr; }, -1, function (v) { return grande(v, "R$"); })],
            ["Menor P/VP", topo(FT, function (o) { return o.pvp > 0 ? o.pvp : null; }, 1, function (v) { return n(v, 2); })],
            ["Maior Alta em 12 meses", topo(FT, function (o) { return o.liq >= 2 && typeof o.a === "number" ? o.a : null; }, -1, pctS)]],
     ext: TE ? [["Maior Valor de Mercado", quadroEUA("vm", function (v) { return grande(v, "US$"); })], ["Maior Alta em 12 meses", quadroEUA("a", pctS)], ["Maior Dividend Yield", quadroEUA("dy", dyTxt)]] : [["Maior Valor de Mercado", topo(S, function (o) { return o.vm; }, -1, function (v) { return grande(v, "US$"); })],
@@ -106,10 +106,13 @@
     .filter(function (c) { return G[c[1]]; }).map(function (c) { var g = G[c[1]]; return [c[0], c[2] + " " + n(g.v, 2), g.a]; });
   H.fiagros = ["KNCA11", "RURA11", "VGIA11", "SNAG11", "XPCA11"].filter(function (t) { return vivo(FI[t]) && FI[t].dy > 0; }).slice(0, 4)
     .map(function (t) { return [t, n(FI[t].dy, 1) + "%"]; });
-  H.etfsFora = ["VOO", "QQQ", "VT", "SCHD", "BND"].filter(function (t) { return E[t]; })
-    .map(function (t) { var nm = { VOO: "Vanguard S&P 500", QQQ: "Invesco Nasdaq 100", VT: "Vanguard Total World", SCHD: "Schwab Dividendos", BND: "Vanguard Renda Fixa" }[t]; return [t, nm, "US$ " + n(E[t].p, 2)]; });
-  H.bdrs = ["AAPL34", "MSFT34", "NVDC34", "AMZO34", "GOGL34"].filter(function (t) { return BD[t]; })
-    .map(function (t) { var de = { AAPL34: "Apple", MSFT34: "Microsoft", NVDC34: "Nvidia", AMZO34: "Amazon", GOGL34: "Alphabet" }[t]; return [t, de, "R$ " + n(BD[t].p, 2)]; });
+  /* VTI e VNQ não vêm em mercado.js: o preço deles é o da lista de ETFs de fora */
+  var deFora = {}; if (window.EU_FORA) window.EU_FORA.etfs.forEach(function (v) { deFora[v[0]] = { p: v[window.EU_FORA.cols.indexOf("p")] }; });
+  var precoFora = function (t) { return E[t] || deFora[t]; };
+  H.etfsFora = ["VOO", "QQQ", "VT", "SCHD", "BND", "VTI", "VNQ"].filter(function (t) { return precoFora(t) && precoFora(t).p; })
+    .map(function (t) { var nm = { VOO: "Vanguard S&P 500", QQQ: "Invesco Nasdaq 100", VT: "Vanguard Total World", SCHD: "Schwab Dividendos", BND: "Vanguard Renda Fixa", VTI: "Vanguard Bolsa EUA", VNQ: "Vanguard Imóveis EUA" }[t]; return [t, nm, "US$ " + n(precoFora(t).p, 2)]; });
+  H.bdrs = ["AAPL34", "MSFT34", "NVDC34", "AMZO34", "GOGL34", "M1TA34", "TSLA34"].filter(function (t) { return BD[t]; })
+    .map(function (t) { var de = { AAPL34: "Apple", MSFT34: "Microsoft", NVDC34: "Nvidia", AMZO34: "Amazon", GOGL34: "Alphabet", M1TA34: "Meta", TSLA34: "Tesla" }[t]; return [t, de, "R$ " + n(BD[t].p, 2)]; });
 
   /* próximos pagamentos: o mais próximo de cada papel depois de hoje, quatro ações e três fundos, na ordem em que caem */
   var porData = function (a, b) { return a[1][2] < b[1][2] ? -1 : a[1][2] > b[1][2] ? 1 : 0; };
