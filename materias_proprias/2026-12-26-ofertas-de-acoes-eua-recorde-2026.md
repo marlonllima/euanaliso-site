@@ -8,7 +8,7 @@ categoria: Internacional
 ativos: [ANTH34, SKHY34]
 foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-26-ofertas-de-acoes-eua-recorde-2026.jpg
 foto_credito: NASA Headquarters / NASA/Emma Howells / Wikimedia Commons, Public domain
-foto_alt: Fachada da Nasdaq na Times Square, em Nova York
+foto_alt: NASA Mars Perseverance on Nasdaq MarketSite (NHQ202102180118)
 foto_busca: Nasdaq MarketSite | Nasdaq Times Square | SpaceX Falcon 9 launch
 ---
 ## Em resumo
