@@ -1,7 +1,13 @@
-/* coletado pela brapi.dev em 2026-12-27T11:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-27T12:40-03:00 */
 window.NOTICIAS = [
  {
-  "t": "STF deve analisar em fevereiro e março investigações sobre ministros no caso Master",
+  "t": "PGFN perdoa dívidas previdenciárias de MEIs vencidas até outubro de 2026",
+  "link": "https://forbes.com.br/forbes-money/2026/12/meis-terao-dividas-previdenciarias-canceladas-a-partir-de-2027-veja-quem-tem-direito/",
+  "quando": "27/12 11:55",
+  "fonte": "Forbes Brasil"
+ },
+ {
+  "t": "Fachin marca para março análise sobre investigação de ministros do STF",
   "link": "https://www.moneytimes.com.br/caso-master-fachin-diz-nao-defender-indefensavel-e-admite-ferimentos-pessoais/",
   "quando": "27/12 11:17",
   "fonte": "Money Times"
@@ -23,12 +29,6 @@ window.NOTICIAS = [
   "link": "https://www.moneytimes.com.br/retrospectiva-2026-ano-em-que-certezas-acabaram-primeiro-rsgp/",
   "quando": "27/12 08:00",
   "fonte": "Money Times"
- },
- {
-  "t": "B3 fecha na quinta e na sexta; dívida de 83,7% do PIB pauta semana",
-  "link": "https://valor.globo.com/financas/noticia/2026/12/27/agenda-de-mercados-ata-do-fed-e-dados-fiscais-do-brasil-marcam-ultima-semana-do-ano.ghtml",
-  "quando": "27/12 07:55",
-  "fonte": "Valor Econômico"
  },
  {
   "t": "Lula assume quarto mandato com dívida bruta em 83,7% do PIB",
