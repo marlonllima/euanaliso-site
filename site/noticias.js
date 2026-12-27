@@ -1,5 +1,11 @@
-/* coletado pela brapi.dev em 2026-12-27T13:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-27T14:40-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "Investimento no Brasil cai para 16,8% do PIB no 3º trimestre de 2026",
+  "link": "https://www.estadao.com.br/economia/taxa-investimento-pib-presidente-lula/",
+  "quando": "27/12 14:00",
+  "fonte": "Estadão"
+ },
  {
   "t": "Pequim encerra apurações contra EUA sem revelar teor das decisões",
   "link": "https://valor.globo.com/mundo/noticia/2026/12/27/china-conclui-investigaes-sobre-barreiras-comerciais-dos-eua-mas-no-divulga-concluses.ghtml",
@@ -64,12 +70,6 @@ window.NOTICIAS = [
   "t": "Só 10% dos bancos orquestram agentes de IA em toda a operação, aponta Capgemini",
   "link": "https://valor.globo.com/financas/noticia/2026/12/26/bancos-avanam-no-uso-de-ia-agntica-mas-esbarram-em-desafios-para-ganhar-escala-aponta-capgemini.ghtml",
   "quando": "26/12 12:26",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "Morgan Stanley vê real barato e projeta dólar a R$ 5,25 na mínima de 2027",
-  "link": "https://valor.globo.com/financas/noticia/2026/12/26/morgan-stanley-aposta-no-real-em-2027-mas-alerta-para-fragilidade-fiscal.ghtml",
-  "quando": "26/12 10:03",
   "fonte": "Valor Econômico"
  }
 ];
