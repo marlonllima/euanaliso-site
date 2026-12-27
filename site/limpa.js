@@ -14,7 +14,7 @@
   /* uma linha só para todas as listas da página */
   function li(o) {
     var h = o.h || (o.t && link(o.t)), tag = h ? "a" : "div";
-    return "<" + tag + ' class="li"' + (h ? ' href="' + h + '"' : "") + ">" + (o.t ? logo(o.t, "p") : o.i ? '<i class="sim">' + o.i + "</i>" : "") + '<span class="n">' + (o.n || o.t) + (o.s ? "<small>" + o.s + "</small>" : "") + "</span>" +
+    return "<" + tag + ' class="li"' + (h ? ' href="' + h + '"' : "") + ">" + (o.t ? logo(o.t, "p") : o.i ? '<i class="sim">' + o.i + "</i>" : "") + '<span class="n">' + (o.t && o.s ? '<b class="tk">' + (o.n || o.t) + "</b>" : (o.n || o.t)) + (o.s ? "<small>" + o.s + "</small>" : "") + "</span>" +
       (o.v ? '<span class="v">' + o.v + "</span>" : "") + (o.u ? '<span class="d mu">' + o.u + "</span>" : o.d === undefined ? "" : '<span class="d ' + cor(o.d) + '">' + pc(o.d) + "</span>") + "</" + tag + ">";
   }
   function abas(id, itens, faz, ini) {
@@ -191,7 +191,7 @@
   }
   function tabela(id, k, cols, l) {
     $(id).innerHTML = "<tr>" + cols.map(function (c) { return c.charAt(0) === "~" ? '<th class="ex">' + c.slice(1) + "</th>" : "<th>" + c + "</th>"; }).join("") + "</tr>" + l.map(function (a) {
-      var h = link(a.t), r = '<tr><td><span class="at">' + logo(a.t, "p") + (h ? '<a href="' + h + '">' + a.t + "</a>" : a.t) + '<small class="op">' + a.n + "</small></span></td><td>" + (a.p ? "R$ " + n(a.p, 2) : "—") + '</td><td class="' + cor(a.c) + '">' + pc(a.c) + "</td><td>" + (a.dy == null ? "—" : n(a.dy, 2) + "%") + "</td>";
+      var h = link(a.t), r = '<tr><td><span class="at">' + logo(a.t, "p") + '<b class="tk">' + (h ? '<a href="' + h + '">' + a.t + "</a>" : a.t) + '</b><small class="op">' + a.n + "</small></span></td><td>" + (a.p ? "R$ " + n(a.p, 2) : "—") + '</td><td class="' + cor(a.c) + '">' + pc(a.c) + "</td><td>" + (a.dy == null ? "—" : n(a.dy, 2) + "%") + "</td>";
       if (k === "acoes") {
         var x = linhaB3(a.t), x1 = function (v, c) { return v == null ? "—" : n(v, c); };
         return r + "<td>" + n(a.pl, 1) + "</td><td>" + n(a.pvp, 1) + "</td><td>" + (a.roe == null ? "—" : n(a.roe, 1) + "%") + "</td>" +

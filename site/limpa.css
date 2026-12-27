@@ -99,6 +99,15 @@ section.fx{position:relative}
 a.li:hover .n{color:var(--musgo)}
 .li .n{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .li .n small{color:var(--stone);font-weight:500;font-size:12px;margin-left:6px}
+/* o nome do ativo começa sempre no mesmo ponto, um pouco afastado do código: listas e tabelas (26/12/2026) */
+.li{container-type:inline-size}
+.li .n .tk{display:inline-block;min-width:clamp(50px,calc(70cqw - 141px),62px);font-weight:600}
+.li .n .tk+small{margin-left:4px}
+.tb .at .tk{min-width:57px;font-weight:inherit}
+/* em quadro estreito a coluna encolhe e a letra do nome diminui um pouco, para não cortar */
+@container (max-width:270px){.li .n .tk+small{font-size:11px;margin-left:2px}}
+@media(max-width:700px){.tb .at .tk{min-width:0}}
+
 .li .v{color:var(--ink2);font-weight:500;white-space:nowrap}
 .li .d{min-width:54px;text-align:right;font-weight:500;white-space:nowrap}
 
