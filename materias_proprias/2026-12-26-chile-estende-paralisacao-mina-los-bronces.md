@@ -8,7 +8,7 @@ categoria: Internacional
 ativos: []
 foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-26-chile-estende-paralisacao-mina-los-bronces.jpg
 foto_credito: User:Carlos yo / Wikimedia Commons, CC BY-SA 2.5
-foto_alt: Imagem ilustrativa: o rio Mapocho, em Santiago
+foto_alt: RíoMapocho
 foto_busca: Río Mapocho | Mapocho river | copper mine Chile
 ---
 ## Em resumo
