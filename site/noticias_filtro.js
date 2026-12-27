@@ -52,7 +52,7 @@
   /* as matérias de mercado que abrem dentro do site entram na mesma lista */
   function doSite() {
     var proprias = (window.MATERIAS_PROPRIAS || []).map(function (m) {
-      return { id: m.id, t: m.t, link: "/noticias/" + encodeURIComponent(m.id) + "/", f: "Euanaliso", iso: m.iso, tema: m.cat, img: m.img, cred: m.img ? m.foto : "", src: m.lic || "", mesmo: 1, k: (m.resumo || "") + " " + (m.ativos || []).join(" ") };
+      return { id: m.id, t: m.t, link: "/noticias/" + encodeURIComponent(m.id) + "/", f: "Euanaliso", iso: m.iso, tema: m.cat, img: m.img, cred: m.img ? m.foto : "", src: m.lic || "", mesmo: 1, k: (m.resumo || "") + " " + [].concat(m.ativos || []).join(" ") };
     });
     return proprias.concat((window.MATERIAS || []).filter(function (n) { return /^(Mercados|Juros e inflação)$/.test(n.cat); }).map(function (n) {
       return { id: n.id, t: n.t, link: "#/noticias/" + encodeURIComponent(n.id), f: "Agência Brasil", iso: n.iso, tema: n.cat === "Mercados" ? "Mercado" : "Economia", img: n.img, cred: n.img ? n.foto : "", dentro: 1 };

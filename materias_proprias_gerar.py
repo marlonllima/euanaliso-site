@@ -43,6 +43,9 @@ def ler(caminho):
         k = re.match(r"([a-z_]+):\s*(.*)$", linha)
         if k and k.group(2).strip():
             cab[k.group(1)] = valor(k.group(2))
+    for k in ("ativos", "tags"):  # "ativos: SBSP3" sem colchetes virava texto e quebrava a aba Noticias
+        if isinstance(cab.get(k), str):
+            cab[k] = [x.strip() for x in cab[k].split(",") if x.strip()]
     return cab, m.group(2).strip()
 
 
