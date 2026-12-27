@@ -1,5 +1,17 @@
-/* coletado pela brapi.dev em 2026-12-26T21:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-27T07:40-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "Lula assume quarto mandato com dívida bruta em 83,7% do PIB",
+  "link": "https://www.infomoney.com.br/mercados/por-que-o-quarto-mandato-de-lula-sera-diferente-dos-tres-anteriores/",
+  "quando": "27/12 07:00",
+  "fonte": "InfoMoney"
+ },
+ {
+  "t": "RGF aponta 121 empresas abertas sem caixa para pagar juros",
+  "link": "https://www.estadao.com.br/economia/coluna-da-broad/ao-menos-121-companhias-estao-em-situacao-critica-mostra-estudo/",
+  "quando": "27/12 06:00",
+  "fonte": "Estadão"
+ },
  {
   "t": "Debate no Ministério da Fazenda gira em torno de ajuste fiscal e agenda tributária esgotada",
   "link": "https://www.estadao.com.br/economia/gustavo-hb-franco/travo-amargo-conciliacao/",
@@ -59,17 +71,5 @@ window.NOTICIAS = [
   "link": "https://g1.globo.com/trabalho-e-carreira/noticia/2026/12/26/como-o-calor-extremo-afeta-a-saude-dos-trabalhadores-e-a-economia.ghtml",
   "quando": "26/12 04:00",
   "fonte": "g1"
- },
- {
-  "t": "Gensler vê bolha na IA com pico até 2028 e alerta para falhas em bancos digitais",
-  "link": "https://timesbrasil.com.br/empresas-e-negocios/tecnologia-e-inovacao/exclusivo-cnbc-boom-da-inteligencia-artificial-e-uma-bolha-e-havera-recuo-diz-ex-presidente-da-sec-gary-gensler/",
-  "quando": "25/12 21:25",
-  "fonte": "Times Brasil"
- },
- {
-  "t": "Troster vê inflação de 5% como piso até junho e Selic a 13,75% em 2027",
-  "link": "https://timesbrasil.com.br/brasil/mercados-estao-subestimando-o-poder-de-trabuco-diz-roberto-troster/",
-  "quando": "25/12 20:45",
-  "fonte": "Times Brasil"
  }
 ];
