@@ -1,4 +1,4 @@
-/* coletado pela brapi.dev em 2026-12-27T17:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-27T18:40-03:00 */
 window.NOTICIAS = [
  {
   "t": "IA em ataques cibernéticos leva bancos centrais a reforçar defesas de pagamentos",
@@ -55,12 +55,6 @@ window.NOTICIAS = [
   "fonte": "Money Times"
  },
  {
-  "t": "B3 fecha quinta e sexta com dívida em 83,7% do PIB na agenda",
-  "link": "https://valor.globo.com/financas/noticia/2026/12/27/agenda-de-mercados-ata-do-fed-e-dados-fiscais-do-brasil-marcam-ultima-semana-do-ano.ghtml",
-  "quando": "27/12 07:55",
-  "fonte": "Valor Econômico"
- },
- {
   "t": "Lula assume quarto mandato com dívida em 83,7% do PIB e crescimento baixo",
   "link": "https://www.infomoney.com.br/mercados/por-que-o-quarto-mandato-de-lula-sera-diferente-dos-tres-anteriores/",
   "quando": "27/12 07:00",
@@ -70,6 +64,12 @@ window.NOTICIAS = [
   "t": "RGF aponta 121 empresas abertas sem caixa para pagar juros",
   "link": "https://www.estadao.com.br/economia/coluna-da-broad/ao-menos-121-companhias-estao-em-situacao-critica-mostra-estudo/",
   "quando": "27/12 06:00",
+  "fonte": "Estadão"
+ },
+ {
+  "t": "Debate no Ministério da Fazenda gira em torno de ajuste fiscal e agenda tributária esgotada",
+  "link": "https://www.estadao.com.br/economia/gustavo-hb-franco/travo-amargo-conciliacao/",
+  "quando": "26/12 17:00",
   "fonte": "Estadão"
  }
 ];
