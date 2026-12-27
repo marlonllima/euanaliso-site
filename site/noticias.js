@@ -1,5 +1,11 @@
-/* coletado pela brapi.dev em 2026-12-27T18:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-27T19:40-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "Copom mantém Selic em 13,75% e vê inflação de 5,1% em 2027",
+  "link": "https://timesbrasil.com.br/brasil/economia-brasileira/copom-projeta-inflacao-de-51-em-2027-veja-o-que-muda-para-juros-credito-e-investimentos/",
+  "quando": "27/12 18:30",
+  "fonte": "Times Brasil"
+ },
  {
   "t": "IA em ataques cibernéticos leva bancos centrais a reforçar defesas de pagamentos",
   "link": "https://www.infomoney.com.br/mundo/onda-global-de-ataques-ciberneticos-com-ia-coloca-bancos-em-alerta/",
@@ -64,12 +70,6 @@ window.NOTICIAS = [
   "t": "RGF aponta 121 empresas abertas sem caixa para pagar juros",
   "link": "https://www.estadao.com.br/economia/coluna-da-broad/ao-menos-121-companhias-estao-em-situacao-critica-mostra-estudo/",
   "quando": "27/12 06:00",
-  "fonte": "Estadão"
- },
- {
-  "t": "Debate no Ministério da Fazenda gira em torno de ajuste fiscal e agenda tributária esgotada",
-  "link": "https://www.estadao.com.br/economia/gustavo-hb-franco/travo-amargo-conciliacao/",
-  "quando": "26/12 17:00",
   "fonte": "Estadão"
  }
 ];
