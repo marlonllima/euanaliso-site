@@ -1,5 +1,11 @@
-/* coletado pela brapi.dev em 2026-12-27T19:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-27T20:40-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "Trump chama Fed de maior inimigo dos EUA e cobra juros mais baixos no mundo",
+  "link": "https://www.infomoney.com.br/mercados/trump-aponta-fed-como-inimigo-principal-dos-eua-superando-china-e-russia/",
+  "quando": "27/12 19:59",
+  "fonte": "InfoMoney"
+ },
  {
   "t": "Copom mantém Selic em 13,75% e vê inflação de 5,1% em 2027",
   "link": "https://timesbrasil.com.br/brasil/economia-brasileira/copom-projeta-inflacao-de-51-em-2027-veja-o-que-muda-para-juros-credito-e-investimentos/",
@@ -65,11 +71,5 @@ window.NOTICIAS = [
   "link": "https://www.infomoney.com.br/mercados/por-que-o-quarto-mandato-de-lula-sera-diferente-dos-tres-anteriores/",
   "quando": "27/12 07:00",
   "fonte": "InfoMoney"
- },
- {
-  "t": "RGF aponta 121 empresas abertas sem caixa para pagar juros",
-  "link": "https://www.estadao.com.br/economia/coluna-da-broad/ao-menos-121-companhias-estao-em-situacao-critica-mostra-estudo/",
-  "quando": "27/12 06:00",
-  "fonte": "Estadão"
  }
 ];
