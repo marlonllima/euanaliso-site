@@ -1,5 +1,11 @@
-/* coletado pela brapi.dev em 2026-12-27T12:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-27T13:40-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "Pequim encerra apurações contra EUA sem revelar teor das decisões",
+  "link": "https://valor.globo.com/mundo/noticia/2026/12/27/china-conclui-investigaes-sobre-barreiras-comerciais-dos-eua-mas-no-divulga-concluses.ghtml",
+  "quando": "27/12 12:31",
+  "fonte": "Valor Econômico"
+ },
  {
   "t": "PGFN perdoa dívidas previdenciárias de MEIs vencidas até outubro de 2026",
   "link": "https://forbes.com.br/forbes-money/2026/12/meis-terao-dividas-previdenciarias-canceladas-a-partir-de-2027-veja-quem-tem-direito/",
@@ -31,7 +37,7 @@ window.NOTICIAS = [
   "fonte": "Money Times"
  },
  {
-  "t": "Lula assume quarto mandato com dívida bruta em 83,7% do PIB",
+  "t": "Lula assume quarto mandato com dívida em 83,7% do PIB e crescimento baixo",
   "link": "https://www.infomoney.com.br/mercados/por-que-o-quarto-mandato-de-lula-sera-diferente-dos-tres-anteriores/",
   "quando": "27/12 07:00",
   "fonte": "InfoMoney"
@@ -64,12 +70,6 @@ window.NOTICIAS = [
   "t": "Morgan Stanley vê real barato e projeta dólar a R$ 5,25 na mínima de 2027",
   "link": "https://valor.globo.com/financas/noticia/2026/12/26/morgan-stanley-aposta-no-real-em-2027-mas-alerta-para-fragilidade-fiscal.ghtml",
   "quando": "26/12 10:03",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "Bolsa a 7,7 vezes o lucro e Selic a 13,75% sustentam tese para 2027, dizem gestoras",
-  "link": "https://valor.globo.com/publicacoes/especiais/tendencias-do-futuro/noticia/2026/12/26/ativos-descontados-abrem-oportunidades-para-investir-em-2027.ghtml",
-  "quando": "26/12 09:00",
   "fonte": "Valor Econômico"
  }
 ];
