@@ -1,5 +1,11 @@
-/* coletado pela brapi.dev em 2026-12-27T09:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-27T10:40-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "Ceron defende adiar reforma tributária e vê grau de investimento até 2030",
+  "link": "https://valor.globo.com/brasil/noticia/2026/12/27/adiar-inicio-da-reforma-tributaria-e-gesto-de-boa-fe-afirma-ceron.ghtml",
+  "quando": "27/12 09:56",
+  "fonte": "Valor Econômico"
+ },
  {
   "t": "Emenda 143 tira dívidas de PPPs da fila de precatórios e destrava garantias",
   "link": "https://valor.globo.com/brasil/noticia/2026/12/27/pec-do-ajuste-fiscal-maior-avano-no-marco-das-ppps-nos-ltimos-20-anos-afirma-rogrio-ceron.ghtml",
@@ -65,11 +71,5 @@ window.NOTICIAS = [
   "link": "https://www.moneytimes.com.br/ibovespa-destaques-da-semana-52-lils/",
   "quando": "26/12 08:42",
   "fonte": "Money Times"
- },
- {
-  "t": "Calor extremo eleva previsão de inflação dos alimentos para 6,86%",
-  "link": "https://timesbrasil.com.br/brasil/o-preco-do-calor-como-o-verao-extremo-pode-afetar-a-economia-brasileira-em-2027/",
-  "quando": "26/12 07:58",
-  "fonte": "Times Brasil"
  }
 ];
