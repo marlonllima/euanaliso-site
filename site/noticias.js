@@ -1,5 +1,17 @@
-/* coletado pela brapi.dev em 2026-12-27T07:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-27T08:40-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "Ibovespa renova recorde a 209 mil pontos, mas Fed sobe juros e dólar ruma a R$ 6",
+  "link": "https://www.moneytimes.com.br/retrospectiva-2026-ano-em-que-certezas-acabaram-primeiro-rsgp/",
+  "quando": "27/12 08:00",
+  "fonte": "Money Times"
+ },
+ {
+  "t": "B3 fecha na quinta e na sexta; dívida de 83,7% do PIB pauta semana",
+  "link": "https://valor.globo.com/financas/noticia/2026/12/27/agenda-de-mercados-ata-do-fed-e-dados-fiscais-do-brasil-marcam-ultima-semana-do-ano.ghtml",
+  "quando": "27/12 07:55",
+  "fonte": "Valor Econômico"
+ },
  {
   "t": "Lula assume quarto mandato com dívida bruta em 83,7% do PIB",
   "link": "https://www.infomoney.com.br/mercados/por-que-o-quarto-mandato-de-lula-sera-diferente-dos-tres-anteriores/",
@@ -59,17 +71,5 @@ window.NOTICIAS = [
   "link": "https://timesbrasil.com.br/brasil/juros-altos-e-corte-de-incentivos-fiscais-devem-adiar-investimentos-e-aquisicoes-na-industria-em-2027/",
   "quando": "26/12 07:55",
   "fonte": "Times Brasil"
- },
- {
-  "t": "Financiamento imobiliário deve seguir caro em 2027 com Selic a 13,75%",
-  "link": "https://www.infomoney.com.br/minhas-financas/2027-sera-o-ano-para-comprar-seu-imovel-veja-o-que-esperar-dos-precos-e-juros/",
-  "quando": "26/12 05:00",
-  "fonte": "InfoMoney"
- },
- {
-  "t": "Calor extremo pode custar 0,8% do PIB em renda perdida, aponta Lancet Countdown",
-  "link": "https://g1.globo.com/trabalho-e-carreira/noticia/2026/12/26/como-o-calor-extremo-afeta-a-saude-dos-trabalhadores-e-a-economia.ghtml",
-  "quando": "26/12 04:00",
-  "fonte": "g1"
  }
 ];
