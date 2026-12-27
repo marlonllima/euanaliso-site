@@ -1,5 +1,11 @@
-/* coletado pela brapi.dev em 2026-12-27T08:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-27T09:40-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "Emenda 143 tira dívidas de PPPs da fila de precatórios e destrava garantias",
+  "link": "https://valor.globo.com/brasil/noticia/2026/12/27/pec-do-ajuste-fiscal-maior-avano-no-marco-das-ppps-nos-ltimos-20-anos-afirma-rogrio-ceron.ghtml",
+  "quando": "27/12 08:53",
+  "fonte": "Valor Econômico"
+ },
  {
   "t": "Ibovespa renova recorde a 209 mil pontos, mas Fed sobe juros e dólar ruma a R$ 6",
   "link": "https://www.moneytimes.com.br/retrospectiva-2026-ano-em-que-certezas-acabaram-primeiro-rsgp/",
@@ -64,12 +70,6 @@ window.NOTICIAS = [
   "t": "Calor extremo eleva previsão de inflação dos alimentos para 6,86%",
   "link": "https://timesbrasil.com.br/brasil/o-preco-do-calor-como-o-verao-extremo-pode-afetar-a-economia-brasileira-em-2027/",
   "quando": "26/12 07:58",
-  "fonte": "Times Brasil"
- },
- {
-  "t": "Indústria deve adiar investimentos e aquisições com Selic a 13,75% em 2027",
-  "link": "https://timesbrasil.com.br/brasil/juros-altos-e-corte-de-incentivos-fiscais-devem-adiar-investimentos-e-aquisicoes-na-industria-em-2027/",
-  "quando": "26/12 07:55",
   "fonte": "Times Brasil"
  }
 ];
