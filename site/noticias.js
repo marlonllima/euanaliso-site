@@ -1,5 +1,17 @@
-/* coletado pela brapi.dev em 2026-12-27T14:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-27T17:40-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "IA em ataques cibernéticos leva bancos centrais a reforçar defesas de pagamentos",
+  "link": "https://www.infomoney.com.br/mundo/onda-global-de-ataques-ciberneticos-com-ia-coloca-bancos-em-alerta/",
+  "quando": "27/12 17:13",
+  "fonte": "InfoMoney"
+ },
+ {
+  "t": "IPCA fecha 2026 em 5,2% e IGP-M acumula 6,3% até novembro",
+  "link": "https://www.estadao.com.br/economia/luis-eduardo-assis/feliz-ano-velho/",
+  "quando": "27/12 17:00",
+  "fonte": "Estadão"
+ },
  {
   "t": "Investimento no Brasil cai para 16,8% do PIB no 3º trimestre de 2026",
   "link": "https://www.estadao.com.br/economia/taxa-investimento-pib-presidente-lula/",
@@ -43,6 +55,12 @@ window.NOTICIAS = [
   "fonte": "Money Times"
  },
  {
+  "t": "B3 fecha quinta e sexta com dívida em 83,7% do PIB na agenda",
+  "link": "https://valor.globo.com/financas/noticia/2026/12/27/agenda-de-mercados-ata-do-fed-e-dados-fiscais-do-brasil-marcam-ultima-semana-do-ano.ghtml",
+  "quando": "27/12 07:55",
+  "fonte": "Valor Econômico"
+ },
+ {
   "t": "Lula assume quarto mandato com dívida em 83,7% do PIB e crescimento baixo",
   "link": "https://www.infomoney.com.br/mercados/por-que-o-quarto-mandato-de-lula-sera-diferente-dos-tres-anteriores/",
   "quando": "27/12 07:00",
@@ -53,23 +71,5 @@ window.NOTICIAS = [
   "link": "https://www.estadao.com.br/economia/coluna-da-broad/ao-menos-121-companhias-estao-em-situacao-critica-mostra-estudo/",
   "quando": "27/12 06:00",
   "fonte": "Estadão"
- },
- {
-  "t": "Debate no Ministério da Fazenda gira em torno de ajuste fiscal e agenda tributária esgotada",
-  "link": "https://www.estadao.com.br/economia/gustavo-hb-franco/travo-amargo-conciliacao/",
-  "quando": "26/12 17:00",
-  "fonte": "Estadão"
- },
- {
-  "t": "Lula volta a Davos depois de 20 anos e promete investir 21% do PIB",
-  "link": "https://www.moneytimes.com.br/lula-confirma-retorno-ao-forum-de-davos-apos-20-anos-estou-voltando-ao-forum-dos-gra-finos/",
-  "quando": "26/12 12:41",
-  "fonte": "Money Times"
- },
- {
-  "t": "Só 10% dos bancos orquestram agentes de IA em toda a operação, aponta Capgemini",
-  "link": "https://valor.globo.com/financas/noticia/2026/12/26/bancos-avanam-no-uso-de-ia-agntica-mas-esbarram-em-desafios-para-ganhar-escala-aponta-capgemini.ghtml",
-  "quando": "26/12 12:26",
-  "fonte": "Valor Econômico"
  }
 ];
