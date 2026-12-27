@@ -1,5 +1,11 @@
-/* coletado pela brapi.dev em 2026-12-27T10:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-27T11:40-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "STF deve analisar em fevereiro e março investigações sobre ministros no caso Master",
+  "link": "https://www.moneytimes.com.br/caso-master-fachin-diz-nao-defender-indefensavel-e-admite-ferimentos-pessoais/",
+  "quando": "27/12 11:17",
+  "fonte": "Money Times"
+ },
  {
   "t": "Ceron defende adiar reforma tributária e vê grau de investimento até 2030",
   "link": "https://valor.globo.com/brasil/noticia/2026/12/27/adiar-inicio-da-reforma-tributaria-e-gesto-de-boa-fe-afirma-ceron.ghtml",
@@ -65,11 +71,5 @@ window.NOTICIAS = [
   "link": "https://valor.globo.com/publicacoes/especiais/tendencias-do-futuro/noticia/2026/12/26/ativos-descontados-abrem-oportunidades-para-investir-em-2027.ghtml",
   "quando": "26/12 09:00",
   "fonte": "Valor Econômico"
- },
- {
-  "t": "Com três pregões, Ibovespa sobe 1,17% e interrompe perdas de dezembro",
-  "link": "https://www.moneytimes.com.br/ibovespa-destaques-da-semana-52-lils/",
-  "quando": "26/12 08:42",
-  "fonte": "Money Times"
  }
 ];
