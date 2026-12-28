@@ -1,5 +1,11 @@
-/* coletado pela brapi.dev em 2026-12-28T11:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-28T12:40-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "Investidores sacam R$ 44 bi de fundos de infraestrutura em 2026",
+  "link": "https://valor.globo.com/financas/noticia/2026/12/28/resgates-de-fundos-de-infraestrutura-aceleram-e-somam-r-44-bi-no-ano.ghtml",
+  "quando": "28/12 12:01",
+  "fonte": "Valor Econômico"
+ },
  {
   "t": "Infraestrutura puxa aprovações do BNDES e soma R$ 75,7 bilhões",
   "link": "https://timesbrasil.com.br/brasil/infraestrutura-responde-por-40-das-aprovacoes-de-credito-do-bndes/",
@@ -10,12 +16,6 @@ window.NOTICIAS = [
   "t": "Exportações dos EUA caem US$ 6,6 bi e déficit de bens chega a US$ 162,7 bi",
   "link": "https://valor.globo.com/mundo/noticia/2026/12/28/balanca-comercial-de-bens-dos-eua-tem-deficit-de-us-1627-bi-em-novembro.ghtml",
   "quando": "28/12 10:54",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "CVM suspende ofertas da Fintana Trading a investidores no Brasil por falta de autorização",
-  "link": "https://valor.globo.com/financas/noticia/2026/12/28/cvm-determina-suspenso-de-ofertas-de-corretora-internacional-no-brasil.ghtml",
-  "quando": "28/12 10:44",
   "fonte": "Valor Econômico"
  },
  {
@@ -61,15 +61,15 @@ window.NOTICIAS = [
   "fonte": "Valor Econômico"
  },
  {
-  "t": "Ibovespa cai 1,05% e dólar sobe a R$ 5,6769 após ataque dos EUA a Cuba",
-  "link": "https://www.infomoney.com.br/mercados/ibovespa-futuro-recua-mais-de-1-refletindo-ataques-dos-eua-contra-cuba/",
-  "quando": "28/12 09:32",
-  "fonte": "InfoMoney"
- },
- {
-  "t": "IPCA de 2026 sobe a 5,21% e PIB fica em 1,67% nas contas do Focus",
+  "t": "Economistas agora projetam IPCA de 5,21% em 2026 e PIB de 1,67%",
   "link": "https://www.moneytimes.com.br/ultimo-focus-do-ano-mostra-inflacao-mais-alta-e-economia-menor-veja-o-relatorio-desta-segunda-feira-28-jcav/",
   "quando": "28/12 08:41",
   "fonte": "Money Times"
+ },
+ {
+  "t": "Consórcios devem crescer 9,2% em 2027 com Selic a 13,75% e crédito caro",
+  "link": "https://www.infomoney.com.br/advisor/consorcios-em-2027-onde-estao-as-melhores-oportunidades-para-clientes-e-assessores/",
+  "quando": "28/12 08:00",
+  "fonte": "InfoMoney"
  }
 ];
