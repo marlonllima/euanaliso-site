@@ -1,5 +1,23 @@
-/* coletado pela brapi.dev em 2026-12-28T08:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-28T09:40-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "Ibovespa Futuro cai 1,30% com ataque dos EUA a Cuba e tensão geopolítica",
+  "link": "https://www.infomoney.com.br/mercados/ibovespa-futuro-recua-mais-de-1-refletindo-ataques-dos-eua-contra-cuba/",
+  "quando": "28/12 09:32",
+  "fonte": "InfoMoney"
+ },
+ {
+  "t": "Endividamento das famílias passa de 50% da renda e atinge 50,1%, novo recorde",
+  "link": "https://g1.globo.com/economia/noticia/2026/12/28/inadimplencia-e-endividamento-batem-recorde-uso-do-cartao-de-credito-rotativo-chega-a-ineditos-r-425-bilhoes-na-parcial-do-ano.ghtml",
+  "quando": "28/12 08:55",
+  "fonte": "g1"
+ },
+ {
+  "t": "IPCA de 2026 sobe a 5,21% e PIB encolhe para 1,67% no último Focus do ano",
+  "link": "https://www.moneytimes.com.br/ultimo-focus-do-ano-mostra-inflacao-mais-alta-e-economia-menor-veja-o-relatorio-desta-segunda-feira-28-jcav/",
+  "quando": "28/12 08:41",
+  "fonte": "Money Times"
+ },
  {
   "t": "Consórcios devem crescer 9,2% em 2027 com Selic a 13,75% e crédito caro",
   "link": "https://www.infomoney.com.br/advisor/consorcios-em-2027-onde-estao-as-melhores-oportunidades-para-clientes-e-assessores/",
@@ -25,12 +43,6 @@ window.NOTICIAS = [
   "fonte": "InfoMoney"
  },
  {
-  "t": "Dólar avança 0,3% com investidores em fuga para ativos seguros após ofensiva americana",
-  "link": "https://www.infomoney.com.br/mercados/dolar-sobe-globalmente-apos-ataque-dos-eua-a-cuba-impulsionar-busca-por-refugio/",
-  "quando": "28/12 06:42",
-  "fonte": "InfoMoney"
- },
- {
   "t": "B3 recebe um único IPO em 2026 enquanto 14 empresas deixam a bolsa",
   "link": "https://www.seudinheiro.com/2026/bolsa-dolar/um-ipo-solitario-e-a-onda-de-despedidas-na-b3-o-esvaziamento-que-marcou-a-bolsa-brasileira-em-2026-bdap/",
   "quando": "28/12 06:40",
@@ -43,7 +55,7 @@ window.NOTICIAS = [
   "fonte": "Money Times"
  },
  {
-  "t": "Trump ataca Cuba, dólar sobe e B3 tem três pregões até o fim do ano",
+  "t": "Dólar sobe 0,25% e Nasdaq recua até 1,46% com ofensiva dos EUA em Cuba",
   "link": "https://exame.com/invest/mercados/ataque-cuba-dolar-bolsas-b3/",
   "quando": "28/12 05:04",
   "fonte": "Exame"
@@ -59,17 +71,5 @@ window.NOTICIAS = [
   "link": "https://g1.globo.com/economia/noticia/2026/12/28/imposto-do-pecado-veja-quando-comeca-a-cobranca-e-quais-produtos-serao-taxados.ghtml",
   "quando": "28/12 05:00",
   "fonte": "g1"
- },
- {
-  "t": "Regra nova libera capital de bancos com R$ 160 bi em créditos fiscais",
-  "link": "https://valor.globo.com/financas/noticia/2026/12/28/mudanca-em-dta-alivia-capital-de-bancos.ghtml",
-  "quando": "28/12 05:00",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "IPCA-15 sobe 0,67% em dezembro e acumula 5,08% em 12 meses",
-  "link": "https://valor.globo.com/opiniao/coluna/inflacao-ainda-mostra-sinais-de-pressao-apesar-da-economia-fraca.ghtml",
-  "quando": "28/12 05:00",
-  "fonte": "Valor Econômico"
  }
 ];
