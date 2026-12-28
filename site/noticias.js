@@ -1,5 +1,11 @@
-/* coletado pela brapi.dev em 2026-12-27T20:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-27T21:40-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "Déficit externo cai para US$ 61,8 bi com alta de 12,3% nas exportações",
+  "link": "https://timesbrasil.com.br/brasil/brasil-aumenta-exportacoes-mas-ainda-enfrenta-rombo-de-us-618-bilhoes-nas-contas-externas/",
+  "quando": "27/12 20:52",
+  "fonte": "Times Brasil"
+ },
  {
   "t": "Trump chama Fed de maior inimigo dos EUA e cobra juros mais baixos no mundo",
   "link": "https://www.infomoney.com.br/mercados/trump-aponta-fed-como-inimigo-principal-dos-eua-superando-china-e-russia/",
@@ -65,11 +71,5 @@ window.NOTICIAS = [
   "link": "https://www.moneytimes.com.br/retrospectiva-2026-ano-em-que-certezas-acabaram-primeiro-rsgp/",
   "quando": "27/12 08:00",
   "fonte": "Money Times"
- },
- {
-  "t": "Lula assume quarto mandato com dívida em 83,7% do PIB e crescimento baixo",
-  "link": "https://www.infomoney.com.br/mercados/por-que-o-quarto-mandato-de-lula-sera-diferente-dos-tres-anteriores/",
-  "quando": "27/12 07:00",
-  "fonte": "InfoMoney"
  }
 ];
