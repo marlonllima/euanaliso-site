@@ -1,5 +1,23 @@
-/* coletado pela brapi.dev em 2026-12-28T15:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-28T16:40-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "Gastos tributários chegam a 2,32% do PIB em 2026 e superam teto de 2% da lei fiscal",
+  "link": "https://valor.globo.com/brasil/noticia/2026/12/28/ministerios-propoem-ciclo-a-subsidios-federais-que-inclui-metas-e-analise-de-resultados.ghtml",
+  "quando": "28/12 16:28",
+  "fonte": "Valor Econômico"
+ },
+ {
+  "t": "Ouro recua 1,19% a US$ 3.603,10 e prata desaba 2% com dólar forte",
+  "link": "https://www.moneytimes.com.br/ouro-fecha-em-queda-de-119-com-dolar-forte-e-expectativas-de-alta-de-juros-nos-eua-davs/",
+  "quando": "28/12 16:12",
+  "fonte": "Money Times"
+ },
+ {
+  "t": "Dívida bruta chega a 92,1% do PIB em 2031 e só cai a partir de 2032, aponta relatório fiscal",
+  "link": "https://timesbrasil.com.br/brasil/tesouro-projeta-alta-da-divida-publica-para-921-do-pib-em-2031-com-recuo-para-88-em-2036/",
+  "quando": "28/12 15:47",
+  "fonte": "Times Brasil"
+ },
  {
   "t": "Dólar sobe e peso mexicano cai 0,3% com ataques de Trump a Cuba e racha regional",
   "link": "https://www.infomoney.com.br/mundo/ataque-de-trump-a-cuba-aprofunda-racha-entre-lideres-latino-americanos/",
@@ -25,7 +43,7 @@ window.NOTICIAS = [
   "fonte": "InfoMoney"
  },
  {
-  "t": "Veto filipino à carne suína dura mais 30 dias e atinge exportações do Brasil",
+  "t": "Brasil perde acesso a 26% das exportações de carne suína com veto filipino até 25 de fevereiro",
   "link": "https://timesbrasil.com.br/mundo/filipinas-prorrogam-proibicao-de-importacao-de-carne-suina-ate-25-de-fevereiro/",
   "quando": "28/12 13:18",
   "fonte": "Times Brasil"
@@ -52,24 +70,6 @@ window.NOTICIAS = [
   "t": "Infraestrutura puxa aprovações do BNDES e soma R$ 75,7 bilhões",
   "link": "https://timesbrasil.com.br/brasil/infraestrutura-responde-por-40-das-aprovacoes-de-credito-do-bndes/",
   "quando": "28/12 11:15",
-  "fonte": "Times Brasil"
- },
- {
-  "t": "Exportações dos EUA caem US$ 6,6 bi e déficit de bens chega a US$ 162,7 bi",
-  "link": "https://valor.globo.com/mundo/noticia/2026/12/28/balanca-comercial-de-bens-dos-eua-tem-deficit-de-us-1627-bi-em-novembro.ghtml",
-  "quando": "28/12 10:54",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "Inflação semanal acelera para 0,82% na terceira quadrissemana de dezembro",
-  "link": "https://timesbrasil.com.br/brasil/ipc-s-sobe-082-na-terceira-quadrissemana-de-dezembro-aponta-fgv/",
-  "quando": "28/12 10:27",
-  "fonte": "Times Brasil"
- },
- {
-  "t": "Economista da Austin Rating prevê início de corte da Selic em abril ou maio de 2027",
-  "link": "https://timesbrasil.com.br/brasil/economia-brasileira/juros-no-brasil-podem-comecar-a-cair-em-2027-mas-ajuste-fiscal-sera-decisivo/",
-  "quando": "28/12 10:27",
   "fonte": "Times Brasil"
  }
 ];
