@@ -1,5 +1,17 @@
-/* coletado pela brapi.dev em 2026-12-28T12:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-28T13:40-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "Filipinas mantêm banimento à carne suína e pressionam exportações do Brasil",
+  "link": "https://timesbrasil.com.br/mundo/filipinas-prorrogam-proibicao-de-importacao-de-carne-suina-ate-25-de-fevereiro/",
+  "quando": "28/12 13:18",
+  "fonte": "Times Brasil"
+ },
+ {
+  "t": "Dólar a R$ 5,6685 e Brent a US$ 90,97 elevam risco de Selic alta por mais tempo",
+  "link": "https://www.infomoney.com.br/economia/ataque-eua-cuba-impacto-selic-2027/",
+  "quando": "28/12 12:39",
+  "fonte": "InfoMoney"
+ },
  {
   "t": "Investidores sacam R$ 44 bi de fundos de infraestrutura em 2026",
   "link": "https://valor.globo.com/financas/noticia/2026/12/28/resgates-de-fundos-de-infraestrutura-aceleram-e-somam-r-44-bi-no-ano.ghtml",
@@ -55,21 +67,9 @@ window.NOTICIAS = [
   "fonte": "Valor Econômico"
  },
  {
-  "t": "DI 2035 sobe 6 pontos-base, a 13,835%, com dólar em alta e ataque dos EUA a Cuba",
+  "t": "Juros futuros sobem e DI para 2028 vai a 13,51% após ataque a Cuba",
   "link": "https://valor.globo.com/financas/noticia/2026/12/28/juros-futuros-tem-leve-alta-com-cautela-externa-apos-ataque-dos-eua-a-cuba.ghtml",
   "quando": "28/12 09:33",
   "fonte": "Valor Econômico"
- },
- {
-  "t": "Economistas agora projetam IPCA de 5,21% em 2026 e PIB de 1,67%",
-  "link": "https://www.moneytimes.com.br/ultimo-focus-do-ano-mostra-inflacao-mais-alta-e-economia-menor-veja-o-relatorio-desta-segunda-feira-28-jcav/",
-  "quando": "28/12 08:41",
-  "fonte": "Money Times"
- },
- {
-  "t": "Consórcios devem crescer 9,2% em 2027 com Selic a 13,75% e crédito caro",
-  "link": "https://www.infomoney.com.br/advisor/consorcios-em-2027-onde-estao-as-melhores-oportunidades-para-clientes-e-assessores/",
-  "quando": "28/12 08:00",
-  "fonte": "InfoMoney"
  }
 ];
