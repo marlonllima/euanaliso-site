@@ -1,19 +1,43 @@
-/* coletado pela brapi.dev em 2026-12-28T09:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-28T10:40-03:00 */
 window.NOTICIAS = [
  {
-  "t": "Ibovespa Futuro cai 1,30% com ataque dos EUA a Cuba e tensão geopolítica",
+  "t": "Bitcoin recua 2,8% e volta a US$ 48 mil com liquidações e receio de venda da Mt. Gox",
+  "link": "https://www.moneytimes.com.br/bitcoin-cai-28-e-perde-us-48-mil-com-pressao-de-liquidacoes-hack-e-temor-regulatorio-rens/",
+  "quando": "28/12 10:14",
+  "fonte": "Money Times"
+ },
+ {
+  "t": "T. Rowe Price vê real mais fraco em 2027 com corte da Selic e juro alto nos EUA",
+  "link": "https://valor.globo.com/financas/noticia/2026/12/28/para-a-trowe-price-real-deve-se-desvalorizar-diante-de-combinacao-de-cortes-na-selic-e-alta-de-juros-do-fed.ghtml",
+  "quando": "28/12 10:05",
+  "fonte": "Valor Econômico"
+ },
+ {
+  "t": "Coalizão da 99 investe R$ 650 milhões em eletrificação e mira 300 mil veículos até 2030",
+  "link": "https://www.estadao.com.br/economia/governanca/futuro-motorista-aplicativo-veiculo-eletrico-diretor-inovacao-99/",
+  "quando": "28/12 10:00",
+  "fonte": "Estadão"
+ },
+ {
+  "t": "Juro real do IPCA+ 2040 sobe a 7,26% e prefixado 2032 alcança 13,85%",
+  "link": "https://www.infomoney.com.br/onde-investir/tesouro-direto-abertura-fechamento-28122026/",
+  "quando": "28/12 09:48",
+  "fonte": "InfoMoney"
+ },
+ {
+  "t": "Pesquisa Amcham: 70% dos executivos temem juros e crédito, aponta levantamento",
+  "link": "https://valor.globo.com/brasil/noticia/2026/12/28/juros-preocupam-70-pontos-percentuais-dos-executivos-e-automao-lidera-prioridades-para-2027-mostra-amcham.ghtml",
+  "quando": "28/12 09:34",
+  "fonte": "Valor Econômico"
+ },
+ {
+  "t": "Ibovespa Futuro cai 1,30% com ataque dos EUA a Cuba",
   "link": "https://www.infomoney.com.br/mercados/ibovespa-futuro-recua-mais-de-1-refletindo-ataques-dos-eua-contra-cuba/",
   "quando": "28/12 09:32",
   "fonte": "InfoMoney"
  },
  {
-  "t": "Endividamento das famílias passa de 50% da renda e atinge 50,1%, novo recorde",
-  "link": "https://g1.globo.com/economia/noticia/2026/12/28/inadimplencia-e-endividamento-batem-recorde-uso-do-cartao-de-credito-rotativo-chega-a-ineditos-r-425-bilhoes-na-parcial-do-ano.ghtml",
-  "quando": "28/12 08:55",
-  "fonte": "g1"
- },
- {
-  "t": "IPCA de 2026 sobe a 5,21% e PIB encolhe para 1,67% no último Focus do ano",
+  "t": "Economistas sobem IPCA de 2026 para 5,21% e cortam PIB a 1,67%",
   "link": "https://www.moneytimes.com.br/ultimo-focus-do-ano-mostra-inflacao-mais-alta-e-economia-menor-veja-o-relatorio-desta-segunda-feira-28-jcav/",
   "quando": "28/12 08:41",
   "fonte": "Money Times"
@@ -37,39 +61,15 @@ window.NOTICIAS = [
   "fonte": "Money Times"
  },
  {
-  "t": "Bitcoin cai 4% e recua a US$ 47,7 mil após EUA atacarem instalações militares em Cuba",
-  "link": "https://www.infomoney.com.br/mercados/bitcoin-amplia-queda-abaixo-de-us-50-mil-apos-ataque-dos-eua-a-cuba/",
-  "quando": "28/12 06:58",
-  "fonte": "InfoMoney"
+  "t": "EUA bombardeiam Cuba e dólar sobe; Trump fala em 32 bombas",
+  "link": "https://forbes.com.br/forbes-money/2026/12/trump-diz-que-eua-atacaram-alvos-militares-em-cuba/",
+  "quando": "28/12 06:55",
+  "fonte": "Forbes Brasil"
  },
  {
   "t": "B3 recebe um único IPO em 2026 enquanto 14 empresas deixam a bolsa",
   "link": "https://www.seudinheiro.com/2026/bolsa-dolar/um-ipo-solitario-e-a-onda-de-despedidas-na-b3-o-esvaziamento-que-marcou-a-bolsa-brasileira-em-2026-bdap/",
   "quando": "28/12 06:40",
   "fonte": "Seu Dinheiro"
- },
- {
-  "t": "Bolsas asiáticas caem com lei dos EUA que restringe chips à China; Kospi recua 2,05%",
-  "link": "https://www.moneytimes.com.br/bolsas-da-asia-fecham-em-baixa-com-temor-de-restricoes-dos-eua-a-chips-para-china-fets/",
-  "quando": "28/12 06:12",
-  "fonte": "Money Times"
- },
- {
-  "t": "Dólar sobe 0,25% e Nasdaq recua até 1,46% com ofensiva dos EUA em Cuba",
-  "link": "https://exame.com/invest/mercados/ataque-cuba-dolar-bolsas-b3/",
-  "quando": "28/12 05:04",
-  "fonte": "Exame"
- },
- {
-  "t": "Balanço de Lula 3 aponta queda de 46% no desmatamento e avanço do mercado de carbono",
-  "link": "https://valor.globo.com/brasil/noticia/2026/12/28/protagonismo-climatico-do-brasil-esbarra-em-transicao-energetica.ghtml",
-  "quando": "28/12 05:00",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "Cobrança do Imposto Seletivo fica para 1º de março; bebidas vão de 2,6% a 24%",
-  "link": "https://g1.globo.com/economia/noticia/2026/12/28/imposto-do-pecado-veja-quando-comeca-a-cobranca-e-quais-produtos-serao-taxados.ghtml",
-  "quando": "28/12 05:00",
-  "fonte": "g1"
  }
 ];
