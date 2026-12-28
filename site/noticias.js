@@ -1,4 +1,4 @@
-/* coletado pela brapi.dev em 2026-12-28T14:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-28T15:40-03:00 */
 window.NOTICIAS = [
  {
   "t": "Dólar sobe e peso mexicano cai 0,3% com ataques de Trump a Cuba e racha regional",
@@ -43,6 +43,12 @@ window.NOTICIAS = [
   "fonte": "Valor Econômico"
  },
  {
+  "t": "Bancos cortam projeção de expansão do crédito em 2027 para 6,9%",
+  "link": "https://valor.globo.com/financas/noticia/2026/12/28/crdito-deve-ter-crescimento-de-69-pontos-percentuais-em-2027-mostra-pesquisa-da-febraban.ghtml",
+  "quando": "28/12 11:48",
+  "fonte": "Valor Econômico"
+ },
+ {
   "t": "Infraestrutura puxa aprovações do BNDES e soma R$ 75,7 bilhões",
   "link": "https://timesbrasil.com.br/brasil/infraestrutura-responde-por-40-das-aprovacoes-de-credito-do-bndes/",
   "quando": "28/12 11:15",
@@ -65,11 +71,5 @@ window.NOTICIAS = [
   "link": "https://timesbrasil.com.br/brasil/economia-brasileira/juros-no-brasil-podem-comecar-a-cair-em-2027-mas-ajuste-fiscal-sera-decisivo/",
   "quando": "28/12 10:27",
   "fonte": "Times Brasil"
- },
- {
-  "t": "T. Rowe Price vê real mais fraco em 2027 com corte da Selic e juro alto nos EUA",
-  "link": "https://valor.globo.com/financas/noticia/2026/12/28/para-a-trowe-price-real-deve-se-desvalorizar-diante-de-combinacao-de-cortes-na-selic-e-alta-de-juros-do-fed.ghtml",
-  "quando": "28/12 10:05",
-  "fonte": "Valor Econômico"
  }
 ];
