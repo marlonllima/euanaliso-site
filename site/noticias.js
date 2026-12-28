@@ -1,7 +1,31 @@
-/* coletado pela brapi.dev em 2026-12-28T17:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-28T18:40-03:00 */
 window.NOTICIAS = [
  {
-  "t": "Ataque dos EUA a Cuba eleva aversão a risco e pressiona câmbio brasileiro",
+  "t": "Kassab afirma que governo Lula 4 terá base mais ampla e prioridade fiscal",
+  "link": "https://www.infomoney.com.br/politica/kassab-diz-que-convite-a-trabuco-e-psd-mostra-que-novo-governo-lula-sera-mais-amplo/",
+  "quando": "28/12 18:11",
+  "fonte": "InfoMoney"
+ },
+ {
+  "t": "Economistas preveem queda de 0,2% do PIB e recessão técnica no fim de 2026",
+  "link": "https://www.estadao.com.br/economia/mercado-projecoes-recessao-tecnica/",
+  "quando": "28/12 18:00",
+  "fonte": "Estadão"
+ },
+ {
+  "t": "Economista vê alívio fiscal pontual, mas dívida exige ajuste estrutural",
+  "link": "https://timesbrasil.com.br/brasil/economia-brasileira/medidas-do-congresso-aliviam-mas-nao-resolvem-crise-fiscal/",
+  "quando": "28/12 17:49",
+  "fonte": "Times Brasil"
+ },
+ {
+  "t": "Juros futuros fecham perto da estabilidade após tensão geopolítica com Cuba",
+  "link": "https://valor.globo.com/financas/noticia/2026/12/28/juros-futuros-melhoram-apos-estresse-geopolitico-e-fecham-perto-dos-ajustes.ghtml",
+  "quando": "28/12 17:37",
+  "fonte": "Valor Econômico"
+ },
+ {
+  "t": "EUA lançam ofensiva contra Cuba a 4 dias do início de 2027; dólar sobe",
   "link": "https://bpmoney.com.br/noticias/alem-de-cuba-o-que-os-ataques-dos-eua-sinalizam-para-2027/",
   "quando": "28/12 17:26",
   "fonte": "BP Money"
@@ -47,29 +71,5 @@ window.NOTICIAS = [
   "link": "https://www.infomoney.com.br/mercados/ipos-em-2027-apos-retomada-timida-bancos-veem-obstaculos-para-novas-estreias-na-b3/",
   "quando": "28/12 14:00",
   "fonte": "InfoMoney"
- },
- {
-  "t": "Brasil perde 26% das exportações de carne suína com veto filipino prorrogado",
-  "link": "https://timesbrasil.com.br/mundo/filipinas-prorrogam-proibicao-de-importacao-de-carne-suina-ate-25-de-fevereiro/",
-  "quando": "28/12 13:18",
-  "fonte": "Times Brasil"
- },
- {
-  "t": "Dólar a R$ 5,6685 e Brent a US$ 90,97 elevam risco de Selic alta por mais tempo",
-  "link": "https://www.infomoney.com.br/economia/ataque-eua-cuba-impacto-selic-2027/",
-  "quando": "28/12 12:39",
-  "fonte": "InfoMoney"
- },
- {
-  "t": "Investidores sacam R$ 44 bi de fundos de infraestrutura em 2026",
-  "link": "https://valor.globo.com/financas/noticia/2026/12/28/resgates-de-fundos-de-infraestrutura-aceleram-e-somam-r-44-bi-no-ano.ghtml",
-  "quando": "28/12 12:01",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "Bancos cortam projeção de expansão do crédito em 2027 para 6,9%",
-  "link": "https://valor.globo.com/financas/noticia/2026/12/28/crdito-deve-ter-crescimento-de-69-pontos-percentuais-em-2027-mostra-pesquisa-da-febraban.ghtml",
-  "quando": "28/12 11:48",
-  "fonte": "Valor Econômico"
  }
 ];
