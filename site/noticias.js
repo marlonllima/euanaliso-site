@@ -1,75 +1,75 @@
-/* coletado pela brapi.dev em 2026-12-27T21:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-28T07:40-03:00 */
 window.NOTICIAS = [
  {
-  "t": "Déficit externo cai para US$ 61,8 bi com alta de 12,3% nas exportações",
-  "link": "https://timesbrasil.com.br/brasil/brasil-aumenta-exportacoes-mas-ainda-enfrenta-rombo-de-us-618-bilhoes-nas-contas-externas/",
-  "quando": "27/12 20:52",
-  "fonte": "Times Brasil"
- },
- {
-  "t": "Trump chama Fed de maior inimigo dos EUA e cobra juros mais baixos no mundo",
-  "link": "https://www.infomoney.com.br/mercados/trump-aponta-fed-como-inimigo-principal-dos-eua-superando-china-e-russia/",
-  "quando": "27/12 19:59",
+  "t": "Ibovespa fecha 2026 perto dos 166,9 mil pontos e recua 20,6% da máxima histórica",
+  "link": "https://www.infomoney.com.br/mercados/ibovespa-200-mil-pontos-2027-analise-tecnica/",
+  "quando": "28/12 07:00",
   "fonte": "InfoMoney"
  },
  {
-  "t": "Copom mantém Selic em 13,75% e vê inflação de 5,1% em 2027",
-  "link": "https://timesbrasil.com.br/brasil/economia-brasileira/copom-projeta-inflacao-de-51-em-2027-veja-o-que-muda-para-juros-credito-e-investimentos/",
-  "quando": "27/12 18:30",
-  "fonte": "Times Brasil"
+  "t": "Dólar sai de R$ 5,50 e supera R$ 6 em 2026 com risco eleitoral e fiscal",
+  "link": "https://www.moneytimes.com.br/o-que-aconteceu-com-o-dolar-em-2026-seis-fatores-explicam-a-montanha-russa-do-cambio-lils/",
+  "quando": "28/12 07:00",
+  "fonte": "Money Times"
  },
  {
-  "t": "IA em ataques cibernéticos leva bancos centrais a reforçar defesas de pagamentos",
-  "link": "https://www.infomoney.com.br/mundo/onda-global-de-ataques-ciberneticos-com-ia-coloca-bancos-em-alerta/",
-  "quando": "27/12 17:13",
+  "t": "Bitcoin cai 4% e recua a US$ 47,7 mil após EUA atacarem instalações militares em Cuba",
+  "link": "https://www.infomoney.com.br/mercados/bitcoin-amplia-queda-abaixo-de-us-50-mil-apos-ataque-dos-eua-a-cuba/",
+  "quando": "28/12 06:58",
   "fonte": "InfoMoney"
  },
  {
-  "t": "IPCA fecha 2026 em 5,2% e IGP-M acumula 6,3% até novembro",
-  "link": "https://www.estadao.com.br/economia/luis-eduardo-assis/feliz-ano-velho/",
-  "quando": "27/12 17:00",
-  "fonte": "Estadão"
+  "t": "Dólar avança 0,3% com investidores em fuga para ativos seguros após ofensiva americana",
+  "link": "https://www.infomoney.com.br/mercados/dolar-sobe-globalmente-apos-ataque-dos-eua-a-cuba-impulsionar-busca-por-refugio/",
+  "quando": "28/12 06:42",
+  "fonte": "InfoMoney"
  },
  {
-  "t": "Investimento no Brasil cai para 16,8% do PIB no 3º trimestre de 2026",
-  "link": "https://www.estadao.com.br/economia/taxa-investimento-pib-presidente-lula/",
-  "quando": "27/12 14:00",
-  "fonte": "Estadão"
- },
- {
-  "t": "Pequim encerra apurações contra EUA sem revelar teor das decisões",
-  "link": "https://valor.globo.com/mundo/noticia/2026/12/27/china-conclui-investigaes-sobre-barreiras-comerciais-dos-eua-mas-no-divulga-concluses.ghtml",
-  "quando": "27/12 12:31",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "PGFN perdoa dívidas previdenciárias de MEIs vencidas até outubro de 2026",
-  "link": "https://forbes.com.br/forbes-money/2026/12/meis-terao-dividas-previdenciarias-canceladas-a-partir-de-2027-veja-quem-tem-direito/",
-  "quando": "27/12 11:55",
-  "fonte": "Forbes Brasil"
- },
- {
-  "t": "Fachin marca para março análise sobre investigação de ministros do STF",
-  "link": "https://www.moneytimes.com.br/caso-master-fachin-diz-nao-defender-indefensavel-e-admite-ferimentos-pessoais/",
-  "quando": "27/12 11:17",
+  "t": "Bolsas asiáticas caem com lei dos EUA que restringe chips à China; Kospi recua 2,05%",
+  "link": "https://www.moneytimes.com.br/bolsas-da-asia-fecham-em-baixa-com-temor-de-restricoes-dos-eua-a-chips-para-china-fets/",
+  "quando": "28/12 06:12",
   "fonte": "Money Times"
  },
  {
-  "t": "Ceron defende adiar reforma tributária e vê grau de investimento até 2030",
-  "link": "https://valor.globo.com/brasil/noticia/2026/12/27/adiar-inicio-da-reforma-tributaria-e-gesto-de-boa-fe-afirma-ceron.ghtml",
-  "quando": "27/12 09:56",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "Emenda 143 tira dívidas de PPPs da fila de precatórios e destrava garantias",
-  "link": "https://valor.globo.com/brasil/noticia/2026/12/27/pec-do-ajuste-fiscal-maior-avano-no-marco-das-ppps-nos-ltimos-20-anos-afirma-rogrio-ceron.ghtml",
-  "quando": "27/12 08:53",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "Ibovespa renova recorde a 209 mil pontos, mas Fed sobe juros e dólar ruma a R$ 6",
-  "link": "https://www.moneytimes.com.br/retrospectiva-2026-ano-em-que-certezas-acabaram-primeiro-rsgp/",
-  "quando": "27/12 08:00",
+  "t": "Ibovespa retoma negócios nesta segunda (28) e olha para o Focus de 2026",
+  "link": "https://www.moneytimes.com.br/tempo-real-ibovespa-28-12-26-davs/",
+  "quando": "28/12 06:00",
   "fonte": "Money Times"
+ },
+ {
+  "t": "EWZ cai 1% no pré-mercado com ataque dos EUA a Cuba e S&P futuro recua 0,5%",
+  "link": "https://www.infomoney.com.br/mundo/trump-anuncia-ataque-militar-contra-cuba/",
+  "quando": "28/12 05:44",
+  "fonte": "InfoMoney"
+ },
+ {
+  "t": "Balanço de Lula 3 aponta queda de 46% no desmatamento e avanço do mercado de carbono",
+  "link": "https://valor.globo.com/brasil/noticia/2026/12/28/protagonismo-climatico-do-brasil-esbarra-em-transicao-energetica.ghtml",
+  "quando": "28/12 05:00",
+  "fonte": "Valor Econômico"
+ },
+ {
+  "t": "Cobrança do Imposto Seletivo fica para 1º de março; bebidas vão de 2,6% a 24%",
+  "link": "https://g1.globo.com/economia/noticia/2026/12/28/imposto-do-pecado-veja-quando-comeca-a-cobranca-e-quais-produtos-serao-taxados.ghtml",
+  "quando": "28/12 05:00",
+  "fonte": "g1"
+ },
+ {
+  "t": "Regra nova libera capital de bancos com R$ 160 bi em créditos fiscais",
+  "link": "https://valor.globo.com/financas/noticia/2026/12/28/mudanca-em-dta-alivia-capital-de-bancos.ghtml",
+  "quando": "28/12 05:00",
+  "fonte": "Valor Econômico"
+ },
+ {
+  "t": "IPCA-15 sobe 0,67% em dezembro e acumula 5,08% em 12 meses",
+  "link": "https://valor.globo.com/opiniao/coluna/inflacao-ainda-mostra-sinais-de-pressao-apesar-da-economia-fraca.ghtml",
+  "quando": "28/12 05:00",
+  "fonte": "Valor Econômico"
+ },
+ {
+  "t": "Galípolo e Trabuco iniciam diálogo entre política monetária e fiscal",
+  "link": "https://valor.globo.com/brasil/coluna/galipolo-e-trabuco-em-busca-da-harmonia.ghtml",
+  "quando": "28/12 05:00",
+  "fonte": "Valor Econômico"
  }
 ];
