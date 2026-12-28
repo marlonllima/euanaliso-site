@@ -1,5 +1,11 @@
-/* coletado pela brapi.dev em 2026-12-28T18:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-28T19:40-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "Especialista vê regras do BC concentrando o mercado cripto em bancos tradicionais",
+  "link": "https://timesbrasil.com.br/cripto-brasil/novas-regras-podem-concentrar-mercado-cripto-nos-bancos/",
+  "quando": "28/12 18:36",
+  "fonte": "Times Brasil"
+ },
  {
   "t": "Kassab afirma que governo Lula 4 terá base mais ampla e prioridade fiscal",
   "link": "https://www.infomoney.com.br/politica/kassab-diz-que-convite-a-trabuco-e-psd-mostra-que-novo-governo-lula-sera-mais-amplo/",
@@ -63,12 +69,6 @@ window.NOTICIAS = [
  {
   "t": "Juros altos travam saídas de private equity nos EUA e vendas secundárias batem US$ 250 bi",
   "link": "https://www.infomoney.com.br/onde-investir/parem-de-culpar-o-mercado-e-vendam-logo-diz-ceo-do-goldman-a-gestores-de-credito/",
-  "quando": "28/12 14:00",
-  "fonte": "InfoMoney"
- },
- {
-  "t": "Único IPO de 2026 movimenta R$ 3,2 bi e bancos freiam estreias na B3 em 2027",
-  "link": "https://www.infomoney.com.br/mercados/ipos-em-2027-apos-retomada-timida-bancos-veem-obstaculos-para-novas-estreias-na-b3/",
   "quando": "28/12 14:00",
   "fonte": "InfoMoney"
  }
