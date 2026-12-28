@@ -8,7 +8,7 @@ categoria: Empresas
 ativos: [AZEV3, AZEV4]
 foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-28-azevedo-travassos-venda-verde-ambiental-alagoas.jpg
 foto_credito: HVL / Wikimedia Commons, CC BY 3.0
-foto_alt: Imagem ilustrativa: estação de tratamento de água
+foto_alt: ETA Amaro Lanari, Coronel Fabriciano MG
 foto_busca: estação de tratamento de água | water treatment plant Brazil | wastewater treatment plant
 ---
 ## Em resumo
