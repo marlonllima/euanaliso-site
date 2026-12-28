@@ -1,5 +1,11 @@
-/* coletado pela brapi.dev em 2026-12-28T07:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-28T08:40-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "Consórcios devem crescer 9,2% em 2027 com Selic a 13,75% e crédito caro",
+  "link": "https://www.infomoney.com.br/advisor/consorcios-em-2027-onde-estao-as-melhores-oportunidades-para-clientes-e-assessores/",
+  "quando": "28/12 08:00",
+  "fonte": "InfoMoney"
+ },
  {
   "t": "Ibovespa fecha 2026 perto dos 166,9 mil pontos e recua 20,6% da máxima histórica",
   "link": "https://www.infomoney.com.br/mercados/ibovespa-200-mil-pontos-2027-analise-tecnica/",
@@ -25,22 +31,22 @@ window.NOTICIAS = [
   "fonte": "InfoMoney"
  },
  {
+  "t": "B3 recebe um único IPO em 2026 enquanto 14 empresas deixam a bolsa",
+  "link": "https://www.seudinheiro.com/2026/bolsa-dolar/um-ipo-solitario-e-a-onda-de-despedidas-na-b3-o-esvaziamento-que-marcou-a-bolsa-brasileira-em-2026-bdap/",
+  "quando": "28/12 06:40",
+  "fonte": "Seu Dinheiro"
+ },
+ {
   "t": "Bolsas asiáticas caem com lei dos EUA que restringe chips à China; Kospi recua 2,05%",
   "link": "https://www.moneytimes.com.br/bolsas-da-asia-fecham-em-baixa-com-temor-de-restricoes-dos-eua-a-chips-para-china-fets/",
   "quando": "28/12 06:12",
   "fonte": "Money Times"
  },
  {
-  "t": "Ibovespa retoma negócios nesta segunda (28) e olha para o Focus de 2026",
-  "link": "https://www.moneytimes.com.br/tempo-real-ibovespa-28-12-26-davs/",
-  "quando": "28/12 06:00",
-  "fonte": "Money Times"
- },
- {
-  "t": "EWZ cai 1% no pré-mercado com ataque dos EUA a Cuba e S&P futuro recua 0,5%",
-  "link": "https://www.infomoney.com.br/mundo/trump-anuncia-ataque-militar-contra-cuba/",
-  "quando": "28/12 05:44",
-  "fonte": "InfoMoney"
+  "t": "Trump ataca Cuba, dólar sobe e B3 tem três pregões até o fim do ano",
+  "link": "https://exame.com/invest/mercados/ataque-cuba-dolar-bolsas-b3/",
+  "quando": "28/12 05:04",
+  "fonte": "Exame"
  },
  {
   "t": "Balanço de Lula 3 aponta queda de 46% no desmatamento e avanço do mercado de carbono",
@@ -63,12 +69,6 @@ window.NOTICIAS = [
  {
   "t": "IPCA-15 sobe 0,67% em dezembro e acumula 5,08% em 12 meses",
   "link": "https://valor.globo.com/opiniao/coluna/inflacao-ainda-mostra-sinais-de-pressao-apesar-da-economia-fraca.ghtml",
-  "quando": "28/12 05:00",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "Galípolo e Trabuco iniciam diálogo entre política monetária e fiscal",
-  "link": "https://valor.globo.com/brasil/coluna/galipolo-e-trabuco-em-busca-da-harmonia.ghtml",
   "quando": "28/12 05:00",
   "fonte": "Valor Econômico"
  }
