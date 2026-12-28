@@ -1,19 +1,25 @@
-/* coletado pela brapi.dev em 2026-12-28T16:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-28T17:40-03:00 */
 window.NOTICIAS = [
  {
-  "t": "Gastos tributários chegam a 2,32% do PIB em 2026 e superam teto de 2% da lei fiscal",
+  "t": "Ataque dos EUA a Cuba eleva aversão a risco e pressiona câmbio brasileiro",
+  "link": "https://bpmoney.com.br/noticias/alem-de-cuba-o-que-os-ataques-dos-eua-sinalizam-para-2027/",
+  "quando": "28/12 17:26",
+  "fonte": "BP Money"
+ },
+ {
+  "t": "Gastos tributários passam de 2% do PIB e entram em ciclo de avaliação",
   "link": "https://valor.globo.com/brasil/noticia/2026/12/28/ministerios-propoem-ciclo-a-subsidios-federais-que-inclui-metas-e-analise-de-resultados.ghtml",
   "quando": "28/12 16:28",
   "fonte": "Valor Econômico"
  },
  {
-  "t": "Ouro recua 1,19% a US$ 3.603,10 e prata desaba 2% com dólar forte",
+  "t": "Ouro recua 1,19% a US$ 3.603 com dólar forte e Fed no radar",
   "link": "https://www.moneytimes.com.br/ouro-fecha-em-queda-de-119-com-dolar-forte-e-expectativas-de-alta-de-juros-nos-eua-davs/",
   "quando": "28/12 16:12",
   "fonte": "Money Times"
  },
  {
-  "t": "Dívida bruta chega a 92,1% do PIB em 2031 e só cai a partir de 2032, aponta relatório fiscal",
+  "t": "Dívida bruta só cede após 2031 e recua a 88% do PIB em 2036, prevê Tesouro",
   "link": "https://timesbrasil.com.br/brasil/tesouro-projeta-alta-da-divida-publica-para-921-do-pib-em-2031-com-recuo-para-88-em-2036/",
   "quando": "28/12 15:47",
   "fonte": "Times Brasil"
@@ -43,7 +49,7 @@ window.NOTICIAS = [
   "fonte": "InfoMoney"
  },
  {
-  "t": "Brasil perde acesso a 26% das exportações de carne suína com veto filipino até 25 de fevereiro",
+  "t": "Brasil perde 26% das exportações de carne suína com veto filipino prorrogado",
   "link": "https://timesbrasil.com.br/mundo/filipinas-prorrogam-proibicao-de-importacao-de-carne-suina-ate-25-de-fevereiro/",
   "quando": "28/12 13:18",
   "fonte": "Times Brasil"
@@ -65,11 +71,5 @@ window.NOTICIAS = [
   "link": "https://valor.globo.com/financas/noticia/2026/12/28/crdito-deve-ter-crescimento-de-69-pontos-percentuais-em-2027-mostra-pesquisa-da-febraban.ghtml",
   "quando": "28/12 11:48",
   "fonte": "Valor Econômico"
- },
- {
-  "t": "Infraestrutura puxa aprovações do BNDES e soma R$ 75,7 bilhões",
-  "link": "https://timesbrasil.com.br/brasil/infraestrutura-responde-por-40-das-aprovacoes-de-credito-do-bndes/",
-  "quando": "28/12 11:15",
-  "fonte": "Times Brasil"
  }
 ];
