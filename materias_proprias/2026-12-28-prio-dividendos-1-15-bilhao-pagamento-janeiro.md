@@ -8,7 +8,7 @@ categoria: Dividendos
 ativos: [PRIO3]
 foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-28-prio-dividendos-1-15-bilhao-pagamento-janeiro.jpg
 foto_credito: Dr. Karl-Heinz Hochhaus / Wikimedia Commons, CC BY 3.0
-foto_alt: 2017 05 29 Esbjerg Bohrinsel 1 IMG 4597 (2)
+foto_alt: Imagem ilustrativa: plataformas de perfuração em porto
 foto_busca: Plataforma P-51 | Plataforma petrolífera | Oil platform
 ---
 ## Em resumo

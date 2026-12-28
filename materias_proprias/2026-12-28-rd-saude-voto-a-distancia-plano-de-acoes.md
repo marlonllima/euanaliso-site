@@ -8,7 +8,7 @@ categoria: Empresas
 ativos: [RADL3]
 foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-28-rd-saude-voto-a-distancia-plano-de-acoes.jpg
 foto_credito: Eduardo P / Wikimedia Commons, CC BY-SA 3.0
-foto_alt: Droga Raia
+foto_alt: Fachada de uma loja Droga Raia
 foto_busca: Drogaria | Farmácia interior | Pharmacy Brazil
 ---
 ## Em resumo
