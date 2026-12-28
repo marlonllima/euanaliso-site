@@ -1,4 +1,4 @@
-/* coletado pela brapi.dev em 2026-12-28T19:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-28T20:40-03:00 */
 window.NOTICIAS = [
  {
   "t": "Especialista vê regras do BC concentrando o mercado cripto em bancos tradicionais",
@@ -37,7 +37,7 @@ window.NOTICIAS = [
   "fonte": "BP Money"
  },
  {
-  "t": "Gastos tributários passam de 2% do PIB e entram em ciclo de avaliação",
+  "t": "Renúncias fiscais passam de 2% do PIB e exigem compensação integral para novos incentivos",
   "link": "https://valor.globo.com/brasil/noticia/2026/12/28/ministerios-propoem-ciclo-a-subsidios-federais-que-inclui-metas-e-analise-de-resultados.ghtml",
   "quando": "28/12 16:28",
   "fonte": "Valor Econômico"
