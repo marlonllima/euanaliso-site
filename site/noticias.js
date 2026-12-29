@@ -1,5 +1,17 @@
-/* coletado pela brapi.dev em 2026-12-29T19:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-29T20:40-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "Bolsa aciona circuit breaker e Ibovespa cai 13,88% após reeleição de Lula",
+  "link": "https://timesbrasil.com.br/empresas-e-negocios/20-acontecimentos-que-impactaram-empresas-mercados-e-a-economia-em-2026/",
+  "quando": "29/12 20:00",
+  "fonte": "Times Brasil"
+ },
+ {
+  "t": "Itaú BBA aponta 3,2 vezes de dívida nas debêntures incentivadas",
+  "link": "https://www.seudinheiro.com/2026/renda-fixa/risco-de-calote-na-renda-fixa-privada-esta-aumentando-itau-bba-responde-mlim/",
+  "quando": "29/12 19:50",
+  "fonte": "Seu Dinheiro"
+ },
  {
   "t": "Ibovespa tem alta de 7,70% no melhor pregão de 2026 e tombo de 13,88% no pior",
   "link": "https://www.infomoney.com.br/mercados/os-melhores-e-os-piores-pregoes-do-ibovespa-em-2026-veja-lista/",
@@ -59,17 +71,5 @@ window.NOTICIAS = [
   "link": "https://valor.globo.com/financas/noticia/2026/12/29/nmero-de-investidores-ativos-no-tesouro-direto-supera-4-milhes-pela-1-vez.ghtml",
   "quando": "29/12 14:52",
   "fonte": "Valor Econômico"
- },
- {
-  "t": "Lei eleva CSLL dos bancos a 25% e pode favorecer grandes instituições",
-  "link": "https://timesbrasil.com.br/empresas-e-negocios/bancos-fintechs/pacote-fiscal-pode-favorecer-bancos-em-detrimento-das-fintechs/",
-  "quando": "29/12 14:49",
-  "fonte": "Times Brasil"
- },
- {
-  "t": "Calendário de 2027 reúne Copom, Fed, IPCA e PIB como datas-chave para investidores",
-  "link": "https://www.infomoney.com.br/mercados/calendario-economico-de-2027-confira-as-principais-datas-para-o-investidor/",
-  "quando": "29/12 14:43",
-  "fonte": "InfoMoney"
  }
 ];
