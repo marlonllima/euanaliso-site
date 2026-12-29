@@ -1,5 +1,29 @@
-/* coletado pela brapi.dev em 2026-12-29T16:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-29T17:40-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "DI recua com falas do Tesouro sobre dívida pública; 2029 cai a 13,28%",
+  "link": "https://valor.globo.com/financas/noticia/2026/12/29/juros-futuros-fecham-em-queda-apos-melhora-com-sinalizacoes-do-tesouro.ghtml",
+  "quando": "29/12 17:29",
+  "fonte": "Valor Econômico"
+ },
+ {
+  "t": "Ex-Fed prevê estagflação no Brasil no início de 2027 com inflação em alta",
+  "link": "https://timesbrasil.com.br/brasil/economia-brasileira/brasil-deve-enfrentar-estagflacao-no-inicio-de-2027-avalia-ex-fed/",
+  "quando": "29/12 17:18",
+  "fonte": "Times Brasil"
+ },
+ {
+  "t": "Petróleo Brent cai 0,98% e fecha a US$ 87,13 com dólar mais caro",
+  "link": "https://valor.globo.com/financas/noticia/2026/12/29/petroleo-cai-com-dolar-forte-e-apesar-de-ataques-a-petroleiros-em-ormuz.ghtml",
+  "quando": "29/12 17:11",
+  "fonte": "Valor Econômico"
+ },
+ {
+  "t": "Tesouro considera factível superávit primário acima de R$ 80 bi em 2027",
+  "link": "https://valor.globo.com/brasil/noticia/2026/12/29/factvel-esforo-fiscal-para-entregar-supervit-primrio-acima-de-r-80-bilhes-em-2027-diz-leal.ghtml",
+  "quando": "29/12 17:08",
+  "fonte": "Valor Econômico"
+ },
  {
   "t": "Ouro cai 1,08% na Comex, a US$ 3.564,2 a onça, com dólar e Treasuries em alta",
   "link": "https://valor.globo.com/financas/noticia/2026/12/29/ouro-recua-com-avanco-do-dolar-e-dos-rendimentos-dos-treasuries.ghtml",
@@ -47,29 +71,5 @@ window.NOTICIAS = [
   "link": "https://www.moneytimes.com.br/bolsas-da-europa-fecham-de-lado-de-olho-em-conflitos-geopoliticos-e-com-liquidez-reduzida-jcav/",
   "quando": "29/12 14:11",
   "fonte": "Money Times"
- },
- {
-  "t": "Ex-vice do Banco Mundial vê pouco efeito de ataque dos EUA a Cuba nos mercados",
-  "link": "https://timesbrasil.com.br/mundo/ataque-a-cuba-traz-mais-perdas-que-ganhos-para-trump-diz-ex-vp-do-banco-mundial/",
-  "quando": "29/12 14:03",
-  "fonte": "Times Brasil"
- },
- {
-  "t": "Só o KNRI11 sobe na cotação em 2026; com dividendos, 35 FIIs fecham no azul",
-  "link": "https://investnews.com.br/investimentos/apenas-um-fii-do-ifix-teve-valorizacao-das-cotas-em-2026-o-que-esperar-de-2027/",
-  "quando": "29/12 13:37",
-  "fonte": "InvestNews"
- },
- {
-  "t": "Investidores miram adoção de IA além das big techs e ficam mais seletivos em 2027",
-  "link": "https://www.infomoney.com.br/mercados/setor-de-ia-enfrenta-investidores-em-busca-de-novas-oportunidades-em-2027/",
-  "quando": "29/12 12:32",
-  "fonte": "InfoMoney"
- },
- {
-  "t": "Seca no Matopiba corta safra de soja para 176,7 milhões de toneladas",
-  "link": "https://investnews.com.br/economia/el-nino-impacto-soja-brasil-eua/",
-  "quando": "29/12 12:09",
-  "fonte": "InvestNews"
  }
 ];
