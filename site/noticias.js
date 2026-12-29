@@ -1,5 +1,11 @@
-/* coletado pela brapi.dev em 2026-12-29T07:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-29T08:40-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "Mufarej defende ajuste fiscal e juros baixos para retomar crescimento do Brasil",
+  "link": "https://neofeed.com.br/economia/o-brasil-precisa-trocar-o-projeto-de-poder-pelo-de-crescimento-diz-fundador-do-renovabr/",
+  "quando": "29/12 07:50",
+  "fonte": "NeoFeed"
+ },
  {
   "t": "Com Selic a 13,75%, retomada das small caps em 2027 depende de queda dos juros",
   "link": "https://www.moneytimes.com.br/small-caps-podem-voltar-a-brilhar-em-2027-analistas-apontam-oportunidades-e-riscos-lmrs/",
@@ -55,7 +61,7 @@ window.NOTICIAS = [
   "fonte": "Valor Econômico"
  },
  {
-  "t": "Ibovespa abre penúltimo pregão de 2026 atento a IGP-M e desemprego",
+  "t": "Ibovespa sobe 0,01% aos 166.996,88 pontos e aguarda dados",
   "link": "https://exame.com/invest/mercados/ibovespa-hoje-29-12-2026/",
   "quando": "29/12 02:03",
   "fonte": "Exame"
@@ -65,11 +71,5 @@ window.NOTICIAS = [
   "link": "https://valor.globo.com/politica/noticia/2026/12/28/mpf-alerta-para-riscos-de-projeto-que-probe-discriminao-de-bancos-a-pessoas-politicamente-expostas.ghtml",
   "quando": "28/12 23:33",
   "fonte": "Valor Econômico"
- },
- {
-  "t": "Especialista vê regras do BC concentrando o mercado cripto em bancos tradicionais",
-  "link": "https://timesbrasil.com.br/cripto-brasil/novas-regras-podem-concentrar-mercado-cripto-nos-bancos/",
-  "quando": "28/12 18:36",
-  "fonte": "Times Brasil"
  }
 ];
