@@ -1,5 +1,11 @@
-/* coletado pela brapi.dev em 2026-12-29T09:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-29T10:40-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "Société Générale projeta dólar entre R$ 5,10 e R$ 5,20 no fim de 2027",
+  "link": "https://valor.globo.com/financas/noticia/2026/12/29/societe-generale-aposta-em-recuperacao-do-cambio-mas-ve-risco-em-eventual-isolamento-de-trabuco.ghtml",
+  "quando": "29/12 10:02",
+  "fonte": "Valor Econômico"
+ },
  {
   "t": "Futuro do Ibovespa recua 0,23% com tensão entre EUA e Cuba",
   "link": "https://www.infomoney.com.br/mercados/ibovespa-futuro-segue-em-queda-com-pressao-exterior-e-novas-projecoes-economicas/",
@@ -13,7 +19,7 @@ window.NOTICIAS = [
   "fonte": "BP Money"
  },
  {
-  "t": "Dólar sobe 1,99% em dezembro; emprego e contas públicas saem nesta terça",
+  "t": "Dólar fica perto de R$ 5,68 com desemprego em 5,0% após ataque dos EUA a Cuba",
   "link": "https://g1.globo.com/economia/noticia/2026/12/29/dolar-ibovespa.ghtml",
   "quando": "29/12 09:00",
   "fonte": "g1"
@@ -63,12 +69,6 @@ window.NOTICIAS = [
  {
   "t": "Projeção mediana aponta déficit primário de 0,2% do PIB em 2027",
   "link": "https://valor.globo.com/brasil/noticia/2026/12/29/economistas-preveem-mais-deficit-primario-em-2027-apesar-dos-ajustes.ghtml",
-  "quando": "29/12 05:00",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "Coluna antecipa debate sobre IPCA-3i, banco de crédito rural e meta de inflação",
-  "link": "https://valor.globo.com/financas/coluna/um-espaco-e-tres-temas.ghtml",
   "quando": "29/12 05:00",
   "fonte": "Valor Econômico"
  }
