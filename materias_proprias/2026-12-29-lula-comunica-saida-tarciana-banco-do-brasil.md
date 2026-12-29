@@ -7,8 +7,8 @@ data_publicacao: 2026-12-29T14:25
 categoria: Empresas
 ativos: [BBAS3]
 foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-29-lula-comunica-saida-tarciana-banco-do-brasil.jpg
-foto_credito: AndyB / Wikimedia Commons, CC BY-SA 3.0
-foto_alt: Mutual Building Cape Town 056
+foto_credito: MisterSanderson / Wikimedia Commons, CC BY-SA 3.0
+foto_alt: Placa do Centro Cultural Banco do Brasil, no Rio de Janeiro
 foto_busca: Banco do Brasil sede Brasília | Banco do Brasil agência | Banco do Brasil
 importancia: 5
 ---

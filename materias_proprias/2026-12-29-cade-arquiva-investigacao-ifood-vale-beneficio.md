@@ -7,8 +7,8 @@ data_publicacao: 2026-12-29T14:25
 categoria: Economia
 ativos: []
 foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-29-cade-arquiva-investigacao-ifood-vale-beneficio.jpg
-foto_credito: Tim Reckmann from Hamm, Deutschland / Wikimedia Commons, CC BY 2.0
-foto_alt: Hamburger (12164386105)
+foto_credito: Eduardo Reis Cominato de Lima / Wikimedia Commons, CC BY-SA 4.0
+foto_alt: Imagem ilustrativa: Entregadores de moto parados em uma rua
 foto_busca: iFood entregador | iFood | Conselho Administrativo de Defesa Econômica sede Brasília
 importancia: 3
 ---
