@@ -8,7 +8,7 @@ categoria: Empresas
 ativos: [BMGB4, ITUB4]
 foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-29-bmg-encerra-exclusividade-itau-lojas-help.jpg
 foto_credito: Vitorperrut555 / Wikimedia Commons, CC BY 4.0
-foto_alt: Imagem ilustrativa: entrada de uma agência do Itaú em Nova Friburgo
+foto_alt: Imagem ilustrativa: Banco Itaú em Nova Friburgo
 foto_busca: Agência Itaú | Banco Itaú fachada | Caixa eletrônico Brasil
 ---
 ## Em resumo
