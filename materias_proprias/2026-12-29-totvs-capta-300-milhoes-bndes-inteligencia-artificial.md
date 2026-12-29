@@ -7,8 +7,8 @@ data_publicacao: 2026-12-29T08:20
 categoria: Empresas
 ativos: [TOTS3]
 foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-29-totvs-capta-300-milhoes-bndes-inteligencia-artificial.jpg
-foto_credito: Doll91939 / Wikimedia Commons, CC BY-SA 4.0
-foto_alt: Imagem ilustrativa: sede do BNDES, no Rio de Janeiro
+foto_credito: TOTVS / Wikimedia Commons, CC BY-SA 3.0
+foto_alt: TOTVS pos
 foto_busca: TOTVS | BNDES edifício sede | programação de computador
 importancia: 4
 impactos: {"TOTS3": {"impacto": "positivo", "motivo": "Conselho aprovou crédito de longo prazo para um projeto de inteligência artificial"}}

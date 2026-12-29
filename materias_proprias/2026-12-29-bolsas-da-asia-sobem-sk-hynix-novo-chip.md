@@ -7,8 +7,8 @@ data_publicacao: 2026-12-29T08:20
 categoria: Internacional
 ativos: [SKHY34]
 foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-29-bolsas-da-asia-sobem-sk-hynix-novo-chip.jpg
-foto_credito: Rob Bulmahn / Wikimedia Commons, CC BY 2.0
-foto_alt: Imagem ilustrativa: lâmina de silício com chips
+foto_credito: KenShirriff / Wikimedia Commons, CC BY-SA 4.0
+foto_alt: Imagem ilustrativa: Dallas-semiconductor-chip-art, LSU Tigers Football
 foto_busca: SK Hynix | Korea Exchange building Seoul | Tokyo Stock Exchange
 importancia: 3
 impactos: {"SKHY34": {"impacto": "positivo", "motivo": "A empresa começou a produzir em grande escala o chip de memória HBM4E"}}

@@ -8,7 +8,7 @@ categoria: Empresas
 ativos: [PDTC3]
 foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-29-padtec-aprova-recompra-de-acoes.jpg
 foto_credito: Hhedeshian / Wikimedia Commons, CC BY 3.0
-foto_alt: Imagem ilustrativa: cabo de fibra óptica
+foto_alt: MultimodeFiber
 foto_busca: Padtec | fibra óptica | Parque Tecnológico Campinas
 importancia: 3
 impactos: {"PDTC3": {"impacto": "positivo", "motivo": "Empresa aprovou a compra de até 3.639.449 das próprias ações"}}

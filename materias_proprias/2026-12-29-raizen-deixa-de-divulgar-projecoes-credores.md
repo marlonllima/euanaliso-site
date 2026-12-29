@@ -8,7 +8,7 @@ categoria: Empresas
 ativos: [RAIZ44]
 foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-29-raizen-deixa-de-divulgar-projecoes-credores.jpg
 foto_credito: MARCO AURÉLIO ESPARZ… / Wikimedia Commons, CC BY-SA 3.0
-foto_alt: Imagem ilustrativa: colheita mecanizada de cana-de-açúcar
+foto_alt: Colheita mecanizada da cana de açucar - Mechanized harvesting of sugarcane - panoramio
 foto_busca: Raízen usina | usina de cana-de-açúcar | colheita de cana
 importancia: 3
 impactos: {"RAIZ44": {"impacto": "neutro", "motivo": "Empresa encerrou a divulgação das estimativas usadas na negociação com credores"}}
