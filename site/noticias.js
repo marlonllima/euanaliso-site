@@ -1,5 +1,29 @@
-/* coletado pela brapi.dev em 2026-12-29T14:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-29T15:40-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "Tesouro: subvenções a combustíveis somam R$ 52,1 bi em 2026, 89% da dotação",
+  "link": "https://valor.globo.com/brasil/noticia/2026/12/29/subvencao-aos-combustiveis-somam-r-521-bi-em-2026-ate-27-de-dezembro.ghtml",
+  "quando": "29/12 15:25",
+  "fonte": "Valor Econômico"
+ },
+ {
+  "t": "Tesouro Direto capta R$ 4,85 bi e ultrapassa 4 milhões de investidores ativos",
+  "link": "https://valor.globo.com/financas/noticia/2026/12/29/nmero-de-investidores-ativos-no-tesouro-direto-supera-4-milhes-pela-1-vez.ghtml",
+  "quando": "29/12 14:52",
+  "fonte": "Valor Econômico"
+ },
+ {
+  "t": "Lei eleva CSLL dos bancos a 25% e pode favorecer grandes instituições",
+  "link": "https://timesbrasil.com.br/empresas-e-negocios/bancos-fintechs/pacote-fiscal-pode-favorecer-bancos-em-detrimento-das-fintechs/",
+  "quando": "29/12 14:49",
+  "fonte": "Times Brasil"
+ },
+ {
+  "t": "Calendário de 2027 reúne Copom, Fed, IPCA e PIB como datas-chave para investidores",
+  "link": "https://www.infomoney.com.br/mercados/calendario-economico-de-2027-confira-as-principais-datas-para-o-investidor/",
+  "quando": "29/12 14:43",
+  "fonte": "InfoMoney"
+ },
  {
   "t": "China prorroga até 2027 subsídios a juros de empréstimos e amplia estímulo ao crédito",
   "link": "https://www.infomoney.com.br/economia/china-prorroga-subsidios-a-emprestimos-ate-2027-para-estimular-economia/",
@@ -47,29 +71,5 @@ window.NOTICIAS = [
   "link": "https://timesbrasil.com.br/brasil/varejo-deve-enfrentar-2027-com-juros-altos-consumo-pressionado-e-novos-desafios-trabalhistas-avalia-economista/",
   "quando": "29/12 11:57",
   "fonte": "Times Brasil"
- },
- {
-  "t": "Société Générale projeta dólar entre R$ 5,10 e R$ 5,20 no fim de 2027",
-  "link": "https://valor.globo.com/financas/noticia/2026/12/29/societe-generale-aposta-em-recuperacao-do-cambio-mas-ve-risco-em-eventual-isolamento-de-trabuco.ghtml",
-  "quando": "29/12 10:02",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "Futuro do Ibovespa recua 0,23% com tensão entre EUA e Cuba",
-  "link": "https://www.infomoney.com.br/mercados/ibovespa-futuro-segue-em-queda-com-pressao-exterior-e-novas-projecoes-economicas/",
-  "quando": "29/12 09:15",
-  "fonte": "InfoMoney"
- },
- {
-  "t": "Desemprego recua a 5,0%, menor nível da série do IBGE, e Ibovespa sobe 0,31%",
-  "link": "https://g1.globo.com/economia/noticia/2026/12/29/dolar-ibovespa.ghtml",
-  "quando": "29/12 09:00",
-  "fonte": "g1"
- },
- {
-  "t": "Aneel corta tarifa de Angra 1 e 2 em 19,48% para distribuidoras em 2027",
-  "link": "https://www.infomoney.com.br/mercados/energia-de-angra-ficara-mais-barata-para-as-distribuidoras-em-2027/",
-  "quando": "29/12 14:22",
-  "fonte": "InfoMoney"
  }
 ];
