@@ -1,5 +1,35 @@
-/* coletado pela brapi.dev em 2026-12-29T08:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-29T09:40-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "Futuro do Ibovespa recua 0,23% com tensão entre EUA e Cuba",
+  "link": "https://www.infomoney.com.br/mercados/ibovespa-futuro-segue-em-queda-com-pressao-exterior-e-novas-projecoes-economicas/",
+  "quando": "29/12 09:15",
+  "fonte": "InfoMoney"
+ },
+ {
+  "t": "LCI e LCA pagarão 5% de IR em 2027; compra sem imposto termina dia 30",
+  "link": "https://bpmoney.com.br/noticias/investidor-tem-ate-amanha-para-comprar-lci-e-lca-sem-ir/",
+  "quando": "29/12 09:11",
+  "fonte": "BP Money"
+ },
+ {
+  "t": "Dólar sobe 1,99% em dezembro; emprego e contas públicas saem nesta terça",
+  "link": "https://g1.globo.com/economia/noticia/2026/12/29/dolar-ibovespa.ghtml",
+  "quando": "29/12 09:00",
+  "fonte": "g1"
+ },
+ {
+  "t": "Secex investiga dumping de acetato de butila exportado por China e EUA",
+  "link": "https://www.infomoney.com.br/economia/mdic-abre-investigacao-sobre-dumping-de-exportacoes-da-china-e-dos-eua/",
+  "quando": "29/12 08:53",
+  "fonte": "InfoMoney"
+ },
+ {
+  "t": "Inflação do aluguel fecha 2026 em 6,73% após alta de 0,43% em dezembro",
+  "link": "https://g1.globo.com/economia/noticia/2026/12/29/igp-m-alugueis-fecha-2026-em-alta.ghtml",
+  "quando": "29/12 08:08",
+  "fonte": "g1"
+ },
  {
   "t": "Mufarej defende ajuste fiscal e juros baixos para retomar crescimento do Brasil",
   "link": "https://neofeed.com.br/economia/o-brasil-precisa-trocar-o-projeto-de-poder-pelo-de-crescimento-diz-fundador-do-renovabr/",
@@ -40,36 +70,6 @@ window.NOTICIAS = [
   "t": "Coluna antecipa debate sobre IPCA-3i, banco de crédito rural e meta de inflação",
   "link": "https://valor.globo.com/financas/coluna/um-espaco-e-tres-temas.ghtml",
   "quando": "29/12 05:00",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "Juro do Tesouro dos EUA passa de 5% e pressiona ajuste fiscal no Brasil",
-  "link": "https://valor.globo.com/opiniao/coluna/o-desafio-da-reducao-do-juro.ghtml",
-  "quando": "29/12 05:00",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "Com Selic a 13,75%, moderado deve alongar renda fixa e limitar Bolsa a 15%",
-  "link": "https://www.infomoney.com.br/onde-investir/como-montar-uma-carteira-moderada-em-2027-renda-fixa-na-base-bolsa-com-cautela/",
-  "quando": "29/12 05:00",
-  "fonte": "InfoMoney"
- },
- {
-  "t": "PGFN fixa prazo de 20 dias úteis para recursos no contencioso fiscal",
-  "link": "https://valor.globo.com/legislacao/noticia/2026/12/29/parecer-traz-prazos-para-contencioso-administrativo.ghtml",
-  "quando": "29/12 05:00",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "Ibovespa sobe 0,01% aos 166.996,88 pontos e aguarda dados",
-  "link": "https://exame.com/invest/mercados/ibovespa-hoje-29-12-2026/",
-  "quando": "29/12 02:03",
-  "fonte": "Exame"
- },
- {
-  "t": "MPF aponta risco à fiscalização em projeto que barra recusa de crédito a políticos",
-  "link": "https://valor.globo.com/politica/noticia/2026/12/28/mpf-alerta-para-riscos-de-projeto-que-probe-discriminao-de-bancos-a-pessoas-politicamente-expostas.ghtml",
-  "quando": "28/12 23:33",
   "fonte": "Valor Econômico"
  }
 ];
