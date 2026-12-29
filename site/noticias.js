@@ -1,7 +1,19 @@
-/* coletado pela brapi.dev em 2026-12-29T17:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-29T18:40-03:00 */
 window.NOTICIAS = [
  {
-  "t": "DI recua com falas do Tesouro sobre dívida pública; 2029 cai a 13,28%",
+  "t": "Podcast lista destaques positivos de 2026 com Lula, Petrobras e Buffett",
+  "link": "https://www.seudinheiro.com/2026/bolsa-dolar/lula-petrobras-warren-buffett-e-mais-os-destaques-positivos-dentro-e-fora-dos-mercados-em-2026-julw/",
+  "quando": "29/12 18:30",
+  "fonte": "Seu Dinheiro"
+ },
+ {
+  "t": "BC decreta 25 liquidações extrajudiciais em 2026, maior número desde 1997",
+  "link": "https://www.estadao.com.br/economia/negocios/bc-boom-liquidacoes-instituicoes-financeiras/",
+  "quando": "29/12 18:00",
+  "fonte": "Estadão"
+ },
+ {
+  "t": "Juros futuros caem e DI para 2028 fecha a 13,42% com falas do Tesouro",
   "link": "https://valor.globo.com/financas/noticia/2026/12/29/juros-futuros-fecham-em-queda-apos-melhora-com-sinalizacoes-do-tesouro.ghtml",
   "quando": "29/12 17:29",
   "fonte": "Valor Econômico"
@@ -11,12 +23,6 @@ window.NOTICIAS = [
   "link": "https://timesbrasil.com.br/brasil/economia-brasileira/brasil-deve-enfrentar-estagflacao-no-inicio-de-2027-avalia-ex-fed/",
   "quando": "29/12 17:18",
   "fonte": "Times Brasil"
- },
- {
-  "t": "Petróleo Brent cai 0,98% e fecha a US$ 87,13 com dólar mais caro",
-  "link": "https://valor.globo.com/financas/noticia/2026/12/29/petroleo-cai-com-dolar-forte-e-apesar-de-ataques-a-petroleiros-em-ormuz.ghtml",
-  "quando": "29/12 17:11",
-  "fonte": "Valor Econômico"
  },
  {
   "t": "Tesouro considera factível superávit primário acima de R$ 80 bi em 2027",
@@ -65,11 +71,5 @@ window.NOTICIAS = [
   "link": "https://www.infomoney.com.br/economia/china-prorroga-subsidios-a-emprestimos-ate-2027-para-estimular-economia/",
   "quando": "29/12 14:33",
   "fonte": "InfoMoney"
- },
- {
-  "t": "Bolsas europeias fecham sem direção única com conflitos e liquidez fraca",
-  "link": "https://www.moneytimes.com.br/bolsas-da-europa-fecham-de-lado-de-olho-em-conflitos-geopoliticos-e-com-liquidez-reduzida-jcav/",
-  "quando": "29/12 14:11",
-  "fonte": "Money Times"
  }
 ];
