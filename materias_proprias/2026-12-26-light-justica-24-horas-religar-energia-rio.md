@@ -10,6 +10,8 @@ foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-26-light-justica-
 foto_credito: Alan Lima Brandão / Wikimedia Commons, CC BY-SA 3.0
 foto_alt: Imagem ilustrativa: Zona Norte a noite vista do Sumaré
 foto_busca: poste fiação elétrica Rio de Janeiro | rede elétrica Rio de Janeiro poste | torre de transmissão Rio de Janeiro | poste de energia elétrica
+importancia: 4
+impactos: {"LIGT3": {"impacto": "negativo", "motivo": "Liminar manda religar a energia, sob pena de multa diária"}}
 ---
 ## Em resumo
 

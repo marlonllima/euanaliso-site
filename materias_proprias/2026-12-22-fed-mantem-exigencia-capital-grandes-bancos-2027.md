@@ -10,6 +10,8 @@ foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-22-fed-mantem-exi
 foto_credito: G. Edward Johnson / Wikimedia Commons, CC BY 4.0
 foto_alt: Sede do Federal Reserve, em Washington, durante obras
 foto_busca: Federal Reserve | Eccles Building Federal Reserve
+importancia: 3
+impactos: {"JPMC34": {"impacto": "positivo", "motivo": "A exigência de capital dos grandes bancos fica no mesmo nível até 2027"}}
 ---
 O Federal Reserve (Fed), banco central dos Estados Unidos, decidiu que a exigência adicional de capital dos maiores e mais complexos bancos do país fica no nível de 2026 até 31 de dezembro de 2027. O anúncio foi feito na segunda-feira (21).
 

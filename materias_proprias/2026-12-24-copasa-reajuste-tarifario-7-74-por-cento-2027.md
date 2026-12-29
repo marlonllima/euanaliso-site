@@ -10,6 +10,8 @@ foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-24-copasa-reajust
 foto_credito: Túllio F / Wikimedia Commons, CC BY-SA 4.0
 foto_alt: Instalação da Copasa em Rubim, Minas Gerais
 foto_busca: Copasa | estação de tratamento de água Minas Gerais
+importancia: 4
+impactos: {"CSMG3": {"impacto": "positivo", "motivo": "Tarifas terão reajuste médio de 7,74% em 2027"}}
 ---
 ## Em resumo
 

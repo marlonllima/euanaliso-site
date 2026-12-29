@@ -10,6 +10,8 @@ foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-21-casas-bahia-pr
 foto_credito: ZeroTwoAndHiroWW2 / Wikimedia Commons, CC BY-SA 4.0
 foto_alt: Fachada de uma loja Casas Bahia em São Lourenço, Minas Gerais
 foto_busca: Casas Bahia
+importancia: 5
+impactos: {"BHIA3": {"impacto": "negativo", "motivo": "Prejuízo de quase R$ 4,48 bilhões no 3º trimestre"}}
 ---
 A Casas Bahia (BHIA3) teve prejuízo líquido de quase R$ 4,48 bilhões no terceiro trimestre de 2026. Um ano antes, a perda tinha sido de R$ 496 milhões. O resultado vem em meio à transição da empresa para a recuperação judicial.
 

@@ -10,6 +10,8 @@ foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-22-petroreconcavo
 foto_credito: Glen Dillon / Wikimedia Commons, CC BY 3.0
 foto_alt: Imagem ilustrativa: Válvula e tubulação de um gasoduto
 foto_busca: PetroReconcavo | Bahiagás | Gasoduto na Bahia
+importancia: 5
+impactos: {"RECV3": {"impacto": "positivo", "motivo": "Renovou o contrato de gás, com volume menor em 2027"}}
 ---
 A PetroReconcavo (RECV3) fechou um novo contrato de cinco anos para vender gás natural à Bahiagás, distribuidora de gás da Bahia. O acordo começa em 1º de janeiro de 2027 e vai até 31 de dezembro de 2031.
 

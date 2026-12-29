@@ -10,6 +10,8 @@ foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-24-sabesp-cumpre-
 foto_credito: Prefeitura de Itapevi from Itapevi, Brasil / Wikimedia Commons, CC BY 2.0
 foto_alt: Imagem ilustrativa: (2017.06.07) Ampliação da ETE Barueri Projeto Tietê (34351995233)
 foto_busca: Sabesp estação de tratamento | Sabesp
+importancia: 3
+impactos: {"SBSP3": {"impacto": "positivo", "motivo": "Informa ter cumprido as metas de água e esgoto, ainda em auditoria"}}
 ---
 ## Em resumo
 

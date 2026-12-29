@@ -10,6 +10,8 @@ foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-21-prio-leva-2-mi
 foto_credito: Divulgação Petrobras / ABr / Wikimedia Commons, CC BY 3.0 br
 foto_alt: Imagem ilustrativa: plataforma de petróleo no mar
 foto_busca: FPSO P-76 | FPSO P-75 | plataforma de petróleo Petrobras
+importancia: 3
+impactos: {"PRIO3": {"impacto": "positivo", "motivo": "Comprou 2 milhões de barris de petróleo em leilão da União"}}
 ---
 A PRIO (PRIO3) venceu dois lotes do campo de Búzios, que somam 2 milhões de barris, em leilão da PPSA (Pré-Sal Petróleo, a estatal que vende o petróleo da União). O leilão foi realizado em 17 de dezembro.
 

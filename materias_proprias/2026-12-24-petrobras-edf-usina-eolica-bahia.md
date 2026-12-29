@@ -10,6 +10,8 @@ foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-24-petrobras-edf-
 foto_credito: Paulo rsmenezes / Wikimedia Commons, CC BY-SA 3.0 br
 foto_alt: Imagem ilustrativa: parque eólico em Osório, no Rio Grande do Sul
 foto_busca: Parque eólico Bahia | aerogeradores Bahia | Petrobras
+importancia: 4
+impactos: {"PETR3": {"impacto": "positivo", "motivo": "Fechou parceria para construir usina eólica na Bahia"}}
 ---
 ## Em resumo
 

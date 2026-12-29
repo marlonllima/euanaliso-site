@@ -10,6 +10,8 @@ foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-22-nvidia-sp-reba
 foto_credito: Coolcaesar / Wikimedia Commons, CC BY-SA 4.0
 foto_alt: Sede da Nvidia nos Estados Unidos
 foto_busca: Nvidia headquarters | Nvidia
+importancia: 5
+impactos: {"NVDC34": {"impacto": "negativo", "motivo": "A nota de crédito caiu de AA para AA-"}}
 ---
 A agência de classificação de risco S&P Global Ratings reduziu a nota de crédito de longo prazo da Nvidia (NVDC34, no Brasil) de AA para AA-. A perspectiva é negativa, ou seja, a nota pode cair de novo. A nota de curto prazo foi mantida em A-1+.
 

@@ -10,6 +10,8 @@ foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-21-rbva11-aluga-i
 foto_credito: Portal da Copa/ME / Wikimedia Commons, CC BY 3.0 br
 foto_alt: Imagem ilustrativa: vista aérea do centro do Recife
 foto_busca: Rio Bravo Investimentos | Recife centro edifícios | Recife
+importancia: 3
+impactos: {"RBVA11": {"impacto": "positivo", "motivo": "Imóvel alugado em Recife reduz a área sem inquilino"}}
 ---
 O fundo imobiliário RBVA11 alugou um imóvel de 2.343 metros quadrados em Recife para a Secretaria de Administração Penitenciária e Ressocialização de Pernambuco.
 

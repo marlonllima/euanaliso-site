@@ -10,6 +10,8 @@ foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-24-axia-energia-r
 foto_credito: Deyvid Setti e Eloy Olindo Setti / Wikimedia Commons, CC BY-SA 3.0
 foto_alt: Imagem ilustrativa: subestação de energia da Eletrobras em Campos Novos
 foto_busca: Axia Energia | Eletrobras sede | usina hidrelétrica Eletrobras
+importancia: 5
+impactos: {"AXIA3": {"impacto": "neutro", "motivo": "Definiu o valor da ação preferencial que não for convertida"}}
 ---
 ## Em resumo
 

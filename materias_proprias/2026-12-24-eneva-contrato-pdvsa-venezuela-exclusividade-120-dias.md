@@ -10,6 +10,8 @@ foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-24-eneva-contrato
 foto_credito: Breddyjgalvis / Wikimedia Commons, CC BY-SA 3.0
 foto_alt: Imagem ilustrativa: torres de petróleo no Lago de Maracaibo, na Venezuela
 foto_busca: campo de petróleo Venezuela | poço de petróleo Venezuela
+importancia: 3
+impactos: {"ENEV3": {"impacto": "positivo", "motivo": "Ganhou 120 dias para avaliar campo de petróleo, sem obrigação de fechar negócio"}}
 ---
 ## Em resumo
 

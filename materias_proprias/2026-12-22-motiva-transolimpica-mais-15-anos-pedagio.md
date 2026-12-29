@@ -10,6 +10,8 @@ foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-22-motiva-transol
 foto_credito: Agência Brasil Fotografias / Wikimedia Commons, CC BY 2.0
 foto_alt: Ônibus na via Transolímpica, no Rio de Janeiro, em 2016
 foto_busca: Ligação Transolímpica | Transolímpica Rio de Janeiro
+importancia: 3
+impactos: {"MOTV3": {"impacto": "positivo", "motivo": "Ganhou mais 15 anos na concessão da Transolímpica"}}
 ---
 A Motiva (MOTV3) informou que a ViaRio, concessionária que ela controla, assinou com a Prefeitura do Rio de Janeiro um aditivo que estende por 15 anos a concessão da via Transolímpica. Aditivo é uma mudança em um contrato já existente. A empresa anunciou o acordo na sexta-feira (18).
 

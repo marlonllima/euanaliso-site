@@ -10,6 +10,8 @@ foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-24-santander-ofer
 foto_credito: Eduardo P / Wikimedia Commons, CC BY-SA 3.0
 foto_alt: Imagem ilustrativa: entrada de uma agência do Santander
 foto_busca: Santander Brasil sede São Paulo | Banco Santander agência | Banco Santander
+importancia: 5
+impactos: {"SANB11": {"impacto": "neutro", "motivo": "Acionistas podem trocar a ação por recibo da matriz espanhola"}, "BCSA34": {"impacto": "neutro", "motivo": "A matriz oferece seus recibos em troca das ações do Santander Brasil"}}
 ---
 ## Em resumo
 

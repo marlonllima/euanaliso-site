@@ -10,6 +10,8 @@ foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-25-sabesp-pede-ec
 foto_credito: User:OS2Warp / Wikimedia Commons, Public domain
 foto_alt: Represa Paulo de Paiva Castro
 foto_busca: Sabesp | Sistema Cantareira | represa Jaguari Cantareira
+importancia: 3
+impactos: {"SBSP3": {"impacto": "negativo", "motivo": "O consumo de água sobe com o calor e há falta em alguns pontos"}}
 ---
 ## Em resumo
 

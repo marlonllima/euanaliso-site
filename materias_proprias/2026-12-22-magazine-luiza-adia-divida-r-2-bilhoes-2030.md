@@ -10,6 +10,8 @@ foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-22-magazine-luiza
 foto_credito: Magazine Luiza - Magalu / Wikimedia Commons, CC BY 2.0
 foto_alt: Escritório do Magalu em Franca, São Paulo
 foto_busca: Magazine Luiza loja | Magazine Luiza
+importancia: 4
+impactos: {"MGLU3": {"impacto": "positivo", "motivo": "O pagamento principal da dívida passa para 2029 e 2030, com juro maior"}}
 ---
 O Magazine Luiza (MGLU3) renegociou uma emissão de debêntures de R$ 2 bilhões. Debêntures são títulos de dívida vendidos por empresas a investidores. O vencimento final passou de outubro de 2028 para outubro de 2030.
 

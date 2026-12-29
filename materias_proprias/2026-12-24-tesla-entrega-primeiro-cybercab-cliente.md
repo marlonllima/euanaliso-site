@@ -10,6 +10,8 @@ foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-24-tesla-entrega-
 foto_credito: 9yz / Wikimedia Commons, CC BY 4.0
 foto_alt: Tesla Cybercab - San Francisco - June 2026
 foto_busca: Tesla Cybercab | Tesla, Inc.
+importancia: 3
+impactos: {"TSLA34": {"impacto": "neutro", "motivo": "Entregou o primeiro carro sem volante a um cliente"}}
 ---
 ## Em resumo
 

@@ -10,6 +10,8 @@ foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-21-cdb-passa-de-r
 foto_credito: Agência Senado from Brasilia, Brazil / Wikimedia Commons, CC BY 2.0
 foto_alt: Imagem ilustrativa: sede do Banco Central, em Brasília
 foto_busca: BM&FBovespa | Bovespa edifício | cédulas de real
+importancia: 3
+impactos: {"B3SA3": {"impacto": "positivo", "motivo": "O estoque de CDB registrado na bolsa passou de R$ 3 trilhões"}}
 ---
 O estoque de CDBs registrados na B3 chegou a R$ 3,107 trilhões em novembro, alta de 10,6% em relação ao mesmo mês de 2025. CDB é o título pelo qual o investidor empresta dinheiro a um banco em troca de juros.
 

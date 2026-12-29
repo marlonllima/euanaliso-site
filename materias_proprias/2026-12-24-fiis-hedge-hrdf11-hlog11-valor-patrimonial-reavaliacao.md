@@ -10,6 +10,8 @@ foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-24-fiis-hedge-hrd
 foto_credito: Cjp24 / Wikimedia Commons, CC BY-SA 3.0
 foto_alt: Imagem ilustrativa: interior de um armazém
 foto_busca: galpão logístico Brasil | centro de distribuição galpão
+importancia: 4
+impactos: {"HRDF11": {"impacto": "positivo", "motivo": "Valor patrimonial da cota subiu 16,54% na nova avaliação"}, "HLOG11": {"impacto": "positivo", "motivo": "Valor patrimonial da cota subiu cerca de 13,11% na nova avaliação"}}
 ---
 ## Em resumo
 

@@ -10,6 +10,8 @@ foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-24-petrobras-p-79
 foto_credito: CaptainDarwin / Wikimedia Commons, CC BY-SA 4.0
 foto_alt: Imagem ilustrativa: plataforma de petróleo no mar, na Bacia de Campos
 foto_busca: FPSO Petrobras pré-sal | plataforma Petrobras Búzios
+importancia: 4
+impactos: {"PETR3": {"impacto": "positivo", "motivo": "A plataforma P-79 atingiu 180 mil barris por dia"}}
 ---
 ## Em resumo
 

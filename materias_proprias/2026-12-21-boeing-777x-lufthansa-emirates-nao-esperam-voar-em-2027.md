@@ -10,6 +10,8 @@ foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-21-boeing-777x-lu
 foto_credito: Dan Nevill from Seattle, WA, United States / Wikimedia Commons, CC BY 2.0
 foto_alt: Avião Boeing 777X em um hangar
 foto_busca: Boeing 777X | Boeing 777-9
+importancia: 3
+impactos: {"BOEI34": {"impacto": "negativo", "motivo": "Clientes não preveem voar com o 777X em 2027"}}
 ---
 Lufthansa e Emirates retiraram o Boeing 777X de seus planos de voo para 2027.
 

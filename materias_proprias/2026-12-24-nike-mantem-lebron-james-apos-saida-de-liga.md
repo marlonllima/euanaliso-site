@@ -10,6 +10,8 @@ foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-24-nike-mantem-le
 foto_credito: Erik Drost / Wikimedia Commons, CC BY 2.0
 foto_alt: LeBron James em jogo de basquete pelo Los Angeles Lakers, em foto de arquivo
 foto_busca: LeBron James | Nike, Inc.
+importancia: 3
+impactos: {"NIKE34": {"impacto": "negativo", "motivo": "Manteve o contrato com LeBron James"}}
 ---
 ## Em resumo
 

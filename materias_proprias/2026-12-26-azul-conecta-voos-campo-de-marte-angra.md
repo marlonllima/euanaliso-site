@@ -10,6 +10,8 @@ foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-26-azul-conecta-v
 foto_credito: Pedu0303 / Wikimedia Commons, CC0
 foto_alt: Campo de Marte e Anhembi 2024
 foto_busca: Aeroporto Campo de Marte | Azul Conecta | Cessna Grand Caravan Azul Conecta
+importancia: 4
+impactos: {"AZUL3": {"impacto": "positivo", "motivo": "Começa voos de temporada entre o Campo de Marte e Angra dos Reis"}}
 ---
 ## Em resumo
 

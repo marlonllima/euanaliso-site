@@ -10,6 +10,8 @@ foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-24-cury-dividendo
 foto_credito: Boaventuravinicius / Wikimedia Commons, CC BY-SA 4.0
 foto_alt: Imagem ilustrativa: prédio em construção com guindaste
 foto_busca: Cury construtora | prédio residencial em construção São Paulo | canteiro de obras Brasil
+importancia: 4
+impactos: {"CURY3": {"impacto": "positivo", "motivo": "Vai pagar R$ 120 milhões em dividendos em janeiro"}}
 ---
 ## Em resumo
 

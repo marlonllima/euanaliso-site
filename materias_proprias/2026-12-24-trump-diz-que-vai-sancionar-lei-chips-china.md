@@ -10,6 +10,8 @@ foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-24-trump-diz-que-
 foto_credito: Daniel Torok / Wikimedia Commons, Public domain
 foto_alt: Official Presidential Portrait of President Donald J. Trump (2025)
 foto_busca: Donald Trump | United States Capitol
+importancia: 5
+impactos: {"NVDC34": {"impacto": "negativo", "motivo": "A lei que limita a venda de chips à China deve ser assinada"}}
 ---
 ## Em resumo
 

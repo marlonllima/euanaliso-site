@@ -10,6 +10,8 @@ foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-24-equatorial-ita
 foto_credito: Wilfredo Rodríguez (Wilfredor) / Wikimedia Commons, CC0
 foto_alt: Imagem ilustrativa: torres e linhas de transmissão de energia
 foto_busca: Equatorial Energia | subestação de energia elétrica Brasil | linhas de transmissão Maranhão
+importancia: 4
+impactos: {"EQTL3": {"impacto": "positivo", "motivo": "O Itaú vai investir R$ 3,2 bilhões na distribuidora do grupo"}}
 ---
 ## Em resumo
 

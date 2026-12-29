@@ -10,6 +10,8 @@ foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-24-bancos-prazo-3
 foto_credito: Nakinn / Wikimedia Commons, CC BY-SA 4.0
 foto_alt: Imagem ilustrativa: Prédio do Banco Central em Fortaleza
 foto_busca: Banco Central do Brasil | Receita Federal do Brasil
+importancia: 4
+impactos: {"BBAS3": {"impacto": "positivo", "motivo": "Pode aderir a um novo uso de créditos de impostos até 31 de dezembro"}, "BBDC3": {"impacto": "positivo", "motivo": "Pode aderir a um novo uso de créditos de impostos até 31 de dezembro"}, "SANB11": {"impacto": "positivo", "motivo": "Pode aderir a um novo uso de créditos de impostos até 31 de dezembro"}}
 ---
 ## Em resumo
 

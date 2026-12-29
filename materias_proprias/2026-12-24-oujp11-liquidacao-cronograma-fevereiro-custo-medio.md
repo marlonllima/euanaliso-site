@@ -10,6 +10,8 @@ foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-24-oujp11-liquida
 foto_credito: Wilfredo Rodríguez (Wilfredor) / Wikimedia Commons, CC0
 foto_alt: Imagem ilustrativa: prédio residencial em São Paulo
 foto_busca: Avenida Faria Lima edifícios comerciais São Paulo | calculadora e documentos | declaração de imposto de renda
+importancia: 4
+impactos: {"OUJP11": {"impacto": "neutro", "motivo": "O fundo será encerrado em fevereiro e pede o custo das cotas"}, "RBIC11": {"impacto": "neutro", "motivo": "Cotas do fundo serão entregues aos cotistas do OUJP11"}}
 ---
 ## Em resumo
 

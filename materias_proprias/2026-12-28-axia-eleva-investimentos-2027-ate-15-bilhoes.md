@@ -10,6 +10,8 @@ foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-28-axia-eleva-inv
 foto_credito: High source / Wikimedia Commons, CC BY-SA 4.0
 foto_alt: Imagem ilustrativa: comportas da Usina Hidrelétrica de Xingó
 foto_busca: torre de transmissão de energia Brasil | linhas de transmissão Brasil | subestação elétrica Brasil | Usina Hidrelétrica Xingó
+importancia: 4
+impactos: {"AXIA3": {"impacto": "positivo", "motivo": "Aumentou a previsão de investimentos de 2027 para até R$ 15 bilhões"}}
 ---
 ## Em resumo
 

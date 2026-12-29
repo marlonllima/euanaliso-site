@@ -10,6 +10,8 @@ foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-27-banco-do-brasi
 foto_credito: Agência Senado / Wikimedia Commons, CC BY 2.0
 foto_alt: Fachada do edifício-sede do Banco do Brasil em Brasília
 foto_busca: Banco do Brasil
+importancia: 3
+impactos: {"BBAS3": {"impacto": "neutro", "motivo": "Oferece carência a clientes atingidos por chuvas em Mato Grosso do Sul"}}
 ---
 ## Em resumo
 

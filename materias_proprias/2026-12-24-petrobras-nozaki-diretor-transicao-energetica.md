@@ -10,6 +10,8 @@ foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-24-petrobras-noza
 foto_credito: Marinelson Almeida - Traveling through Brazil from Niteroi, Brasil / Wikimedia Commons, CC BY 2.0
 foto_alt: Sede da Petrobras, no Rio de Janeiro
 foto_busca: sede da Petrobras Rio de Janeiro | edifício Petrobras
+importancia: 3
+impactos: {"PETR3": {"impacto": "neutro", "motivo": "Efetivou o diretor de transição energética"}}
 ---
 ## Em resumo
 

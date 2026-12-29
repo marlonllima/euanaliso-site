@@ -10,6 +10,8 @@ foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-22-meta-muse-resu
 foto_credito: InvadingInvader / Wikimedia Commons, CC BY-SA 4.0
 foto_alt: Sede da Meta, na Califórnia
 foto_busca: Meta headquarters | sede da Meta Menlo Park
+importancia: 3
+impactos: {"M1TA34": {"impacto": "positivo", "motivo": "Passa a usar conversas com o assistente de IA para escolher anúncios"}}
 ---
 A Meta (M1TA34) vai usar um resumo das conversas com o Muse, seu assistente de inteligência artificial (IA), para escolher conteúdos e anúncios no Facebook e no Instagram. O uso em publicidade não começa antes de 31 de março de 2027.
 

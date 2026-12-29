@@ -10,6 +10,8 @@ foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-22-raizen-nota-de
 foto_credito: Túllio F / Wikimedia Commons, CC BY-SA 4.0
 foto_alt: Imagem ilustrativa: Posto de combustível Shell em Teresina
 foto_busca: Posto Shell | Shell Brasil posto combustível | gas station Shell Brazil
+importancia: 4
+impactos: {"RAIZ44": {"impacto": "positivo", "motivo": "A nota de crédito subiu depois da renegociação da dívida"}}
 ---
 A agência de classificação de risco S&P Global Ratings elevou a nota de crédito da Raízen (RAIZ44). Na escala nacional, a nota passou de "SD" para "brAA", com perspectiva estável. Na escala global, foi de "SD" para "BB-". "SD" é o nível usado quando há calote em parte da dívida.
 

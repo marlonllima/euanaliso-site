@@ -10,6 +10,8 @@ foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-24-casas-bahia-am
 foto_credito: Vitorperrut555 / Wikimedia Commons, CC BY-SA 4.0
 foto_alt: Loja da Casas Bahia em Nova Friburgo
 foto_busca: Casas Bahia loja | Grupo Casas Bahia
+importancia: 4
+impactos: {"BHIA3": {"impacto": "positivo", "motivo": "Ampliou o prazo de compras com fornecedores em até R$ 200,00 milhões"}}
 ---
 ## Em resumo
 

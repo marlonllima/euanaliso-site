@@ -10,6 +10,8 @@ foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-24-oncoclinicas-a
 foto_credito: Bill Branson (Photographer) / Wikimedia Commons, Public domain
 foto_alt: Imagem ilustrativa: frascos e ampolas de medicamentos
 foto_busca: Oncoclínicas | hospital oncológico fachada
+importancia: 4
+impactos: {"ONCO3": {"impacto": "negativo", "motivo": "Adiou a conclusão da apuração interna e marcou o balanço para janeiro"}}
 ---
 ## Em resumo
 

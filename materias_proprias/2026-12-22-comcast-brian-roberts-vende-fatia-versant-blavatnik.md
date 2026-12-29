@@ -10,6 +10,8 @@ foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-22-comcast-brian-
 foto_credito: Szeremeta / Wikimedia Commons, CC BY-SA 4.0
 foto_alt: Sede da Comcast em Filadélfia
 foto_busca: 30 Rockefeller Plaza Comcast Building | Comcast Center Philadelphia
+importancia: 3
+impactos: {"CMCS34": {"impacto": "neutro", "motivo": "O presidente da empresa vendeu a participação dele na Versant"}}
 ---
 Brian Roberts, um dos presidentes-executivos da Comcast (CMCS34), vai vender toda a sua participação na Versant, dona do canal CNBC. O comprador é a AI Media Investments, ligada à Access Industries, do empresário Len Blavatnik.
 

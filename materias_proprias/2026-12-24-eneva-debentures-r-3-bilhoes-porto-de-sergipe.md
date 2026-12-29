@@ -10,6 +10,8 @@ foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-24-eneva-debentur
 foto_credito: Arthur Victor / Wikimedia Commons, CC BY-SA 4.0
 foto_alt: Imagem ilustrativa: tanques de uma usina termelétrica
 foto_busca: Usina Termelétrica Porto de Sergipe | termelétrica a gás Sergipe | usina termelétrica Brasil
+importancia: 4
+impactos: {"ENEV3": {"impacto": "neutro", "motivo": "Vai captar R$ 3 bilhões em dívida para usinas em Sergipe"}}
 ---
 ## Em resumo
 

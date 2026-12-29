@@ -10,6 +10,8 @@ foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-21-rzag11-distrib
 foto_credito: Valter Campanato/ABr / Wikimedia Commons, CC BY 3.0 br
 foto_alt: Imagem ilustrativa: colheitadeira em uma lavoura
 foto_busca: Riza Asset | plantação de soja Brasil | lavoura Mato Grosso
+importancia: 4
+impactos: {"RZAG11": {"impacto": "neutro", "motivo": "Rendimento por cota foi mantido em novembro"}}
 ---
 O fundo RZAG11 pagou R$ 0,125 por cota referente a novembro, o mesmo valor de outubro. Sobre o preço de fechamento do mês, o retorno foi de 1,59%.
 

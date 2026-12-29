@@ -10,6 +10,8 @@ foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-24-petrobras-cont
 foto_credito: Shipcat / Wikimedia Commons, CC BY-SA 3.0
 foto_alt: Imagem ilustrativa: navio-plataforma de petróleo no litoral brasileiro
 foto_busca: plataforma FPSO Petrobras | FPSO Petrobras Bacia de Campos | plataforma de petróleo Brasil
+importancia: 5
+impactos: {"PETR3": {"impacto": "positivo", "motivo": "Contratou plataforma com capacidade de até 120 mil barris por dia"}}
 ---
 ## Em resumo
 

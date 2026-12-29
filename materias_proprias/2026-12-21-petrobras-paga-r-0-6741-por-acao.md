@@ -10,6 +10,8 @@ foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-21-petrobras-paga
 foto_credito: Wilfredo Rodríguez (Wilfredor) / Wikimedia Commons, CC BY-SA 4.0
 foto_alt: Sede Petrobras en Río de Janeiro
 foto_busca: Petrobras
+importancia: 5
+impactos: {"PETR3": {"impacto": "neutro", "motivo": "Paga dividendos e juros sobre capital próprio e encerra a distribuição"}}
 ---
 A Petrobras (PETR3, PETR4) paga nesta segunda-feira (21) cerca de R$ 0,6741 brutos por ação, somando dividendos e JCP (juros sobre capital próprio). Recebe quem tinha papéis em 21 de agosto.
 

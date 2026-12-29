@@ -10,6 +10,8 @@ foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-28-csn-mineracao-
 foto_credito: DogsRNice / Wikimedia Commons, CC BY-SA 4.0
 foto_alt: Imagem ilustrativa: pelotas de minério de ferro em uma caixa
 foto_busca: CSN Mineração | Mina de minério de ferro | Iron ore mine
+importancia: 4
+impactos: {"CMIN3": {"impacto": "positivo", "motivo": "Paga R$ 1,19 bilhão aos acionistas em 30 de dezembro"}}
 ---
 ## Em resumo
 

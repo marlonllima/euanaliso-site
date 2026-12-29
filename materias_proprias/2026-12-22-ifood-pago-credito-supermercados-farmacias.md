@@ -10,6 +10,8 @@ foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-22-ifood-pago-cre
 foto_credito: Avelludo / Wikimedia Commons, CC BY-SA 4.0
 foto_alt: Imagem ilustrativa: interior de um supermercado no Rio de Janeiro
 foto_busca: Gôndolas supermercado | Drogaria Brasil | Pet shop loja
+importancia: 3
+impactos: {"PRXB31": {"impacto": "positivo", "motivo": "O grupo dono do iFood amplia o público que pode receber crédito"}}
 ---
 O iFood Pago, braço financeiro do iFood, vai ampliar em 2027 a oferta de empréstimos para pequenos supermercados, farmácias e lojas de animais que já usam a plataforma. Até aqui, o crédito era voltado principalmente para restaurantes.
 

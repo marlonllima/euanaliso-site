@@ -10,6 +10,8 @@ foto_busca: Vale (empresa) | Supremo Tribunal Federal
 foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-20-vale-stf-audiencia-brumadinho-25-janeiro.jpg
 foto_credito: Leandro Ciuffo / Wikimedia Commons, CC BY 2.0
 foto_alt: "Imagem ilustrativa: sede do Supremo Tribunal Federal, em Brasília"
+importancia: 3
+impactos: {"VALE3": {"impacto": "neutro", "motivo": "Audiência no STF trata dos pagamentos da empresa a atingidos de Brumadinho"}}
 ---
 O ministro Gilmar Mendes, do Supremo Tribunal Federal (STF), marcou para 25 de janeiro uma audiência sobre a reparação dos danos do rompimento da barragem da Mina Córrego do Feijão, em Brumadinho (MG). A data marca os oito anos da tragédia, que deixou 272 mortos.
 

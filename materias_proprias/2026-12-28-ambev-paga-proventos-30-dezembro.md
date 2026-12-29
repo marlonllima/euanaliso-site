@@ -10,6 +10,8 @@ foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-28-ambev-paga-pro
 foto_credito: Moacir Ximenes / Wikimedia Commons, CC BY 3.0 br
 foto_alt: Caminhão da Ambev carregado de bebidas
 foto_busca: Ambev | Cervejaria Ambev | Cervejaria
+importancia: 4
+impactos: {"ABEV3": {"impacto": "positivo", "motivo": "Paga R$ 6,4 bilhões aos acionistas em 30 de dezembro"}}
 ---
 ## Em resumo
 

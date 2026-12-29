@@ -10,6 +10,8 @@ foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-28-casas-bahia-pr
 foto_credito: José Reynaldo da Fonseca / Wikimedia Commons, CC BY 2.5
 foto_alt: Imagem ilustrativa: loja Casas Bahia em Avaré (SP)
 foto_busca: loja de eletrodomésticos | rua de comércio popular Brasil | loja de móveis Brasil | caixa registradora loja
+importancia: 5
+impactos: {"BHIA3": {"impacto": "negativo", "motivo": "Prejuízo de R$ 661,2 milhões em outubro, menor que o de setembro"}}
 ---
 ## Em resumo
 

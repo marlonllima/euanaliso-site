@@ -10,6 +10,8 @@ foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-24-petrobras-conc
 foto_credito: Ptérodactyl Ivo from Rio de Janeiro, Brasil / Wikimedia Commons, CC BY 2.0
 foto_alt: Imagem ilustrativa: navio-plataforma no mar ao entardecer
 foto_busca: plataforma Cidade de Campos dos Goytacazes FPSO | FPSO Petrobras Bacia de Campos | plataforma de petróleo Bacia de Campos
+importancia: 5
+impactos: {"PETR3": {"impacto": "positivo", "motivo": "Voltou a ter 100% de dois ativos na Bacia de Campos"}}
 ---
 ## Em resumo
 

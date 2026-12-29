@@ -10,6 +10,8 @@ foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-24-azzas-2154-aci
 foto_credito: Peter Griffin / Wikimedia Commons, CC0
 foto_alt: Imagem ilustrativa: arara com calças jeans
 foto_busca: Arezzo loja | Farm Rio loja | loja de roupas shopping Brasil
+importancia: 5
+impactos: {"AZZA3": {"impacto": "neutro", "motivo": "Acionistas aprovaram a separação do grupo Soma"}}
 ---
 ## Em resumo
 

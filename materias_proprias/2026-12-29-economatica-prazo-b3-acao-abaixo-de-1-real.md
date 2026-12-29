@@ -10,6 +10,8 @@ foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-29-economatica-pr
 foto_credito: Fulviusbsas / Wikimedia Commons, CC BY-SA 4.0
 foto_alt: Imagem ilustrativa: antigo prédio da Bolsa de Mercadorias e Futuros, em São Paulo
 foto_busca: B3 Bovespa edifício | Bovespa | São Paulo Stock Exchange
+importancia: 3
+impactos: {"ECOM3": {"impacto": "negativo", "motivo": "A ação precisa voltar a R$ 1,00 até junho de 2027"}}
 ---
 ## Em resumo
 

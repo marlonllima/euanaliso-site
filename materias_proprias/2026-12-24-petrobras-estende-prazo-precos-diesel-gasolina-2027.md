@@ -10,6 +10,8 @@ foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-24-petrobras-este
 foto_credito: enioprado / Wikimedia Commons, CC BY-SA 3.0
 foto_alt: Imagem ilustrativa: vista aérea de uma refinaria da Petrobras em Cubatão
 foto_busca: Petrobras refinaria REPLAN | Petrobras refinaria | refinaria de petróleo Brasil
+importancia: 5
+impactos: {"PETR3": {"impacto": "neutro", "motivo": "Ampliou o prazo de avaliação dos preços, sem anúncio de reajuste"}}
 ---
 ## Em resumo
 

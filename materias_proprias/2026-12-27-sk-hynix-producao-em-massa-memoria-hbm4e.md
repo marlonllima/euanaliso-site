@@ -10,6 +10,8 @@ foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-27-sk-hynix-produ
 foto_credito: 4300streetcar / Wikimedia Commons, CC BY 4.0
 foto_alt: Imagem ilustrativa: módulo de memória SOCAMM da SK hynix em exposição, outro produto da empresa
 foto_busca: SK Hynix | Semicondutor
+importancia: 3
+impactos: {"SKHY34": {"impacto": "positivo", "motivo": "Começou a produzir em massa uma nova memória para inteligência artificial"}}
 ---
 ## Em resumo
 

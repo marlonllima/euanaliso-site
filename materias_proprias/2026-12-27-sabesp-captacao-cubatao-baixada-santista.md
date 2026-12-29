@@ -10,6 +10,8 @@ foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-27-sabesp-captaca
 foto_credito: Dornicke / Wikimedia Commons, CC BY-SA 4.0
 foto_alt: Imagem ilustrativa: Sabesp - Unidade de Negócio Oeste 01
 foto_busca: Sabesp | Companhia de Saneamento Básico do Estado de São Paulo | Rio Cubatão
+importancia: 3
+impactos: {"SBSP3": {"impacto": "negativo", "motivo": "A parada de uma captação afeta o abastecimento em quatro cidades"}}
 ---
 
 ## Em resumo

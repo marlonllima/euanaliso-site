@@ -10,6 +10,8 @@ foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-24-rzag11-cotista
 foto_credito: Leandro Kibisz / Wikimedia Commons, CC BY-SA 4.0
 foto_alt: Imagem ilustrativa: plantação de soja no Rio Grande do Sul
 foto_busca: plantação de soja Brasil | lavoura Mato Grosso
+importancia: 4
+impactos: {"RZAG11": {"impacto": "neutro", "motivo": "Cotistas aprovaram nova emissão em troca de ativos"}}
 ---
 ## Em resumo
 

@@ -10,6 +10,8 @@ foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-22-casas-bahia-ne
 foto_credito: Junius / Wikimedia Commons, Public domain
 foto_alt: Fachada de uma loja Casas Bahia
 foto_busca: Casas Bahia | Grupo Casas Bahia
+importancia: 4
+impactos: {"BHIA3": {"impacto": "negativo", "motivo": "Precisa de dinheiro novo e negocia empréstimo na recuperação judicial"}}
 ---
 O Grupo Casas Bahia (BHIA3) negocia um empréstimo de até R$ 1 bilhão para sustentar a recuperação judicial, segundo apuração publicada nesta terça-feira (22). As conversas envolvem bancos, credores e gestoras especializadas em empresas em dificuldade, e não há contrato anunciado.
 

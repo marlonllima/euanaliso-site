@@ -10,6 +10,8 @@ foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-24-csn-vende-side
 foto_credito: Methem (Mikko J. Putkonen) / Wikimedia Commons, CC BY 3.0
 foto_alt: Imagem ilustrativa: bobinas de aço em vagões de trem
 foto_busca: CSN Companhia Siderúrgica Nacional | Volta Redonda usina siderúrgica
+importancia: 5
+impactos: {"CSNA3": {"impacto": "positivo", "motivo": "Vendeu a siderúrgica na Alemanha por € 550,00 milhões"}}
 ---
 ## Em resumo
 

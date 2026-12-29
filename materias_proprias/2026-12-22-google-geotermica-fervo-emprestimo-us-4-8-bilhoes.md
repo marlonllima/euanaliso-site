@@ -10,6 +10,8 @@ foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-22-google-geoterm
 foto_credito: BLM Oregon & Washington / Wikimedia Commons, Public domain
 foto_alt: Imagem ilustrativa: tubulação em projeto geotérmico no Oregon (EUA)
 foto_busca: geothermal power plant Utah | Fervo Energy
+importancia: 3
+impactos: {"GOGL34": {"impacto": "positivo", "motivo": "Usina que tem contrato com o Google pode receber empréstimo do governo dos EUA"}}
 ---
 O Departamento de Energia dos Estados Unidos ofereceu à Fervo Energy um empréstimo de até US$ 4,8 bilhões para ampliar a usina geotérmica Cape Station, em Utah. O compromisso é condicional, ou seja, o dinheiro ainda depende do cumprimento de exigências. A Fervo anunciou a proposta em 16 de dezembro.
 

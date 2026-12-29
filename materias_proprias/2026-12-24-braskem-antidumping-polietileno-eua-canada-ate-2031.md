@@ -10,6 +10,8 @@ foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-24-braskem-antidu
 foto_credito: ISIPLAST S.A de C.V / Wikimedia Commons, CC BY-SA 4.0
 foto_alt: Imagem ilustrativa: grãos de resina plástica
 foto_busca: Braskem | polo petroquímico Camaçari
+importancia: 5
+impactos: {"BRKM3": {"impacto": "positivo", "motivo": "A tarifa cheia sobre polietileno importado atende à empresa"}}
 ---
 ## Em resumo
 

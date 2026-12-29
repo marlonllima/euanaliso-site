@@ -10,6 +10,8 @@ foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-26-ofertas-de-aco
 foto_credito: NASA Headquarters / NASA/Emma Howells / Wikimedia Commons, Public domain
 foto_alt: NASA Mars Perseverance on Nasdaq MarketSite (NHQ202102180118)
 foto_busca: Nasdaq MarketSite | Nasdaq Times Square | SpaceX Falcon 9 launch
+importancia: 3
+impactos: {"ANTH34": {"impacto": "positivo", "motivo": "Captou US$ 81,3 bilhões na oferta principal de ações"}, "SKHY34": {"impacto": "negativo", "motivo": "Aparece entre as empresas ligadas às grandes ofertas de 2026"}}
 ---
 ## Em resumo
 

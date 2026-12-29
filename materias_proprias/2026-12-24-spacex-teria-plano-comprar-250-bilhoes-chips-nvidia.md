@@ -10,6 +10,8 @@ foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-24-spacex-teria-p
 foto_credito: Jenny Hautmann / Wikimedia Commons, CC BY-SA 4.0
 foto_alt: Imagem ilustrativa: Starbase, base da SpaceX
 foto_busca: Nvidia headquarters | SpaceX
+importancia: 4
+impactos: {"NVDC34": {"impacto": "positivo", "motivo": "Há relato, não confirmado, de compra grande de chips pela SpaceX"}}
 ---
 ## Em resumo
 

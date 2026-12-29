@@ -10,6 +10,8 @@ foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-28-raizen-antecip
 foto_credito: Deyvid Aleksandr Raffo Setti / Wikimedia Commons, CC BY-SA 3.0
 foto_alt: Imagem ilustrativa: trabalhador em canavial
 foto_busca: Canaviais Sao Paulo 2008 | SAO 07 2008 sugar cane harvest operation | Agro PR Canavial
+importancia: 5
+impactos: {"RAIZ44": {"impacto": "positivo", "motivo": "Vai antecipar R$ 3 bilhões em dívida em janeiro"}}
 ---
 ## Em resumo
 

@@ -10,6 +10,8 @@ foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-28-cvc-prazo-b3-a
 foto_credito: Alessandra Chanquet / Wikimedia Commons, CC BY-SA 4.0
 foto_alt: Imagem ilustrativa: barco de passeio no mar de Maragogi, em Alagoas
 foto_busca: Praia de Porto de Galinhas | Praia de Maragogi | Luggage airport
+importancia: 5
+impactos: {"CVCB3": {"impacto": "negativo", "motivo": "A ação está abaixo de R$ 1,00 e a bolsa deu prazo até junho de 2027"}}
 ---
 ## Em resumo
 

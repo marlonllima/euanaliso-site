@@ -10,6 +10,8 @@ foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-22-eve-embraer-ev
 foto_credito: Vrsooo / Wikimedia Commons, CC BY-SA 4.0
 foto_alt: Embraer Manufacturing Plant (São José dos Campos, Brazil)
 foto_busca: Eve eVTOL | Embraer São José dos Campos | Embraer sede
+importancia: 4
+impactos: {"EMBJ3": {"impacto": "positivo", "motivo": "Protótipo da subsidiária completou voo sustentado pelas asas"}}
 ---
 A Eve Air Mobility, subsidiária da Embraer (EMBJ3), informou que seu protótipo de aeronave elétrica de pouso e decolagem vertical, conhecida pela sigla eVTOL, completou a transição para o voo sustentado pelas asas. O anúncio foi feito nesta terça-feira (22).
 

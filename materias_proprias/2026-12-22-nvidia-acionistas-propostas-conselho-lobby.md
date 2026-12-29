@@ -10,6 +10,8 @@ foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-22-nvidia-acionis
 foto_credito: Coolcaesar / Wikimedia Commons, CC BY-SA 4.0
 foto_alt: 2788-2888 San Tomas Expwy
 foto_busca: Nvidia headquarters Santa Clara | Nvidia
+importancia: 3
+impactos: {"NVDC34": {"impacto": "negativo", "motivo": "Acionistas propõem mudanças nas regras da empresa"}}
 ---
 Acionistas da Nvidia (NVDC34) apresentaram duas propostas para mudar regras da fabricante de chips. Uma facilita a destituição de membros do conselho de administração. A outra pede que a empresa divulgue seus gastos com lobby.
 

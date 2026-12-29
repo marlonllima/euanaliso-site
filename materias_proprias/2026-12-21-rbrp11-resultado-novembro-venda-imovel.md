@@ -10,6 +10,8 @@ foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-21-rbrp11-resulta
 foto_credito: Wilfredo Rodríguez (Wilfredor) / Wikimedia Commons, CC BY-SA 4.0
 foto_alt: Imagem ilustrativa: prédios no centro de São Paulo
 foto_busca: RBR Asset | Edifício Jacks Rabinovich | RBRP11
+importancia: 4
+impactos: {"RBRP11": {"impacto": "positivo", "motivo": "Resultado de novembro inclui ganho com venda de imóvel"}}
 ---
 O fundo imobiliário RBRP11 teve resultado distribuível de cerca de R$ 41,90 milhões em novembro, o equivalente a R$ 3,44 por cota. O valor foi impulsionado pela venda de um imóvel comercial.
 

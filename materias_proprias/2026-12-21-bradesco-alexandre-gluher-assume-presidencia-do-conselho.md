@@ -10,6 +10,8 @@ foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-21-bradesco-alexa
 foto_credito: Almanaque Lusofonista / Wikimedia Commons, CC BY 3.0 br
 foto_alt: Agência do Bradesco
 foto_busca: Alexandre Glüher | Banco Bradesco | Cidade de Deus Osasco Bradesco
+importancia: 5
+impactos: {"BBDC3": {"impacto": "negativo", "motivo": "O conselho do banco passa a ter novo presidente"}}
 ---
 Alexandre Glüher é o novo presidente do conselho de administração do Bradesco (BBDC4). Ele substitui Luiz Carlos Trabuco, que deixou o cargo em 18 de dezembro para assumir o Ministério da Fazenda.
 

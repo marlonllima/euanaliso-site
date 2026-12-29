@@ -10,6 +10,8 @@ foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-24-mercado-livre-
 foto_credito: José Ignacio Gallardo / Wikimedia Commons, CC BY-SA 4.0
 foto_alt: Furgón de reparto eléctrico de MercadoLibre Chile
 foto_busca: Mercado Livre centro de distribuição | Mercado Livre
+importancia: 3
+impactos: {"MELI34": {"impacto": "positivo", "motivo": "Vai pagar comissão menor a quem indica produtos"}}
 ---
 ## Em resumo
 

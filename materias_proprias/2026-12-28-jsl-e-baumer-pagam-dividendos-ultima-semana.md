@@ -10,6 +10,8 @@ foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-28-jsl-e-baumer-p
 foto_credito: Mariordo Mario Roberto Duran Ortiz / Wikimedia Commons, CC BY-SA 3.0
 foto_alt: Imagem ilustrativa: Piracicaba 10 2008 186 Ethanol distribution with cistern trucks
 foto_busca: caminhão carga | caminhões Brasil | truck Brazil highway | rodovia Brasil
+importancia: 4
+impactos: {"JSLG3": {"impacto": "neutro", "motivo": "Paga R$ 0,7402 por ação em 28 de dezembro"}, "BALM3": {"impacto": "neutro", "motivo": "Paga R$ 0,82 por ação em 30 de dezembro"}}
 ---
 ## Em resumo
 

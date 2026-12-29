@@ -11,6 +11,8 @@ foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-28-rd-saude-voto-
 foto_credito: Eduardo P / Wikimedia Commons, CC BY-SA 3.0
 foto_alt: Fachada de uma loja Droga Raia
 foto_busca: Drogaria | Farmácia interior | Pharmacy Brazil
+importancia: 3
+impactos: {"RADL3": {"impacto": "neutro", "motivo": "Aprovou novo plano de ações ligado a desempenho"}}
 ---
 ## Em resumo
 

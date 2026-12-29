@@ -10,6 +10,8 @@ foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-24-kopa11-rendime
 foto_credito: José Reynaldo da Fonseca / Wikimedia Commons, CC BY 2.5
 foto_alt: Imagem ilustrativa: lavoura de milho em fase inicial
 foto_busca: colheita de milho Brasil | colheitadeira lavoura Brasil
+importancia: 4
+impactos: {"KOPA11": {"impacto": "negativo", "motivo": "O rendimento distribuído ficou menor"}}
 ---
 ## Em resumo
 

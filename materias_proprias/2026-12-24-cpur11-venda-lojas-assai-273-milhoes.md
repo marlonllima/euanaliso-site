@@ -10,6 +10,8 @@ foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-24-cpur11-venda-l
 foto_credito: BielMaximo / Wikimedia Commons, CC BY-SA 3.0
 foto_alt: Imagem ilustrativa: Assaí Bangu
 foto_busca: Assaí Atacadista | Sendas Distribuidora
+importancia: 4
+impactos: {"CPUR11": {"impacto": "positivo", "motivo": "Venda de três lojas serve principalmente para reduzir dívida"}}
 ---
 ## Em resumo
 

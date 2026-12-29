@@ -10,6 +10,8 @@ foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-22-axia-energia-d
 foto_credito: Glauco Umbelino from Moro em Belo Horizonte, Brasil / Wikimedia Commons, CC BY 2.0
 foto_alt: Usina Hidreletrica de Sobradinho-BA
 foto_busca: AXIA Energia | Eletrobras | Linhas de transmissão Eletrobras
+importancia: 4
+impactos: {"AXIA3": {"impacto": "neutro", "motivo": "Levantou R$ 1,1 bilhão com títulos de dívida para 2032"}}
 ---
 A AXIA Energia (AXIA3) informou que concluiu a liquidação da 16ª emissão de debêntures, no valor de R$ 1,1 bilhão. Debênture é um título de dívida: a empresa recebe dinheiro dos investidores e se compromete a devolver com juros. Liquidação é a etapa em que o dinheiro entra no caixa.
 

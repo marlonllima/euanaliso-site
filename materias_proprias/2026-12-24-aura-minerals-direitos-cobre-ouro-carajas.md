@@ -10,6 +10,8 @@ foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-24-aura-minerals-
 foto_credito: Cephas / Wikimedia Commons, CC BY-SA 3.0
 foto_alt: Imagem ilustrativa: amostra de minério de cobre
 foto_busca: Carajás mina Parauapebas | Serra dos Carajás mineração | minério de cobre
+importancia: 5
+impactos: {"AURA33": {"impacto": "positivo", "motivo": "Garantiu direitos sobre cobre e ouro em quatro áreas em Carajás"}}
 ---
 ## Em resumo
 

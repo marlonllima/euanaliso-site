@@ -10,6 +10,8 @@ foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-28-prio-dividendo
 foto_credito: Dr. Karl-Heinz Hochhaus / Wikimedia Commons, CC BY 3.0
 foto_alt: Imagem ilustrativa: plataformas de perfuração em porto
 foto_busca: Plataforma P-51 | Plataforma petrolífera | Oil platform
+importancia: 4
+impactos: {"PRIO3": {"impacto": "positivo", "motivo": "Vai pagar R$ 1,15 bilhão em dividendos"}}
 ---
 ## Em resumo
 

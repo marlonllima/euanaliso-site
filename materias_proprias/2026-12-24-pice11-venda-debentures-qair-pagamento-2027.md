@@ -10,6 +10,8 @@ foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-24-pice11-venda-d
 foto_credito: Fabiogurgelamaral / Wikimedia Commons, CC BY-SA 3.0
 foto_alt: Imagem ilustrativa: parque eólico em Rio do Fogo, no Rio Grande do Norte
 foto_busca: parque eólico Rio Grande do Norte | parque eólico Brasil
+importancia: 4
+impactos: {"PICE11": {"impacto": "positivo", "motivo": "Vendeu as debêntures e prevê pagar os cotistas em 2027"}}
 ---
 ## Em resumo
 

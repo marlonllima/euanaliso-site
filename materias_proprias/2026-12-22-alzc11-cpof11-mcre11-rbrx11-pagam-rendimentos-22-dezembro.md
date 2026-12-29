@@ -10,6 +10,8 @@ foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-22-alzc11-cpof11-
 foto_credito: Boaventuravinicius / Wikimedia Commons, CC BY 4.0
 foto_alt: Imagem ilustrativa: Prédios na Avenida Paulista em 2025
 foto_busca: Avenida Faria Lima | edifícios Avenida Paulista | galpão industrial Brasil
+importancia: 3
+impactos: {"ALZC11": {"impacto": "neutro", "motivo": "O fundo paga o rendimento de novembro"}, "CPOF11": {"impacto": "neutro", "motivo": "O fundo paga o rendimento de novembro"}, "MCRE11": {"impacto": "neutro", "motivo": "O fundo paga o rendimento de novembro"}, "RBRX11": {"impacto": "neutro", "motivo": "O fundo paga o rendimento de novembro"}}
 ---
 Os fundos imobiliários ALZC11, CPOF11, MCRE11 e RBRX11 pagam rendimentos nesta terça-feira (22), referentes a novembro. O dinheiro cai direto na conta da corretora, sem que o cotista precise fazer nada.
 

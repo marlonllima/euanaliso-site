@@ -10,6 +10,8 @@ foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-28-pvbi11-venda-v
 foto_credito: RicardoSAPO© / Wikimedia Commons, CC BY 3.0
 foto_alt: Imagem ilustrativa: torres comerciais em São Paulo
 foto_busca: Pátio Victor Malzoni | Centro Empresarial Nações Unidas | Edifício Itália
+importancia: 4
+impactos: {"PVBI11": {"impacto": "neutro", "motivo": "Venda de salas por R$ 172,8 milhões depende do voto dos cotistas"}}
 ---
 ## Em resumo
 

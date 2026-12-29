@@ -10,6 +10,8 @@ foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-22-csn-negocia-em
 foto_credito: Alexandre Amorim Caa… / Wikimedia Commons, CC BY-SA 3.0
 foto_alt: Siderúrgica da CSN vista de um bairro de Volta Redonda
 foto_busca: Companhia Siderúrgica Nacional | CSN Volta Redonda
+importancia: 4
+impactos: {"CSNA3": {"impacto": "neutro", "motivo": "Negocia empréstimo enquanto espera o dinheiro da venda da área de cimentos"}}
 ---
 A CSN (CSNA3) está negociando com bancos um empréstimo de até R$ 6 bilhões, segundo pessoas com conhecimento do assunto. As conversas não são públicas e o negócio não foi anunciado pela companhia.
 

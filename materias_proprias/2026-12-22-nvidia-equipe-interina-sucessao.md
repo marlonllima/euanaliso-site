@@ -10,6 +10,8 @@ foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-22-nvidia-equipe-
 foto_credito: Coolcaesar / Wikimedia Commons, CC BY-SA 4.0
 foto_alt: Sede da Nvidia, na Califórnia
 foto_busca: Jensen Huang | Nvidia headquarters
+importancia: 3
+impactos: {"NVDC34": {"impacto": "negativo", "motivo": "Criou equipe para comandar a empresa se o presidente faltar"}}
 ---
 O presidente-executivo da Nvidia, Jensen Huang, disse que criou com o conselho de administração uma equipe interina para tocar a empresa caso ele fique ausente de repente. A fala está em entrevista publicada nesta terça-feira (22).
 

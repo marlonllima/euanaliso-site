@@ -10,6 +10,8 @@ foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-22-gtwr11-laudo-e
 foto_credito: Daderot / Wikimedia Commons, CC0
 foto_alt: Imagem ilustrativa: Torre de TV de Brasília
 foto_busca: Torre de TV de Brasília | Ponte JK Brasília
+importancia: 4
+impactos: {"GTWR11": {"impacto": "positivo", "motivo": "Nova avaliação elevou o valor dos imóveis do fundo"}}
 ---
 O fundo imobiliário GTWR11 (Green Towers) informou que um novo laudo elevou o valor justo dos seus imóveis em R$ 77.858.600,00. Valor justo é quanto um avaliador estima que os imóveis valem em determinada data.
 

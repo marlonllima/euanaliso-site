@@ -10,6 +10,8 @@ foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-24-rbrp11-escritu
 foto_credito: Diego Baravelli / Wikimedia Commons, CC BY-SA 4.0
 foto_alt: Imagem ilustrativa: Praça Mauá, no Rio de Janeiro
 foto_busca: Porto Maravilha Rio de Janeiro prédios | Praça Mauá Rio de Janeiro | centro do Rio de Janeiro edifícios
+importancia: 4
+impactos: {"RBRP11": {"impacto": "neutro", "motivo": "A entrega do prédio deixa resultado de caixa negativo por cota"}}
 ---
 ## Em resumo
 

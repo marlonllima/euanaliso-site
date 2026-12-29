@@ -13,6 +13,8 @@ foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-26-grandes-empres
 foto_credito: Eduardo P / Wikimedia Commons, CC BY-SA 3.0
 foto_alt: Lojas Americanas - Centro, Curitiba
 foto_busca: Lojas Americanas | Brazilian real banknotes | Cédulas de real | Real banknotes Brazil
+importancia: 4
+impactos: {"BHIA3": {"impacto": "negativo", "motivo": "Pediu recuperação judicial em agosto"}, "PCAR3": {"impacto": "negativo", "motivo": "Buscou recuperação extrajudicial em março"}, "ONCO3": {"impacto": "negativo", "motivo": "Pediu recuperação em julho para renegociar R$ 5,1 bilhões"}, "AMER3": {"impacto": "positivo", "motivo": "A recuperação judicial foi encerrada em outubro"}, "LIGT3": {"impacto": "positivo", "motivo": "A recuperação judicial foi encerrada em setembro"}}
 ---
 ## Em resumo
 

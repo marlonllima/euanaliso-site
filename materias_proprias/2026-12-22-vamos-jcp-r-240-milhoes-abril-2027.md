@@ -10,6 +10,8 @@ foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-22-vamos-jcp-r-24
 foto_credito: Senado Federal / Wikimedia Commons, CC BY 2.0
 foto_alt: Imagem ilustrativa: caminhão em rodovia na divisa entre o Distrito Federal e Goiás
 foto_busca: caminhão Volkswagen Constellation | caminhões rodovia Brasil | Brazilian trucks highway
+importancia: 4
+impactos: {"VAMO3": {"impacto": "positivo", "motivo": "Aprovou R$ 240,00 milhões em juros sobre capital próprio"}}
 ---
 A Vamos (VAMO3) aprovou o pagamento de R$ 240,00 milhões em juros sobre capital próprio (JCP), o equivalente a R$ 0,19642717547 bruto por ação.
 

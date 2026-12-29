@@ -10,6 +10,8 @@ foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-21-spgm11-segunda
 foto_credito: Neo at Portuguese Wikipedia / Wikimedia Commons, Public domain
 foto_alt: Bangu 3
 foto_busca: SPGM11
+importancia: 4
+impactos: {"SPGM15": {"impacto": "neutro", "motivo": "Nova emissão busca recursos para um galpão no Rio"}}
 ---
 O fundo SPGM11 anunciou a segunda emissão de cotas, com captação de até R$ 28,64 milhões junto a investidores qualificados. Os recursos vão financiar a aquisição e o desenvolvimento de um imóvel logístico em Bangu (RJ), locado à SHPX Logística.
 

@@ -10,6 +10,8 @@ foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-24-edge-contrato-
 foto_credito: Marcus Wong Wongm / Wikimedia Commons, CC BY-SA 3.0
 foto_alt: Imagem ilustrativa: Jeeralang Power Station, Victoria
 foto_busca: usina termelétrica a gás | gasoduto gás natural Brasil
+importancia: 3
+impactos: {"PASS3": {"impacto": "positivo", "motivo": "A Edge vai fornecer gás a uma usina por 15 anos"}, "CSAN3": {"impacto": "positivo", "motivo": "A empresa de gás do grupo fechou fornecimento por 15 anos"}}
 ---
 ## Em resumo
 

@@ -10,6 +10,8 @@ foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-26-italia-investi
 foto_credito: William Murphy from Dublin, Ireland / Wikimedia Commons, CC BY-SA 2.0
 foto_alt: Dublin At Night - Google Headquarters (6540578047)
 foto_busca: Google Dublin headquarters | Googleplex | Xbox Series X console
+importancia: 3
+impactos: {"GOGL34": {"impacto": "negativo", "motivo": "A Itália abriu apuração sobre mudanças em serviço por assinatura"}, "MSFT34": {"impacto": "negativo", "motivo": "A Itália apura mudanças nos planos do Xbox Game Pass"}}
 ---
 ## Em resumo
 

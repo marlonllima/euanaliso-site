@@ -10,6 +10,8 @@ foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-21-knip11-lucro-r
 foto_credito: Wilfredo Rodríguez (Wilfredor) / Wikimedia Commons, CC0
 foto_alt: Imagem ilustrativa: prédios de São Paulo vistos do parque Ibirapuera
 foto_busca: Kinea | Kinea Investimentos
+importancia: 4
+impactos: {"KNIP11": {"impacto": "positivo", "motivo": "Rendimento de novembro ficou 40,8% acima do de outubro"}}
 ---
 O fundo imobiliário KNIP11 distribuiu R$ 1,00 por cota referente a novembro, ante R$ 0,71 em outubro, alta de 40,8%. O pagamento foi programado para 11 de dezembro e soma cerca de R$ 80,10 milhões.
 

@@ -10,6 +10,8 @@ foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-22-hbcr11-vende-i
 foto_credito: ProtoplasmaKid / Wikimedia Commons, CC BY-SA 4.0
 foto_alt: Imagem ilustrativa: Avenida Paulista, em São Paulo
 foto_busca: Loja Decathlon Brasil | Loja Cobasi | Decathlon
+importancia: 4
+impactos: {"HBCR11": {"impacto": "neutro", "motivo": "Assinou a venda de imóvel por cerca de R$ 44 milhões"}}
 ---
 O fundo imobiliário HBCR11 (HBC Renda Urbana) assinou contrato para vender um imóvel comercial na Rodovia Raposo Tavares, em São Paulo. A parte fixa do preço é de R$ 43.969.926,24, e há ainda uma parte variável, ligada à obra de ampliação do local. A operação foi informada em fato relevante, o comunicado que os fundos usam para avisar o mercado de mudanças importantes.
 

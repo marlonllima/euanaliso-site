@@ -10,6 +10,8 @@ foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-28-azevedo-travas
 foto_credito: HVL / Wikimedia Commons, CC BY 3.0
 foto_alt: Imagem ilustrativa: estação de tratamento de água
 foto_busca: estação de tratamento de água | water treatment plant Brazil | wastewater treatment plant
+importancia: 3
+impactos: {"AZEV3": {"impacto": "positivo", "motivo": "Tem R$ 21 milhões a receber por venda em Alagoas"}}
 ---
 ## Em resumo
 

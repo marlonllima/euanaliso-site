@@ -10,6 +10,8 @@ foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-24-enel-ceara-ben
 foto_credito: Marcos Elias de Oliveira Júnior / Wikimedia Commons, CC0
 foto_alt: Imagem ilustrativa: Subestação de Marcelino Vieira (RN)
 foto_busca: Enel Distribuição Ceará | Coelce
+importancia: 3
+impactos: {"COCE3": {"impacto": "positivo", "motivo": "Terá desconto no Imposto de Renda até 2035"}}
 ---
 ## Em resumo
 

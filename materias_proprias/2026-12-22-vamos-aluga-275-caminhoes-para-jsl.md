@@ -10,6 +10,8 @@ foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-22-vamos-aluga-27
 foto_credito: Governo do Estado de São Paulo / Wikimedia Commons, CC BY 2.0
 foto_alt: Imagem ilustrativa: Entrega das obras de duplicação e restauração na Rodovia João Beira (SP 095) (53112127313)
 foto_busca: caminhão Scania Brasil | caminhão Volvo Brasil | caminhão carreta rodovia
+importancia: 3
+impactos: {"VAMO3": {"impacto": "positivo", "motivo": "Contrato de aluguel de caminhões rende R$ 5,54 milhões por mês"}, "SIMH3": {"impacto": "positivo", "motivo": "Contrato envolve a Vamos e a JSL, do grupo"}}
 ---
 A Vamos (VAMO3) vai alugar para a JSL (JSLG3) uma frota de 275 caminhões do tipo cavalo mecânico por quatro anos. A JSL pagará R$ 5,54 milhões por mês, ou R$ 66,56 milhões por ano.
 

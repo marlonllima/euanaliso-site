@@ -10,6 +10,8 @@ foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-28-charles-river-
 foto_credito: Sm faysal / Wikimedia Commons, CC BY-SA 4.0
 foto_alt: Imagem ilustrativa: ferro derretido sendo despejado em moldes numa fundição
 foto_busca: Tupy | Tupy Joinville | Fundição de ferro
+importancia: 3
+impactos: {"TUPY3": {"impacto": "neutro", "motivo": "Uma gestora reduziu a participação para 4,95%"}}
 ---
 ## Em resumo
 

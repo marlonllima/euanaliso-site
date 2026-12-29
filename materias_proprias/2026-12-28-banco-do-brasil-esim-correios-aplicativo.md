@@ -10,6 +10,8 @@ foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-28-banco-do-brasi
 foto_credito: Océanos y dados / Wikimedia Commons, CC0
 foto_alt: Imagem ilustrativa: mão segurando um telefone celular
 foto_busca: eSIM | Smartphone | Banco do Brasil agência
+importancia: 3
+impactos: {"BBAS3": {"impacto": "positivo", "motivo": "O aplicativo passa a vender chip de celular"}}
 ---
 ## Em resumo
 
