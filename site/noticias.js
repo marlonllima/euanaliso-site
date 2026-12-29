@@ -1,7 +1,19 @@
-/* coletado pela brapi.dev em 2026-12-29T15:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-29T16:40-03:00 */
 window.NOTICIAS = [
  {
-  "t": "Tesouro: subvenções a combustíveis somam R$ 52,1 bi em 2026, 89% da dotação",
+  "t": "Ouro cai 1,08% na Comex, a US$ 3.564,2 a onça, com dólar e Treasuries em alta",
+  "link": "https://valor.globo.com/financas/noticia/2026/12/29/ouro-recua-com-avanco-do-dolar-e-dos-rendimentos-dos-treasuries.ghtml",
+  "quando": "29/12 15:58",
+  "fonte": "Valor Econômico"
+ },
+ {
+  "t": "Déficit primário de 2026 deve chegar a R$ 50 bilhões, projeta secretário do Tesouro",
+  "link": "https://www.infomoney.com.br/economia/governo-deve-fechar-2026-com-deficit-primario-de-ate-05-do-pib-diz-tesouro/",
+  "quando": "29/12 15:57",
+  "fonte": "InfoMoney"
+ },
+ {
+  "t": "Tesouro desembolsa R$ 52,1 bi com subvenções a combustíveis em 2026",
   "link": "https://valor.globo.com/brasil/noticia/2026/12/29/subvencao-aos-combustiveis-somam-r-521-bi-em-2026-ate-27-de-dezembro.ghtml",
   "quando": "29/12 15:25",
   "fonte": "Valor Econômico"
@@ -59,17 +71,5 @@ window.NOTICIAS = [
   "link": "https://investnews.com.br/economia/el-nino-impacto-soja-brasil-eua/",
   "quando": "29/12 12:09",
   "fonte": "InvestNews"
- },
- {
-  "t": "Bancos holandeses NIBC, Ayvens e BNG bloqueiam serviços online após ameaças cibernéticas",
-  "link": "https://forbes.com.br/forbes-tech/2026/12/tres-bancos-holandeses-restringem-servicos-por-ameacas-a-seguranca-digital/",
-  "quando": "29/12 11:58",
-  "fonte": "Forbes Brasil"
- },
- {
-  "t": "PIB de 0,6% em 2027 e crédito caro devem travar vendas do varejo, diz Omie",
-  "link": "https://timesbrasil.com.br/brasil/varejo-deve-enfrentar-2027-com-juros-altos-consumo-pressionado-e-novos-desafios-trabalhistas-avalia-economista/",
-  "quando": "29/12 11:57",
-  "fonte": "Times Brasil"
  }
 ];
