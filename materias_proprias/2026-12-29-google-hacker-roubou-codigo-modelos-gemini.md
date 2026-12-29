@@ -7,8 +7,8 @@ data_publicacao: 2026-12-29T14:25
 categoria: Internacional
 ativos: [GOGL34, GOGL35]
 foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-29-google-hacker-roubou-codigo-modelos-gemini.jpg
-foto_credito: Dietmar Rabich / Wikimedia Commons, CC BY-SA 4.0
-foto_alt: Placa do Google em Mountain View, nos Estados Unidos
+foto_credito: Governo do Estado de São Paulo / Wikimedia Commons, CC BY 2.0
+foto_alt: Visita à sede do Google (49107616988)
 foto_busca: Google sede | Googleplex | Google
 importancia: 3
 impactos: {"GOGL34": {"impacto": "negativo", "motivo": "O Google informou que o código de dois modelos de inteligência artificial foi copiado"}, "GOGL35": {"impacto": "negativo", "motivo": "O Google informou que o código de dois modelos de inteligência artificial foi copiado"}}

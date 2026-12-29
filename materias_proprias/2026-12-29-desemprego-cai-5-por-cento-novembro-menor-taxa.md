@@ -8,7 +8,7 @@ categoria: Economia
 ativos: []
 foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-29-desemprego-cai-5-por-cento-novembro-menor-taxa.jpg
 foto_credito: Marcello Casal Jr/ABr / Wikimedia Commons, CC BY 3.0 br
-foto_alt: Carteira de trabalho sobre uma mesa
+foto_alt: Carteiradetrabalho
 foto_busca: IBGE | Carteira de trabalho | trabalhadores Brasil
 importancia: 5
 ---

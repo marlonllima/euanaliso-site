@@ -7,8 +7,8 @@ data_publicacao: 2026-12-29T12:30
 categoria: Internacional
 ativos: []
 foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-29-ataque-dos-eua-a-cuba-bolsa-estavel-dolar-sobe.jpg
-foto_credito: Luis Alvaz / Wikimedia Commons, CC BY-SA 4.0
-foto_alt: Vista de Havana a partir do Castelo do Morro (foto de arquivo)
+foto_credito: RenaatPeeters / Wikimedia Commons, CC BY-SA 4.0
+foto_alt: DJI 0197 crp wiki
 foto_busca: Porto de Havana | Havana | Conselho de Segurança das Nações Unidas
 importancia: 4
 ---

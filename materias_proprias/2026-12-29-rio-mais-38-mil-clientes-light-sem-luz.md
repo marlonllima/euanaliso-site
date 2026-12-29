@@ -7,8 +7,8 @@ data_publicacao: 2026-12-29T12:30
 categoria: Empresas
 ativos: [LIGT3]
 foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-29-rio-mais-38-mil-clientes-light-sem-luz.jpg
-foto_credito: Leandro Ciuffo from Rio de Janeiro, Brazil / Wikimedia Commons, CC BY 2.0
-foto_alt: Imagem ilustrativa: Copacabana à noite
+foto_credito: [www.flickr.com/photos/26912057@N02/ bisonlux] / Wikimedia Commons, CC BY 2.0
+foto_alt: Praia de Copacabana - Rio de Janeiro, Brasil
 foto_busca: Light (empresa) | Copacabana | rede elétrica Rio de Janeiro
 importancia: 3
 impactos: {"LIGT3": {"impacto": "negativo", "motivo": "Falta de energia atinge milhares de clientes da concessionária"}}
