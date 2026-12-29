@@ -1,5 +1,11 @@
-/* coletado pela brapi.dev em 2026-12-29T18:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-29T19:40-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "Ibovespa tem alta de 7,70% no melhor pregão de 2026 e tombo de 13,88% no pior",
+  "link": "https://www.infomoney.com.br/mercados/os-melhores-e-os-piores-pregoes-do-ibovespa-em-2026-veja-lista/",
+  "quando": "29/12 18:52",
+  "fonte": "InfoMoney"
+ },
  {
   "t": "Podcast lista destaques positivos de 2026 com Lula, Petrobras e Buffett",
   "link": "https://www.seudinheiro.com/2026/bolsa-dolar/lula-petrobras-warren-buffett-e-mais-os-destaques-positivos-dentro-e-fora-dos-mercados-em-2026-julw/",
@@ -64,12 +70,6 @@ window.NOTICIAS = [
   "t": "Calendário de 2027 reúne Copom, Fed, IPCA e PIB como datas-chave para investidores",
   "link": "https://www.infomoney.com.br/mercados/calendario-economico-de-2027-confira-as-principais-datas-para-o-investidor/",
   "quando": "29/12 14:43",
-  "fonte": "InfoMoney"
- },
- {
-  "t": "China prorroga até 2027 subsídios a juros de empréstimos e amplia estímulo ao crédito",
-  "link": "https://www.infomoney.com.br/economia/china-prorroga-subsidios-a-emprestimos-ate-2027-para-estimular-economia/",
-  "quando": "29/12 14:33",
   "fonte": "InfoMoney"
  }
 ];
