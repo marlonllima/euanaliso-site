@@ -1,10 +1,40 @@
-/* coletado pela brapi.dev em 2026-12-29T13:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-29T14:40-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "China prorroga até 2027 subsídios a juros de empréstimos e amplia estímulo ao crédito",
+  "link": "https://www.infomoney.com.br/economia/china-prorroga-subsidios-a-emprestimos-ate-2027-para-estimular-economia/",
+  "quando": "29/12 14:33",
+  "fonte": "InfoMoney"
+ },
+ {
+  "t": "Bolsas europeias fecham sem direção única com conflitos e liquidez fraca",
+  "link": "https://www.moneytimes.com.br/bolsas-da-europa-fecham-de-lado-de-olho-em-conflitos-geopoliticos-e-com-liquidez-reduzida-jcav/",
+  "quando": "29/12 14:11",
+  "fonte": "Money Times"
+ },
+ {
+  "t": "Ex-vice do Banco Mundial vê pouco efeito de ataque dos EUA a Cuba nos mercados",
+  "link": "https://timesbrasil.com.br/mundo/ataque-a-cuba-traz-mais-perdas-que-ganhos-para-trump-diz-ex-vp-do-banco-mundial/",
+  "quando": "29/12 14:03",
+  "fonte": "Times Brasil"
+ },
+ {
+  "t": "Só o KNRI11 sobe na cotação em 2026; com dividendos, 35 FIIs fecham no azul",
+  "link": "https://investnews.com.br/investimentos/apenas-um-fii-do-ifix-teve-valorizacao-das-cotas-em-2026-o-que-esperar-de-2027/",
+  "quando": "29/12 13:37",
+  "fonte": "InvestNews"
+ },
  {
   "t": "Investidores miram adoção de IA além das big techs e ficam mais seletivos em 2027",
   "link": "https://www.infomoney.com.br/mercados/setor-de-ia-enfrenta-investidores-em-busca-de-novas-oportunidades-em-2027/",
   "quando": "29/12 12:32",
   "fonte": "InfoMoney"
+ },
+ {
+  "t": "Seca no Matopiba corta safra de soja para 176,7 milhões de toneladas",
+  "link": "https://investnews.com.br/economia/el-nino-impacto-soja-brasil-eua/",
+  "quando": "29/12 12:09",
+  "fonte": "InvestNews"
  },
  {
   "t": "Bancos holandeses NIBC, Ayvens e BNG bloqueiam serviços online após ameaças cibernéticas",
@@ -37,39 +67,9 @@ window.NOTICIAS = [
   "fonte": "g1"
  },
  {
-  "t": "Secex investiga dumping de acetato de butila exportado por China e EUA",
-  "link": "https://www.infomoney.com.br/economia/mdic-abre-investigacao-sobre-dumping-de-exportacoes-da-china-e-dos-eua/",
-  "quando": "29/12 08:53",
+  "t": "Aneel corta tarifa de Angra 1 e 2 em 19,48% para distribuidoras em 2027",
+  "link": "https://www.infomoney.com.br/mercados/energia-de-angra-ficara-mais-barata-para-as-distribuidoras-em-2027/",
+  "quando": "29/12 14:22",
   "fonte": "InfoMoney"
- },
- {
-  "t": "Mufarej defende ajuste fiscal e juros baixos para retomar crescimento do Brasil",
-  "link": "https://neofeed.com.br/economia/o-brasil-precisa-trocar-o-projeto-de-poder-pelo-de-crescimento-diz-fundador-do-renovabr/",
-  "quando": "29/12 07:50",
-  "fonte": "NeoFeed"
- },
- {
-  "t": "Licenças médicas na CVM sobem 264% em meio a déficit de pessoal e pressão do STF",
-  "link": "https://valor.globo.com/financas/noticia/2026/12/29/em-meio-a-crise-institucional-cvm-enfrenta-disparada-de-afastamentos-de-servidores-por-licena-mdica.ghtml",
-  "quando": "29/12 13:30",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "R$ 38,3 bilhões em 60 fundos entram no radar do Fisco por lavagem",
-  "link": "https://valor.globo.com/financas/noticia/2026/12/29/receita-identifica-60-fundos-com-patrimnio-de-r-383-bilhes-usados-em-esquemas-de-lavagem-de-dinheiro.ghtml",
-  "quando": "29/12 13:10",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "Rotativo do cartão sobe para 452,4% ao ano em novembro, aponta BC",
-  "link": "https://www.suno.com.br/noticias/juro-rotativo-cartao-credito-novembro-2026/",
-  "quando": "29/12 13:08",
-  "fonte": "Suno Notícias"
- },
- {
-  "t": "China reforça segurança cibernética após ataques com IA a sistemas financeiros",
-  "link": "https://timesbrasil.com.br/mundo/china-alerta-empresas-apos-ataques-hackers-com-ia-provocarem-perdas-milionarias/",
-  "quando": "29/12 12:40",
-  "fonte": "Times Brasil"
  }
 ];
