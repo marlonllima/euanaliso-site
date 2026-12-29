@@ -1,4 +1,4 @@
-/* coletado pela brapi.dev em 2026-12-29T10:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-29T11:40-03:00 */
 window.NOTICIAS = [
  {
   "t": "Société Générale projeta dólar entre R$ 5,10 e R$ 5,20 no fim de 2027",
@@ -13,13 +13,7 @@ window.NOTICIAS = [
   "fonte": "InfoMoney"
  },
  {
-  "t": "LCI e LCA pagarão 5% de IR em 2027; compra sem imposto termina dia 30",
-  "link": "https://bpmoney.com.br/noticias/investidor-tem-ate-amanha-para-comprar-lci-e-lca-sem-ir/",
-  "quando": "29/12 09:11",
-  "fonte": "BP Money"
- },
- {
-  "t": "Dólar fica perto de R$ 5,68 com desemprego em 5,0% após ataque dos EUA a Cuba",
+  "t": "Desemprego de 5,0% e dólar a R$ 5,6771 marcam penúltimo pregão do ano",
   "link": "https://g1.globo.com/economia/noticia/2026/12/29/dolar-ibovespa.ghtml",
   "quando": "29/12 09:00",
   "fonte": "g1"
@@ -29,12 +23,6 @@ window.NOTICIAS = [
   "link": "https://www.infomoney.com.br/economia/mdic-abre-investigacao-sobre-dumping-de-exportacoes-da-china-e-dos-eua/",
   "quando": "29/12 08:53",
   "fonte": "InfoMoney"
- },
- {
-  "t": "Inflação do aluguel fecha 2026 em 6,73% após alta de 0,43% em dezembro",
-  "link": "https://g1.globo.com/economia/noticia/2026/12/29/igp-m-alugueis-fecha-2026-em-alta.ghtml",
-  "quando": "29/12 08:08",
-  "fonte": "g1"
  },
  {
   "t": "Mufarej defende ajuste fiscal e juros baixos para retomar crescimento do Brasil",
@@ -69,6 +57,18 @@ window.NOTICIAS = [
  {
   "t": "Projeção mediana aponta déficit primário de 0,2% do PIB em 2027",
   "link": "https://valor.globo.com/brasil/noticia/2026/12/29/economistas-preveem-mais-deficit-primario-em-2027-apesar-dos-ajustes.ghtml",
+  "quando": "29/12 05:00",
+  "fonte": "Valor Econômico"
+ },
+ {
+  "t": "Coluna antecipa debate sobre IPCA-3i, banco de crédito rural e meta de inflação",
+  "link": "https://valor.globo.com/financas/coluna/um-espaco-e-tres-temas.ghtml",
+  "quando": "29/12 05:00",
+  "fonte": "Valor Econômico"
+ },
+ {
+  "t": "Juro do Tesouro dos EUA passa de 5% e pressiona ajuste fiscal no Brasil",
+  "link": "https://valor.globo.com/opiniao/coluna/o-desafio-da-reducao-do-juro.ghtml",
   "quando": "29/12 05:00",
   "fonte": "Valor Econômico"
  }
