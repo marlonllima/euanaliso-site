@@ -739,3 +739,28 @@ body.painel .main{padding-top:16px}
 .pn-3{align-items:stretch}.pn-3>.card{display:flex;flex-direction:column}.pn-3>.card>:last-child{flex:1}
 .pn-2>.card{display:flex;flex-direction:column}.pn-2>.card>:last-child{flex:1}
 .pn-2 .pt-lq{margin-top:4px}
+
+/* noticias do ativo e da carteira */
+.na-it{display:grid;grid-template-columns:132px 1fr;gap:16px;padding:14px 0;border-top:1px solid #E8EBEA;color:inherit;text-decoration:none}
+.na-it:first-child{border-top:0;padding-top:2px}
+.na-f{width:132px;height:88px;border-radius:8px;background:#EDF2F0;overflow:hidden}
+.na-f img{width:100%;height:100%;object-fit:cover;display:block}
+.na-tx{display:flex;flex-direction:column;gap:5px;min-width:0}
+.na-tx>b{font-size:15.5px;line-height:1.35}
+.na-it:hover .na-tx>b{color:#2D5A4C}
+.na-tx>small{font-size:11px;color:#8A9490}
+.na-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:12px;font-weight:600;color:#6B7280}
+.na-tk{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;background:#EDF2F0;color:#2A2C31}
+.na-tk i{font-style:normal;font-size:10px}
+.na-tk.positivo i{color:#1A7D52}.na-tk.negativo i{color:#C2412D}.na-tk.neutro i{color:#8A9490}
+.na-so{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.na-pq{font-size:13px;color:#2A2C31;padding-left:10px;border-left:3px solid #DDE3E0}
+.na-pq.positivo{border-color:#1A7D52}.na-pq.negativo{border-color:#C2412D}
+.na-nota{margin:12px 0 0;font-size:12px;color:#6B7280}
+.na-mais{margin-top:10px}
+.na-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.na-chips .chip{cursor:pointer;border:1px solid #DDE3E0;background:#fff}
+.na-chips .chip.on{background:#2D5A4C;border-color:#2D5A4C;color:#fff}
+.na-so-fortes{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;margin:0 0 8px;cursor:pointer}
+.na-so-fortes input{accent-color:#2D5A4C;width:16px;height:16px}
+@media(max-width:640px){.na-it{grid-template-columns:84px 1fr;gap:12px}.na-f{width:84px;height:64px}}

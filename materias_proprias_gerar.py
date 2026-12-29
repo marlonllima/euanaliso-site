@@ -24,6 +24,19 @@ esc = html.escape
 
 
 # ---------------------------------------------------------------- leitura
+def efeitos(texto, ativos):
+    """Linha `impactos: {"PETR4": {"impacto": "positivo", "motivo": "frase"}}` -> {ticker: {i, m}}.
+    Linha com erro ou codigo fora de `ativos` e ignorada: nunca derruba a publicacao."""
+    try:
+        bruto = json.loads(texto)
+        return {t: {"i": e.get("impacto") if e.get("impacto") in ("positivo", "negativo", "neutro") else "",
+                    "m": str(e.get("motivo") or "").strip()}
+                for t, e in bruto.items() if t in ativos and isinstance(e, dict)}
+    except (ValueError, AttributeError):
+        print("aviso: linha impactos ignorada:", texto[:80])
+        return {}
+
+
 def valor(v):
     v = v.strip()
     if v.startswith("[") and v.endswith("]"):
@@ -42,10 +55,12 @@ def ler(caminho):
     for linha in m.group(1).split("\n"):
         k = re.match(r"([a-z_]+):\s*(.*)$", linha)
         if k and k.group(2).strip():
-            cab[k.group(1)] = valor(k.group(2))
+            cab[k.group(1)] = k.group(2).strip() if k.group(1) == "impactos" else valor(k.group(2))
     for k in ("ativos", "tags"):  # "ativos: SBSP3" sem colchetes virava texto e quebrava a aba Noticias
         if isinstance(cab.get(k), str):
             cab[k] = [x.strip() for x in cab[k].split(",") if x.strip()]
+    if cab.get("impactos"):
+        cab["efeitos"] = efeitos(cab["impactos"], cab.get("ativos") or [])
     return cab, m.group(2).strip()
 
 
@@ -106,6 +121,11 @@ CSS = """.mat-pg{padding-top:34px;padding-bottom:64px}
 .mat .txt th{font-weight:800;background:#F4F6F5}
 .mat .corr{background:#FFF6E0;border-radius:10px;padding:11px 14px;font-size:14px;margin:0 0 18px}
 .mat .voltar{display:inline-block;margin:0 0 14px;font-size:13px;font-weight:700;color:#1D5341}
+.mat .efeito{margin:22px 0 0}.mat .efeito h3{font-size:16px;margin:0 0 8px}
+.mat .efeito div{border:1px solid #E4E7E6;border-left:5px solid #8A9490;border-radius:10px;padding:11px 14px;margin:0 0 8px;font-size:14.5px}
+.mat .efeito div.positivo{border-left-color:#1A7D52}.mat .efeito div.negativo{border-left-color:#C2412D}
+.mat .efeito b{display:inline-block;margin-right:8px}.mat .efeito span{font-size:12px;font-weight:800;color:#6B7280}
+.mat .efeito p{margin:4px 0 0}.mat .efeito small{color:#6B7280}
 """
 
 
@@ -173,6 +193,18 @@ def compartilhar(url, titulo):
     return ('<div class="mp-comp" aria-label="Compartilhar">'
             + "".join(f'<a href="{esc(h)}" target="_blank" rel="noopener noreferrer">{n}</a>' for n, h in links)
             + f'<button type="button" data-copiar="{esc(url)}">Copiar link</button></div>')
+
+
+def quadro_efeito(m):
+    """Quadro "Efeito esperado nos ativos" da materia, so quando o cabecalho traz impacto ou motivo."""
+    linhas = ""
+    for t, e in (m.get("efeitos") or {}).items():
+        if not (e["i"] or e["m"]) or not re.fullmatch(r"[A-Z0-9]+", t):
+            continue
+        rotulo = {"positivo": "▲ Positivo", "negativo": "▼ Negativo", "neutro": "● Neutro"}.get(e["i"], "")
+        linhas += (f'<div class="{e["i"]}"><b>{t}</b><span>{rotulo}</span>' + (f'<p>{esc(e["m"])}</p>' if e["m"] else "") + "</div>")
+    return (f'<section class="efeito"><h3>Efeito esperado nos ativos</h3>{linhas}'
+            '<small>Informação, não recomendação de compra ou venda.</small></section>\n') if linhas else ""
 
 
 def pagina(m, lista=()):
@@ -272,7 +304,7 @@ def pagina(m, lista=()):
 <div class="txt">
 {corpo}
 </div>
-</article>{cx_rel}</div>
+{quadro_efeito(m)}</article>{cx_rel}</div>
 <aside class="mp-lado">{cx_ativos}{cx_ind}{cx_ult}</aside>
 </main>
 <div id="rodape"></div>
@@ -333,7 +365,8 @@ def main():
     itens = [{"id": m["slug"], "t": m["titulo"], "iso": com_fuso(m["data_publicacao"]).isoformat(timespec="minutes"),
               "cat": m.get("categoria") or "Mercado", "resumo": m.get("linha_fina", ""), "img": m.get("foto_url", ""),
               "foto": m.get("foto_credito", ""), "lic": m.get("foto_licenca_url", "") if str(m.get("foto_licenca_url", "")).startswith("https://") else "", "casa": True, "link": f"{DOMINIO}/noticias/{m['slug']}/",
-              "ativos": m.get("ativos", [])} for m in lista]
+              "ativos": m.get("ativos", []), **({"ef": m["efeitos"]} if m.get("efeitos") else {}),
+              **({"imp": int(m["importancia"])} if str(m.get("importancia", "")) in ("1", "2", "3", "4", "5") else {})} for m in lista]
     (site / "materias_proprias.js").write_text("window.MATERIAS_PROPRIAS = " + json.dumps(itens, ensure_ascii=False, indent=1).replace("</", "<\\/") + ";\n", encoding="utf-8")
 
     fixas = "".join(f"<url><loc>{DOMINIO}/{pg}</loc></url>" for pg in ["", "sobre.html", "perguntas.html", "calculadoras.html", "glossario.html", "contato.html", "aviso-legal.html", "privacidade.html", "termos.html"])

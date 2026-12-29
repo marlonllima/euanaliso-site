@@ -77,7 +77,7 @@
   /* ---------- fichas ---------- */
   var BLOCO_EXTRA = {};
   var SECOES = {
-    fiis: ["Cotação", "Rentabilidade", "Informações", "Histórico", "Índices", "Comparação", "Critérios", "Carteira", "Dividendos", "Dividend yield", "Renda", "Sobre", "Documentos"],
+    fiis: ["Cotação", "Rentabilidade", "Informações", "Histórico", "Índices", "Comparação", "Critérios", "Carteira", "Dividendos", "Dividend yield", "Renda", "Sobre", "Notícias", "Documentos"],
     stocks: ["Cotação", "Rentabilidade", "Indicadores", "Resultados", "Histórico", "Critérios", "Dividendos", "Comparação", "Índices", "Sobre"],
     bdrs: ["Cotação", "Rentabilidade", "Indicadores", "Histórico", "Critérios", "Dividendos", "Comparação", "Índices", "Sobre"],
     reits: ["Cotação", "Rentabilidade", "Indicadores", "Resultados", "Histórico", "Dividendos", "Comparação", "Índices", "Sobre"],
@@ -237,6 +237,7 @@
     var ano = x.real ? BR.serie(x.hist, "1A").map(function (p) { return p.v; }) : null;
     return [["Dia", K.pct(x.d)], ["12 meses", K.pct(x.a)], ["Categoria", x.s], x.cl === "criptomoedas" && !x.vm ? ["Volume 24h", x.vol ? "R$ " + K.num(x.vol / (x.vol >= 1e9 ? 1e9 : 1e6), x.vol >= 1e9 ? 1 : 0) + (x.vol >= 1e9 ? " bi" : " mi") : "—"] : x.fora ? ["Liquidez diária", liqUS(x)] : [x.cl === "criptomoedas" ? "Capitalização" : "Patrimônio", bi(x)], ["Máxima em 12 meses", K.din(x, ano ? Math.max.apply(null, ano.concat([x.p])) : x.p * (1.04 + Math.max(0, -x.a) / 100))], ["Mínima em 12 meses", K.din(x, ano ? Math.min.apply(null, ano.concat([x.p])) : x.p * (0.96 - Math.max(0, x.a) / 200))]];
   }
+  BLOCO["Notícias"] = function (x) { return window.EU_NOTI.cartao(x.t); };
   function fichaAtivo(x, nomeCl) {
     var sec = SECOES[x.cl], cab = '<div class="crumb"><a href="#/">Início</a> › <a href="#/' + x.cl + '">' + nomeCl + '</a> › ' + x.t + '</div>' +
       '<div class="card fh">' + window.logo(x.cl === "fundos" ? "FD" : x.t, "lg") + '<div><h1>' + x.n + ' <span class="tk">' + x.t + '</span></h1><div class="mut">' + x.s + ' · ' + nomeCl + '</div></div>' +

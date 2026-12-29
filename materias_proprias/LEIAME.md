@@ -37,3 +37,17 @@ Campos que não estão acima (fontes, aviso de IA, responsável) são ignorados:
 ## Indexação
 
 `INDEXAR = False` no gerador: as páginas saem com `noindex`, como o resto do site. Virar `True` só no lançamento e com o "sim" do Marlon.
+
+## Efeito por ativo (aba Notícias da ação, do FII e da carteira)
+
+`ativos` continua lista de códigos. O efeito vai em duas linhas próprias do cabeçalho, as duas opcionais:
+
+    ativos: [PETR3, PETR4]
+    importancia: 4
+    impactos: {"PETR3": {"impacto": "positivo", "motivo": "Frase nossa."}, "PETR4": {"impacto": "neutro", "motivo": "Frase nossa."}}
+
+- `impactos` é JSON numa linha só; as chaves são códigos que estão em `ativos`. `impacto`: positivo, negativo ou neutro.
+- `importancia`: 1 a 5 (4 e 5 entram no filtro "só as que costumam mexer no preço").
+- O motivo é texto nosso, nunca copiado da fonte.
+- Sem `impactos` a matéria entra na aba do ativo, sem seta. Linha com erro é ignorada, com aviso no gerador.
+

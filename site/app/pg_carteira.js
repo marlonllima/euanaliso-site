@@ -424,7 +424,8 @@
       kx("Rentabilidade total", corN(tudo.rent, sp(tudo.rent)), [["Últimos 12 meses", corN(a12.rent, sp(a12.rent))], ["Do CDI", tudo.doCdi == null ? "—" : K.num(tudo.doCdi, 0) + "%"]]) + '</div>';
     return k + '<div class="pn-2">' + evolucaoMensal(h) + ativosCarteira(pos) + '</div>' +
       '<div class="pn-3">' + K.card("Proventos por mês", K.barras(provMes(pos), curto), '<a class="mais" href="#/carteira/proventos">Ver proventos</a>') + grafRent(h) + '</div>' +
-      '<div class="pn-h"><h2>Meus ativos <small>(' + pos.length + ')</small></h2><a class="btn o sm" href="#/carteira/lancamentos">Lançar</a></div>' + classes(pos);
+      '<div class="pn-h"><h2>Meus ativos <small>(' + pos.length + ')</small></h2><a class="btn o sm" href="#/carteira/lancamentos">Lançar</a></div>' + classes(pos) +
+      window.EU_NOTI.carteira(pos.map(function (p) { return p.t; }));
   }
   function topo(api, titulo, r) {
     var c = api.atual(), t = api.cartTop(r);

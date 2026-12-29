@@ -167,11 +167,7 @@
       ["Qual a diferença entre ON, PN e unit?", "ON (final 3) dá voto nas assembleias. PN (finais 4, 5 e 6) tem preferência no recebimento de proventos e em geral não vota. Unit (final 11) é um pacote com mais de um tipo de ação."]];
     return window.EU_KIT.card("Dúvidas comuns sobre " + a.t, q.map(function (i) { return '<details class="faq"><summary>' + i[0] + '</summary><p>' + i[1] + '</p></details>'; }).join(""), "", "duv");
   }
-  function noticias(a) {
-    var sem = function (s) { return s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(); };
-    var nome = sem(a.n).replace(/\s+(on|pn|pna|pnb|unit)$/, ""), l = (window.NOTICIAS || []).filter(function (n) { return new RegExp("(^|[^a-z0-9])" + nome.replace(/[^a-z0-9 ]/g, ".") + "($|[^a-z0-9])").test(sem(n.t)); }).slice(0, 5);
-    return window.EU_KIT.card("Notícias sobre " + a.n.replace(/\s+(ON|PN|PNA|PNB|Unit)$/, ""), l.length ? l.map(function (n) { return '<div class="lin"><a href="' + esc(n.link) + '" target="_blank" rel="noopener">' + esc(n.t) + '</a><span class="mut">' + esc((n.fonte ? n.fonte + " · " : "") + n.quando) + '</span></div>'; }).join("") : '<p class="mut">Nenhuma manchete recente com o nome da empresa.</p>', '<a class="mais" href="#/noticias">Ver todas</a>', "not");
-  }
+  function noticias(a) { return window.EU_NOTI.cartao(a.t, "not"); }
   function vizinhas(a) {
     var l = X.A.filter(function (x) { return x.s === a.s && x.t !== a.t; }).sort(function (x, y) { return y.vm - x.vm; }).slice(0, 8);
     return l.length ? window.EU_KIT.card("Outras empresas de " + a.s.toLowerCase(), l.map(function (x) { return '<a class="chip f" href="#/acoes/' + x.t.toLowerCase() + '">' + x.t + '</a>'; }).join("")) : "";
