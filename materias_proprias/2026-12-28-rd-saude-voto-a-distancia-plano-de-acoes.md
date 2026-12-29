@@ -1,9 +1,10 @@
 ---
 status: pronto
-titulo: "Voto antecipado na RD Saúde apoia novo plano de ações"
-linha_fina: "98,38% dos votos a distância foram a favor; decisão sai na assembleia desta segunda-feira."
+titulo: "RD Saúde aprova novo plano de ações ligado a desempenho"
+linha_fina: "Assembleia desta segunda-feira aprovou o plano por maioria, com 1,47 bilhão de ações a favor."
 slug: rd-saude-voto-a-distancia-plano-de-acoes
 data_publicacao: 2026-12-28T10:00
+data_atualizacao: 2026-12-28T22:15
 categoria: Empresas
 ativos: [RADL3]
 foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-28-rd-saude-voto-a-distancia-plano-de-acoes.jpg
@@ -13,18 +14,18 @@ foto_busca: Drogaria | Farmácia interior | Pharmacy Brazil
 ---
 ## Em resumo
 
-- O novo plano de ações teve 98,38% dos votos a distância a favor
-- A decisão final é da assembleia desta segunda-feira
-- O plano concede ações ligadas a desempenho
+- A assembleia aprovou por maioria o novo plano de ações
+- Foram 1,47 bilhão de ações a favor e 23,96 milhões contra
+- O plano concede ações conforme o desempenho
 
-Os acionistas da RD Saúde (RADL3), dona das farmácias Raia e Drogasil, deram **98,38% de apoio** a um novo plano de ações nos votos enviados a distância. A assembleia que decide o tema está marcada para esta segunda-feira, 28 de dezembro.
+Os acionistas da RD Saúde (RADL3), dona das farmácias Raia e Drogasil, **aprovaram por maioria** um novo plano de ações em assembleia nesta segunda-feira, 28 de dezembro. Estavam presentes ou votaram a distância acionistas com cerca de 86% do capital da empresa.
 
-## Como ficou a votação antecipada
+## Como ficou a votação
 
-Foram **1,44 bilhão de ações a favor**, 23,75 milhões contra e 9.742 abstenções, segundo o mapa divulgado pela companhia em 26 de dezembro.
+Foram **1,47 bilhão de ações a favor**, 23,96 milhões contra e 9.742 abstenções. Os votos a favor equivalem a **98,40%** do total computado.
 
-A segunda proposta, que autoriza os administradores a colocar o plano em prática caso aprovado, teve **99,54%** de apoio nesses votos.
+A segunda proposta, que autoriza os administradores a colocar o plano em prática, também passou, com 1,49 bilhão de ações a favor e 6,71 milhões contra.
 
-O plano é chamado de outorga de ações de performance: a empresa entrega ações a participantes conforme o desempenho. Os números são parciais, porque não incluem os votos dados na própria assembleia.
+O plano é chamado de outorga de ações de performance: a empresa entrega ações a participantes conforme o desempenho.
 
 Este texto é informativo e não é recomendação de investimento.
