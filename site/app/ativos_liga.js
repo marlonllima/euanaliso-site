@@ -18,7 +18,7 @@
       var x = tem[o.t];
       if (x) { x.emp = o.emp; if (x.liq == null) x.liq = o.liq; return; } /* já veio completo em mercado.js */
       x = { cl: cl, cur: "R$", real: true, leve: true, hist: [], prov: (L.prov[o.t] || []), br: { receita: o.rec == null ? null : o.rec * 1e9, ml: o.ml } };
-      ["t", "n", "s", "p", "d", "a", "dy", "pl", "pvp", "roe", "vm", "liq", "emp", "tipo", "ult", "patr", "dy5", "np"].forEach(function (c) { x[c] = o[c] === undefined ? null : o[c]; });
+      ["t", "n", "s", "p", "d", "a", "dy", "pl", "pvp", "roe", "vm", "liq", "emp", "tipo", "ult", "patr", "dy5", "np"].forEach(function (c) { x[c] = o[c] === undefined ? null : o[c]; }); if (x.pvp < 0) x.roe = null;
       x.vari = { "1M": o.v1, "6M": o.v6, "1A": o.a, "24M": o.v24 };
       x.meses = mesesDe(o.meses);
       if (cl === "acoes") x.teto = x.dy ? x.p * x.dy / 100 / 0.06 : null;
@@ -49,7 +49,7 @@
       if (o.traco) TRACO[o.t] = o.traco;
       LOGO[o.t] = o.logo || ""; delete BR.H[o.t];
       K.U[cl].push({ cl: cl, cur: "US$", eua: true, real: true, leve: true, hist: [], prov: ((E.prov || {})[o.t] || []).map(function (p) { return ["Dividendo", p[0], "", p[1]]; }),
-        br: { receita: o.rec == null ? null : o.rec * 1e9, ml: o.ml }, t: o.t, n: o.n, s: o.s, p: o.p, d: o.d, a: o.a, dy: o.dy, pl: o.pl, pvp: o.pvp, roe: o.roe, vm: o.vm, liq: o.liq, emp: o.emp, b3: o.b3,
+        br: { receita: o.rec == null ? null : o.rec * 1e9, ml: o.ml }, t: o.t, n: o.n, s: o.s, p: o.p, d: o.d, a: o.a, dy: o.dy, pl: o.pl, pvp: o.pvp, roe: o.pvp < 0 ? null : o.roe, vm: o.vm, liq: o.liq, emp: o.emp, b3: o.b3,
         vari: { "1M": o.v1, "6M": o.v6, "1A": o.a, "24M": o.v24 }, meses: mesesDe(o.meses) });
     });
   }

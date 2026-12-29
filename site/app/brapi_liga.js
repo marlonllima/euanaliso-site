@@ -54,7 +54,7 @@
       var o = (B.ativos || {})[x.t] || (B.fiis || {})[x.t] || (B.etfs || {})[x.t];
       if (!o) return;
       x.p = o.p; x.c = o.d; x.dy = o.dy == null ? 0 : o.dy;
-      if (o.pl != null) x.pl = o.pl; if (o.pvp != null) x.pvp = o.pvp; if (o.roe != null) x.roe = o.roe;
+      if (o.pl != null) x.pl = o.pl; if (o.pvp != null) x.pvp = o.pvp; if (o.roe != null) x.roe = o.roe; if (x.pvp < 0) x.roe = null;
       var vm = x.cl === "acoes" ? o.vm : o.patr;
       if (vm) x.vm = num(vm, vm < 10 ? 1 : 0) + " bi";
     });
@@ -78,7 +78,7 @@
       if (x.parado) x.d = x.a = x.dy = x.pvp = x.liq = x.dy5 = x.ult = null;
     });
   }
-  var indicadores = function (x, o) { x.pl = nulo(o.pl); x.pvp = nulo(o.pvp); x.roe = nulo(o.roe); x.dy = nulo(o.dy); x.vm = nulo(o.vm); };
+  var indicadores = function (x, o) { x.pl = nulo(o.pl); x.pvp = nulo(o.pvp); x.roe = o.pvp < 0 ? null : nulo(o.roe); x.dy = nulo(o.dy); x.vm = nulo(o.vm); };
 
   /* ações: acoes.js já trocou preço e indicadores; aqui só o histórico */
   K.U.acoes.forEach(function (x) { var o = (B.ativos || {})[x.t]; if (o) { x.real = true; x.hist = o.hist; x.prov = o.prov; H[x.t] = o.hist; x.liq = o.liquidez; } });

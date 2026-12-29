@@ -161,6 +161,7 @@
     }).join("") + '</div><p class="aviso">Só a variação do preço, sem contar os dividendos.</p>', "", "ren");
     var sim = card("Se você tivesse investido", '<div class="form"><label>Valor (R$)<input class="inp" id="sv" inputmode="decimal" value="1.000,00"></label><label>Há quanto tempo<select class="inp" id="sp"><option value="1M">1 mês</option><option value="6M">6 meses</option><option value="1A" selected>1 ano</option><option value="5A">5 anos</option></select></label></div><div class="res" id="sr" aria-live="polite"></div>', "", "sim");
 
+    Object.keys(br.anual).forEach(function (y) { if (br.anual[y].pvp < 0) br.anual[y].roe = null; });
     var anosInd = Object.keys(br.anual).sort().slice(-5), serieInd = function (c, atual) { return fio(anosInd.map(function (y) { var v = br.anual[y][c]; return c === "pl" && !(v > 0) ? null : v; }).concat([atual])); };
     var grupo = function (t, l) { return '<div><h4>' + t + '</h4>' + l.filter(function (i) { return i[1] !== "—"; }).map(function (i) { return '<div class="ln"><span class="mut">' + i[0] + '</span><b>' + i[1] + '</b>' + (i[2] || "") + '</div>'; }).join("") + '</div>'; };
     var ys = Object.keys(bal.anos).sort(), a0 = bal.anos[ys[0]], a1 = bal.anos[ys[ys.length - 1]], n = ys.length - 1, tem = ys.length > 0;
@@ -174,7 +175,7 @@
       '</div><p class="aviso">A linha ao lado do número mostra como ele andou nos últimos anos.</p>', "", "ind");
     var hist = card("Histórico de indicadores", tb(["Ano", "P/L", "P/VP", "Dividend yield", "ROE", "Margem líquida"], [["Atual", n1(a.pl), n1(a.pvp), F.pct(a.dy, false), pc1(a.roe), pc1(mliq)]].concat(anosInd.slice().reverse().map(function (y) { var o = br.anual[y]; return [y, n1(o.pl > 0 ? o.pl : null), n1(o.pvp), o.dy == null ? "—" : F.pct(o.dy, false), pc1(o.roe), pc1(o.mliq)]; }))));
 
-    var crit = [["Dividend yield acima de 6% em 12 meses", a.dy > 6], ["P/L entre 0 e 10", a.pl != null && a.pl > 0 && a.pl < 10], ["P/VP abaixo de 2", a.pvp != null && a.pvp < 2], ["ROE acima de 10%", a.roe > 10], ["Lucro nos últimos 12 meses", I.lucro == null ? null : I.lucro > 0], ["Liquidez diária acima de R$ 100 milhões", liq > 100], ["Dívida líquida até 3 vezes o EBITDA", divida == null ? null : divida <= 3]];
+    var crit = [["Dividend yield acima de 6% em 12 meses", a.dy > 6], ["P/L entre 0 e 10", a.pl != null && a.pl > 0 && a.pl < 10], ["P/VP abaixo de 2", a.pvp != null && a.pvp > 0 && a.pvp < 2], ["ROE acima de 10%", a.roe > 10], ["Lucro nos últimos 12 meses", I.lucro == null ? null : I.lucro > 0], ["Liquidez diária acima de R$ 100 milhões", liq > 100], ["Dívida líquida até 3 vezes o EBITDA", divida == null ? null : divida <= 3]];
     var sins = crit.filter(function (c) { return c[1]; }).length, valem = crit.filter(function (c) { return c[1] != null; }).length;
     var chk = card("Critérios objetivos", '<div class="placar"><b>' + sins + '</b><span>de ' + valem + ' critérios atendidos</span><i><em style="width:' + Math.round(sins / valem * 100) + '%"></em></i></div>' + crit.map(function (c) { return '<div class="crit"><span>' + c[0] + '</span><em class="' + (c[1] == null ? "na" : c[1] ? "sim" : "nao") + '">' + (c[1] == null ? "Não se aplica" : c[1] ? "Sim" : "Não") + '</em></div>'; }).join("") + '<p class="aviso">São filtros de números, não uma nota nem uma recomendação.</p>', "", "chk");
 
@@ -236,9 +237,9 @@
     out.innerHTML = '<small class="mut">Hoje você teria</small><b>' + F.brl(hoje) + '</b><span>' + pct((hoje / v - 1) * 100) + ' <span class="mut">só pela variação do preço</span></span>';
   }
   function contas(m) {
-    var y = lerNum(m.querySelector("#bz").value), g = est.lpa && est.vpa ? Math.sqrt(22.5 * est.lpa * est.vpa) : null;
+    var y = lerNum(m.querySelector("#bz").value), g = est.lpa > 0 && est.vpa > 0 ? Math.sqrt(22.5 * est.lpa * est.vpa) : null;
     var bz = y && est.dps ? est.dps / (y / 100) : null;
-    m.querySelector("#cr").innerHTML = kps([["Preço de hoje", F.brl(est.a.p), ""], ["Conta de Graham", g ? F.brl(g) : "—", g ? "raiz de 22,5 × LPA × VPA" : "não se calcula com prejuízo"], ["Conta de Bazin", bz ? F.brl(bz) : "—", bz ? "dividendos ÷ " + String(y).replace(".", ",") + "%" : "sem dividendos ou sem percentual"]]);
+    m.querySelector("#cr").innerHTML = kps([["Preço de hoje", F.brl(est.a.p), ""], ["Conta de Graham", g ? F.brl(g) : "—", g ? "raiz de 22,5 × LPA × VPA" : "não se calcula com prejuízo ou patrimônio negativo"], ["Conta de Bazin", bz ? F.brl(bz) : "—", bz ? "dividendos ÷ " + String(y).replace(".", ",") + "%" : "sem dividendos ou sem percentual"]]);
   }
   function ligar(m) {
     if (!est || !m.querySelector("#ficha")) return;

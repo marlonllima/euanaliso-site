@@ -59,8 +59,8 @@
     var l = b.ltm, patr = l.pl == null ? null : l.pl - (l.min || 0), bruta = l.divcp == null && l.divlp == null ? null : (l.divcp || 0) + (l.divlp || 0);
     var caixa = l.caixa == null ? null : l.caixa + (l.aplic || 0), liq = bruta == null ? null : bruta - (caixa || 0);
     var ebitda = l.ebit == null || l.da == null ? null : l.ebit + l.da, dono = l.lucroc == null ? l.lucro : l.lucroc;
-    return { mbruta: b.banco ? null : pct(l.bruto, l.rec), mebitda: b.banco ? null : pct(ebitda, l.rec), mliq: pct(l.lucro, l.rec), roe: pct(dono, patr), roa: pct(l.lucro, l.ativo),
-      giro: b.banco ? null : div(l.rec, l.ativo), divEbitda: b.banco || ebitda == null || ebitda <= 0 ? null : div(liq, ebitda), divPl: b.banco ? null : div(liq, l.pl),
+    return { mbruta: b.banco ? null : pct(l.bruto, l.rec), mebitda: b.banco ? null : pct(ebitda, l.rec), mliq: pct(l.lucro, l.rec), roe: patr > 0 ? pct(dono, patr) : null, roa: pct(l.lucro, l.ativo),
+      giro: b.banco ? null : div(l.rec, l.ativo), divEbitda: b.banco || ebitda == null || ebitda <= 0 ? null : div(liq, ebitda), divPl: b.banco || !(l.pl > 0) ? null : div(liq, l.pl),
       liqCorrente: b.banco ? null : div(l.ac, l.pc), lucro: dono, patr: l.pl, ativo: l.ativo, bruta: b.banco ? null : bruta, caixa: caixa, liquida: b.banco ? null : liq };
   }
 
@@ -174,7 +174,7 @@
   }
 
   /* o retorno sobre o patrimônio das listas e do comparador passa a ser o do balanço */
-  X.A.forEach(function (x) { var e = D[x.t]; if (e && e.anos) { var r = indicadores(dados(x)).roe; if (r != null) x.roe = Math.round(r * 10) / 10; } });
+  X.A.forEach(function (x) { var e = D[x.t]; if (e && e.anos) { var r = indicadores(dados(x)).roe; if (r != null) x.roe = Math.round(r * 10) / 10; } if (x.pvp < 0) x.roe = null; });
 
   window.EU_BAL = { dados: dados, indicadores: indicadores, din: din, fonte: fonte, cartao: cartao, receita: receita, patrimonio: patrimonio, acionistas: acionistas, cadastro: cadastro, duvidas: duvidas, noticias: noticias, vizinhas: vizinhas };
 })();

@@ -194,7 +194,7 @@
       var h = link(a.t), r = '<tr><td><span class="at">' + logo(a.t, "p") + '<b class="tk">' + (h ? '<a href="' + h + '">' + a.t + "</a>" : a.t) + '</b><small class="op">' + a.n + "</small></span></td><td>" + (a.p ? "R$ " + n(a.p, 2) : "—") + '</td><td class="' + cor(a.c) + '">' + pc(a.c) + "</td><td>" + (a.dy == null ? "—" : n(a.dy, 2) + "%") + "</td>";
       if (k === "acoes") {
         var x = linhaB3(a.t), x1 = function (v, c) { return v == null ? "—" : n(v, c); };
-        return r + "<td>" + n(a.pl, 1) + "</td><td>" + n(a.pvp, 1) + "</td><td>" + (a.roe == null ? "—" : n(a.roe, 1) + "%") + "</td>" +
+        return r + "<td>" + n(a.pl, 1) + "</td><td>" + n(a.pvp, 1) + "</td><td>" + (a.roe == null || a.pvp < 0 ? "—" : n(a.roe, 1) + "%") + "</td>" +
           '<td class="ex">' + x1(x.ev, 1) + '</td><td class="ex">' + x1(x.dl, 1) + '</td><td class="ex">' + (x.ml == null ? "—" : n(x.ml, 1) + "%") + "</td>" +
           '<td class="ex"><span class="a12"><b class="' + cor(x.a) + '">' + pc(x.a, 1) + "</b>" + mini(x.traco) + "</span></td>" +
           "<td>" + (a.vm ? "R$ " + a.vm : "—") + "</td></tr>";

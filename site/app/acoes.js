@@ -26,7 +26,7 @@
   }).concat(MAIS.map(function (x) { return { t: x[0], n: x[1], s: x[2], p: x[3], d: x[4], a: x[5], dy: x[6], pl: x[7], pvp: x[8], roe: x[9], vm: x[10] }; }));
   /* prévia com a brapi: os papéis coletados trocam o exemplo por dado real */
   var BR = (window.BRAPI && window.BRAPI.ativos) || {};
-  A.forEach(function (x) { var b = BR[x.t]; if (!b) return; ["p", "d", "a", "dy", "pl", "pvp", "roe", "vm"].forEach(function (k) { x[k] = b[k]; }); if (x.roe != null) x.roe = Math.round(x.roe * 10) / 10; x.br = b; });
+  A.forEach(function (x) { var b = BR[x.t]; if (!b) return; ["p", "d", "a", "dy", "pl", "pvp", "roe", "vm"].forEach(function (k) { x[k] = b[k]; }); if (x.roe != null) x.roe = Math.round(x.roe * 10) / 10; if (x.pvp < 0) x.roe = null; x.br = b; });
   A.forEach(function (x) { x.teto = x.dy ? x.p * x.dy / 100 / 0.06 : null; });
 
   var PROV = [["PETR4", "Dividendo", "09/12", "22/12", 0.94], ["VALE3", "Juros sobre capital", "11/12", "29/12", 1.54], ["ITUB4", "Juros sobre capital", "15/12", "08/01", 0.27],
