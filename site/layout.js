@@ -8,7 +8,7 @@
   if (!window.EU_ESC) window.EU_ESC = function(x){ return String(x == null ? "" : x).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); };
   var C = window.EU_CFG || { home: "index.html", app: "app/index.html", aviso: window.EU_AVISO }; /* paginas sem valores de exemplo trocam a faixa */
   /* a tela do visitante nao mostra fornecedor de dados nem hora de coleta */
-  if (C.aviso && /brapi|coletad/i.test(C.aviso)) C.aviso = "Site em construção · alguns números ainda são <b>exemplo</b>";
+  if (C.aviso && /brapi|coletad/i.test(C.aviso)) C.aviso = "Site em construção";
   var B = C.base || "", APP = C.app, HOME = B + C.home;
   var E = window.EX, F = window.fmt;
   function ir(r){ return APP === null ? "#" : APP + "#/" + r; }

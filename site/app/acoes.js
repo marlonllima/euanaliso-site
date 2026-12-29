@@ -162,7 +162,7 @@
       rk("Maior valor de mercado", por("vm", -1), function (x) { return "R$ " + um(x.vm) + " bi"; }, "acoes/rankings/maiores-valor-de-mercado") +
       rk("Menores P/L", por("pl", 1), function (x) { return um(x.pl); }, "acoes/rankings") + '</div>';
     var setores = ["Todos"].concat(A.map(function (x) { return x.s; }).filter(function (s, i, l) { return l.indexOf(s) === i; }).sort());
-    var todas = cartao("Todas as ações", '<div class="ft"><input type="search" id="fb" placeholder="Filtrar por nome ou código" aria-label="Filtrar ações" value="' + est.busca.replace(/"/g, "&quot;") + '">' +
+    var todas = cartao("Todas as ações", '<div class="ft"><input type="search" id="fb" placeholder="Nome ou código" aria-label="Filtrar ações" value="' + est.busca.replace(/"/g, "&quot;") + '">' +
       '<select id="fs" aria-label="Setor">' + setores.map(function (s) { return '<option' + (s === est.setor ? " selected" : "") + '>' + s + '</option>'; }).join("") + '</select></div><div id="tabela">' + tabela() + '</div>' +
       '<p class="aviso">Preço teto de Bazin: dividendos de 12 meses divididos por 6%. É uma conta, não uma recomendação.</p>', '<span class="mut">clique no título para ordenar</span>');
     var ag = cartao("Próximos dividendos", '<div class="tw"><table class="tb"><thead><tr><th>Empresa</th><th>Tipo</th><th>Data com</th><th>Pagamento</th><th>Valor por ação</th></tr></thead><tbody>' +

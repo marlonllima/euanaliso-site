@@ -166,3 +166,4 @@ main.w.mat-pg.mp{display:grid;grid-template-columns:minmax(0,760px) 290px;gap:0 
 .nl-abas{display:flex;gap:22px;border-bottom:1px solid #E4E7E6;margin:0 0 14px}
 .nl-abas button{border:0;background:none;padding:0 0 10px;font:inherit;font-size:14.5px;font-weight:700;color:#4A4C52;cursor:pointer;border-bottom:3px solid transparent}
 .nl-abas button.on{color:#1D5341;border-bottom-color:#1D5341}
+@media (max-width:520px){.main .nl-fil select{padding-left:8px;padding-right:2px;letter-spacing:-.01em}}

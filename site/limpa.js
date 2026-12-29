@@ -32,11 +32,11 @@
     var sinais = ["VALE3", "AAPL", "BBAS3", "SUZB3", "BTC", "EMBJ3", "GOOGL", "RENT3", "ETH", "BBDC4", "MSFT", "CSNA3", "NVDA", "BNB", "VIVT3", "AMZN"].map(function (t) { return { logo: logo(t, "g") }; });
     var barras = [34, 40, 52, 30, 46, 60, 38, 48, 56, 42, 50, 66].map(function (h, i) { return '<rect x="' + i * 12.4 + '" y="' + (66 - h) + '" width="8" height="' + h + '" rx="1.5" fill="' + (i % 2 ? "#6FA68F" : "#2D5A4C") + '"/>'; }).join("");
     var cartoes = [
-      "<small>Patrimônio total</small><b>R$ 250.000,00</b>" + '<div class="al"><i style="flex:38;background:#2D5A4C"></i><i style="flex:18;background:#B08468"></i><i style="flex:26;background:#15161A"></i><i style="flex:18;background:#6FA68F"></i></div>' + par("Investido", "R$ 208.000,00") + par("Ganho", "R$ 42.000,00"),
-      '<small>Rentabilidade</small><b>16,8%</b><svg viewBox="0 0 146 66" preserveAspectRatio="none"><path d="M0 60 L146 26" fill="none" stroke="#C9CDD5" stroke-width="1.5" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/><path d="M0 58L18 52L36 54L54 42L72 45L90 32L108 35L126 20L146 8" fill="none" stroke="#2D5A4C" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>',
+      "<small>Patrimônio · Exemplo</small><b>R$ 250.000,00</b>" + '<div class="al"><i style="flex:38;background:#2D5A4C"></i><i style="flex:18;background:#B08468"></i><i style="flex:26;background:#15161A"></i><i style="flex:18;background:#6FA68F"></i></div>' + par("Investido", "R$ 208.000,00") + par("Ganho", "R$ 42.000,00"),
+      '<small>Rentabilidade · Exemplo</small><b>16,8%</b><svg viewBox="0 0 146 66" preserveAspectRatio="none"><path d="M0 60 L146 26" fill="none" stroke="#C9CDD5" stroke-width="1.5" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/><path d="M0 58L18 52L36 54L54 42L72 45L90 32L108 35L126 20L146 8" fill="none" stroke="#2D5A4C" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>',
       "<small>Próximos pagamentos</small>" + H.pagar.slice(0, 4).map(function (x) { return '<p><span class="lo">' + logo(x[0], "p") + x[0] + "</span>" + x[1] + "</p>"; }).join(""),
-      '<small>Proventos em 12 meses</small><b>R$ 14.380,00</b><svg viewBox="0 0 146 66" preserveAspectRatio="none">' + barras + "</svg>",
-      '<small>Alocação</small><div class="ro"><i></i><span>Ações 38%<br>Renda fixa 26%<br>FIIs 18%<br>Exterior 18%</span></div>'
+      '<small>Proventos · Exemplo</small><b>R$ 14.380,00</b><svg viewBox="0 0 146 66" preserveAspectRatio="none">' + barras + "</svg>",
+      '<small>Alocação · Exemplo</small><div class="ro"><i></i><span>Ações 38%<br>Renda fixa 26%<br>FIIs 18%<br>Exterior 18%</span></div>'
     ];
     window.__magia = EU_MAGIA($("cena"), { sinais: sinais, cartoes: cartoes });
   })();

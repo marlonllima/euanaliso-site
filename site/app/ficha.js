@@ -219,7 +219,7 @@
   /* ---------- o que se mexe ---------- */
   var lerNum = function (s) { var v = parseFloat(String(s).replace(/\./g, "").replace(",", ".")); return isFinite(v) && v > 0 ? v : null; };
   function desenhar(m) {
-    var a = est.a, s = precos(a, est.per), v = (a.p / s[0].v - 1) * 100;
+    var a = est.a, s = precos(a, est.per), v = est.per === "1A" && a.a != null ? a.a : (a.p / s[0].v - 1) * 100;
     m.querySelector("#cvar").innerHTML = '<b>' + F.brl(a.p) + '</b><span>' + pct(v) + ' <span class="mut">no período</span></span>';
     var serie = [{ n: a.t, c: "#12805C", p: s }];
     linhas(m.querySelector("#gc"), serie, function (y) { return F.brl(y); }, "Cotação de " + a.t);

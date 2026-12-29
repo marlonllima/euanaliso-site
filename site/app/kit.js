@@ -109,7 +109,7 @@
     K.depois(function (m) {
       var box = m.querySelector("#" + id); if (!box) return;
       var per = atual;
-      function d() { var s = o.series(per); if (o.cab) m.querySelector("#" + id + "c").innerHTML = o.cab(s); window.EU_FICHA.linhas(box, s, o.fmt, titulo); }
+      function d() { var s = o.series(per); if (o.cab) m.querySelector("#" + id + "c").innerHTML = o.cab(s, per); window.EU_FICHA.linhas(box, s, o.fmt, titulo); }
       d(); redes.push(d);
       var bts = m.querySelector("#" + id + "p");
       if (bts) bts.onclick = function (e) { var b = e.target.closest("button"); if (!b) return; per = b.getAttribute("data-v"); K.marcar(bts, b); if (o.espera) o.espera(per, function () { if (document.body.contains(box)) d(); }); else d(); };
@@ -167,7 +167,7 @@
       };
     });
     var filtros = "";
-    if (o.texto) filtros += '<input type="search" placeholder="Filtrar por nome ou código" aria-label="Filtrar">';
+    if (o.texto) filtros += '<input type="search" placeholder="Nome ou código" aria-label="Filtrar">';
     if (o.grupo) { var g = o.itens().map(o.grupo).filter(function (s, i, l) { return l.indexOf(s) === i; }).sort(); filtros += '<select aria-label="Categoria"><option value="">Todos</option>' + g.map(function (x) { return '<option>' + x + '</option>'; }).join("") + '</select>'; }
     if (podeSetor()) filtros += '<button type="button" class="bt-setor" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4v14a2 2 0 0 0 2 2h3M5 10h5M13 7h7v5h-7zM13 17h7v4h-7z"/></svg>' + ({ acoes: "Por setor", stocks: "Por setor", fiis: "Por segmento", reits: "Por segmento" }[(o.itens()[0] || {}).cl] || "Por categoria") + '</button>';
     return '<div id="' + id + '">' + (filtros ? '<div class="ft">' + filtros + '</div>' : '') + '<div class="gd-c">' + corpo() + '</div></div>';

@@ -164,9 +164,9 @@
   }
   P.agenda = function (p, q, b, api) {
     var c = q.get("c"); if (!U[c]) c = p.abas[0];
-    var meses = ["Nov/2026", "Dez/2026", "Jan/2027", "Fev/2027", "Mar/2027"], idx = [10, 11, 0, 1, 2];
+    var agora = new Date(), meses = [-1, 0, 1, 2, 3].map(function (n) { var d = new Date(agora.getFullYear(), agora.getMonth() + n, 1); return MES3[d.getMonth()] + "/" + d.getFullYear(); });
     var corpo = function (m) {
-      var k = meses.indexOf(m), mm = K.dois(idx[k] + 1);
+      var mm = K.dois(MES3.indexOf(m.slice(0, 3)) + 1);
       if (BR && U[c].some(function (x) { return x.real; })) {
         var ym = m.slice(4) + "-" + mm, ev = [];
         U[c].forEach(function (x) { (x.real ? x.prov : []).forEach(function (p) { if (p[1].slice(0, 7) === ym) ev.push([x, p]); }); });
@@ -178,7 +178,7 @@
     };
     var id = K.id("ag"), idc = K.id("agc");
     K.aoClicar(id, function (v, m) { m.querySelector("#" + idc).innerHTML = corpo(v); });
-    return api.cab(p) + nota(U[c]) + abas(p, c) + K.card("Pagamentos do mês", '<div id="' + idc + '">' + corpo("Dez/2026") + '</div>', K.botoes(id, meses, "Dez/2026")) + api.AVISO;
+    return api.cab(p) + nota(U[c]) + abas(p, c) + K.card("Datas com do mês", '<div id="' + idc + '">' + corpo(meses[1]) + '</div>', K.botoes(id, meses, meses[1])) + api.AVISO;
   };
   P.radar = function (p, q, b, api) {
     var c = q.get("c"); if (!U[c]) c = p.abas[0];
@@ -210,7 +210,7 @@
 
   /* ---------- meu preço-alvo (funciona de verdade, guardado no navegador) ---------- */
   P.preco = function (p, q, b, api) {
-    var alvos = ler("eu_alvos", [{ t: "PETR4", v: 34, lado: "cair" }, { t: "HGLG11", v: 165, lado: "subir" }]), id = K.id("al");
+    var alvos = ler("eu_alvos", []), id = K.id("al");
     var lista = function () {
       if (!alvos.length) return '<p class="mut">Nenhum alerta ainda.</p>';
       return K.tb(["Ativo", "Avisar quando", "Seu preço", "Preço atual", "Falta", ""], alvos.map(function (a, i) { var x = K.qualquer(a.t); if (!x) return [K.esc(a.t), "", "", "", "", '<button type="button" class="btn o sm" data-x="' + i + '">Remover</button>']; var falta = (a.v / x.p - 1) * 100; return [K.nome(x), a.lado === "cair" ? "cair até" : "subir até", K.din(x, a.v), K.din(x), K.pct(falta), '<button type="button" class="btn o sm" data-x="' + i + '">Remover</button>']; }));

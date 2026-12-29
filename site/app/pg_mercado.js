@@ -88,6 +88,11 @@
   var MESES = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"];
   function ln(l) { return l.map(function (i) { return '<div class="ln"><span class="mut">' + i[0] + '</span><b>' + i[1] + '</b></div>'; }).join(""); }
   var V = window.EU_CVM;
+  var SIGLAS = /^(FII|DTVM|CCTVM|CTVM|BTG|XP|BRL|BR|RBR|HSI|VBI|TVM|QI|WHG|BB|CEF|REC|TRX|RJI|CRI|ETF|BNY|CSHG|II|III|IV|VI|S\.?A\.?|S\/A)$/;
+  var proprio = function (s) { s = String(s); if (s !== s.toUpperCase()) return s; return s.split(" ").map(function (w, i) { if (i && /^(DE|DA|DO|DAS|DOS|E|EM)$/.test(w)) return w.toLowerCase(); if (/^ISHARES?$/.test(w)) return "iShares"; if (SIGLAS.test(w) || /\d/.test(w) || !/[AEIOUÁÉÍÓÚÂÊÔÃÕ]/.test(w)) return w; return w.charAt(0) + w.slice(1).toLowerCase(); }).join(" "); };
+  var cnpj = function (s) { var d = String(s).replace(/\D/g, ""); return d.length === 14 ? d.slice(0, 2) + "." + d.slice(2, 5) + "." + d.slice(5, 8) + "/" + d.slice(8, 12) + "-" + d.slice(12) : s; };
+  /* a carteira do ETF traz o caixa e escreve "Ações - XXXX11" nas cotas: limpa o nome */
+  var papel = function (s) { return String(s == null ? "" : s).replace(/^Ações - /i, "").replace(/^valores a receber$/i, "Valores a receber"); };
   BLOCO_EXTRA["Opções"] = function (x) { return window.EU_OPCOES_UI.cartao(x); };
   BLOCO_EXTRA.Documentos = function (x) { return x.fora ? "" : window.EU_DOCUMENTOS.cartao(x); };
   function mesames(chave) {
@@ -114,7 +119,7 @@
   }
   var BLOCO = {
     "Cotação": function (x) {
-      return K.grafico("Cotação", { id: "s0", periodos: ["1M", "6M", "1A", "5A"].concat(window.EU_LONGO.periodos(x)), espera: function (per, fim) { if (window.EU_LONGO.longo(per)) window.EU_LONGO.trazer(x.t, fim); else fim(); }, fmt: function (v) { return K.din(x, v); }, series: function (per) { return [{ n: x.t, c: "#2D5A4C", p: K.precos(x, per) }]; }, cab: function (s) { var d = s[0].p; return '<b>' + K.din(x) + '</b><span>' + K.pct((d[d.length - 1].v / d[0].v - 1) * 100) + ' <span class="mut">no período</span></span>'; } });
+      return K.grafico("Cotação", { id: "s0", periodos: ["1M", "6M", "1A", "5A"].concat(window.EU_LONGO.periodos(x)), espera: function (per, fim) { if (window.EU_LONGO.longo(per)) window.EU_LONGO.trazer(x.t, fim); else fim(); }, fmt: function (v) { return K.din(x, v); }, series: function (per) { return [{ n: x.t, c: "#2D5A4C", p: K.precos(x, per) }]; }, cab: function (s, per) { var d = s[0].p; return '<b>' + K.din(x) + '</b><span>' + K.pct(per === "1A" && x.a != null ? x.a : (d[d.length - 1].v / d[0].v - 1) * 100) + ' <span class="mut">no período</span></span>'; } });
     },
     "Rentabilidade": function (x) {
       var idv = K.id("sv"), ids = K.id("sr");
@@ -124,10 +129,10 @@
     },
     "Informações": function (x) {
       var r = K.rnd(x.t + "i");
-      var u = x.cl === "fiis" && V.ultimo(x.t), o = x.real && x.br;
+      var o = x.real && x.br, bm = o && o.meses && o.meses[0], u = x.cl === "fiis" && (bm ? { ref: bm[0], vpc: bm[1], pl: bm[2], cotistas: bm[3], dy: bm[4] == null ? null : bm[4] * 100, preco: true } : V.ultimo(x.t));
       if (o && x.cl === "fiis") {
-        var d = [["Tipo", x.tipo], ["Segmento", o.segmento || x.s], ["Liquidez diária", x.liq == null ? "—" : "R$ " + K.num(x.liq, 1) + " mi"], ["Gestão", o.gestao || "—"], ["Administrador", o.adm ? K.esc(o.adm.toLowerCase().replace(/(^|\s)(?!(?:de|da|do|das|dos|e)\s)(\S)/g, function (m, e, l) { return e + l.toUpperCase(); }).replace(/S\.a\.?$/, "S.A.")) : "—"], ["Vacância", o.imoveis && o.imoveis.vac != null ? K.num(o.imoveis.vac * 100, 1) + "%" : x.tipo === "Tijolo" ? "—" : "Não se aplica"]];
-        var topoI = u ? K.card("Números do fundo em " + V.mes(u.ref), K.kps([["Patrimônio líquido", "R$ " + K.num(u.pl / 1e9, 2) + " bi"], ["Valor patrimonial da cota", K.brl(u.vpc)], ["Cotistas", u.cotistas ? K.milhar(u.cotistas) : "—"], ["Dividend yield do mês", u.dy == null ? "—" : K.num(u.dy, 2) + "%", u.dy == null ? "não informado" : "sobre a cota patrimonial"]]))
+        var d = [["Tipo", x.tipo], ["Segmento", o.segmento || x.s], ["Liquidez diária", x.liq == null ? "—" : "R$ " + K.num(x.liq, 1) + " mi"], ["Gestão", o.gestao || "—"], ["Administrador", o.adm ? K.esc(proprio(o.adm)) : "—"], ["Vacância", o.imoveis && o.imoveis.vac != null ? K.num(o.imoveis.vac * 100, 1) + "%" : x.tipo === "Tijolo" ? "—" : "Não se aplica"]];
+        var topoI = u ? K.card("Números do fundo em " + V.mes(u.ref), K.kps([["Patrimônio líquido", u.pl ? "R$ " + K.num(u.pl / 1e9, 2) + " bi" : "—"], ["Valor patrimonial da cota", u.vpc ? K.brl(u.vpc) : "—"], ["Cotistas", u.cotistas ? K.milhar(u.cotistas) : "—"], ["Dividend yield do mês", u.dy == null ? "—" : K.num(u.dy, 2) + "%", u.dy == null ? "não informado" : u.preco ? "sobre o preço da cota" : "sobre a cota patrimonial"]]))
           : K.card("Informações do fundo", K.kps([["Patrimônio", o.patr ? "R$ " + K.num(o.patr, 2) + " bi" : "—"], ["Valor patrimonial da cota", K.brl(o.vpc)], ["Cotistas", o.cotistas ? K.milhar(o.cotistas) : "—"]]));
         return topoI + K.card("Outras informações", K.kps(d));
       }
@@ -140,7 +145,7 @@
     "Indicadores": function (x) {
       if (x.real) {
         var o = x.br, g0 = function (t, l) { return '<div><h4>' + t + '</h4>' + ln(l) + '</div>'; }, pc = function (v) { return K.pc(v, 1); };
-        return K.card("Indicadores", '<div class="grp">' + g0("Valuation", [["P/L", K.num(x.pl, 1)], ["P/VP", K.num(x.pvp, 1)], ["EV/EBITDA", K.num(o.evEbitda, 1)]]) + g0("Eficiência", [["Margem bruta", pc(o.mb)], ["Margem EBITDA", pc(o.me)], ["Margem líquida", pc(o.ml)]]) + g0("Rentabilidade", [["ROE", pc(x.roe)], ["ROA", pc(o.roa)]]) + g0("Dividendos", [["Dividend yield", K.pc(x.dy)], ["Payout", x.dy && x.pl ? K.pc(x.dy * x.pl, 0) : "—"]]) + g0("Endividamento", [["Liquidez corrente", K.num(o.liqc, 1)]].concat(o.divEbitda == null ? [] : [["Dív. líquida / EBITDA", K.num(o.divEbitda, 1)]])) + '</div>');
+        return K.card("Indicadores", '<div class="grp">' + g0("Valuation", [["P/L", K.num(x.pl, 1)], ["P/VP", K.num(x.pvp, 1)], ["EV/EBITDA", K.num(o.evEbitda, 1)]]) + g0("Eficiência", [["Margem bruta", pc(o.mb)], ["Margem EBITDA", pc(o.me)], ["Margem líquida", pc(o.ml)]]) + g0("Rentabilidade", [["ROE", pc(x.roe)], ["ROA", pc(o.roa)]]) + g0("Dividendos", [["Dividend yield", K.pc(x.dy)], ["Payout", x.dy && x.pl > 0 ? K.pc(x.dy * x.pl, 0) : "—"]]) + g0("Endividamento", [["Liquidez corrente", K.num(o.liqc, 1)]].concat(o.divEbitda == null ? [] : [["Dív. líquida / EBITDA", K.num(o.divEbitda, 1)]])) + '</div>');
       }
       var r = K.rnd(x.t + "ind"), g = function (t, l) { return '<div><h4>' + t + '</h4>' + ln(l) + '</div>'; };
       return K.card("Indicadores", '<div class="grp">' + g("Valuation", [["P/L", K.num(x.pl, 1)], ["P/VP", K.num(x.pvp, 1)], ["EV/EBITDA", K.num(r(5, 24), 1)], ["P/Receita", K.num(r(1, 9), 1)]]) + g("Eficiência", [["Margem bruta", K.pc(r(30, 70), 1)], ["Margem EBITDA", K.pc(r(18, 48), 1)], ["Margem líquida", K.pc(r(8, 34), 1)]]) + g("Rentabilidade", [["ROE", K.pc(x.roe, 1)], ["ROA", K.pc(r(4, 22), 1)], ["ROIC", K.pc(r(8, 35), 1)]]) + g("Dividendos", [["Dividend yield", K.pc(x.dy)], ["Payout", x.dy ? K.pc(r(15, 70), 0) : "—"]]) + g("Endividamento", [["Dív. líquida / EBITDA", K.num(r(-0.4, 2.6), 1)], ["Liquidez corrente", K.num(r(0.8, 2.6), 1)]]) + g("Crescimento", [["Receita, 5 anos", K.pc(r(3, 24), 1)], ["Lucro, 5 anos", K.pc(r(-2, 30), 1)]]) + '</div>');
@@ -155,7 +160,7 @@
     },
     "Histórico": function (x) {
       var r = K.rnd(x.t + "h"), anos = [2026, 2025, 2024, 2023, 2022];
-      var f = x.cl === "fiis" && V.fundo(x.t);
+      var f = x.cl === "fiis" && !(x.br && x.br.meses && x.br.meses.length) && V.fundo(x.t);
       if (!f && x.real) {
         if (x.cl === "fiis" && x.br.meses && x.br.meses.length) return K.card("Histórico mês a mês", '<div class="rola">' + K.tb(["Mês", "Valor patrimonial da cota", "Patrimônio líquido", "Cotistas", "DY do mês"], x.br.meses.slice(0, 36).map(function (m) { return [m[0].slice(5, 7) + "/" + m[0].slice(2, 4), K.brl(m[1]), m[2] ? "R$ " + K.num(m[2] / 1e9, 2) + " bi" : "—", m[3] ? K.milhar(m[3]) : "—", m[4] == null ? "—" : K.num(m[4] * 100, 2) + "%"]; })) + '</div>');
         var dys = BR.dyAnos(x.prov, x.hist);
@@ -212,7 +217,7 @@
       if (x.real) {
         var ca = x.br.carteira;
         if (!ca) return "";
-        return '<div class="two-c">' + K.card("Maiores posições", K.tb(["Ativo", "Peso"], ca.top.map(function (i) { var y = K.qualquer(String(i[0])); return [y && y.t === i[0] ? K.nome(y) : K.esc(i[2] || i[0]), K.pc(i[1], 1)]; })) + '') + K.card("Divisão", K.rosca(ca.setores)) + '</div>';
+        return '<div class="two-c">' + K.card("Maiores posições", K.tb(["Ativo", "Peso"], ca.top.map(function (i) { var t = papel(i[0]), y = K.qualquer(t); return [y && y.t === t ? K.nome(y) : K.esc(papel(i[2] || i[0])), K.pc(i[1], 1)]; })) + '') + K.card("Divisão", K.rosca(ca.setores)) + '</div>';
       }
       return "";
     },
@@ -226,7 +231,7 @@
     "Sobre": function (x) {
       var o = x.br || {};
       var onde = x.fora === "IRL" ? "Bolsa de Londres" : x.cur === "US$" ? "Bolsas dos EUA" : x.cl === "criptomoedas" ? "Corretoras de cripto, 24h" : "B3";
-      var linhas = [["Nome", o.nome && K.esc(o.nome)], ["Código", x.t], ["Categoria", x.s], ["Gestão", o.gestao && K.esc(o.gestao)], ["Administrador", o.adm && K.esc(o.adm)], ["CNPJ", o.cnpj && K.esc(o.cnpj)], ["Cotas emitidas", o.cotas && K.milhar(o.cotas)], ["Negociado em", onde], ["BDR na B3", x.b3 && (K.achar("bdrs", x.b3) ? '<a class="mais" href="#/bdrs/' + x.b3.toLowerCase() + '">' + x.b3 + '</a>' : x.b3)], ["Ação nos EUA", x.cl === "bdrs" && U.stocks.concat(U.reits).filter(function (y) { return y.b3 === x.t; }).map(function (y) { return '<a class="mais" href="' + K.href(y) + '">' + y.t + '</a>'; })[0]]];
+      var linhas = [["Nome", o.nome && K.esc(proprio(o.nome))], ["Código", x.t], ["Categoria", x.s], ["Gestão", o.gestao && K.esc(proprio(o.gestao))], ["Administrador", o.adm && K.esc(proprio(o.adm))], ["CNPJ", o.cnpj && K.esc(cnpj(o.cnpj))], ["Cotas emitidas", o.cotas && K.milhar(o.cotas)], ["Negociado em", onde], ["BDR na B3", x.b3 && (K.achar("bdrs", x.b3) ? '<a class="mais" href="#/bdrs/' + x.b3.toLowerCase() + '">' + x.b3 + '</a>' : x.b3)], ["Ação nos EUA", x.cl === "bdrs" && U.stocks.concat(U.reits).filter(function (y) { return y.b3 === x.t; }).map(function (y) { return '<a class="mais" href="' + K.href(y) + '">' + y.t + '</a>'; })[0]]];
       return K.card("Sobre " + x.n, ln(linhas.filter(function (l) { return l[1]; })));
     }
   };
@@ -272,7 +277,7 @@
         '<div class="tw">' + K.tb(["Ativo", "Preço", "Dia"], lst.slice().sort(function (a, b) { return slug === "idiv" ? b.dy - a.dy : b.vm - a.vm; }).slice(0, 8).map(function (y) { return [K.nome(y), K.din(y), K.pct(y.d)]; })) + '</div>');
     }
     comp = "";
-    if (ca) comp = K.card("Maiores pesos no índice", '<div class="tw">' + K.tb(["Ativo", "Peso"], ca.top.slice(0, 10).map(function (i) { var y = K.qualquer(String(i[0])); return [y && y.t === i[0] ? K.nome(y) : K.esc(i[2] || i[0]), K.pc(i[1], 1)]; })) + '</div>');
+    if (ca) comp = K.card("Maiores pesos no índice", '<div class="tw">' + K.tb(["Ativo", "Peso"], ca.top.filter(function (i) { return /^[A-Z0-9]{4}\d{1,2}B?$/.test(papel(i[0])); }).slice(0, 10).map(function (i) { var t = papel(i[0]), y = K.qualquer(t); return [y && y.t === t ? K.nome(y) : K.esc(t), K.pc(i[1], 1)]; })) + '</div>');
     if (taxa || v[3] === "x") comp = "";
     return '<div id="fg"><div class="crumb"><a href="#/">Início</a> › <a href="#/' + g + '">' + GRUPOS[g].n + '</a> › ' + nome + '</div><div class="card fh"><div><h1>' + nome + '</h1><div class="mut">' + GRUPOS[g].n + '</div></div><div class="px"><b class="preco">' + K.gv(slug) + '</b> ' + K.pct(v[1]) + ' <span class="mut">hoje</span><br><small class="mut">' + (real && !h ? real.longo : "") + '</small></div></div>' +
       

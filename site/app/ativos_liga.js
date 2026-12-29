@@ -54,6 +54,13 @@
     });
   }
 
+  /* BDR e a ação dela são a mesma empresa: os múltiplos são os da ação, para não aparecerem dois números */
+  K.U.stocks.concat(K.U.reits).forEach(function (y) {
+    var b = y.b3 && K.U.bdrs.filter(function (v) { return v.t === y.b3; })[0]; if (!b) return;
+    ["pl", "pvp", "roe", "vm"].forEach(function (c) { if (y[c] != null) b[c] = y[c]; });
+    if (b.pvp < 0) b.roe = null;
+  });
+
   /* destaques e rankings: só papel com negócio todo dia, para uma alta de poucos negócios não virar manchete */
   R.MINIMO = { acoes: 5, fiis: 1 }; /* R$ milhões por dia, em média */
   R.negociado = function (x) { var m = R.MINIMO[x.cl || ""]; return !m || x.liq == null || (x.liq >= m && (x.cl !== "acoes" || x.p >= 1)); };

@@ -572,7 +572,7 @@
         K.card("O que não vem da B3", '<p>Renda fixa bancária, CRI e CRA, debêntures, termo, aluguel e criptomoedas. Esses você lança à mão.</p>');
     },
     favoritos: function () {
-      var fav = ler("eu_fav", ["PETR4", "HGLG11", "IVVB11", "BTC"]), id = K.id("fv");
+      var fav = ler("eu_fav", EXEMPLO ? ["PETR4", "HGLG11", "IVVB11", "BTC"] : []), id = K.id("fv");
       var lista = function () { return fav.length ? K.tb(["Ativo", "Preço", "Dia", "12 meses", "", ""], fav.map(function (t, i) { var x = K.qualquer(t); return x ? [K.nome(x), K.din(x), K.pct(x.d), K.pct(x.a), K.mini(x.t, x.a), '<button type="button" class="btn o sm" data-x="' + i + '">Tirar</button>'] : [K.esc(t), "", "", "", "", '<button type="button" class="btn o sm" data-x="' + i + '">Tirar</button>']; })) : '<p class="mut">Nenhum favorito ainda.</p>'; };
       K.depois(function (m) {
         var f = m.querySelector("#" + id), l = m.querySelector("#" + id + "l");
