@@ -1,4 +1,4 @@
-/* coletado pela brapi.dev em 2026-12-29T12:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-29T13:40-03:00 */
 window.NOTICIAS = [
  {
   "t": "Investidores miram adoção de IA além das big techs e ficam mais seletivos em 2027",
@@ -49,27 +49,27 @@ window.NOTICIAS = [
   "fonte": "NeoFeed"
  },
  {
-  "t": "Com Selic a 13,75%, retomada das small caps em 2027 depende de queda dos juros",
-  "link": "https://www.moneytimes.com.br/small-caps-podem-voltar-a-brilhar-em-2027-analistas-apontam-oportunidades-e-riscos-lmrs/",
-  "quando": "29/12 07:00",
-  "fonte": "Money Times"
+  "t": "Licenças médicas na CVM sobem 264% em meio a déficit de pessoal e pressão do STF",
+  "link": "https://valor.globo.com/financas/noticia/2026/12/29/em-meio-a-crise-institucional-cvm-enfrenta-disparada-de-afastamentos-de-servidores-por-licena-mdica.ghtml",
+  "quando": "29/12 13:30",
+  "fonte": "Valor Econômico"
  },
  {
-  "t": "Guterres vê risco real de escalada militar em Cuba e cobra ação do Conselho de Segurança",
-  "link": "https://bpmoney.com.br/internacional/guterres-risco-escalada-cuba-real-ataque-eua/",
-  "quando": "29/12 12:29",
-  "fonte": "BP Money"
+  "t": "R$ 38,3 bilhões em 60 fundos entram no radar do Fisco por lavagem",
+  "link": "https://valor.globo.com/financas/noticia/2026/12/29/receita-identifica-60-fundos-com-patrimnio-de-r-383-bilhes-usados-em-esquemas-de-lavagem-de-dinheiro.ghtml",
+  "quando": "29/12 13:10",
+  "fonte": "Valor Econômico"
  },
  {
-  "t": "AgResourcesBrasil corta safra de soja para 176,7 milhões de toneladas",
-  "link": "https://investnews.com.br/economia/el-nino-impacto-soja-brasil-eua/",
-  "quando": "29/12 12:09",
-  "fonte": "InvestNews"
+  "t": "Rotativo do cartão sobe para 452,4% ao ano em novembro, aponta BC",
+  "link": "https://www.suno.com.br/noticias/juro-rotativo-cartao-credito-novembro-2026/",
+  "quando": "29/12 13:08",
+  "fonte": "Suno Notícias"
  },
  {
-  "t": "Preço do café cai 21,22% e consumo no Brasil volta a crescer em 2026",
-  "link": "https://www.estadao.com.br/economia/agronegocios/cafe-consumo-sobe-apos-queda-precos/",
-  "quando": "29/12 12:00",
-  "fonte": "Estadão"
+  "t": "China reforça segurança cibernética após ataques com IA a sistemas financeiros",
+  "link": "https://timesbrasil.com.br/mundo/china-alerta-empresas-apos-ataques-hackers-com-ia-provocarem-perdas-milionarias/",
+  "quando": "29/12 12:40",
+  "fonte": "Times Brasil"
  }
 ];
