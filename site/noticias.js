@@ -1,5 +1,11 @@
-/* coletado pela brapi.dev em 2026-12-30T08:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-30T09:40-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "Mercado projeta Selic a 13% no fim de 2027; Safra vê 13,75% em janeiro",
+  "link": "https://bpmoney.com.br/economia/o-que-esperar-da-selic-em-2027/",
+  "quando": "30/12 09:00",
+  "fonte": "BP Money"
+ },
  {
   "t": "Com Selic a 13,75%, renda fixa deve seguir líder em 2027 e Bolsa ganha espaço com cortes",
   "link": "https://bpmoney.com.br/educacao-financeira/onde-investir-2027-renda-fixa-bolsa-selic/",
@@ -13,7 +19,7 @@ window.NOTICIAS = [
   "fonte": "Valor Econômico"
  },
  {
-  "t": "Swaps precificam quase 90% de chance de alta de juros em janeiro",
+  "t": "85% do mercado aposta em alta de juros nos EUA em janeiro, com ata do Fed às 16h",
   "link": "https://www.infomoney.com.br/mercados/ata-do-fed-dados-de-mercado-de-trabalho-e-mais-destaques-desta-quarta-feira/",
   "quando": "30/12 06:20",
   "fonte": "InfoMoney"
@@ -65,11 +71,5 @@ window.NOTICIAS = [
   "link": "https://valor.globo.com/politica/noticia/2026/12/30/tarcisio-busca-construir-vitrine-para-2030-mas-enfrenta-entraves-politicos-e-na-gestao.ghtml",
   "quando": "30/12 05:00",
   "fonte": "Valor Econômico"
- },
- {
-  "t": "Nomos vê mundo crescendo acima de 3% em 2027 e Brasil restrito a 0,6% do PIB",
-  "link": "https://timesbrasil.com.br/brasil/economia-brasileira/crescimento-global-sera-mais-caro-em-2027-e-brasil-pode-destoar/",
-  "quando": "29/12 21:51",
-  "fonte": "Times Brasil"
  }
 ];
