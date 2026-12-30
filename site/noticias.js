@@ -1,16 +1,34 @@
-/* coletado pela brapi.dev em 2026-12-30T15:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-30T16:40-03:00 */
 window.NOTICIAS = [
  {
-  "t": "Dezembro tem saída líquida de US$ 4,8 bilhões pelo câmbio até o dia 24",
-  "link": "https://www.infomoney.com.br/mercados/brasil-registra-saida-de-us-48-bi-em-dezembro-ate-o-dia-24-diz-bc/",
-  "quando": "30/12 15:29",
+  "t": "Ata do Fed aponta maioria favorável a novos aumentos nos juros dos EUA",
+  "link": "https://www.infomoney.com.br/mercados/maioria-do-fed-considerou-que-novas-altas-de-juros-seriam-apropriadas-diz-ata/",
+  "quando": "30/12 16:20",
   "fonte": "InfoMoney"
  },
  {
-  "t": "Borges recusa cargo na Fazenda e equipe de Trabuco mantém debate sobre ajuste e juros",
-  "link": "https://timesbrasil.com.br/colunas/guilherme-carter/ajuste-fiscal-juros-e-desenvolvimento-uma-leitura-do-debate-entre-o-ibre-e-jose-luis-oreiro/",
-  "quando": "30/12 15:28",
-  "fonte": "Times Brasil"
+  "t": "IDIV bate o CDI em 76 de 81 períodos; Mira prefere ETF de dividendos ao BOVA11",
+  "link": "https://investnews.com.br/investimentos/etf-dividendos-ibovespa-bova11/",
+  "quando": "30/12 16:14",
+  "fonte": "InvestNews"
+ },
+ {
+  "t": "Ouro recua 0,67% com dólar em máxima de 21 meses e juros altos nos EUA",
+  "link": "https://valor.globo.com/financas/noticia/2026/12/30/ouro-cai-com-dolar-forte-e-expectativa-de-juros-mais-altos-nos-eua.ghtml",
+  "quando": "30/12 16:01",
+  "fonte": "Valor Econômico"
+ },
+ {
+  "t": "Tesouro atribui corte do colchão de liquidez a 60% dos vencimentos em 2027",
+  "link": "https://valor.globo.com/financas/noticia/2026/12/30/reducao-do-colchao-de-liquidez-e-explicada-por-sazonalidade-e-concentracao-de-vencimentos-diz-tesouro.ghtml",
+  "quando": "30/12 15:52",
+  "fonte": "Valor Econômico"
+ },
+ {
+  "t": "3corações quer ampliar exportação de café e estuda aquisições na América Latina",
+  "link": "https://investnews.com.br/negocios/3coracoes-cresce-exterior-cafe-brasil/",
+  "quando": "30/12 15:48",
+  "fonte": "InvestNews"
  },
  {
   "t": "Fundo Rio Doce financia R$ 11,56 mi em fiscalização mineral",
@@ -25,7 +43,7 @@ window.NOTICIAS = [
   "fonte": "Times Brasil"
  },
  {
-  "t": "Emissão líquida de R$ 85,33 bilhões eleva estoque da dívida pública a R$ 9,674 trilhões",
+  "t": "Dívida federal fecha novembro em R$ 9,674 trilhões, 1,82% acima de outubro",
   "link": "https://valor.globo.com/financas/noticia/2026/12/30/divida-publica-federal-alcanca-r-9674-trilhoes-em-novembro-alta-de-182percent-em-relacao-a-outubro.ghtml",
   "quando": "30/12 14:59",
   "fonte": "Valor Econômico"
@@ -53,23 +71,5 @@ window.NOTICIAS = [
   "link": "https://timesbrasil.com.br/brasil/economia-brasileira/risco-fiscal-dificulta-investimentos-no-brasil-em-2027/",
   "quando": "30/12 13:49",
   "fonte": "Times Brasil"
- },
- {
-  "t": "Lei 15.600 mantém Bolsa Família de safristas e dispensa registro no e-Social",
-  "link": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/lei-garante-bolsa-familia-trabalhador-rural-contratado-por-safra",
-  "quando": "30/12 12:54",
-  "fonte": "Agência Brasil"
- },
- {
-  "t": "Projeções apontam queda de até 1,5% no PIB agropecuário em 2027",
-  "link": "https://www.estadao.com.br/economia/agronegocios/pib-agronegocio-retracao-2027/",
-  "quando": "30/12 12:00",
-  "fonte": "Estadão"
- },
- {
-  "t": "Bancos globais podem gastar US$ 25 bilhões para migrar criptografia, diz BCG",
-  "link": "https://investnews.com.br/tecnologia/troca-criptografia-25-bilhoes-bancos/",
-  "quando": "30/12 11:34",
-  "fonte": "InvestNews"
  }
 ];
