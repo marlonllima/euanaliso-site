@@ -1,5 +1,5 @@
 ---
-status: pronto
+status: corrigido
 titulo: "Brasil fecha 12.751 vagas com carteira assinada em novembro"
 linha_fina: "Comércio e serviços abriram vagas, mas construção, indústria e agropecuária cortaram. No ano, o saldo segue positivo."
 slug: caged-novembro-fecha-12751-vagas
@@ -7,8 +7,8 @@ data_publicacao: 2026-12-30T12:20
 categoria: Economia
 ativos: []
 foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-30-caged-novembro-fecha-12751-vagas.jpg
-foto_credito: Ministério do Trabalho e Emprego / Wikimedia Commons, Public domain
-foto_alt: Ministério do Trabalho e Emprego - Defeso Eleitoral
+foto_credito: Paulo Marcel Coelho Aragão from Curitiba, Brazil / Wikimedia Commons, CC BY-SA 2.0
+foto_alt: Imagem ilustrativa: trabalhadores em uma obra, em Curitiba
 foto_busca: "Carteira de Trabalho e Previdência Social | Ministério do Trabalho e Emprego"
 importancia: 5
 ---
