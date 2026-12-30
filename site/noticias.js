@@ -1,7 +1,43 @@
-/* coletado pela brapi.dev em 2026-12-30T14:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-30T15:40-03:00 */
 window.NOTICIAS = [
  {
-  "t": "Caged negativo derruba taxas do Tesouro Direto; déficit primário soma R$ 12,4 bi",
+  "t": "Dezembro tem saída líquida de US$ 4,8 bilhões pelo câmbio até o dia 24",
+  "link": "https://www.infomoney.com.br/mercados/brasil-registra-saida-de-us-48-bi-em-dezembro-ate-o-dia-24-diz-bc/",
+  "quando": "30/12 15:29",
+  "fonte": "InfoMoney"
+ },
+ {
+  "t": "Borges recusa cargo na Fazenda e equipe de Trabuco mantém debate sobre ajuste e juros",
+  "link": "https://timesbrasil.com.br/colunas/guilherme-carter/ajuste-fiscal-juros-e-desenvolvimento-uma-leitura-do-debate-entre-o-ibre-e-jose-luis-oreiro/",
+  "quando": "30/12 15:28",
+  "fonte": "Times Brasil"
+ },
+ {
+  "t": "Fundo Rio Doce financia R$ 11,56 mi em fiscalização mineral",
+  "link": "https://valor.globo.com/brasil/noticia/2026/12/30/bndes-libera-r-115-milhes-para-projetos-que-fiscalizam-atividade-de-minerao.ghtml",
+  "quando": "30/12 15:11",
+  "fonte": "Valor Econômico"
+ },
+ {
+  "t": "Relatoria do caso Banco Master no STF é ponto de impasse para 2027, diz promotor",
+  "link": "https://timesbrasil.com.br/brasil/stf-precisa-superar-divisoes-e-definir-relatoria-do-master/",
+  "quando": "30/12 14:59",
+  "fonte": "Times Brasil"
+ },
+ {
+  "t": "Emissão líquida de R$ 85,33 bilhões eleva estoque da dívida pública a R$ 9,674 trilhões",
+  "link": "https://valor.globo.com/financas/noticia/2026/12/30/divida-publica-federal-alcanca-r-9674-trilhoes-em-novembro-alta-de-182percent-em-relacao-a-outubro.ghtml",
+  "quando": "30/12 14:59",
+  "fonte": "Valor Econômico"
+ },
+ {
+  "t": "PIB do agro deve crescer 2% em 2027, com café no topo da rentabilidade",
+  "link": "https://timesbrasil.com.br/empresas-e-negocios/agro/cafe-deve-liderar-rentabilidade-do-agro-em-2027/",
+  "quando": "30/12 14:48",
+  "fonte": "Times Brasil"
+ },
+ {
+  "t": "Juros do Tesouro prefixado recuam para 13,24% após Caged fechar 12,7 mil vagas",
   "link": "https://bpmoney.com.br/mercado/renda-fixa/taxas-tesouro-direto-queda-ultimo-pregao-2026-caged-negativo/",
   "quando": "30/12 14:25",
   "fonte": "BP Money"
@@ -35,41 +71,5 @@ window.NOTICIAS = [
   "link": "https://investnews.com.br/tecnologia/troca-criptografia-25-bilhoes-bancos/",
   "quando": "30/12 11:34",
   "fonte": "InvestNews"
- },
- {
-  "t": "ABDIB mapeia 520 projetos de infraestrutura para 2027 sob juros altos e ajuste fiscal",
-  "link": "https://timesbrasil.com.br/quadros/capital-infra/capital-infra-transporte-saneamento-e-infraestrutura-social-devem-liderar-investimentos-em-2027-diz-dal-pozzo/",
-  "quando": "30/12 10:40",
-  "fonte": "Times Brasil"
- },
- {
-  "t": "Juros futuros operam perto da estabilidade com DI 2028 a 13,425% na última sessão",
-  "link": "https://valor.globo.com/financas/noticia/2026/12/30/juros-futuros-tem-movimentos-contidos-a-espera-de-ata-do-fed-e-caged.ghtml",
-  "quando": "30/12 09:47",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "Dólar oscila entre R$ 4,89 e R$ 5,97 em 2026 e sobe após reeleição de Lula",
-  "link": "https://bpmoney.com.br/mercado/cambio/dolar-2026-variou-entre-r489-e-r597-guerras-eua-eleicao/",
-  "quando": "30/12 09:42",
-  "fonte": "BP Money"
- },
- {
-  "t": "Real lidera 33 divisas e dólar à vista recua 0,56% no fim de 2026",
-  "link": "https://valor.globo.com/financas/noticia/2026/12/30/dolar-a-vista-cai-e-real-se-destaca-de-olho-em-ata-do-fed-e-ptax-de-fim-de-mes.ghtml",
-  "quando": "30/12 09:39",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "Mercado projeta Selic a 13% no fim de 2027; Safra vê 13,75% em janeiro",
-  "link": "https://bpmoney.com.br/economia/o-que-esperar-da-selic-em-2027/",
-  "quando": "30/12 09:00",
-  "fonte": "BP Money"
- },
- {
-  "t": "Dívida bruta sobe a 83,6% do PIB, maior nível desde março de 2021",
-  "link": "https://g1.globo.com/economia/noticia/2026/12/30/contas-publicas-tem-deficit-de-r-124-bilhoes-em-novembro-divida-sobe-para-836percent-do-pib-maior-nivel-em-quase-seis-anos.ghtml",
-  "quando": "30/12 08:37",
-  "fonte": "g1"
  }
 ];
