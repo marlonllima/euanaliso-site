@@ -1,22 +1,10 @@
-/* coletado pela brapi.dev em 2026-12-30T16:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-30T17:40-03:00 */
 window.NOTICIAS = [
- {
-  "t": "Ata do Fed aponta maioria favorável a novos aumentos nos juros dos EUA",
-  "link": "https://www.infomoney.com.br/mercados/maioria-do-fed-considerou-que-novas-altas-de-juros-seriam-apropriadas-diz-ata/",
-  "quando": "30/12 16:20",
-  "fonte": "InfoMoney"
- },
  {
   "t": "IDIV bate o CDI em 76 de 81 períodos; Mira prefere ETF de dividendos ao BOVA11",
   "link": "https://investnews.com.br/investimentos/etf-dividendos-ibovespa-bova11/",
   "quando": "30/12 16:14",
   "fonte": "InvestNews"
- },
- {
-  "t": "Ouro recua 0,67% com dólar em máxima de 21 meses e juros altos nos EUA",
-  "link": "https://valor.globo.com/financas/noticia/2026/12/30/ouro-cai-com-dolar-forte-e-expectativa-de-juros-mais-altos-nos-eua.ghtml",
-  "quando": "30/12 16:01",
-  "fonte": "Valor Econômico"
  },
  {
   "t": "Tesouro atribui corte do colchão de liquidez a 60% dos vencimentos em 2027",
@@ -43,7 +31,7 @@ window.NOTICIAS = [
   "fonte": "Times Brasil"
  },
  {
-  "t": "Dívida federal fecha novembro em R$ 9,674 trilhões, 1,82% acima de outubro",
+  "t": "Custo médio da dívida sobe a 12,87% ao ano com estoque de R$ 9,674 trilhões",
   "link": "https://valor.globo.com/financas/noticia/2026/12/30/divida-publica-federal-alcanca-r-9674-trilhoes-em-novembro-alta-de-182percent-em-relacao-a-outubro.ghtml",
   "quando": "30/12 14:59",
   "fonte": "Valor Econômico"
@@ -71,5 +59,17 @@ window.NOTICIAS = [
   "link": "https://timesbrasil.com.br/brasil/economia-brasileira/risco-fiscal-dificulta-investimentos-no-brasil-em-2027/",
   "quando": "30/12 13:49",
   "fonte": "Times Brasil"
+ },
+ {
+  "t": "Fed indica novas altas de juros e discute aumento de 50 pontos",
+  "link": "https://exame.com/invest/mercados/fed-alerta-para-pressao-da-ia-na-inflacao-dos-eua-e-sinaliza-alta-de-juros-em-2027/",
+  "quando": "30/12 13:44",
+  "fonte": "Exame"
+ },
+ {
+  "t": "Lei 15.600 mantém Bolsa Família de safristas e dispensa registro no e-Social",
+  "link": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/lei-garante-bolsa-familia-trabalhador-rural-contratado-por-safra",
+  "quando": "30/12 12:54",
+  "fonte": "Agência Brasil"
  }
 ];
