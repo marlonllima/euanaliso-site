@@ -1,7 +1,13 @@
-/* coletado pela brapi.dev em 2026-12-30T19:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-30T20:40-03:00 */
 window.NOTICIAS = [
  {
-  "t": "CMN corta juros do Minha Casa, Minha Vida e taxa chega a 7% ao ano",
+  "t": "China deve elevar exportações de diesel em até 40% em janeiro",
+  "link": "https://timesbrasil.com.br/empresas-e-negocios/energia/china-espera-aumentar-a-exportacao-do-diesel/",
+  "quando": "30/12 20:00",
+  "fonte": "Times Brasil"
+ },
+ {
+  "t": "CMN derruba juros do Minha Casa, Minha Vida para 7,50% ao ano",
   "link": "https://valor.globo.com/brasil/noticia/2026/12/30/cmn-reduz-juros-do-fundo-social-para-parte-das-famlias-da-faixa-3-do-minha-casa-minha-vida.ghtml",
   "quando": "30/12 19:03",
   "fonte": "Valor Econômico"
@@ -65,11 +71,5 @@ window.NOTICIAS = [
   "link": "https://timesbrasil.com.br/empresas-e-negocios/agro/cafe-deve-liderar-rentabilidade-do-agro-em-2027/",
   "quando": "30/12 14:48",
   "fonte": "Times Brasil"
- },
- {
-  "t": "Juros do Tesouro prefixado recuam para 13,24% após Caged fechar 12,7 mil vagas",
-  "link": "https://bpmoney.com.br/mercado/renda-fixa/taxas-tesouro-direto-queda-ultimo-pregao-2026-caged-negativo/",
-  "quando": "30/12 14:25",
-  "fonte": "BP Money"
  }
 ];
