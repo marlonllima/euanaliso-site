@@ -8,7 +8,7 @@ categoria: Internacional
 ativos: []
 foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-30-ata-do-fed-quase-todos-veem-novas-altas-de-juros.jpg
 foto_credito: AgnosticPreachersKid / Wikimedia Commons, CC BY-SA 3.0
-foto_alt: Marriner S. Eccles Federal Reserve Board Building
+foto_alt: Sede do Federal Reserve, em Washington
 foto_busca: "Marriner S. Eccles Federal Reserve Board Building | Federal Reserve"
 importancia: 5
 ---

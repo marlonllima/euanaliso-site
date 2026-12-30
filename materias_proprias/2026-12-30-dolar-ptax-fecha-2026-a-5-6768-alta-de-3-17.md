@@ -8,7 +8,7 @@ categoria: Economia
 ativos: []
 foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-30-dolar-ptax-fecha-2026-a-5-6768-alta-de-3-17.jpg
 foto_credito: US Federal Reserve / Wikimedia Commons, Public domain
-foto_alt: USDnotesNew
+foto_alt: Imagem ilustrativa: cédulas de dólar
 foto_busca: "cédulas de dólar | Banco Central do Brasil sede"
 importancia: 5
 ---

@@ -8,7 +8,7 @@ categoria: Empresas
 ativos: [RBVA11, COGN3]
 foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-30-rbva11-vende-imovel-cogna-sao-luis-88-milhoes.jpg
 foto_credito: Rodrigocabral2019 / Wikimedia Commons, CC BY-SA 4.0
-foto_alt: Sao luiz maranhao brasil20180211 110448
+foto_alt: Imagem ilustrativa: rua no centro de São Luís, no Maranhão
 foto_busca: Avenida Litorânea São Luís | São Luís skyline | Praça Pedro II São Luís
 importancia: 4
 impactos: {"RBVA11": {"impacto": "positivo", "motivo": "Vendeu imóvel com lucro total de R$ 21,70 milhões"}, "COGN3": {"impacto": "neutro", "motivo": "É a inquilina do imóvel que o fundo vendeu"}}

@@ -8,7 +8,7 @@ categoria: Empresas
 ativos: [RAIL3]
 foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-30-rumo-aprova-financiamento-bndes-1-bilhao.jpg
 foto_credito: Matt9019 / Wikimedia Commons, CC0
-foto_alt: Trem cargueiro (Rumo Logística), Pinhais
+foto_alt: trem de carga da Rumo em Pinhais, no Paraná
 foto_busca: "ferrovia Rumo trem de carga | trem de carga Santos"
 importancia: 4
 impactos: {"RAIL3": {"impacto": "neutro", "motivo": "O conselho autorizou novo crédito do BNDES para a controlada que opera a ferrovia"}}

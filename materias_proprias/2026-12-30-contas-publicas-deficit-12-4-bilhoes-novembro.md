@@ -8,7 +8,7 @@ categoria: Economia
 ativos: []
 foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-30-contas-publicas-deficit-12-4-bilhoes-novembro.jpg
 foto_credito: Senado Federal / Wikimedia Commons, CC BY 2.0
-foto_alt: Esplanada dos Ministérios (31009906052)
+foto_alt: Imagem ilustrativa: Esplanada dos Ministérios e Congresso Nacional, em Brasília
 foto_busca: Banco Central do Brasil sede | Esplanada dos Ministérios
 importancia: 4
 ---

@@ -7,8 +7,8 @@ data_publicacao: 2026-12-30T12:20
 categoria: Dividendos
 ativos: []
 foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-30-lupo-aprova-13-5-milhoes-em-jcp.jpg
-foto_credito: MARCO AURÉLIO ESPARZ… / Wikimedia Commons, CC BY-SA 3.0
-foto_alt: Locomotiva Phantom, popularmente chamada de Maria-fumaça, instalada na praça Francisco Schimidt, Vila Tibério em Ribeirão Preto. A locomotiva era utilizada pela Usina Amália e foi doada em 191 - panoramio
+foto_credito: Elkágyé / Wikimedia Commons, CC BY-SA 4.0
+foto_alt: Imagem ilustrativa: máquina de tecelagem de malha
 foto_busca: "Lupo (empresa) | Araraquara indústria | meias"
 importancia: 4
 ---

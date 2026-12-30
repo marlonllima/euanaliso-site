@@ -7,8 +7,8 @@ data_publicacao: 2026-12-30T14:20
 categoria: Empresas
 ativos: [RAIZ44]
 foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-30-raizen-energia-recebe-nota-de-credito-b.jpg
-foto_credito: Thericardo815 / Wikimedia Commons, CC BY-SA 4.0
-foto_alt: Imagem ilustrativa: AgroAssis
+foto_credito: Mariordo Mario Roberto Duran Ortiz / Wikimedia Commons, CC BY 3.0
+foto_alt: Imagem ilustrativa: colheita de cana-de-açúcar em Piracicaba
 foto_busca: "Raízen usina | usina de cana-de-açúcar Brasil"
 importancia: 4
 impactos: {"RAIZ44": {"impacto": "neutro", "motivo": "A agência S&P deu nota à unidade de energia depois da renegociação"}}

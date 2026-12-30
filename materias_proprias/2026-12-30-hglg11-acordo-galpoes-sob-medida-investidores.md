@@ -8,7 +8,7 @@ categoria: Empresas
 ativos: [HGLG11]
 foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-30-hglg11-acordo-galpoes-sob-medida-investidores.jpg
 foto_credito: Goterrestrial / Wikimedia Commons, CC BY 4.0
-foto_alt: Imagem ilustrativa: Container loading with forklift at warehouse in Thailand
+foto_alt: Imagem ilustrativa: carregamento de caminhão em um galpão
 foto_busca: warehouse construction | industrial warehouse | warehouse
 importancia: 4
 impactos: {"HGLG11": {"impacto": "positivo", "motivo": "Acertou dividir com investidores o desenvolvimento de novos galpões"}}
