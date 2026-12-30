@@ -8,7 +8,7 @@ categoria: Empresas
 ativos: [BBDC3, BBDC4]
 foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-30-aegea-fundo-aporta-1-5-bilhao-veneto.jpg
 foto_credito: Ricardosdag / Wikimedia Commons, CC BY-SA 4.0
-foto_alt: Estação de Tratamento de Água de Osório
+foto_alt: Imagem ilustrativa: Estação de tratamento de água em Osório
 foto_busca: Corsan estação de tratamento | tratamento de água Rio Grande do Sul
 importancia: 3
 ---

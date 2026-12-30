@@ -8,7 +8,7 @@ categoria: Economia
 ativos: []
 foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-30-braulio-borges-desiste-cargo-fazenda.jpg
 foto_credito: Senado Federal from Brasilia, Brazil / Wikimedia Commons, CC BY 2.0
-foto_alt: Imagem ilustrativa: Esplanada dos Ministérios (48205132557)
+foto_alt: Imagem ilustrativa: Esplanada dos Ministérios, em Brasília
 foto_busca: Ministério da Fazenda Brasília | Esplanada dos Ministérios Brasília
 importancia: 4
 ---

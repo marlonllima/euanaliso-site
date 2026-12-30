@@ -8,7 +8,7 @@ categoria: Empresas
 ativos: []
 foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-30-caramuru-emite-250-milhoes-debentures-biodiesel.jpg
 foto_credito: Tiago Firmino Boaventura de Oliveira / Wikimedia Commons, CC BY 3.0
-foto_alt: Imagem ilustrativa: Colheita soja Agropastoril Nego D'água. Duquima. Itumbiara GO. - panoramio
+foto_alt: Imagem ilustrativa: Colheita de soja em Itumbiara, Goiás
 foto_busca: Caramuru Alimentos Itumbiara | usina de biodiesel Brasil | colheita de soja Goiás
 importancia: 3
 ---
