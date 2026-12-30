@@ -8,7 +8,7 @@ categoria: Empresas
 ativos: [ASAI3]
 foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-30-muffato-nega-compra-mais-acoes-assai.jpg
 foto_credito: Moacir Ximenes / Wikimedia Commons, CC BY 3.0 br
-foto_alt: Fachada de loja do Assaí Atacadista com a bandeira do Brasil em um mastro
+foto_alt: Assaí Atacadista cívico
 foto_busca: Assaí Atacadista | Assaí Atacadista loja
 importancia: 3
 impactos: {"ASAI3": {"impacto": "neutro", "motivo": "O grupo que tem 15,02% da empresa negou que avalie comprar mais ações"}}
