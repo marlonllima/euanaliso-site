@@ -1,5 +1,17 @@
-/* coletado pela brapi.dev em 2026-12-30T11:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-30T12:40-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "Projeções apontam queda de até 1,5% no PIB agropecuário em 2027",
+  "link": "https://www.estadao.com.br/economia/agronegocios/pib-agronegocio-retracao-2027/",
+  "quando": "30/12 12:00",
+  "fonte": "Estadão"
+ },
+ {
+  "t": "Bancos globais podem gastar US$ 25 bilhões para migrar criptografia, diz BCG",
+  "link": "https://investnews.com.br/tecnologia/troca-criptografia-25-bilhoes-bancos/",
+  "quando": "30/12 11:34",
+  "fonte": "InvestNews"
+ },
  {
   "t": "ABDIB mapeia 520 projetos de infraestrutura para 2027 sob juros altos e ajuste fiscal",
   "link": "https://timesbrasil.com.br/quadros/capital-infra/capital-infra-transporte-saneamento-e-infraestrutura-social-devem-liderar-investimentos-em-2027-diz-dal-pozzo/",
@@ -31,7 +43,7 @@ window.NOTICIAS = [
   "fonte": "BP Money"
  },
  {
-  "t": "Déficit de R$ 12,4 bi em novembro eleva dívida pública a 83,6% do PIB",
+  "t": "Dívida bruta atinge 83,6% do PIB com déficit de R$ 12,4 bi em novembro",
   "link": "https://g1.globo.com/economia/noticia/2026/12/30/contas-publicas-tem-deficit-de-r-124-bilhoes-em-novembro-divida-sobe-para-836percent-do-pib-maior-nivel-em-quase-seis-anos.ghtml",
   "quando": "30/12 08:37",
   "fonte": "g1"
@@ -59,17 +71,5 @@ window.NOTICIAS = [
   "link": "https://www.infomoney.com.br/mercados/ata-do-fed-dados-de-mercado-de-trabalho-e-mais-destaques-desta-quarta-feira/",
   "quando": "30/12 06:20",
   "fonte": "InfoMoney"
- },
- {
-  "t": "Tesouro corta 58% das vendas de IPCA+ longo e encurta prazos em 2026",
-  "link": "https://www.infomoney.com.br/onde-investir/venda-de-titulos-de-inflacao-longos-cai-58-em-2026-e-tesouro-encurta-prazos/",
-  "quando": "30/12 06:00",
-  "fonte": "InfoMoney"
- },
- {
-  "t": "Câmbio doméstico pesa mais na inflação que alta global do dólar, diz EQI",
-  "link": "https://valor.globo.com/brasil/noticia/2026/12/30/alta-do-dolar-por-risco-local-pesa-mais-sobre-inflacao-indica-estudo.ghtml",
-  "quando": "30/12 05:00",
-  "fonte": "Valor Econômico"
  }
 ];
