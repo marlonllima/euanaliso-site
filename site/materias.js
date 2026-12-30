@@ -1,5 +1,16 @@
 window.MATERIAS = [
  {
+  "id": "nova-mp-nao-vale-para-mega-da-virada-e-premio-continua-em-r-1-bilhao",
+  "t": "Nova MP não vale para Mega da Virada e prêmio continua em R$ 1 bilhão",
+  "iso": "2026-12-30T19:51-03:00",
+  "cat": "Economia",
+  "resumo": "A Advocacia-Geral da União (AGU) e a Caixa esclareceram nesta quarta-feira (30) que a Medida Provisória (MP) 1.407 de 2026 não vai impactar no valor do prêmio da Mega da Virada, estimado em R$ 1 bilhão.",
+  "img": "https://imagens.ebc.com.br/WtlYfe2TLlrLJA3DYr0oD5a9y70=/1170x700/smart/https://agenciabrasil.ebc.com.br/sites/default/files/thumbnails/image/2026/12/30/mega-da-virada-mc_abr_30122026-2.jpg?itok=KZdOv4IA",
+  "foto": "Marcelo Camargo/Agência Brasil",
+  "corpo": "<p>Segundo a AGU, o prêmio será calculado conforme as regras vigentes em 3 de novembro de 2026, quando o concurso bilionário foi lançado. A edição da MP ocorreu no dia 10 de dezembro de 2026.<\/p>\n<p> Conforme as novas regras estabelecidas pela MP, entidades que gerem o esporte olímpico brasileiro terão aumento nos repasses oriundos dos valores arrecadados com as apostas. Com isso, os valores dos próximos sorteios poderão diminuir.<\/p>\n<blockquote>\n<p>\"Dessa forma, todos os apostadores da Mega da Virada 2026 concorrem ao prêmio sob as condições originalmente estabelecidas, independentemente da data em que realizaram suas apostas. A medida resguarda a segurança jurídica e o princípio constitucional da proteção ao ato jurídico perfeito\", afirmou a AGU.<\/p>\n<\/blockquote>\n<h2>Apostas<\/h2>\n<p><strong>As apostas para a Mega da Virada 2026 podem ser feitas até as 22h do dia 31 de dezembro nas lotéricas de todo o país<\/strong>, pelo internet banking, app Loterias Caixa ou portal Loterias Caixa.<\/p>\n<p>Os bolões Caixa poderão ser adquiridos, digitalmente, até as 9h da data do sorteio, pelo site loteriaisonline.caixa.gov.br. A aposta simples custa R$ 6.<\/p>\n<p><strong>O sorteio ocorrerá às 11h do dia 1º de janeiro de 2027, no Espaço da Sorte, em São Paulo (SP).<\/strong><\/p>",
+  "link": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/nova-mp-nao-vale-para-mega-da-virada-e-premio-continua-em-r-1-bilhao"
+ },
+ {
   "id": "lei-antidesmatamento-da-uniao-europeia-entra-em-vigor-e-afeta-brasil",
   "t": "Lei Antidesmatamento da União Europeia entra em vigor e afeta Brasil",
   "iso": "2026-12-30T17:25-03:00",
@@ -317,16 +328,5 @@ window.MATERIAS = [
   "foto": "Rafa Neddermeyer/Agência Brasil",
   "corpo": "<p>A Presidência da República publicou o decreto que fixa o salário mínimo em R$ 1.743 a partir de 1º de janeiro. O documento foi publicado em edição extra do <a href=\"https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d13219.htm\" target=\"_blank\" rel=\"noopener nofollow\"><em>Diário Oficial da União<\/em><\/a> nesta quarta-feira (23). <\/p>\n<p><strong>O aumento, em relação ao salário mínimo atual (R$ 1.621), é de R$ 122, ou seja, 7,5%.<\/strong><\/p>\n<p> <strong>Segundo o decreto, o valor diário do salário mínimo corresponderá a R$ 58,10<\/strong>. Para uma carga horária semanal de 42 horas, o valor por hora será de R$ 8,30. Para uma carga semanal de 40 horas, limite máximo de trabalho ordinário a partir de 16 de dezembro, será de R$ 8,72.<\/p>",
   "link": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/decreto-que-fixa-salario-minimo-em-r-1743-e-publicado"
- },
- {
-  "id": "decreto-que-fixa-salario-minimo-em-r-1743-e-publicado-0",
-  "t": "Decreto que fixa salário mínimo em R$ 1.743 é publicado",
-  "iso": "2026-12-24T11:08-03:00",
-  "cat": "Trabalho e renda",
-  "resumo": "",
-  "img": "https://imagens.ebc.com.br/4P-VtXE2lw6Vg8Y9BMYQkhtspBM=/1170x700/smart/https://agenciabrasil.ebc.com.br/sites/default/files/thumbnails/image/2026/07/10/_raf1006_1.jpg?itok=32-EEN3-",
-  "foto": "Rafa Neddermeyer/Agência Brasil",
-  "corpo": "<p>A Presidência da República publicou o decreto que fixa o salário mínimo em R$ 1.743 a partir de 1º de janeiro. O documento foi publicado em edição extra do Diário Oficial da União nesta quarta-feira (23). <\/p>\n<p>O aumento, em relação ao salário mínimo atual (R$ 1.621), é de R$ 122, ou seja, 7,5%.<\/p>\n<p> Segundo o decreto, o valor diário do salário mínimo corresponderá a R$ 58,10. Para uma carga horária semanal de 42 horas, o valor por hora será de R$ 8,30.<\/p>\n<p>Para uma carga semanal de 40 horas, limite máximo de trabalho ordinário a partir de 16 de dezembro, será de R$ 8,72.<\/p>",
-  "link": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/decreto-que-fixa-salario-minimo-em-r-1743-e-publicado-0"
  }
 ];
