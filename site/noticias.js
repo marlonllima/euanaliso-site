@@ -1,4 +1,4 @@
-/* coletado pela brapi.dev em 2026-12-29T20:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-29T21:40-03:00 */
 window.NOTICIAS = [
  {
   "t": "Bolsa aciona circuit breaker e Ibovespa cai 13,88% após reeleição de Lula",
