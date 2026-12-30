@@ -8,7 +8,7 @@ categoria: Fundos imobiliários
 ativos: [CCME11]
 foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-30-ccme11-conclui-venda-de-predio-ao-insper.jpg
 foto_credito: Ana Mercedes Gauna / Wikimedia Commons, CC BY-SA 4.0
-foto_alt: Imagem ilustrativa: prédios do bairro Vila Olímpia, em São Paulo
+foto_alt: 11416953 - Bairro Vila Olimpia - Cidade São Paulo - SP - Brazil
 foto_busca: "Insper São Paulo | Vila Olímpia prédios"
 importancia: 4
 impactos: {"CCME11": {"impacto": "positivo", "motivo": "Vendeu o imóvel por R$ 126 milhões com ganho estimado de R$ 0,35 por cota"}}

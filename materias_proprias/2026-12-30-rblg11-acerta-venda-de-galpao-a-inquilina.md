@@ -7,8 +7,8 @@ data_publicacao: 2026-12-30T12:20
 categoria: Empresas
 ativos: [RBLG11]
 foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-30-rblg11-acerta-venda-de-galpao-a-inquilina.jpg
-foto_credito: Paramecium / Wikimedia Commons, CC BY-SA 3.0
-foto_alt: Imagem ilustrativa: interior de um galpão de armazenagem
+foto_credito: Hallel / Wikimedia Commons, CC BY-SA 4.0
+foto_alt: Entrada da cidade de Parauapebas
 foto_busca: "Parauapebas | galpão industrial"
 importancia: 4
 ---

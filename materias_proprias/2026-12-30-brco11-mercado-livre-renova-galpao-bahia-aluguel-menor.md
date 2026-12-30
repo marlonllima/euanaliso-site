@@ -8,7 +8,7 @@ categoria: Empresas
 ativos: [BRCO11, MELI34]
 foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-30-brco11-mercado-livre-renova-galpao-bahia-aluguel-menor.jpg
 foto_credito: Axisadman / Wikimedia Commons, CC BY-SA 3.0
-foto_alt: Imagem ilustrativa: interior de um galpão logístico
+foto_alt: Imagem ilustrativa: Modern warehouse with pallet rack storage system
 foto_busca: warehouse interior | warehouse loading dock | armazém
 importancia: 4
 impactos: {"BRCO11": {"impacto": "neutro", "motivo": "Mantém o galpão ocupado por mais 60 meses, com aluguel 6% menor"}, "MELI34": {"impacto": "positivo", "motivo": "Segue no galpão da Bahia pagando 6% a menos"}}

@@ -8,7 +8,7 @@ categoria: Empresas
 ativos: [CSNA3]
 foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-30-csn-vende-acoes-csn-cimentos-fundo-5-53-bilhoes.jpg
 foto_credito: Carlos Lúcio (carlúc… / Wikimedia Commons, CC BY-SA 3.0
-foto_alt: Imagem ilustrativa: fábrica de cimento
+foto_alt: Imagem ilustrativa: Fábrica de cimento em Ituaçú - panoramio
 foto_busca: Companhia Siderúrgica Nacional | CSN Volta Redonda | Usina Presidente Vargas
 importancia: 4
 impactos: {"CSNA3": {"impacto": "positivo", "motivo": "Recebe R$ 5,53 bilhões à vista para pagar parte de um empréstimo"}}

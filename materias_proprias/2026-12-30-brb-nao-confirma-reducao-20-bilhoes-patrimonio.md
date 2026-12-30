@@ -8,7 +8,7 @@ categoria: Empresas
 ativos: []
 foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-30-brb-nao-confirma-reducao-20-bilhoes-patrimonio.jpg
 foto_credito: Agência Brasília / Wikimedia Commons, CC BY 2.0
-foto_alt: Imagem ilustrativa: Palácio do Buriti, sede do governo do Distrito Federal
+foto_alt: Imagem ilustrativa: Palácio do Buriti (2021)
 foto_busca: Setor Bancário Sul | Setor Bancário Brasília | tema: Banco Central do Brasil Brasília
 importancia: 4
 ---

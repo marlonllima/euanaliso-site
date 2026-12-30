@@ -7,8 +7,8 @@ data_publicacao: 2026-12-30T16:30
 categoria: Empresas
 ativos: [BEES3]
 foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-30-banestes-ministerio-publico-cobra-explicacoes-falhas-pix.jpg
-foto_credito: Erick Coser / Wikimedia Commons, Public domain
-foto_alt: Imagem ilustrativa: vista da orla de Vitória, no Espírito Santo
+foto_credito: Andrevruas / Wikimedia Commons, CC BY 3.0
+foto_alt: Ministeriopublico
 foto_busca: "Banestes agência | Banestes"
 importancia: 3
 impactos: {"BEES3": {"impacto": "negativo", "motivo": "O banco teve serviços suspensos e foi cobrado pelo Ministério Público"}}

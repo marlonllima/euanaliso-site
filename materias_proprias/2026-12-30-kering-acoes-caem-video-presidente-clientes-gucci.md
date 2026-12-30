@@ -8,7 +8,7 @@ categoria: Internacional
 ativos: []
 foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-30-kering-acoes-caem-video-presidente-clientes-gucci.jpg
 foto_credito: Chatsam / Wikimedia Commons, CC BY-SA 3.0
-foto_alt: Antigo hospital Laennec, em Paris, sede da Kering
+foto_alt: Hôpital Laennec de Paris ext 1
 foto_busca: Luca de Meo | Gucci loja | Kering
 importancia: 3
 ---

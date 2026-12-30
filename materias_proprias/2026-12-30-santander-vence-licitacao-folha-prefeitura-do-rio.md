@@ -8,7 +8,7 @@ categoria: Empresas
 ativos: [SANB11]
 foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-30-santander-vence-licitacao-folha-prefeitura-do-rio.jpg
 foto_credito: Eduardo P / Wikimedia Commons, CC BY-SA 3.0
-foto_alt: Imagem ilustrativa: fachada de uma agência do Santander
+foto_alt: Santander - Afonso Pena
 foto_busca: "Santander agência Brasil | Palácio da Cidade Rio de Janeiro | prefeitura do Rio de Janeiro sede"
 importancia: 3
 ---

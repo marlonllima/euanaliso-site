@@ -7,8 +7,8 @@ data_publicacao: 2026-12-30T12:20
 categoria: Economia
 ativos: []
 foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-30-caged-novembro-fecha-12751-vagas.jpg
-foto_credito: Marcello Casal Jr/ABr / Wikimedia Commons, CC BY 3.0 br
-foto_alt: Imagem ilustrativa: Carteira de Trabalho e Previdência Social
+foto_credito: Ministério do Trabalho e Emprego / Wikimedia Commons, Public domain
+foto_alt: Ministério do Trabalho e Emprego - Defeso Eleitoral
 foto_busca: "Carteira de Trabalho e Previdência Social | Ministério do Trabalho e Emprego"
 importancia: 5
 ---

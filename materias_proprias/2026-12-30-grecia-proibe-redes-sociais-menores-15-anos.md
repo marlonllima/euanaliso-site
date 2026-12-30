@@ -8,7 +8,7 @@ categoria: Internacional
 ativos: [M1TA34]
 foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-30-grecia-proibe-redes-sociais-menores-15-anos.jpg
 foto_credito: Yorgos Karahalis / Wikimedia Commons, CC BY 4.0
-foto_alt: O primeiro-ministro da Grécia, Kyriakos Mitsotakis
+foto_alt: Kyriakos Mitsotakis 2026
 foto_busca: Mitsotakis | celular redes sociais adolescente | Parlamento da Grécia
 importancia: 3
 impactos: {"M1TA34": {"impacto": "negativo", "motivo": "Facebook e Instagram terão de conferir a idade dos usuários na Grécia"}}

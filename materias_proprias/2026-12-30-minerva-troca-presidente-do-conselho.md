@@ -7,8 +7,8 @@ data_publicacao: 2026-12-30T14:20
 categoria: Empresas
 ativos: [BEEF3]
 foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-30-minerva-troca-presidente-do-conselho.jpg
-foto_credito: Carlos Ebert / Wikimedia Commons, CC BY 2.0
-foto_alt: Imagem ilustrativa: gado nelore no pasto
+foto_credito: Janmad / Wikimedia Commons, CC BY 3.0
+foto_alt: Athena with owl Louvre
 foto_busca: "Minerva Foods | frigorífico Minerva"
 importancia: 4
 impactos: {"BEEF3": {"impacto": "neutro", "motivo": "Troca no comando do conselho de administração"}}
