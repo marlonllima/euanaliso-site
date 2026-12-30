@@ -1,5 +1,29 @@
-/* coletado pela brapi.dev em 2026-12-30T12:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-30T14:40-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "Caged negativo derruba taxas do Tesouro Direto; déficit primário soma R$ 12,4 bi",
+  "link": "https://bpmoney.com.br/mercado/renda-fixa/taxas-tesouro-direto-queda-ultimo-pregao-2026-caged-negativo/",
+  "quando": "30/12 14:25",
+  "fonte": "BP Money"
+ },
+ {
+  "t": "Investidores dão 85% de chance a nova alta de 0,25 ponto do Fed em janeiro",
+  "link": "https://timesbrasil.com.br/mundo/wall-street-busca-pistas-sobre-o-proximo-aumento-da-taxa-de-juros/",
+  "quando": "30/12 13:55",
+  "fonte": "Times Brasil"
+ },
+ {
+  "t": "Risco fiscal eleva custo de capital e trava investimentos no Brasil, diz Jubarte",
+  "link": "https://timesbrasil.com.br/brasil/economia-brasileira/risco-fiscal-dificulta-investimentos-no-brasil-em-2027/",
+  "quando": "30/12 13:49",
+  "fonte": "Times Brasil"
+ },
+ {
+  "t": "Lei 15.600 mantém Bolsa Família de safristas e dispensa registro no e-Social",
+  "link": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/lei-garante-bolsa-familia-trabalhador-rural-contratado-por-safra",
+  "quando": "30/12 12:54",
+  "fonte": "Agência Brasil"
+ },
  {
   "t": "Projeções apontam queda de até 1,5% no PIB agropecuário em 2027",
   "link": "https://www.estadao.com.br/economia/agronegocios/pib-agronegocio-retracao-2027/",
@@ -43,33 +67,9 @@ window.NOTICIAS = [
   "fonte": "BP Money"
  },
  {
-  "t": "Dívida bruta atinge 83,6% do PIB com déficit de R$ 12,4 bi em novembro",
+  "t": "Dívida bruta sobe a 83,6% do PIB, maior nível desde março de 2021",
   "link": "https://g1.globo.com/economia/noticia/2026/12/30/contas-publicas-tem-deficit-de-r-124-bilhoes-em-novembro-divida-sobe-para-836percent-do-pib-maior-nivel-em-quase-seis-anos.ghtml",
   "quando": "30/12 08:37",
   "fonte": "g1"
- },
- {
-  "t": "Com Selic a 13,75%, renda fixa deve seguir líder em 2027 e Bolsa ganha espaço com cortes",
-  "link": "https://bpmoney.com.br/educacao-financeira/onde-investir-2027-renda-fixa-bolsa-selic/",
-  "quando": "30/12 08:00",
-  "fonte": "BP Money"
- },
- {
-  "t": "Ibovespa avança 0,15% no último pregão do ano; BB lidera e Petrobras cede",
-  "link": "https://exame.com/invest/mercados/ibovespa-hoje-30-12-2026/",
-  "quando": "30/12 07:57",
-  "fonte": "Exame"
- },
- {
-  "t": "BMO projeta dólar a R$ 5,75 no primeiro trimestre de 2027",
-  "link": "https://valor.globo.com/financas/intraday/post/2026/12/real-nao-deve-contar-com-o-mesmo-apoio-do-petroleo-e-do-carry-em-2027-diz-bmo.ghtml",
-  "quando": "30/12 07:00",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "Ibovespa Futuro sobe 0,28% no último pregão do ano à espera da ata do Fed",
-  "link": "https://www.infomoney.com.br/mercados/ata-do-fed-dados-de-mercado-de-trabalho-e-mais-destaques-desta-quarta-feira/",
-  "quando": "30/12 06:20",
-  "fonte": "InfoMoney"
  }
 ];
