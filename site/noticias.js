@@ -1,19 +1,13 @@
-/* coletado pela brapi.dev em 2026-12-30T10:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-30T11:40-03:00 */
 window.NOTICIAS = [
  {
-  "t": "Em sessão de baixa liquidez, Ibovespa sobe 0,15% e dólar cai a R$ 5,67",
-  "link": "https://bpmoney.com.br/mercado/ibovespa-sobe-no-ultimo-pregao-de-2026-dolar-recua-a-r-567/",
-  "quando": "30/12 10:26",
-  "fonte": "BP Money"
+  "t": "ABDIB mapeia 520 projetos de infraestrutura para 2027 sob juros altos e ajuste fiscal",
+  "link": "https://timesbrasil.com.br/quadros/capital-infra/capital-infra-transporte-saneamento-e-infraestrutura-social-devem-liderar-investimentos-em-2027-diz-dal-pozzo/",
+  "quando": "30/12 10:40",
+  "fonte": "Times Brasil"
  },
  {
-  "t": "Dólar ronda máxima em 22 meses e mira maior avanço anual em dez anos",
-  "link": "https://valor.globo.com/financas/noticia/2026/12/30/dlar-sobe-no-exterior-e-ronda-mxima-de-22-meses-antes-da-ata-do-fed-iene-avana.ghtml",
-  "quando": "30/12 09:48",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "Juros futuros seguram estabilidade no último pregão de 2026",
+  "t": "Juros futuros operam perto da estabilidade com DI 2028 a 13,425% na última sessão",
   "link": "https://valor.globo.com/financas/noticia/2026/12/30/juros-futuros-tem-movimentos-contidos-a-espera-de-ata-do-fed-e-caged.ghtml",
   "quando": "30/12 09:47",
   "fonte": "Valor Econômico"
@@ -37,7 +31,7 @@ window.NOTICIAS = [
   "fonte": "BP Money"
  },
  {
-  "t": "Déficit primário recua a R$ 12,4 bi em novembro e dívida atinge 83,6% do PIB",
+  "t": "Déficit de R$ 12,4 bi em novembro eleva dívida pública a 83,6% do PIB",
   "link": "https://g1.globo.com/economia/noticia/2026/12/30/contas-publicas-tem-deficit-de-r-124-bilhoes-em-novembro-divida-sobe-para-836percent-do-pib-maior-nivel-em-quase-seis-anos.ghtml",
   "quando": "30/12 08:37",
   "fonte": "g1"
@@ -47,6 +41,12 @@ window.NOTICIAS = [
   "link": "https://bpmoney.com.br/educacao-financeira/onde-investir-2027-renda-fixa-bolsa-selic/",
   "quando": "30/12 08:00",
   "fonte": "BP Money"
+ },
+ {
+  "t": "Ibovespa avança 0,15% no último pregão do ano; BB lidera e Petrobras cede",
+  "link": "https://exame.com/invest/mercados/ibovespa-hoje-30-12-2026/",
+  "quando": "30/12 07:57",
+  "fonte": "Exame"
  },
  {
   "t": "BMO projeta dólar a R$ 5,75 no primeiro trimestre de 2027",
