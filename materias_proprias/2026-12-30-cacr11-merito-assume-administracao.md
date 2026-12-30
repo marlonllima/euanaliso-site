@@ -1,5 +1,5 @@
 ---
-status: pronto
+status: corrigido
 titulo: "CACR11 passa a ser administrado pela Mérito DTVM"
 linha_fina: "A troca vale desde 29 de dezembro. A gestora Cartesia continua."
 slug: cacr11-merito-assume-administracao
@@ -8,7 +8,7 @@ categoria: Empresas
 ativos: [CACR11]
 foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-30-cacr11-merito-assume-administracao.jpg
 foto_credito: Boaventuravinicius / Wikimedia Commons, CC BY-SA 4.0
-foto_alt: Imagem ilustrativa: Guindantes em uma grande cidade do Brasil
+foto_alt: Imagem ilustrativa: prédio em construção com guindaste
 foto_busca: "fundo imobiliário obras construção | canteiro de obras Brasil"
 importancia: 4
 impactos: {"CACR11": {"impacto": "negativo", "motivo": "Nova administradora assume com o último rendimento em R$ 0,04 e forte queda da cota"}}

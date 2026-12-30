@@ -1,5 +1,5 @@
 ---
-status: pronto
+status: corrigido
 titulo: "VISC11 vende partes de três shoppings por R$ 160 milhões"
 linha_fina: "O fundo estima ganho de R$ 47,5 milhões, ou R$ 1,65 por cota."
 slug: visc11-vende-fatias-tres-shoppings-160-milhoes
@@ -8,7 +8,7 @@ categoria: Empresas
 ativos: [VISC11]
 foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-30-visc11-vende-fatias-tres-shoppings-160-milhoes.jpg
 foto_credito: Anidae / Wikimedia Commons, CC BY 4.0
-foto_alt: Imagem ilustrativa: Dos Mares Interior 3
+foto_alt: Imagem ilustrativa: interior de um shopping center
 foto_busca: "Prudenshopping | Shopping Praia da Costa | shopping center Brasil"
 importancia: 4
 impactos: {"VISC11": {"impacto": "positivo", "motivo": "Venda com ganho e projeção de rendimento maior para 2027"}}

@@ -1,5 +1,5 @@
 ---
-status: pronto
+status: corrigido
 titulo: "BRB confirma instabilidade no Pix"
 linha_fina: "Clientes não conseguiam concluir transferências pelo aplicativo nesta quarta-feira."
 slug: brb-confirma-instabilidade-no-pix
@@ -8,7 +8,7 @@ categoria: Empresas
 ativos: []
 foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-30-brb-confirma-instabilidade-no-pix.jpg
 foto_credito: Agência Brasília from Brasília, Brasil / Wikimedia Commons, CC BY 2.0
-foto_alt: Edifício sede do BRB (48991026626)
+foto_alt: Entrada do edifício-sede do BRB, em Brasília
 foto_busca: "Banco de Brasília BRB sede | agência BRB Brasília"
 importancia: 3
 

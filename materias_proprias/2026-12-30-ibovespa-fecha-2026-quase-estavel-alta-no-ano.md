@@ -1,5 +1,5 @@
 ---
-status: pronto
+status: corrigido
 titulo: "Ibovespa fecha 2026 perto de 168 mil pontos, com alta de mais de 4% no ano"
 linha_fina: "No último pregão, o principal índice da bolsa ficou quase estável, com leve queda."
 slug: ibovespa-fecha-2026-quase-estavel-alta-no-ano

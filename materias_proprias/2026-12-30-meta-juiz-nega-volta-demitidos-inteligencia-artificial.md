@@ -1,5 +1,5 @@
 ---
-status: pronto
+status: corrigido
 titulo: "Juiz dos EUA nega volta de demitidos da Meta que culpam inteligência artificial"
 linha_fina: "Grupo de 25 ex-funcionários diz que ferramentas de IA pesaram na escolha dos cortes. A Meta nega."
 slug: meta-juiz-nega-volta-demitidos-inteligencia-artificial
@@ -8,7 +8,7 @@ categoria: Internacional
 ativos: [M1TA34]
 foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-30-meta-juiz-nega-volta-demitidos-inteligencia-artificial.jpg
 foto_credito: V Smoothe / Wikimedia Commons, CC BY 2.0
-foto_alt: Imagem ilustrativa: Ronald Dellums Federal Building
+foto_alt: Prédio federal Ronald V. Dellums, em Oakland, na Califórnia
 foto_busca: "Meta Platforms headquarters Menlo Park | Meta sede"
 importancia: 3
 impactos: {"M1TA34": {"impacto": "neutro", "motivo": "Pedido de reintegração negado; a ação continua em discussão"}}

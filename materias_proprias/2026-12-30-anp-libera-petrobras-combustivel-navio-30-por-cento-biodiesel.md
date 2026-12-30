@@ -1,5 +1,5 @@
 ---
-status: pronto
+status: corrigido
 titulo: "Petrobras pode vender combustível de navio com até 30% de biodiesel"
 linha_fina: "A agência do setor elevou o limite, que era de 24%. A mistura é opcional."
 slug: anp-libera-petrobras-combustivel-navio-30-por-cento-biodiesel
@@ -8,7 +8,7 @@ categoria: Empresas
 ativos: [PETR3, PETR4]
 foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-30-anp-libera-petrobras-combustivel-navio-30-por-cento-biodiesel.jpg
 foto_credito: Mike Peel / Wikimedia Commons, CC BY-SA 4.0
-foto_alt: Imagem ilustrativa: At Santos, Brazil 2017 101
+foto_alt: Imagem ilustrativa: navio-tanque no porto de Santos
 foto_busca: "navio abastecimento bunker Petrobras | navio petroleiro porto de Santos"
 importancia: 3
 impactos: {"PETR3": {"impacto": "positivo", "motivo": "Autorização para vender combustível marítimo com mais biodiesel"}}
