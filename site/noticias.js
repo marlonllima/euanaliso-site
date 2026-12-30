@@ -1,5 +1,11 @@
-/* coletado pela brapi.dev em 2026-12-30T17:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-30T18:40-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "Ações dos EUA somam três quedas seguidas com Fed aberto a novo aperto em 2027",
+  "link": "https://bpmoney.com.br/noticias/wall-street-perda-118-trilhao-valor-mercado-tres-pregoes/",
+  "quando": "30/12 17:45",
+  "fonte": "BP Money"
+ },
  {
   "t": "IDIV bate o CDI em 76 de 81 períodos; Mira prefere ETF de dividendos ao BOVA11",
   "link": "https://investnews.com.br/investimentos/etf-dividendos-ibovespa-bova11/",
@@ -61,15 +67,9 @@ window.NOTICIAS = [
   "fonte": "Times Brasil"
  },
  {
-  "t": "Fed indica novas altas de juros e discute aumento de 50 pontos",
+  "t": "Fed sinaliza mais altas de juros e dirigentes debateram 50 pontos-base",
   "link": "https://exame.com/invest/mercados/fed-alerta-para-pressao-da-ia-na-inflacao-dos-eua-e-sinaliza-alta-de-juros-em-2027/",
   "quando": "30/12 13:44",
   "fonte": "Exame"
- },
- {
-  "t": "Lei 15.600 mantém Bolsa Família de safristas e dispensa registro no e-Social",
-  "link": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/lei-garante-bolsa-familia-trabalhador-rural-contratado-por-safra",
-  "quando": "30/12 12:54",
-  "fonte": "Agência Brasil"
  }
 ];
