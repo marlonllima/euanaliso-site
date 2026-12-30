@@ -1,5 +1,11 @@
-/* coletado pela brapi.dev em 2026-12-29T21:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-29T22:40-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "Nomos vê mundo crescendo acima de 3% em 2027 e Brasil restrito a 0,6% do PIB",
+  "link": "https://timesbrasil.com.br/brasil/economia-brasileira/crescimento-global-sera-mais-caro-em-2027-e-brasil-pode-destoar/",
+  "quando": "29/12 21:51",
+  "fonte": "Times Brasil"
+ },
  {
   "t": "Bolsa aciona circuit breaker e Ibovespa cai 13,88% após reeleição de Lula",
   "link": "https://timesbrasil.com.br/empresas-e-negocios/20-acontecimentos-que-impactaram-empresas-mercados-e-a-economia-em-2026/",
@@ -64,12 +70,6 @@ window.NOTICIAS = [
   "t": "Tesouro desembolsa R$ 52,1 bi com subvenções a combustíveis em 2026",
   "link": "https://valor.globo.com/brasil/noticia/2026/12/29/subvencao-aos-combustiveis-somam-r-521-bi-em-2026-ate-27-de-dezembro.ghtml",
   "quando": "29/12 15:25",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "Tesouro Direto capta R$ 4,85 bi e ultrapassa 4 milhões de investidores ativos",
-  "link": "https://valor.globo.com/financas/noticia/2026/12/29/nmero-de-investidores-ativos-no-tesouro-direto-supera-4-milhes-pela-1-vez.ghtml",
-  "quando": "29/12 14:52",
   "fonte": "Valor Econômico"
  }
 ];
