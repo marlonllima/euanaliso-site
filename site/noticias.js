@@ -1,5 +1,11 @@
-/* coletado pela brapi.dev em 2026-12-30T07:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-30T08:40-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "Com Selic a 13,75%, renda fixa deve seguir líder em 2027 e Bolsa ganha espaço com cortes",
+  "link": "https://bpmoney.com.br/educacao-financeira/onde-investir-2027-renda-fixa-bolsa-selic/",
+  "quando": "30/12 08:00",
+  "fonte": "BP Money"
+ },
  {
   "t": "BMO projeta dólar a R$ 5,75 no primeiro trimestre de 2027",
   "link": "https://valor.globo.com/financas/intraday/post/2026/12/real-nao-deve-contar-com-o-mesmo-apoio-do-petroleo-e-do-carry-em-2027-diz-bmo.ghtml",
@@ -7,10 +13,10 @@ window.NOTICIAS = [
   "fonte": "Valor Econômico"
  },
  {
-  "t": "Bolsas asiáticas fecham mistas; SK Hynix cai 2,9% e Nikkei sobe 0,5%",
-  "link": "https://www.moneytimes.com.br/bolsas-da-asia-fecham-mistas-com-alta-no-japao-e-queda-na-coreia-do-sul-fets/",
-  "quando": "30/12 06:03",
-  "fonte": "Money Times"
+  "t": "Swaps precificam quase 90% de chance de alta de juros em janeiro",
+  "link": "https://www.infomoney.com.br/mercados/ata-do-fed-dados-de-mercado-de-trabalho-e-mais-destaques-desta-quarta-feira/",
+  "quando": "30/12 06:20",
+  "fonte": "InfoMoney"
  },
  {
   "t": "Tesouro corta 58% das vendas de IPCA+ longo e encurta prazos em 2026",
@@ -64,12 +70,6 @@ window.NOTICIAS = [
   "t": "Nomos vê mundo crescendo acima de 3% em 2027 e Brasil restrito a 0,6% do PIB",
   "link": "https://timesbrasil.com.br/brasil/economia-brasileira/crescimento-global-sera-mais-caro-em-2027-e-brasil-pode-destoar/",
   "quando": "29/12 21:51",
-  "fonte": "Times Brasil"
- },
- {
-  "t": "Bolsa aciona circuit breaker e Ibovespa cai 13,88% após reeleição de Lula",
-  "link": "https://timesbrasil.com.br/empresas-e-negocios/20-acontecimentos-que-impactaram-empresas-mercados-e-a-economia-em-2026/",
-  "quando": "29/12 20:00",
   "fonte": "Times Brasil"
  }
 ];
