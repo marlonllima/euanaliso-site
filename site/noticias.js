@@ -1,5 +1,23 @@
-/* coletado pela brapi.dev em 2026-12-31T13:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-31T17:40-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "Bitcoin cai 42% em 2026 e bancos cortam previsões para 2027",
+  "link": "https://www.infomoney.com.br/mercados/apos-ano-dificil-bitcoin-pode-seguir-em-baixa-em-2027-dizem-analistas/",
+  "quando": "31/12 17:17",
+  "fonte": "InfoMoney"
+ },
+ {
+  "t": "PGFN perdoa dívida previdenciária de 4 milhões de MEIs em 1º de janeiro",
+  "link": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/dividas-do-mei-serao-perdoadas-automaticamente-partir-desta-sexta",
+  "quando": "31/12 14:06",
+  "fonte": "Agência Brasil"
+ },
+ {
+  "t": "Teto do MEI sobe para R$ 110 mil e vale a partir de 1º de janeiro",
+  "link": "https://www.seudinheiro.com/2026/seu-negocio/novo-teto-de-faturamento-do-mei-comeca-a-valer-nesta-sexta-feira-1o-cbcb/",
+  "quando": "31/12 13:04",
+  "fonte": "Seu Dinheiro"
+ },
  {
   "t": "Dívidas consomem 81,8% da renda das famílias e inadimplência cai ao menor nível desde abril de 2025",
   "link": "https://timesbrasil.com.br/brasil/endividamento-das-familias-ultrapassa-metade-da-renda-e-pressiona-inadimplencia-em-2027/",
@@ -49,27 +67,9 @@ window.NOTICIAS = [
   "fonte": "BP Money"
  },
  {
-  "t": "Demanda estrangeira sustenta juros do Brasil na última semana de 2026",
-  "link": "https://valor.globo.com/financas/intraday/post/2026/12/juro-alto-atrai-estrangeiros-a-renda-fixa-brasileira-na-virada-para-2027.ghtml",
-  "quando": "31/12 07:00",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "Setor de eventos movimenta R$ 813,5 bi, 4,6% do PIB, e avança em IA e consolidação",
-  "link": "https://forbes.com.br/forbes-money/2026/12/setor-de-eventos-2026-ia-desafios-2027/",
-  "quando": "31/12 05:00",
-  "fonte": "Forbes Brasil"
- },
- {
-  "t": "Agenda ESG em 2027: mercado de carbono, armazenamento e regras contábeis avançam",
-  "link": "https://forbes.com.br/forbes-esg/2026/12/esg-em-2027-10-razoes-que-sustentam-uma-visao-otimista-para-o-ano/",
-  "quando": "31/12 04:58",
-  "fonte": "Forbes Brasil"
- },
- {
-  "t": "Bancos preveem Ibovespa entre 160 mil e 210 mil pontos em 2027",
-  "link": "https://exame.com/invest/mercados/o-que-esperar-da-bolsa-em-2027-de-rali-a-tombo-bancos-veem-cenarios-opostos/",
-  "quando": "31/12 02:30",
-  "fonte": "Exame"
+  "t": "BB-BI escolhe sete FIIs para 2027 em ano de juros altos",
+  "link": "https://www.infomoney.com.br/mercados/fiis-em-2027-logistica-e-escritorios-atraem-atencao-mas-liquidez-sera-desafio/",
+  "quando": "31/12 08:00",
+  "fonte": "InfoMoney"
  }
 ];
