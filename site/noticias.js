@@ -1,5 +1,29 @@
-/* coletado pela brapi.dev em 2026-12-31T09:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-31T10:40-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "Congresso cria gatilho que limita despesas a 1,8% acima da inflação",
+  "link": "https://www.suno.com.br/noticias/ajuste-fiscal-juros-investimentos/",
+  "quando": "31/12 10:00",
+  "fonte": "Suno Notícias"
+ },
+ {
+  "t": "Union Investment vê real atraente para carry trade mesmo com risco fiscal",
+  "link": "https://valor.globo.com/financas/noticia/2026/12/31/brasil-segue-atrativo-para-o-carry-apesar-do-risco-lula-diz-gestora-alema.ghtml",
+  "quando": "31/12 10:00",
+  "fonte": "Valor Econômico"
+ },
+ {
+  "t": "Trabuco assume Fazenda em 2027 com dívida em 78,2% do PIB",
+  "link": "https://bpmoney.com.br/economia/trabuco-qual-sera-seu-papel-na-economia-brasileira/",
+  "quando": "31/12 10:00",
+  "fonte": "BP Money"
+ },
+ {
+  "t": "Juros dos Treasuries sobem no último pregão de 2026 com petróleo em alta",
+  "link": "https://valor.globo.com/financas/noticia/2026/12/31/rendimentos-dos-treasuries-tm-alta-firme-com-petrleo-e-aperto-monetrio-no-radar.ghtml",
+  "quando": "31/12 09:41",
+  "fonte": "Valor Econômico"
+ },
  {
   "t": "IPCA de 2027 sobe para 5,32% e trava cortes maiores da Selic",
   "link": "https://bpmoney.com.br/economia/lula-4-o-que-o-mercado-financeiro-espera-do-novo-mandato/",
@@ -47,29 +71,5 @@ window.NOTICIAS = [
   "link": "https://www.bloomberglinea.com.br/internacional/da-inflacao-ao-desemprego-as-principais-preocupacoes-na-america-latina-antes-de-2027/",
   "quando": "30/12 22:55",
   "fonte": "Bloomberg Línea"
- },
- {
-  "t": "Tarifa de vinho europeu cai para 21% em janeiro, mas novo imposto de 8% entra em fevereiro",
-  "link": "https://timesbrasil.com.br/colunas/diego-mezzogiorno/the-wine-vinho-europeu-entra-em-2027-com-imposto-de-importacao-menor-no-brasil-diego-mezzogiorno/",
-  "quando": "30/12 22:05",
-  "fonte": "Times Brasil"
- },
- {
-  "t": "Cajado no Esporte: deputado que criou Cide-Digital de 5% e mexeu na tributação de bancos assume pasta",
-  "link": "https://valor.globo.com/politica/noticia/2026/12/30/relator-do-arcabouco-pec-da-blindagem-e-pacote-fiscal-cajado-assume-ministerio-do-esporte.ghtml",
-  "quando": "30/12 21:16",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "China deve elevar exportações de diesel em até 40% em janeiro",
-  "link": "https://timesbrasil.com.br/empresas-e-negocios/energia/china-espera-aumentar-a-exportacao-do-diesel/",
-  "quando": "30/12 20:00",
-  "fonte": "Times Brasil"
- },
- {
-  "t": "Investimento recua a 16% do PIB e Lula promete conter gastos sem receita",
-  "link": "https://timesbrasil.com.br/brasil/lula-promete-responsabilidade-fiscal-no-quarto-mandato/",
-  "quando": "30/12 19:09",
-  "fonte": "Times Brasil"
  }
 ];
