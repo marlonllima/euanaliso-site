@@ -1,5 +1,11 @@
-/* coletado pela brapi.dev em 2026-12-31T07:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-31T09:40-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "IPCA de 2027 sobe para 5,32% e trava cortes maiores da Selic",
+  "link": "https://bpmoney.com.br/economia/lula-4-o-que-o-mercado-financeiro-espera-do-novo-mandato/",
+  "quando": "31/12 09:00",
+  "fonte": "BP Money"
+ },
  {
   "t": "Demanda estrangeira sustenta juros do Brasil na última semana de 2026",
   "link": "https://valor.globo.com/financas/intraday/post/2026/12/juro-alto-atrai-estrangeiros-a-renda-fixa-brasileira-na-virada-para-2027.ghtml",
@@ -65,11 +71,5 @@ window.NOTICIAS = [
   "link": "https://timesbrasil.com.br/brasil/lula-promete-responsabilidade-fiscal-no-quarto-mandato/",
   "quando": "30/12 19:09",
   "fonte": "Times Brasil"
- },
- {
-  "t": "CMN derruba juros do Minha Casa, Minha Vida para 7,50% ao ano",
-  "link": "https://valor.globo.com/brasil/noticia/2026/12/30/cmn-reduz-juros-do-fundo-social-para-parte-das-famlias-da-faixa-3-do-minha-casa-minha-vida.ghtml",
-  "quando": "30/12 19:03",
-  "fonte": "Valor Econômico"
  }
 ];
