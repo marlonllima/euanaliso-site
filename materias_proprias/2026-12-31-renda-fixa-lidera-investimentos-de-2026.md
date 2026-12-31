@@ -3,7 +3,7 @@ status: pronto
 titulo: "Renda fixa lidera os investimentos de 2026; bitcoin e ouro têm as maiores quedas"
 linha_fina: "CDI, taxa que serve de referência para a renda fixa, rendeu 13,92% no ano, contra 4,33% do Ibovespa."
 slug: renda-fixa-lidera-investimentos-de-2026
-data_publicacao: 2026-12-31T08:12
+data_publicacao: 2026-12-31T08:05
 categoria: Economia
 ativos: []
 foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-31-renda-fixa-lidera-investimentos-de-2026.jpg

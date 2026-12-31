@@ -3,7 +3,7 @@ status: pronto
 titulo: "Regra sobre desmatamento no crédito rural é adiada para abril de 2027"
 linha_fina: "Verificação começaria em 4 de janeiro para grandes imóveis; é o terceiro adiamento."
 slug: credito-rural-regra-do-desmatamento-adiada-para-abril
-data_publicacao: 2026-12-31T08:12
+data_publicacao: 2026-12-31T08:05
 categoria: Economia
 ativos: []
 foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-31-credito-rural-regra-do-desmatamento-adiada-para-abril.jpg

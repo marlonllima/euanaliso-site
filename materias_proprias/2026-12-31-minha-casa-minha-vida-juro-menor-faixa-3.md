@@ -3,7 +3,7 @@ status: pronto
 titulo: "Minha Casa, Minha Vida tem juro menor para parte da Faixa 3"
 linha_fina: "Taxa cai 0,66 ponto para famílias com renda de R$ 5.000,01 a R$ 7.600,00 nos financiamentos com o Fundo Social."
 slug: minha-casa-minha-vida-juro-menor-faixa-3
-data_publicacao: 2026-12-31T08:12
+data_publicacao: 2026-12-31T08:05
 categoria: Economia
 ativos: []
 foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-31-minha-casa-minha-vida-juro-menor-faixa-3.jpg

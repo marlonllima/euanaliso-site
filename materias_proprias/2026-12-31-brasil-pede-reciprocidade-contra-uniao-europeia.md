@@ -3,7 +3,7 @@ status: pronto
 titulo: "Brasil pede para retaliar União Europeia por veto a frango e mel"
 linha_fina: "Governo deu o primeiro passo para aplicar a Lei de Reciprocidade; bloco europeu deve voltar ao tema em janeiro."
 slug: brasil-pede-reciprocidade-contra-uniao-europeia
-data_publicacao: 2026-12-31T08:12
+data_publicacao: 2026-12-31T08:05
 categoria: Internacional
 ativos: []
 foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-31-brasil-pede-reciprocidade-contra-uniao-europeia.jpg
