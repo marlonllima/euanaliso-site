@@ -1,7 +1,19 @@
-/* coletado pela brapi.dev em 2026-12-31T11:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-31T12:40-03:00 */
 window.NOTICIAS = [
  {
-  "t": "Congresso cria gatilho que limita despesas a 1,8% acima da inflação",
+  "t": "Dívida pública em alta afeta juros, inflação e retorno de ações e FIIs",
+  "link": "https://bpmoney.com.br/mercado/divida-publica-por-que-preocupa-o-mercado-financeiro/",
+  "quando": "31/12 12:00",
+  "fonte": "BP Money"
+ },
+ {
+  "t": "BC holandês vê salto de ataques cibernéticos a bancos com apoio de IA",
+  "link": "https://www.infomoney.com.br/mundo/bancos-holandeses-enfrentam-forte-aumento-de-incidentes-ciberneticos/",
+  "quando": "31/12 11:56",
+  "fonte": "InfoMoney"
+ },
+ {
+  "t": "Emenda de dezembro limita alta de gastos a 1,8% acima da inflação",
   "link": "https://www.suno.com.br/noticias/ajuste-fiscal-juros-investimentos/",
   "quando": "31/12 10:00",
   "fonte": "Suno Notícias"
@@ -43,12 +55,6 @@ window.NOTICIAS = [
   "fonte": "Forbes Brasil"
  },
  {
-  "t": "Trump fecha mercado dos EUA a carros chineses por ao menos 15 anos",
-  "link": "https://g1.globo.com/carros/noticia/2026/12/31/trump-sanciona-lei-que-proibe-carros-chineses-nos-eua-ate-pelo-menos-2042.ghtml",
-  "quando": "31/12 02:42",
-  "fonte": "g1"
- },
- {
   "t": "Bancos preveem Ibovespa entre 160 mil e 210 mil pontos em 2027",
   "link": "https://exame.com/invest/mercados/o-que-esperar-da-bolsa-em-2027-de-rali-a-tombo-bancos-veem-cenarios-opostos/",
   "quando": "31/12 02:30",
@@ -65,11 +71,5 @@ window.NOTICIAS = [
   "link": "https://www.bloomberglinea.com.br/internacional/da-inflacao-ao-desemprego-as-principais-preocupacoes-na-america-latina-antes-de-2027/",
   "quando": "30/12 22:55",
   "fonte": "Bloomberg Línea"
- },
- {
-  "t": "Tarifa de vinho europeu cai para 21% em janeiro, mas novo imposto de 8% entra em fevereiro",
-  "link": "https://timesbrasil.com.br/colunas/diego-mezzogiorno/the-wine-vinho-europeu-entra-em-2027-com-imposto-de-importacao-menor-no-brasil-diego-mezzogiorno/",
-  "quando": "30/12 22:05",
-  "fonte": "Times Brasil"
  }
 ];
