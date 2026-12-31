@@ -1,5 +1,16 @@
 window.MATERIAS = [
  {
+  "id": "cmn-reduz-juros-para-parte-de-familias-do-minha-casa-minha-vida",
+  "t": "CMN reduz juros para parte de famílias do Minha Casa, Minha Vida",
+  "iso": "2026-12-31T11:22-03:00",
+  "cat": "Juros e inflação",
+  "resumo": "O Conselho Monetário Nacional (CMN) reduziu os juros dos financiamentos do Programa Minha Casa, Minha Vida com recursos do Fundo Social para famílias da Faixa 3 com renda bruta mensal de R$ 5.000,01 a R$ 7.600.",
+  "img": "",
+  "foto": "",
+  "corpo": "<p>De acordo com a alteração, definida em reunião extraordinária nessa quarta-feira (30), a taxa nominal passa de 8,16% para 7,50% ao ano para não cotistas do Fundo de Garantia do Tempo de Serviço (FGTS) e de 7,66% para 7% ao ano para cotistas. Para renda de R$ 7.600,01 a R$ 9.600, as taxas não mudam.<\/p>\n<blockquote>\n<p> \"A medida estende ao Fundo Social as <a href=\"https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/conselho-do-fgts-eleva-limite-e-reduz-juros-do-minha-casa-minha-vida\" target=\"_blank\" rel=\"noopener nofollow\">condições aprovadas em 17 de dezembro<\/a> pelo Conselho Curador do FGTS, de modo que famílias de mesmo perfil tenham as mesmas condições nas duas fontes de recursos. A redução diminui o custo do crédito e amplia a capacidade de financiamento\", informa o Conselho.<\/p>\n<\/blockquote>\n<h2>CMN<\/h2>\n<p><strong>O CMN é um órgão colegiado presidido pelo ministro da Fazenda, Dario Durigan, e composto pelo presidente do Banco Central do Brasil, Gabriel Galípolo, e pelo ministro do Planejamento e Orçamento, Bruno Moretti.<\/strong><\/p>",
+  "link": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/cmn-reduz-juros-para-parte-de-familias-do-minha-casa-minha-vida"
+ },
+ {
   "id": "brasil-alerta-que-tarifa-de-10-sobre-aeronaves-prejudica-eua",
   "t": "Brasil alerta que tarifa de 10% sobre aeronaves prejudica EUA",
   "iso": "2026-12-30T21:22-03:00",
@@ -317,16 +328,5 @@ window.MATERIAS = [
   "foto": "",
   "corpo": "<p><strong>O topo de produção foi obtido com a entrada em operação do quarto poço produtor, dois meses antes do prazo previsto inicialmente.<\/strong> A capacidade nominal de produção, no entanto, pode ser superada, como aconteceu com a P-78, também localizada em Búzios, em 30 de novembro.<\/p>\n<p> <strong>Na ocasião, foi registrada pela P-78 a produção de 212 mil barris, 32 mil a mais do que sua capacidade nominal, que é a mesma da P-79 (180 mil).<\/strong><\/p>\n<p>O campo de Búzios, descoberto em 2010, é o maior do país, tanto em reservas quanto em volume de produção. <strong>A P-79 foi a oitava e mais recente plataforma a entrar em operação na área.<\/strong><\/p>\n<p>Outras duas plataformas devem começar a produção em 2027: a P-80, que chegou este mês, e a P-82, que está a caminho do Brasil. Há ainda mais duas unidades previstas, a P-83, que está em construção, e a Búzios 12, que está em licitação.<\/p>\n<p>Há dez dias, o campo bateu o recorde de produção, registrando a marca de 1,3 milhão de barris diários.<\/p>\n<p>Búzios é operado por um consórcio que tem a Petrobras como operadora e as chinesas CNOOC e CNODC, como parceiras. A PPSA é parceira do campo, como estatal gestora dos contratos de partilha da produção.<\/p>",
   "link": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/plataforma-p-79-atinge-topo-de-producao-180-mil-barris"
- },
- {
-  "id": "barcos-da-previdencia-fazem-mais-de-58-mil-atendimentos-em-2026",
-  "t": "Barcos da Previdência fazem mais de 58 mil atendimentos em 2026",
-  "iso": "2026-12-24T14:28-03:00",
-  "cat": "Economia",
-  "resumo": "",
-  "img": "",
-  "foto": "",
-  "corpo": "<p> As unidades móveis flutuantes da Previdência Social, conhecidas como PREVBarcos, realizaram mais de 58 mil atendimentos em 105 municípios brasileiros ao longo de 2026. <strong>A iniciativa injetou aproximadamente R$ 160 milhões na economia das localidades atendidas, principalmente em regiões de difícil acesso da Amazônia.<\/strong><\/p>\n<p>Na Região Norte, foram concluídas mais de 46,6 mil análises de requerimentos de benefícios e serviços previdenciários. Desse total, cerca de 41 mil resultaram na concessão de benefícios.<\/p>\n<p> O projeto ampliou a frota neste ano, com a entrada de duas embarcações: o PREVBarco Belém II, no Pará, e a unidade de Porto Velho, em Rondônia.<\/p>\n<h2>Atendimentos por estado<\/h2>\n<p><strong>O Amazonas concentrou a maior parcela dos atendimentos. As três embarcações que operam no estado atenderam, juntas, 56% do público alcançado pelo projeto e concluíram 28,5 mil requerimentos.<\/strong><\/p>\n<p>No Pará, as três unidades, incluindo o Belém II, inaugurado em junho, atenderam 25.215 pessoas, o equivalente a 46% dos atendimentos informados na região. O estado também concluiu 17.410 solicitações.<\/p>\n<p>Em Rondônia, a embarcação reinaugurada no primeiro trimestre alcançou 1.800 cidadãos e finalizou mais de 1.400 requerimentos. As unidades também passaram por três municípios do Acre e dois do Amapá.<\/p>\n<p><strong>Atualmente, o PREVBarco atende cinco estados da Região Norte, com previsão de ampliação das rotas.<\/strong><\/p>\n<h2>Novas embarcações<\/h2>\n<p><strong>Além da ampliação da frota, o Instituto Nacional do Seguro Social (INSS) homologou, em 2026, duas licitações para a locação de novas embarcações<\/strong>. Os contratos somam aproximadamente R$ 14,9 milhões e terão duração de 30 meses.<\/p>\n<p>As unidades previstas terão as seguintes áreas de atuação:<\/p>\n<p>•  <strong> PREVBarco Araguaia: atenderá municípios de Mato Grosso, Tocantins, Goiás e Pará;<\/strong><\/p>\n<p>•   <strong>Nova embarcação: será destinada às áreas de abrangência das gerências executivas do INSS em Rio Branco (AC) e Manaus (AM).<\/strong><\/p>\n<p><strong>A ampliação busca levar os serviços previdenciários a comunidades que enfrentam dificuldades de deslocamento até as agências fixas.<\/strong><\/p>\n<h2>Como funciona<\/h2>\n<p><strong>Criado em 1997, o PREVBarco tem como objetivo ampliar o acesso à Previdência Social entre populações ribeirinhas, indígenas e quilombolas que vivem em localidades de difícil acesso.<\/strong><\/p>\n<p>As embarcações oferecem serviços equivalentes aos de uma agência convencional do INSS, incluindo:<\/p>\n<p>•   Requerimentos de benefícios previdenciários e assistenciais;<\/p>\n<p>•   Atendimento e orientação aos cidadãos;<\/p>\n<p>•   Perícias médicas;<\/p>\n<p>•   Avaliações sociais.<\/p>\n<p><strong>A iniciativa busca promover a inclusão previdenciária e social, facilitando o acesso dessas comunidades a direitos e serviços públicos.<\/strong><\/p>",
-  "link": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/barcos-da-previdencia-fazem-mais-de-58-mil-atendimentos-em-2026"
  }
 ];
