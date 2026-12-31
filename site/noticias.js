@@ -1,5 +1,47 @@
-/* coletado pela brapi.dev em 2026-12-30T22:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-31T07:40-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "Demanda estrangeira sustenta juros do Brasil na última semana de 2026",
+  "link": "https://valor.globo.com/financas/intraday/post/2026/12/juro-alto-atrai-estrangeiros-a-renda-fixa-brasileira-na-virada-para-2027.ghtml",
+  "quando": "31/12 07:00",
+  "fonte": "Valor Econômico"
+ },
+ {
+  "t": "Setor de eventos movimenta R$ 813,5 bi, 4,6% do PIB, e avança em IA e consolidação",
+  "link": "https://forbes.com.br/forbes-money/2026/12/setor-de-eventos-2026-ia-desafios-2027/",
+  "quando": "31/12 05:00",
+  "fonte": "Forbes Brasil"
+ },
+ {
+  "t": "Agenda ESG em 2027: mercado de carbono, armazenamento e regras contábeis avançam",
+  "link": "https://forbes.com.br/forbes-esg/2026/12/esg-em-2027-10-razoes-que-sustentam-uma-visao-otimista-para-o-ano/",
+  "quando": "31/12 04:58",
+  "fonte": "Forbes Brasil"
+ },
+ {
+  "t": "Lei assinada por Trump veta veículos chineses no mercado americano até 2042",
+  "link": "https://g1.globo.com/carros/noticia/2026/12/31/trump-sanciona-lei-que-proibe-carros-chineses-nos-eua-ate-pelo-menos-2042.ghtml",
+  "quando": "31/12 02:42",
+  "fonte": "g1"
+ },
+ {
+  "t": "Bancos preveem Ibovespa entre 160 mil e 210 mil pontos em 2027",
+  "link": "https://exame.com/invest/mercados/o-que-esperar-da-bolsa-em-2027-de-rali-a-tombo-bancos-veem-cenarios-opostos/",
+  "quando": "31/12 02:30",
+  "fonte": "Exame"
+ },
+ {
+  "t": "Economista vê risco em comando econômico duplo e prevê inflação menor em 2027",
+  "link": "https://timesbrasil.com.br/brasil/duplo-comando-economico-no-governo-lula-seria-suicidio/",
+  "quando": "30/12 22:57",
+  "fonte": "Times Brasil"
+ },
+ {
+  "t": "Pesquisa Ipsos aponta inflação como maior preocupação global, citada por 33%",
+  "link": "https://www.bloomberglinea.com.br/internacional/da-inflacao-ao-desemprego-as-principais-preocupacoes-na-america-latina-antes-de-2027/",
+  "quando": "30/12 22:55",
+  "fonte": "Bloomberg Línea"
+ },
  {
   "t": "Tarifa de vinho europeu cai para 21% em janeiro, mas novo imposto de 8% entra em fevereiro",
   "link": "https://timesbrasil.com.br/colunas/diego-mezzogiorno/the-wine-vinho-europeu-entra-em-2027-com-imposto-de-importacao-menor-no-brasil-diego-mezzogiorno/",
@@ -29,47 +71,5 @@ window.NOTICIAS = [
   "link": "https://valor.globo.com/brasil/noticia/2026/12/30/cmn-reduz-juros-do-fundo-social-para-parte-das-famlias-da-faixa-3-do-minha-casa-minha-vida.ghtml",
   "quando": "30/12 19:03",
   "fonte": "Valor Econômico"
- },
- {
-  "t": "IPTU de São Paulo terá base de cálculo 5% maior em 2027, abaixo da inflação",
-  "link": "https://www.infomoney.com.br/minhas-financas/iptu-de-sp-base-de-calculo-sobe-5-para-2027-diz-prefeitura/",
-  "quando": "30/12 18:59",
-  "fonte": "InfoMoney"
- },
- {
-  "t": "Tesouro Selic 2031 rende 14,09% e lidera os investimentos em 2026",
-  "link": "https://www.seudinheiro.com/2026/economia/nao-deu-para-o-ibovespa-e-nem-para-o-tesouro-ipca-os-que-mais-ganharam-em-2026-foram-os-investimentos-que-raramente-perdem-mlim/",
-  "quando": "30/12 18:35",
-  "fonte": "Seu Dinheiro"
- },
- {
-  "t": "IDIV bate o CDI em 76 de 81 períodos; Mira prefere ETF de dividendos ao BOVA11",
-  "link": "https://investnews.com.br/investimentos/etf-dividendos-ibovespa-bova11/",
-  "quando": "30/12 16:14",
-  "fonte": "InvestNews"
- },
- {
-  "t": "Tesouro atribui corte do colchão de liquidez a 60% dos vencimentos em 2027",
-  "link": "https://valor.globo.com/financas/noticia/2026/12/30/reducao-do-colchao-de-liquidez-e-explicada-por-sazonalidade-e-concentracao-de-vencimentos-diz-tesouro.ghtml",
-  "quando": "30/12 15:52",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "3corações quer ampliar exportação de café e estuda aquisições na América Latina",
-  "link": "https://investnews.com.br/negocios/3coracoes-cresce-exterior-cafe-brasil/",
-  "quando": "30/12 15:48",
-  "fonte": "InvestNews"
- },
- {
-  "t": "Fundo Rio Doce financia R$ 11,56 mi em fiscalização mineral",
-  "link": "https://valor.globo.com/brasil/noticia/2026/12/30/bndes-libera-r-115-milhes-para-projetos-que-fiscalizam-atividade-de-minerao.ghtml",
-  "quando": "30/12 15:11",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "Relatoria do caso Banco Master no STF é ponto de impasse para 2027, diz promotor",
-  "link": "https://timesbrasil.com.br/brasil/stf-precisa-superar-divisoes-e-definir-relatoria-do-master/",
-  "quando": "30/12 14:59",
-  "fonte": "Times Brasil"
  }
 ];
