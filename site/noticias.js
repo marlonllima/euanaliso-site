@@ -1,5 +1,11 @@
-/* coletado pela brapi.dev em 2026-12-31T12:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-31T13:40-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "Dívidas consomem 81,8% da renda das famílias e inadimplência cai ao menor nível desde abril de 2025",
+  "link": "https://timesbrasil.com.br/brasil/endividamento-das-familias-ultrapassa-metade-da-renda-e-pressiona-inadimplencia-em-2027/",
+  "quando": "31/12 12:59",
+  "fonte": "Times Brasil"
+ },
  {
   "t": "Dívida pública em alta afeta juros, inflação e retorno de ações e FIIs",
   "link": "https://bpmoney.com.br/mercado/divida-publica-por-que-preocupa-o-mercado-financeiro/",
@@ -11,6 +17,12 @@ window.NOTICIAS = [
   "link": "https://www.infomoney.com.br/mundo/bancos-holandeses-enfrentam-forte-aumento-de-incidentes-ciberneticos/",
   "quando": "31/12 11:56",
   "fonte": "InfoMoney"
+ },
+ {
+  "t": "Xi projeta PIB chinês de 4,6% em 2026, dentro da meta de Pequim",
+  "link": "https://timesbrasil.com.br/mundo/china-preve-encerrar-2026-com-crescimento-de-46/",
+  "quando": "31/12 11:00",
+  "fonte": "Times Brasil"
  },
  {
   "t": "Emenda de dezembro limita alta de gastos a 1,8% acima da inflação",
@@ -59,17 +71,5 @@ window.NOTICIAS = [
   "link": "https://exame.com/invest/mercados/o-que-esperar-da-bolsa-em-2027-de-rali-a-tombo-bancos-veem-cenarios-opostos/",
   "quando": "31/12 02:30",
   "fonte": "Exame"
- },
- {
-  "t": "Economista vê risco em comando econômico duplo e prevê inflação menor em 2027",
-  "link": "https://timesbrasil.com.br/brasil/duplo-comando-economico-no-governo-lula-seria-suicidio/",
-  "quando": "30/12 22:57",
-  "fonte": "Times Brasil"
- },
- {
-  "t": "Pesquisa Ipsos aponta inflação como maior preocupação global, citada por 33%",
-  "link": "https://www.bloomberglinea.com.br/internacional/da-inflacao-ao-desemprego-as-principais-preocupacoes-na-america-latina-antes-de-2027/",
-  "quando": "30/12 22:55",
-  "fonte": "Bloomberg Línea"
  }
 ];
