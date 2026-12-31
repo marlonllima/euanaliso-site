@@ -1,5 +1,5 @@
 ---
-status: pronto
+status: corrigido
 titulo: "Iguatemi capta R$ 500 milhões com títulos ligados a imóveis"
 linha_fina: "Papéis pagam 98,5% do DI e vencem em dezembro de 2031."
 slug: iguatemi-capta-500-milhoes-em-cri
@@ -8,7 +8,7 @@ categoria: Empresas
 ativos: [IGTI11]
 foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-31-iguatemi-capta-500-milhoes-em-cri.jpg
 foto_credito: Oleg Yunakov / Wikimedia Commons, CC BY-SA 4.0
-foto_alt: 2018-11-15 - JK Iguatemi - 002
+foto_alt: "Imagem ilustrativa: corredor do shopping JK Iguatemi com enfeites de Natal"
 foto_busca: "Shopping Iguatemi São Paulo | Shopping Iguatemi"
 importancia: 4
 impactos: {"IGTI11": {"impacto": "neutro", "motivo": "A empresa tomou R$ 500 milhões em dívida para despesas com imóveis"}}

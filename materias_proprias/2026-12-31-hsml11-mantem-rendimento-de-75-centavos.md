@@ -1,5 +1,5 @@
 ---
-status: pronto
+status: corrigido
 titulo: "Fundo de shoppings HSML11 mantém rendimento de R$ 0,75 por cota"
 linha_fina: "Pagamento será em 8 de janeiro para quem tinha a cota em 30 de dezembro."
 slug: hsml11-mantem-rendimento-de-75-centavos
@@ -8,7 +8,7 @@ categoria: Dividendos
 ativos: [HSML11]
 foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-31-hsml11-mantem-rendimento-de-75-centavos.jpg
 foto_credito: Wilfredo Rodríguez (Wilfredor) / Wikimedia Commons, CC0
-foto_alt: Glass skylight inside Plaza Costa Azul shopping center, Margarita Island, Venezuela
+foto_alt: "Imagem ilustrativa: claraboia de vidro de um shopping"
 foto_busca: "shopping center interior Brasil | shopping center São Paulo | shopping mall atrium"
 importancia: 4
 impactos: {"HSML11": {"impacto": "neutro", "motivo": "O fundo repetiu o valor por cota do mês anterior"}}
@@ -21,7 +21,7 @@ impactos: {"HSML11": {"impacto": "neutro", "motivo": "O fundo repetiu o valor po
 
 O fundo imobiliário HSI Malls (HSML11), dono de fatias em shoppings, **vai pagar R$ 0,75 por cota em 8 de janeiro de 2027**, referente a dezembro. Recebe quem tinha a cota em 30 de dezembro.
 
-## Valor se repete desde abril
+## O mesmo valor desde maio
 
 O fundo pagou R$ 0,71 pelo mês de abril e **R$ 0,75 por cota de maio a dezembro**. Quem tem 100 cotas recebe R$ 75,00.
 

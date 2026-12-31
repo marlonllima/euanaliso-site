@@ -1,5 +1,5 @@
 ---
-status: pronto
+status: corrigido
 titulo: "Agência dos EUA pede pressa para trocar sistemas de proteção de dados"
 linha_fina: "Assessor econômico da Casa Branca diz que o risco diminuiu nas últimas semanas."
 slug: nsa-pede-troca-de-criptografia-hassett-ve-risco-menor
@@ -8,7 +8,7 @@ categoria: Internacional
 ativos: [ANTH34]
 foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-31-nsa-pede-troca-de-criptografia-hassett-ve-risco-menor.jpg
 foto_credito: Trevor Paglen / Wikimedia Commons, CC0
-foto_alt: National Security Agency, 2013
+foto_alt: "Vista aérea da sede da NSA, nos Estados Unidos, à noite"
 foto_busca: "National Security Agency headquarters | Fort Meade NSA | server room data center"
 importancia: 3
 ---

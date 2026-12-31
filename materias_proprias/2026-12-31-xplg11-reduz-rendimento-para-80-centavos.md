@@ -1,5 +1,5 @@
 ---
-status: pronto
+status: corrigido
 titulo: "Fundo XPLG11 reduz rendimento para R$ 0,80 por cota"
 linha_fina: "Pagamento será em 15 de janeiro para quem tinha a cota em 30 de dezembro."
 slug: xplg11-reduz-rendimento-para-80-centavos
@@ -7,8 +7,8 @@ data_publicacao: 2026-12-31T16:16
 categoria: Dividendos
 ativos: [XPLG11]
 foto_url: https://www.euanaliso.com.br/assets/noticias/2026-12-31-xplg11-reduz-rendimento-para-80-centavos.jpg
-foto_credito: autor não informado / Wikimedia Commons, CC BY-SA 3.0
-foto_alt: Allentown Project 042
+foto_credito: Beyond silence / Wikimedia Commons, CC BY-SA 3.0
+foto_alt: "Imagem ilustrativa: galpão com pilhas de caixas sobre paletes"
 foto_busca: "galpão logístico | centro de distribuição caminhões | warehouse loading docks"
 importancia: 4
 impactos: {"XPLG11": {"impacto": "negativo", "motivo": "O fundo vai pagar menos por cota do que nos meses anteriores"}}
