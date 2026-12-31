@@ -1,5 +1,11 @@
-/* coletado pela brapi.dev em 2026-12-30T21:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-30T22:40-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "Tarifa de vinho europeu cai para 21% em janeiro, mas novo imposto de 8% entra em fevereiro",
+  "link": "https://timesbrasil.com.br/colunas/diego-mezzogiorno/the-wine-vinho-europeu-entra-em-2027-com-imposto-de-importacao-menor-no-brasil-diego-mezzogiorno/",
+  "quando": "30/12 22:05",
+  "fonte": "Times Brasil"
+ },
  {
   "t": "Cajado no Esporte: deputado que criou Cide-Digital de 5% e mexeu na tributação de bancos assume pasta",
   "link": "https://valor.globo.com/politica/noticia/2026/12/30/relator-do-arcabouco-pec-da-blindagem-e-pacote-fiscal-cajado-assume-ministerio-do-esporte.ghtml",
@@ -65,11 +71,5 @@ window.NOTICIAS = [
   "link": "https://timesbrasil.com.br/brasil/stf-precisa-superar-divisoes-e-definir-relatoria-do-master/",
   "quando": "30/12 14:59",
   "fonte": "Times Brasil"
- },
- {
-  "t": "Custo médio da dívida sobe a 12,87% ao ano com estoque de R$ 9,674 trilhões",
-  "link": "https://valor.globo.com/financas/noticia/2026/12/30/divida-publica-federal-alcanca-r-9674-trilhoes-em-novembro-alta-de-182percent-em-relacao-a-outubro.ghtml",
-  "quando": "30/12 14:59",
-  "fonte": "Valor Econômico"
  }
 ];
