@@ -1,9 +1,21 @@
-/* coletado pela brapi.dev em 2026-12-30T20:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-30T21:40-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "Cajado no Esporte: deputado que criou Cide-Digital de 5% e mexeu na tributação de bancos assume pasta",
+  "link": "https://valor.globo.com/politica/noticia/2026/12/30/relator-do-arcabouco-pec-da-blindagem-e-pacote-fiscal-cajado-assume-ministerio-do-esporte.ghtml",
+  "quando": "30/12 21:16",
+  "fonte": "Valor Econômico"
+ },
  {
   "t": "China deve elevar exportações de diesel em até 40% em janeiro",
   "link": "https://timesbrasil.com.br/empresas-e-negocios/energia/china-espera-aumentar-a-exportacao-do-diesel/",
   "quando": "30/12 20:00",
+  "fonte": "Times Brasil"
+ },
+ {
+  "t": "Investimento recua a 16% do PIB e Lula promete conter gastos sem receita",
+  "link": "https://timesbrasil.com.br/brasil/lula-promete-responsabilidade-fiscal-no-quarto-mandato/",
+  "quando": "30/12 19:09",
   "fonte": "Times Brasil"
  },
  {
@@ -23,12 +35,6 @@ window.NOTICIAS = [
   "link": "https://www.seudinheiro.com/2026/economia/nao-deu-para-o-ibovespa-e-nem-para-o-tesouro-ipca-os-que-mais-ganharam-em-2026-foram-os-investimentos-que-raramente-perdem-mlim/",
   "quando": "30/12 18:35",
   "fonte": "Seu Dinheiro"
- },
- {
-  "t": "Dow Jones cai 0,98% e Nasdaq recua 0,83% com ata do Fed favorável a juros maiores em 2027",
-  "link": "https://bpmoney.com.br/noticias/wall-street-perda-118-trilhao-valor-mercado-tres-pregoes/",
-  "quando": "30/12 17:45",
-  "fonte": "BP Money"
  },
  {
   "t": "IDIV bate o CDI em 76 de 81 períodos; Mira prefere ETF de dividendos ao BOVA11",
@@ -65,11 +71,5 @@ window.NOTICIAS = [
   "link": "https://valor.globo.com/financas/noticia/2026/12/30/divida-publica-federal-alcanca-r-9674-trilhoes-em-novembro-alta-de-182percent-em-relacao-a-outubro.ghtml",
   "quando": "30/12 14:59",
   "fonte": "Valor Econômico"
- },
- {
-  "t": "PIB do agro deve crescer 2% em 2027, com café no topo da rentabilidade",
-  "link": "https://timesbrasil.com.br/empresas-e-negocios/agro/cafe-deve-liderar-rentabilidade-do-agro-em-2027/",
-  "quando": "30/12 14:48",
-  "fonte": "Times Brasil"
  }
 ];
