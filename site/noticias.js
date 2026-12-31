@@ -1,10 +1,16 @@
-/* coletado pela brapi.dev em 2026-12-31T17:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-31T19:40-03:00 */
 window.NOTICIAS = [
  {
-  "t": "Bitcoin cai 42% em 2026 e bancos cortam previsões para 2027",
-  "link": "https://www.infomoney.com.br/mercados/apos-ano-dificil-bitcoin-pode-seguir-em-baixa-em-2027-dizem-analistas/",
-  "quando": "31/12 17:17",
-  "fonte": "InfoMoney"
+  "t": "Guerra tecnológica entre EUA e China pode pressionar indústria e inflação no Brasil",
+  "link": "https://timesbrasil.com.br/mundo/disputa-tecnologica-eua-x-china-pressionara-industria-brasileira/",
+  "quando": "31/12 19:10",
+  "fonte": "Times Brasil"
+ },
+ {
+  "t": "Receita lança cartilhas sobre a nota fiscal que muda a partir de 1º de março",
+  "link": "https://valor.globo.com/legislacao/noticia/2026/12/31/receita-divulga-cartilhas-de-orientao-sobre-reforma-tributria.ghtml",
+  "quando": "31/12 18:36",
+  "fonte": "Valor Econômico"
  },
  {
   "t": "PGFN perdoa dívida previdenciária de 4 milhões de MEIs em 1º de janeiro",
@@ -65,11 +71,5 @@ window.NOTICIAS = [
   "link": "https://bpmoney.com.br/economia/lula-4-o-que-o-mercado-financeiro-espera-do-novo-mandato/",
   "quando": "31/12 09:00",
   "fonte": "BP Money"
- },
- {
-  "t": "BB-BI escolhe sete FIIs para 2027 em ano de juros altos",
-  "link": "https://www.infomoney.com.br/mercados/fiis-em-2027-logistica-e-escritorios-atraem-atencao-mas-liquidez-sera-desafio/",
-  "quando": "31/12 08:00",
-  "fonte": "InfoMoney"
  }
 ];
