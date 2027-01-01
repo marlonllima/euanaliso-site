@@ -1,5 +1,23 @@
-/* coletado pela brapi.dev em 2027-01-01T15:40-03:00 */
+/* coletado pela brapi.dev em 2027-01-01T17:40-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "Salário mínimo no Brasil sobe 7,5% em 2027, acima dos 4,8% de inflação previstos",
+  "link": "https://www.bloomberglinea.com.br/internacional/os-maiores-e-menores-salarios-minimos-da-america-latina-em-dolar-no-inicio-de-2027/",
+  "quando": "01/01 16:53",
+  "fonte": "Bloomberg Línea"
+ },
+ {
+  "t": "Maílson vê ajuste fiscal dependente de Lula e alerta para dólar a R$ 7 sem reformas",
+  "link": "https://timesbrasil.com.br/brasil/economia-brasileira/mailson-da-nobrega-ajuste-fiscal-depende-de-lula-nao-de-trabuco/",
+  "quando": "01/01 16:45",
+  "fonte": "Times Brasil"
+ },
+ {
+  "t": "BYD emplaca 243.972 veículos e fica com 8,4% do mercado brasileiro em 2026",
+  "link": "https://www.infomoney.com.br/business/byd-encerra-2026-como-4a-maior-montadora-do-brasil-quase-dobrando-participacao/",
+  "quando": "01/01 15:10",
+  "fonte": "InfoMoney"
+ },
  {
   "t": "Governo aprova PDE 2036 com R$ 3,3 trilhões em investimentos",
   "link": "https://timesbrasil.com.br/empresas-e-negocios/energia/governo-brasileiro-aprova-o-plano-decenal-de-expansao-de-energia-2036/",
@@ -53,23 +71,5 @@ window.NOTICIAS = [
   "link": "https://timesbrasil.com.br/brasil/economia-brasileira/brasil-dribla-tarifaco-e-exportacoes-de-produtos-afetados-sobem-5/",
   "quando": "31/12 21:52",
   "fonte": "Times Brasil"
- },
- {
-  "t": "Economistas divergem sobre PIB de 2027 e Santander vê potencial de 1,5%",
-  "link": "https://timesbrasil.com.br/brasil/economia-brasileira/pib-fraco-em-2027-divide-economistas-sobre-futuro-do-brasil/",
-  "quando": "31/12 21:48",
-  "fonte": "Times Brasil"
- },
- {
-  "t": "Guerra tecnológica entre EUA e China pode pressionar indústria e inflação no Brasil",
-  "link": "https://timesbrasil.com.br/mundo/disputa-tecnologica-eua-x-china-pressionara-industria-brasileira/",
-  "quando": "31/12 19:10",
-  "fonte": "Times Brasil"
- },
- {
-  "t": "Receita lança cartilhas sobre a nota fiscal que muda a partir de 1º de março",
-  "link": "https://valor.globo.com/legislacao/noticia/2026/12/31/receita-divulga-cartilhas-de-orientao-sobre-reforma-tributria.ghtml",
-  "quando": "31/12 18:36",
-  "fonte": "Valor Econômico"
  }
 ];
