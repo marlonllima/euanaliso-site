@@ -1,5 +1,35 @@
-/* coletado pela brapi.dev em 2026-12-31T22:40-03:00 */
+/* coletado pela brapi.dev em 2027-01-01T07:40-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "Dívida pública é o risco central do real em 2027, e gestoras veem Trabuco como saída",
+  "link": "https://valor.globo.com/financas/intraday/post/2027/01/trabuco-e-peca-chave-para-valorizacao-do-real-em-2027-dizem-gigantes-gestoras-globais.ghtml",
+  "quando": "01/01 07:00",
+  "fonte": "Valor Econômico"
+ },
+ {
+  "t": "FGV vê agro em 2027 sob risco de El Niño, juros altos e dólar forte",
+  "link": "https://www.moneytimes.com.br/do-el-nino-a-inteligencia-artificial-os-riscos-que-podem-mexer-com-o-agro-em-2027-segundo-a-fgv/",
+  "quando": "01/01 07:00",
+  "fonte": "Money Times"
+ },
+ {
+  "t": "Estímulos fiscais não reanimam consumo e PIB pode cair 0,2% no 3º tri",
+  "link": "https://www.estadao.com.br/economia/estimulos-do-governo-esbarram-em-dividas-e-nao-impulsionam-o-consumo/",
+  "quando": "01/01 05:30",
+  "fonte": "Estadão"
+ },
+ {
+  "t": "Piso de R$ 1.743 vale desde sexta e eleva INSS, BPC e abono a 25,4 milhões",
+  "link": "https://g1.globo.com/economia/noticia/2027/01/01/salario-minimo-o-que-muda.ghtml",
+  "quando": "01/01 00:00",
+  "fonte": "g1"
+ },
+ {
+  "t": "Listagem da Bolsa encolhe com 27 saídas em 2026",
+  "link": "https://timesbrasil.com.br/investimentos/bolsa-perde-27-empresas-em-2026-e-outras-4-devem-sair-em-2027/",
+  "quando": "31/12 23:14",
+  "fonte": "Times Brasil"
+ },
  {
   "t": "Brasil eleva em 5% exportações de itens atingidos por tarifas dos EUA",
   "link": "https://timesbrasil.com.br/brasil/economia-brasileira/brasil-dribla-tarifaco-e-exportacoes-de-produtos-afetados-sobem-5/",
@@ -41,35 +71,5 @@ window.NOTICIAS = [
   "link": "https://timesbrasil.com.br/brasil/endividamento-das-familias-ultrapassa-metade-da-renda-e-pressiona-inadimplencia-em-2027/",
   "quando": "31/12 12:59",
   "fonte": "Times Brasil"
- },
- {
-  "t": "Dívida pública em alta afeta juros, inflação e retorno de ações e FIIs",
-  "link": "https://bpmoney.com.br/mercado/divida-publica-por-que-preocupa-o-mercado-financeiro/",
-  "quando": "31/12 12:00",
-  "fonte": "BP Money"
- },
- {
-  "t": "BC holandês vê salto de ataques cibernéticos a bancos com apoio de IA",
-  "link": "https://www.infomoney.com.br/mundo/bancos-holandeses-enfrentam-forte-aumento-de-incidentes-ciberneticos/",
-  "quando": "31/12 11:56",
-  "fonte": "InfoMoney"
- },
- {
-  "t": "Xi projeta PIB chinês de 4,6% em 2026, dentro da meta de Pequim",
-  "link": "https://timesbrasil.com.br/mundo/china-preve-encerrar-2026-com-crescimento-de-46/",
-  "quando": "31/12 11:00",
-  "fonte": "Times Brasil"
- },
- {
-  "t": "Emenda de dezembro limita alta de gastos a 1,8% acima da inflação",
-  "link": "https://www.suno.com.br/noticias/ajuste-fiscal-juros-investimentos/",
-  "quando": "31/12 10:00",
-  "fonte": "Suno Notícias"
- },
- {
-  "t": "Union Investment vê real atraente para carry trade mesmo com risco fiscal",
-  "link": "https://valor.globo.com/financas/noticia/2026/12/31/brasil-segue-atrativo-para-o-carry-apesar-do-risco-lula-diz-gestora-alema.ghtml",
-  "quando": "31/12 10:00",
-  "fonte": "Valor Econômico"
  }
 ];
