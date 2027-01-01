@@ -8,7 +8,7 @@ categoria: Economia
 ativos: []
 foto_url: https://www.euanaliso.com.br/assets/noticias/2027-01-01-pacote-fiscal-comeca-a-valer-em-2027.jpg
 foto_credito: Senado Federal / Wikimedia Commons, CC BY 2.0
-foto_alt: Fotos produzidas pelo Senado (42732903452)
+foto_alt: "Imagem ilustrativa: Congresso Nacional, em Brasília"
 foto_busca: "Ministério da Fazenda Brasília | Esplanada dos Ministérios | Congresso Nacional"
 importancia: 4
 ---

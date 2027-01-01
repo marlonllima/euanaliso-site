@@ -8,7 +8,7 @@ categoria: Empresas
 ativos: [RAIZ44, RAIZ55]
 foto_url: https://www.euanaliso.com.br/assets/noticias/2027-01-01-raizen-data-de-corte-acoes-raizen-energia.jpg
 foto_credito: Mariordo Mario Roberto Duran Ortiz / Wikimedia Commons, CC BY 3.0
-foto_alt: Imagem ilustrativa: Sugarcane harvest Piracicaba 05 2009 5783
+foto_alt: "Imagem ilustrativa: colheita mecanizada de cana-de-açúcar em Piracicaba"
 foto_busca: "sugarcane harvest Brazil | colheita de cana-de-açúcar"
 importancia: 4
 impactos: {"RAIZ44": {"impacto": "neutro", "motivo": "Os donos do papel passam a receber também ações da Raízen Energia"}, "RAIZ55": {"impacto": "neutro", "motivo": "Os donos do papel passam a receber também ações da Raízen Energia"}}
