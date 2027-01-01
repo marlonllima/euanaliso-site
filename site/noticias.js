@@ -1,5 +1,17 @@
-/* coletado pela brapi.dev em 2027-01-01T08:40-03:00 */
+/* coletado pela brapi.dev em 2027-01-01T10:40-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "Moderna dispara 653% e lidera BDRs em 2026; brasileiros entram no Ibovespa em 2027",
+  "link": "https://www.suno.com.br/noticias/bdrs-que-mais-subiram-em-2026-161226/",
+  "quando": "01/01 10:00",
+  "fonte": "Suno Notícias"
+ },
+ {
+  "t": "Small caps sentem mais a Selic alta por dívida atrelada ao CDI, diz gestor",
+  "link": "https://bpmoney.com.br/mercado/small-caps-juros-altos-selic-por-que-sofrem-mais/",
+  "quando": "01/01 10:00",
+  "fonte": "BP Money"
+ },
  {
   "t": "Dívida pública é o risco central do real em 2027, e gestoras veem Trabuco como saída",
   "link": "https://valor.globo.com/financas/intraday/post/2027/01/trabuco-e-peca-chave-para-valorizacao-do-real-em-2027-dizem-gigantes-gestoras-globais.ghtml",
@@ -59,17 +71,5 @@ window.NOTICIAS = [
   "link": "https://www.seudinheiro.com/2026/seu-negocio/novo-teto-de-faturamento-do-mei-comeca-a-valer-nesta-sexta-feira-1o-cbcb/",
   "quando": "31/12 13:04",
   "fonte": "Seu Dinheiro"
- },
- {
-  "t": "Dívidas consomem 81,8% da renda das famílias e inadimplência cai ao menor nível desde abril de 2025",
-  "link": "https://timesbrasil.com.br/brasil/endividamento-das-familias-ultrapassa-metade-da-renda-e-pressiona-inadimplencia-em-2027/",
-  "quando": "31/12 12:59",
-  "fonte": "Times Brasil"
- },
- {
-  "t": "Dívida pública em alta afeta juros, inflação e retorno de ações e FIIs",
-  "link": "https://bpmoney.com.br/mercado/divida-publica-por-que-preocupa-o-mercado-financeiro/",
-  "quando": "31/12 12:00",
-  "fonte": "BP Money"
  }
 ];
