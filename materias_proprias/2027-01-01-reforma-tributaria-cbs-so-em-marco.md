@@ -8,7 +8,7 @@ categoria: Economia
 ativos: []
 foto_url: https://www.euanaliso.com.br/assets/noticias/2027-01-01-reforma-tributaria-cbs-so-em-marco.jpg
 foto_credito: Academia de letras de CM / Wikimedia Commons, CC BY-SA 4.0
-foto_alt: "Imagem ilustrativa: agência da Receita Federal em Campo Maior, no Piauí"
+foto_alt: Agência da Receita Federal de Campo Maior, Piauí, Brasil
 foto_busca: "Receita Federal sede Brasília | Ministério da Fazenda Brasília | supermercado Brasil"
 importancia: 4
 ---

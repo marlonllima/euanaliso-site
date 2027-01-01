@@ -8,7 +8,7 @@ categoria: Economia
 ativos: []
 foto_url: https://www.euanaliso.com.br/assets/noticias/2027-01-01-plano-de-energia-2036-aprovado.jpg
 foto_credito: ElizouT / Wikimedia Commons, CC BY-SA 4.0
-foto_alt: "Imagem ilustrativa: turbinas do Parque Eólico Geribatu, no Rio Grande do Sul"
+foto_alt: Imagem ilustrativa: Parque Eólico Geribatu
 foto_busca: "parque eólico Bahia | usina solar Brasil | linhas de transmissão Brasil"
 importancia: 3
 ---

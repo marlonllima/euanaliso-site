@@ -8,7 +8,7 @@ categoria: Economia
 ativos: []
 foto_url: https://www.euanaliso.com.br/assets/noticias/2027-01-01-inadimplencia-do-credito-livre-recorde-em-novembro.jpg
 foto_credito: Yuri Samoilov / Wikimedia Commons, CC BY 2.0
-foto_alt: "Imagem ilustrativa: cartões de crédito"
+foto_alt: Bunch of credit cards (49860171753)
 foto_busca: "cartão de crédito Brasil | notas de real dinheiro | agência bancária Brasil"
 importancia: 3
 ---

@@ -8,7 +8,7 @@ categoria: Internacional
 ativos: []
 foto_url: https://www.euanaliso.com.br/assets/noticias/2027-01-01-coreia-do-sul-recorde-de-exportacoes-2026.jpg
 foto_credito: Niels Johannes / Wikimedia Commons, CC BY-SA 4.0
-foto_alt: "Imagem ilustrativa: terminal de contêineres no porto de Busan, na Coreia do Sul"
+foto_alt: Imagem ilustrativa: Busan Container Terminal 2006
 foto_busca: "Port of Busan containers | Busan port | SK Hynix"
 importancia: 4
 ---

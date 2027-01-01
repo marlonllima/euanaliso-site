@@ -8,7 +8,7 @@ categoria: Empresas
 ativos: []
 foto_url: https://www.euanaliso.com.br/assets/noticias/2027-01-01-cvm-multa-dmi-fraude-fundacao-carlos-chagas.jpg
 foto_credito: FG fotos / Wikimedia Commons, CC0
-foto_alt: "Imagem ilustrativa: prédios no centro do Rio de Janeiro"
+foto_alt: Edifício Centro Cândido Mendes
 foto_busca: "Comissão de Valores Mobiliários sede | Fundação Carlos Chagas | Rio de Janeiro centro edifícios"
 importancia: 3
 ---

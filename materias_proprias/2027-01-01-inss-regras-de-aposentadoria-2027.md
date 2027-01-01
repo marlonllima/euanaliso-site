@@ -8,7 +8,7 @@ categoria: Economia
 ativos: []
 foto_url: https://www.euanaliso.com.br/assets/noticias/2027-01-01-inss-regras-de-aposentadoria-2027.jpg
 foto_credito: Martim D'Avila Garci… / Wikimedia Commons, CC BY-SA 3.0
-foto_alt: "Imagem ilustrativa: agência da Previdência Social em Santo Anastácio, em São Paulo"
+foto_alt: Imagem ilustrativa: Agência da Previdência Social em Santo Anastácio, SP - panoramio
 foto_busca: "Agência do INSS | INSS Previdência Social prédio | carteira de trabalho"
 importancia: 3
 ---

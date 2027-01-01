@@ -8,7 +8,7 @@ categoria: Internacional
 ativos: [NVDC34]
 foto_url: https://www.euanaliso.com.br/assets/noticias/2027-01-01-nvidia-cai-28-por-cento-em-2026.jpg
 foto_credito: Coolcaesar / Wikimedia Commons, CC BY-SA 4.0
-foto_alt: "Sede da Nvidia em Santa Clara, nos Estados Unidos"
+foto_alt: 2788-2888 San Tomas Expressway
 foto_busca: "Nvidia headquarters Santa Clara | Nvidia Endeavor building | Nvidia"
 importancia: 4
 ---
