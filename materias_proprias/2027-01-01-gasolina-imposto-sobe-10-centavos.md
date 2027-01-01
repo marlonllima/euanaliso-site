@@ -8,7 +8,7 @@ categoria: Economia
 ativos: []
 foto_url: https://www.euanaliso.com.br/assets/noticias/2027-01-01-gasolina-imposto-sobe-10-centavos.jpg
 foto_credito: Túllio F / Wikimedia Commons, CC BY-SA 4.0
-foto_alt: "Imagem ilustrativa: posto de combustível em Natal (RN)"
+foto_alt: Posto de Combustível Pajuçara - Natal - RN
 foto_busca: "bomba de combustível posto Brasil | posto de gasolina Brasil"
 importancia: 4
 ---

@@ -8,7 +8,7 @@ categoria: Internacional
 ativos: []
 foto_url: https://www.euanaliso.com.br/assets/noticias/2027-01-01-bolsas-da-europa-fecham-2026-em-alta.jpg
 foto_credito: Ank Kumar / Wikimedia Commons, CC BY-SA 4.0
-foto_alt: "Imagem ilustrativa: pregão da Bolsa de Frankfurt, na Alemanha"
+foto_alt: Frankfurt Stock Exchange (Ank Kumar) 01
 foto_busca: "Frankfurt Stock Exchange building | Euronext Paris building | London Stock Exchange building"
 importancia: 3
 ---

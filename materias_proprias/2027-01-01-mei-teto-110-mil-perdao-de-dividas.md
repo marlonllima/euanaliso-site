@@ -8,7 +8,7 @@ categoria: Economia
 ativos: []
 foto_url: https://www.euanaliso.com.br/assets/noticias/2027-01-01-mei-teto-110-mil-perdao-de-dividas.jpg
 foto_credito: Eugenio Hansen, OFS / Wikimedia Commons, CC BY-SA 2.0
-foto_alt: "Imagem ilustrativa: feira livre em Porto Alegre"
+foto_alt: Feira Livre (Largo da Epatur, Porto Alegre, Brasil)
 foto_busca: "comércio de rua Brasil | Sebrae | feira livre Brasil"
 importancia: 4
 ---
