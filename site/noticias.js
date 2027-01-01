@@ -1,5 +1,11 @@
-/* coletado pela brapi.dev em 2027-01-01T19:40-03:00 */
+/* coletado pela brapi.dev em 2027-01-01T20:40-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "Ibovespa subiu em 7 dos últimos 10 janeiros, com alta média de 4,80%",
+  "link": "https://bpmoney.com.br/economia/como-o-ibovespa-costuma-se-comportar-em-janeiro-confira-o-historico/",
+  "quando": "01/01 20:00",
+  "fonte": "BP Money"
+ },
  {
   "t": "Salário mínimo no Brasil sobe 7,5% em 2027, acima dos 4,8% de inflação previstos",
   "link": "https://www.bloomberglinea.com.br/internacional/os-maiores-e-menores-salarios-minimos-da-america-latina-em-dolar-no-inicio-de-2027/",
@@ -64,12 +70,6 @@ window.NOTICIAS = [
   "t": "Listagem da Bolsa encolhe com 27 saídas em 2026",
   "link": "https://timesbrasil.com.br/investimentos/bolsa-perde-27-empresas-em-2026-e-outras-4-devem-sair-em-2027/",
   "quando": "31/12 23:14",
-  "fonte": "Times Brasil"
- },
- {
-  "t": "Brasil eleva em 5% exportações de itens atingidos por tarifas dos EUA",
-  "link": "https://timesbrasil.com.br/brasil/economia-brasileira/brasil-dribla-tarifaco-e-exportacoes-de-produtos-afetados-sobem-5/",
-  "quando": "31/12 21:52",
   "fonte": "Times Brasil"
  }
 ];
