@@ -1,4 +1,4 @@
-/* coletado pela brapi.dev em 2027-01-01T17:40-03:00 */
+/* coletado pela brapi.dev em 2027-01-01T19:40-03:00 */
 window.NOTICIAS = [
  {
   "t": "Salário mínimo no Brasil sobe 7,5% em 2027, acima dos 4,8% de inflação previstos",
@@ -25,7 +25,7 @@ window.NOTICIAS = [
   "fonte": "Times Brasil"
  },
  {
-  "t": "Banco Central obriga bancos a cruzar dados do rotativo a partir de 1º de janeiro",
+  "t": "BC obriga bancos a cruzar dados do rotativo do cartão a partir de 1º de janeiro",
   "link": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/cartoes-de-credito-terao-novas-regras-partir-de-janeiro",
   "quando": "01/01 12:01",
   "fonte": "Agência Brasil"
