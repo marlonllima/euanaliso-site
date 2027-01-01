@@ -1,5 +1,5 @@
 ---
-status: pronto
+status: corrigido
 titulo: "Coreia do Sul bate recorde de exportações com venda de chips"
 linha_fina: "Vendas ao exterior somaram US$ 1,19 trilhão em 2026, alta de 68%, segundo dados oficiais."
 slug: coreia-do-sul-recorde-de-exportacoes-2026
@@ -8,7 +8,7 @@ categoria: Internacional
 ativos: []
 foto_url: https://www.euanaliso.com.br/assets/noticias/2027-01-01-coreia-do-sul-recorde-de-exportacoes-2026.jpg
 foto_credito: Niels Johannes / Wikimedia Commons, CC BY-SA 4.0
-foto_alt: Imagem ilustrativa: Busan Container Terminal 2006
+foto_alt: "Imagem ilustrativa: terminal de contêineres no porto de Busan, na Coreia do Sul"
 foto_busca: "Port of Busan containers | Busan port | SK Hynix"
 importancia: 4
 ---

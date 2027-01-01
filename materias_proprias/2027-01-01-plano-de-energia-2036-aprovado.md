@@ -1,5 +1,5 @@
 ---
-status: pronto
+status: corrigido
 titulo: "Plano de energia prevê R$ 3,3 trilhões em investimentos até 2036"
 linha_fina: "Governo aprovou o planejamento do setor para os próximos dez anos."
 slug: plano-de-energia-2036-aprovado
@@ -8,7 +8,7 @@ categoria: Economia
 ativos: []
 foto_url: https://www.euanaliso.com.br/assets/noticias/2027-01-01-plano-de-energia-2036-aprovado.jpg
 foto_credito: ElizouT / Wikimedia Commons, CC BY-SA 4.0
-foto_alt: Imagem ilustrativa: Parque Eólico Geribatu
+foto_alt: "Imagem ilustrativa: turbinas do Parque Eólico Geribatu, no Rio Grande do Sul"
 foto_busca: "parque eólico Bahia | usina solar Brasil | linhas de transmissão Brasil"
 importancia: 3
 ---

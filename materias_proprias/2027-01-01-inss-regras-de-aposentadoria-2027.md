@@ -1,5 +1,5 @@
 ---
-status: pronto
+status: corrigido
 titulo: "Aposentadoria pelo INSS passa a exigir mais idade e pontos em 2027"
 linha_fina: "Mudanças de 2027 atingem parte de quem já contribuía antes da reforma de 2019."
 slug: inss-regras-de-aposentadoria-2027
@@ -8,7 +8,7 @@ categoria: Economia
 ativos: []
 foto_url: https://www.euanaliso.com.br/assets/noticias/2027-01-01-inss-regras-de-aposentadoria-2027.jpg
 foto_credito: Martim D'Avila Garci… / Wikimedia Commons, CC BY-SA 3.0
-foto_alt: Imagem ilustrativa: Agência da Previdência Social em Santo Anastácio, SP - panoramio
+foto_alt: "Imagem ilustrativa: agência da Previdência Social em Santo Anastácio, em São Paulo"
 foto_busca: "Agência do INSS | INSS Previdência Social prédio | carteira de trabalho"
 importancia: 3
 ---
