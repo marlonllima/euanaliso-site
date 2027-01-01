@@ -1,16 +1,22 @@
-/* coletado pela brapi.dev em 2027-01-01T11:40-03:00 */
+/* coletado pela brapi.dev em 2027-01-01T14:40-03:00 */
 window.NOTICIAS = [
  {
-  "t": "PIB de 0,7% e IPCA de 5,38% desafiam promessa de Lula para o novo mandato",
+  "t": "Governo aprova PDE 2036 com R$ 3,3 trilhões em investimentos",
+  "link": "https://timesbrasil.com.br/empresas-e-negocios/energia/governo-brasileiro-aprova-o-plano-decenal-de-expansao-de-energia-2036/",
+  "quando": "01/01 14:15",
+  "fonte": "Times Brasil"
+ },
+ {
+  "t": "Banco Central obriga bancos a cruzar dados do rotativo em 1º de janeiro",
+  "link": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/cartoes-de-credito-terao-novas-regras-partir-de-janeiro",
+  "quando": "01/01 12:01",
+  "fonte": "Agência Brasil"
+ },
+ {
+  "t": "Selic a 12,75% e PIB de 0,7% em 2027 definem retorno e crédito no novo mandato",
   "link": "https://oantagonista.com.br/economia/lula-promete-mandato-historico-em-cenario-de-economia-desacelerada/",
   "quando": "01/01 11:26",
   "fonte": "O Antagonista"
- },
- {
-  "t": "Moderna dispara 653% e lidera BDRs em 2026; brasileiros entram no Ibovespa em 2027",
-  "link": "https://www.suno.com.br/noticias/bdrs-que-mais-subiram-em-2026-161226/",
-  "quando": "01/01 10:00",
-  "fonte": "Suno Notícias"
  },
  {
   "t": "Small caps sentem mais a Selic alta por dívida atrelada ao CDI, diz gestor",
@@ -65,11 +71,5 @@ window.NOTICIAS = [
   "link": "https://valor.globo.com/legislacao/noticia/2026/12/31/receita-divulga-cartilhas-de-orientao-sobre-reforma-tributria.ghtml",
   "quando": "31/12 18:36",
   "fonte": "Valor Econômico"
- },
- {
-  "t": "Perdão automático de dívidas do MEI começa e alcança 4 milhões",
-  "link": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/dividas-do-mei-serao-perdoadas-automaticamente-partir-desta-sexta",
-  "quando": "31/12 14:06",
-  "fonte": "Agência Brasil"
  }
 ];
