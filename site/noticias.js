@@ -1,5 +1,11 @@
-/* coletado pela brapi.dev em 2027-01-01T10:40-03:00 */
+/* coletado pela brapi.dev em 2027-01-01T11:40-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "PIB de 0,7% e IPCA de 5,38% desafiam promessa de Lula para o novo mandato",
+  "link": "https://oantagonista.com.br/economia/lula-promete-mandato-historico-em-cenario-de-economia-desacelerada/",
+  "quando": "01/01 11:26",
+  "fonte": "O Antagonista"
+ },
  {
   "t": "Moderna dispara 653% e lidera BDRs em 2026; brasileiros entram no Ibovespa em 2027",
   "link": "https://www.suno.com.br/noticias/bdrs-que-mais-subiram-em-2026-161226/",
@@ -61,15 +67,9 @@ window.NOTICIAS = [
   "fonte": "Valor Econômico"
  },
  {
-  "t": "PGFN perdoa dívida previdenciária de 4 milhões de MEIs em 1º de janeiro",
+  "t": "Perdão automático de dívidas do MEI começa e alcança 4 milhões",
   "link": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/dividas-do-mei-serao-perdoadas-automaticamente-partir-desta-sexta",
   "quando": "31/12 14:06",
   "fonte": "Agência Brasil"
- },
- {
-  "t": "Teto do MEI sobe para R$ 110 mil e vale a partir de 1º de janeiro",
-  "link": "https://www.seudinheiro.com/2026/seu-negocio/novo-teto-de-faturamento-do-mei-comeca-a-valer-nesta-sexta-feira-1o-cbcb/",
-  "quando": "31/12 13:04",
-  "fonte": "Seu Dinheiro"
  }
 ];
