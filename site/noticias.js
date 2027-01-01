@@ -1,5 +1,17 @@
-/* coletado pela brapi.dev em 2026-12-31T21:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-31T22:40-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "Brasil eleva em 5% exportações de itens atingidos por tarifas dos EUA",
+  "link": "https://timesbrasil.com.br/brasil/economia-brasileira/brasil-dribla-tarifaco-e-exportacoes-de-produtos-afetados-sobem-5/",
+  "quando": "31/12 21:52",
+  "fonte": "Times Brasil"
+ },
+ {
+  "t": "Economistas divergem sobre PIB de 2027 e Santander vê potencial de 1,5%",
+  "link": "https://timesbrasil.com.br/brasil/economia-brasileira/pib-fraco-em-2027-divide-economistas-sobre-futuro-do-brasil/",
+  "quando": "31/12 21:48",
+  "fonte": "Times Brasil"
+ },
  {
   "t": "Guerra tecnológica entre EUA e China pode pressionar indústria e inflação no Brasil",
   "link": "https://timesbrasil.com.br/mundo/disputa-tecnologica-eua-x-china-pressionara-industria-brasileira/",
@@ -59,17 +71,5 @@ window.NOTICIAS = [
   "link": "https://valor.globo.com/financas/noticia/2026/12/31/brasil-segue-atrativo-para-o-carry-apesar-do-risco-lula-diz-gestora-alema.ghtml",
   "quando": "31/12 10:00",
   "fonte": "Valor Econômico"
- },
- {
-  "t": "Trabuco assume Fazenda em 2027 com dívida em 78,2% do PIB",
-  "link": "https://bpmoney.com.br/economia/trabuco-qual-sera-seu-papel-na-economia-brasileira/",
-  "quando": "31/12 10:00",
-  "fonte": "BP Money"
- },
- {
-  "t": "IPCA de 2027 sobe para 5,32% e trava cortes maiores da Selic",
-  "link": "https://bpmoney.com.br/economia/lula-4-o-que-o-mercado-financeiro-espera-do-novo-mandato/",
-  "quando": "31/12 09:00",
-  "fonte": "BP Money"
  }
 ];
