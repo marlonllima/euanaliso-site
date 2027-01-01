@@ -1,4 +1,4 @@
-/* coletado pela brapi.dev em 2027-01-01T07:40-03:00 */
+/* coletado pela brapi.dev em 2027-01-01T08:40-03:00 */
 window.NOTICIAS = [
  {
   "t": "Dívida pública é o risco central do real em 2027, e gestoras veem Trabuco como saída",
@@ -17,12 +17,6 @@ window.NOTICIAS = [
   "link": "https://www.estadao.com.br/economia/estimulos-do-governo-esbarram-em-dividas-e-nao-impulsionam-o-consumo/",
   "quando": "01/01 05:30",
   "fonte": "Estadão"
- },
- {
-  "t": "Piso de R$ 1.743 vale desde sexta e eleva INSS, BPC e abono a 25,4 milhões",
-  "link": "https://g1.globo.com/economia/noticia/2027/01/01/salario-minimo-o-que-muda.ghtml",
-  "quando": "01/01 00:00",
-  "fonte": "g1"
  },
  {
   "t": "Listagem da Bolsa encolhe com 27 saídas em 2026",
@@ -71,5 +65,11 @@ window.NOTICIAS = [
   "link": "https://timesbrasil.com.br/brasil/endividamento-das-familias-ultrapassa-metade-da-renda-e-pressiona-inadimplencia-em-2027/",
   "quando": "31/12 12:59",
   "fonte": "Times Brasil"
+ },
+ {
+  "t": "Dívida pública em alta afeta juros, inflação e retorno de ações e FIIs",
+  "link": "https://bpmoney.com.br/mercado/divida-publica-por-que-preocupa-o-mercado-financeiro/",
+  "quando": "31/12 12:00",
+  "fonte": "BP Money"
  }
 ];
