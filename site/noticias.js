@@ -1,4 +1,4 @@
-/* coletado pela brapi.dev em 2026-12-31T19:40-03:00 */
+/* coletado pela brapi.dev em 2026-12-31T21:40-03:00 */
 window.NOTICIAS = [
  {
   "t": "Guerra tecnológica entre EUA e China pode pressionar indústria e inflação no Brasil",
