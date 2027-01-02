@@ -1,5 +1,11 @@
-/* coletado pela brapi.dev em 2027-01-01T20:40-03:00 */
+/* coletado pela brapi.dev em 2027-01-01T21:40-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "Mísseis iranianos disparam alerta aéreo em Israel às 20h20; petróleo e câmbio em foco",
+  "link": "https://www.infomoney.com.br/mundo/ira-lanca-misseis-em-resposta-a-ataques-e-israel-aciona-defesa-aerea/",
+  "quando": "01/01 20:49",
+  "fonte": "InfoMoney"
+ },
  {
   "t": "Ibovespa subiu em 7 dos últimos 10 janeiros, com alta média de 4,80%",
   "link": "https://bpmoney.com.br/economia/como-o-ibovespa-costuma-se-comportar-em-janeiro-confira-o-historico/",
@@ -61,15 +67,9 @@ window.NOTICIAS = [
   "fonte": "Money Times"
  },
  {
-  "t": "Estímulos fiscais não reanimam consumo e PIB pode cair 0,2% no 3º tri",
-  "link": "https://www.estadao.com.br/economia/estimulos-do-governo-esbarram-em-dividas-e-nao-impulsionam-o-consumo/",
-  "quando": "01/01 05:30",
-  "fonte": "Estadão"
- },
- {
-  "t": "Listagem da Bolsa encolhe com 27 saídas em 2026",
-  "link": "https://timesbrasil.com.br/investimentos/bolsa-perde-27-empresas-em-2026-e-outras-4-devem-sair-em-2027/",
-  "quando": "31/12 23:14",
-  "fonte": "Times Brasil"
+  "t": "Congresso dos EUA votará na próxima semana texto para encerrar guerra contra o Irã",
+  "link": "https://www.infomoney.com.br/mundo/democratas-buscarao-fim-a-guerra-no-ira-diz-futuro-presidente-da-camara-dos-eua/",
+  "quando": "01/01 21:24",
+  "fonte": "InfoMoney"
  }
 ];
