@@ -1,5 +1,23 @@
-/* coletado pela brapi.dev em 2027-01-01T22:40-03:00 */
+/* coletado pela brapi.dev em 2027-01-02T07:40-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "Imóveis em SP sobem 3,30% e perdem para inflação de 4,47%",
+  "link": "https://www.estadao.com.br/economia/negocios/preco-imoveis-inflacao-sp-estoque-cresce/",
+  "quando": "02/01 05:30",
+  "fonte": "Estadão"
+ },
+ {
+  "t": "IPCA+ 2029 rende 15,13% em 2026 e supera o CDI; IPCA+ 2050 fica em 6,71%",
+  "link": "https://www.infomoney.com.br/onde-investir/um-papel-do-tesouro-chegou-a-subir-25-em-2026-mas-perdeu-ate-da-poupanca-veja-qual/",
+  "quando": "02/01 05:00",
+  "fonte": "InfoMoney"
+ },
+ {
+  "t": "Brent a US$ 90,33 pressiona inflação após Irã interditar terminais do Golfo",
+  "link": "https://www.infomoney.com.br/mundo/ira-veta-petroleiros-golfo-ameaca-israel/",
+  "quando": "02/01 02:44",
+  "fonte": "InfoMoney"
+ },
  {
   "t": "Juros de 13,75% e IPCA de 5,10% travam cortes e ameaçam crescimento até 2029",
   "link": "https://www.estadao.com.br/economia/jose-marcio-camargo/sem-reformas-estruturais-estamos-caminhando-para-a-recessao-a-inflacao-ou-ambas/",
@@ -49,27 +67,9 @@ window.NOTICIAS = [
   "fonte": "O Antagonista"
  },
  {
-  "t": "Small caps sentem mais a Selic alta por dívida atrelada ao CDI, diz gestor",
-  "link": "https://bpmoney.com.br/mercado/small-caps-juros-altos-selic-por-que-sofrem-mais/",
-  "quando": "01/01 10:00",
-  "fonte": "BP Money"
- },
- {
-  "t": "Dívida pública é o risco central do real em 2027, e gestoras veem Trabuco como saída",
-  "link": "https://valor.globo.com/financas/intraday/post/2027/01/trabuco-e-peca-chave-para-valorizacao-do-real-em-2027-dizem-gigantes-gestoras-globais.ghtml",
-  "quando": "01/01 07:00",
-  "fonte": "Valor Econômico"
- },
- {
-  "t": "CBS de 10,4% entra em março e pressiona caixa das empresas",
-  "link": "https://timesbrasil.com.br/brasil/economia-brasileira/reforma-tributaria-pode-encarecer-servicos-e-pressionar-caixa/",
-  "quando": "01/01 21:58",
-  "fonte": "Times Brasil"
- },
- {
-  "t": "Congresso dos EUA votará na próxima semana texto para encerrar guerra contra o Irã",
-  "link": "https://www.infomoney.com.br/mundo/democratas-buscarao-fim-a-guerra-no-ira-diz-futuro-presidente-da-camara-dos-eua/",
-  "quando": "01/01 21:24",
+  "t": "Le Pen lidera pesquisa na França com 33% e propõe cortar contribuição à UE",
+  "link": "https://www.infomoney.com.br/mundo/eleicao-na-franca-coloca-orcamento-europeu-e-acordo-com-mercosul-em-debate/",
+  "quando": "02/01 07:00",
   "fonte": "InfoMoney"
  }
 ];
