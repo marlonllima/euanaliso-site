@@ -88,17 +88,16 @@
 <script src="layout.js?v=29"></script>
 <script>
 (function () {
-  /* Endereço que recebe os cadastros (a ser configurado quando o serviço de cadastro estiver criado). Sem ele, o formulário fica desligado. */
-  var DESTINO = "";
+  /* Os cadastros vão para a tabela lista_espera do Supabase (supabase/lista_espera.sql). A chave é a pública: só permite entrar na lista. */
+  var DESTINO = "https://trejgqstbpbcimofftcm.supabase.co/rest/v1/lista_espera", CHAVE = "sb_publishable_DN0QvQtJpfhOifM8bRGrug_4PfO6svS";
   var f = document.getElementById("f"), r = document.getElementById("r"), b = document.getElementById("b");
-  if (!DESTINO) { b.disabled = true; r.textContent = "A lista de espera abre em breve."; }
   f.addEventListener("submit", function (e) {
     e.preventDefault();
     var email = document.getElementById("email").value.trim();
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { r.textContent = "Confira o e-mail."; return; }
     if (!document.getElementById("ok").checked) { r.textContent = "Marque a caixa para concordar com o aviso por e-mail."; return; }
     b.disabled = true; r.textContent = "Enviando…";
-    fetch(DESTINO, { method: "POST", headers: { "Content-Type": "application/json" },
+    fetch(DESTINO, { method: "POST", headers: { "Content-Type": "application/json", apikey: CHAVE, Prefer: "return=minimal" },
       body: JSON.stringify({ email: email, interesse: document.getElementById("interesse").value, origem: "lista-de-espera" }) })
       .then(function (x) { if (!x.ok) throw 0; r.textContent = "Pronto. Avisamos você no lançamento."; f.reset(); })
       .catch(function () { b.disabled = false; r.textContent = "Não foi possível enviar agora. Tente de novo em instantes."; });
