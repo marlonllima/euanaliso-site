@@ -168,7 +168,7 @@ input:focus{outline:2px solid var(--musgo);outline-offset:-1px;background:#fff}
   var chegouDoEmail = /access_token|[?&]code=/.test(location.href);
   var emRecuperacao = /type=recovery/.test(location.hash);
   var sessaoAtiva = null;
-  var CHAVES = ["eu_lanc","eu_cart","eu_fav","eu_meta","eu_metas_cl","eu_alvos"]; /* a carteira guardada neste aparelho */
+  var CHAVES = ["eu_lanc","eu_cart","eu_fav","eu_meta","eu_metas_cl","eu_alvos","eu_rf"]; /* a carteira guardada neste aparelho */
   /* para onde ir depois de entrar: só páginas da área interna do próprio site */
   var DESTINO = (function(){
     var v = new URLSearchParams(location.search).get("volta") || "";
