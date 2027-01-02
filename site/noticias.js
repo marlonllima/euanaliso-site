@@ -1,10 +1,10 @@
-/* coletado pela brapi.dev em 2027-01-01T21:40-03:00 */
+/* coletado pela brapi.dev em 2027-01-01T22:40-03:00 */
 window.NOTICIAS = [
  {
-  "t": "Mísseis iranianos disparam alerta aéreo em Israel às 20h20; petróleo e câmbio em foco",
-  "link": "https://www.infomoney.com.br/mundo/ira-lanca-misseis-em-resposta-a-ataques-e-israel-aciona-defesa-aerea/",
-  "quando": "01/01 20:49",
-  "fonte": "InfoMoney"
+  "t": "Juros de 13,75% e IPCA de 5,10% travam cortes e ameaçam crescimento até 2029",
+  "link": "https://www.estadao.com.br/economia/jose-marcio-camargo/sem-reformas-estruturais-estamos-caminhando-para-a-recessao-a-inflacao-ou-ambas/",
+  "quando": "01/01 22:00",
+  "fonte": "Estadão"
  },
  {
   "t": "Ibovespa subiu em 7 dos últimos 10 janeiros, com alta média de 4,80%",
@@ -61,10 +61,10 @@ window.NOTICIAS = [
   "fonte": "Valor Econômico"
  },
  {
-  "t": "FGV vê agro em 2027 sob risco de El Niño, juros altos e dólar forte",
-  "link": "https://www.moneytimes.com.br/do-el-nino-a-inteligencia-artificial-os-riscos-que-podem-mexer-com-o-agro-em-2027-segundo-a-fgv/",
-  "quando": "01/01 07:00",
-  "fonte": "Money Times"
+  "t": "CBS de 10,4% entra em março e pressiona caixa das empresas",
+  "link": "https://timesbrasil.com.br/brasil/economia-brasileira/reforma-tributaria-pode-encarecer-servicos-e-pressionar-caixa/",
+  "quando": "01/01 21:58",
+  "fonte": "Times Brasil"
  },
  {
   "t": "Congresso dos EUA votará na próxima semana texto para encerrar guerra contra o Irã",
