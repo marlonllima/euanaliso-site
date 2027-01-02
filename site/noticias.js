@@ -1,5 +1,17 @@
-/* coletado pela brapi.dev em 2027-01-02T08:40-03:00 */
+/* coletado pela brapi.dev em 2027-01-02T10:40-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "CSN lidera quedas do Ibovespa em 2026 com perda de 70,58%",
+  "link": "https://www.suno.com.br/noticias/acoes-que-mais-cairam-em-2026/",
+  "quando": "02/01 10:00",
+  "fonte": "Suno Notícias"
+ },
+ {
+  "t": "Nova regra da poupança abre R$ 111 bilhões para o crédito imobiliário",
+  "link": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/nova-regra-muda-destinacao-da-poupanca-para-imoveis",
+  "quando": "02/01 09:15",
+  "fonte": "Agência Brasil"
+ },
  {
   "t": "Ajuste fiscal e inflação são os desafios do 4º mandato de Lula, diz planejador",
   "link": "https://bpmoney.com.br/economia/lula-4-desafio-crescimento-ajuste-fiscal-trabuco-fazenda/",
@@ -55,21 +67,9 @@ window.NOTICIAS = [
   "fonte": "Times Brasil"
  },
  {
-  "t": "BYD emplaca 243.972 veículos e fica com 8,4% do mercado brasileiro em 2026",
-  "link": "https://www.infomoney.com.br/business/byd-encerra-2026-como-4a-maior-montadora-do-brasil-quase-dobrando-participacao/",
-  "quando": "01/01 15:10",
-  "fonte": "InfoMoney"
- },
- {
-  "t": "Governo aprova PDE 2036 com R$ 3,3 trilhões em investimentos",
-  "link": "https://timesbrasil.com.br/empresas-e-negocios/energia/governo-brasileiro-aprova-o-plano-decenal-de-expansao-de-energia-2036/",
-  "quando": "01/01 14:15",
-  "fonte": "Times Brasil"
- },
- {
-  "t": "AllianzGI vê volatilidade eleitoral limitando recuperação do real em 2027",
-  "link": "https://valor.globo.com/financas/intraday/post/2027/01/allianz-susto-do-mercado-com-as-eleicoes-limita-potencial-de-recuperacao-do-real.ghtml",
-  "quando": "02/01 08:03",
+  "t": "Conselho de Segurança do Irã assume comando caso morte de Khamenei seja confirmada",
+  "link": "https://valor.globo.com/mundo/noticia/2027/01/02/grupo-de-autoridades-de-segurana-deve-assumir-ir-se-morte-de-khamenei-for-confirmada-dizem-fontes.ghtml",
+  "quando": "02/01 10:20",
   "fonte": "Valor Econômico"
  }
 ];
