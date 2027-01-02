@@ -214,7 +214,7 @@
       '<div><h6>euanaliso</h6>' + col([["Sobre", B + "sobre.html"], ["Contato", B + "contato.html"], ["Perguntas frequentes", B + "perguntas.html"]]) + '</div>' +
       '</div><div class="legal">O euanaliso tem caráter informativo e educativo, com dados de mercado e de fontes públicas, como CVM, Banco Central e Tesouro Nacional. Não é recomendação de investimento.</div>' +
     '<div class="rod-fim"><span>© 2026 euanaliso. Todos os direitos reservados.</span><nav aria-label="Informações legais">' +
-      a(B + "termos.html", "Termos de uso") + a(B + "privacidade.html", "Política de privacidade") + a(B + "aviso-legal.html", "Aviso legal") + a(B + "contato.html", "Fale conosco") +
+      a(B + "termos.html", "Termos de uso") + a(B + "privacidade.html", "Política de privacidade") + a(B + "aviso-legal.html", "Aviso legal") + a(B + "contato.html", "Fale conosco") + a(B + "lista-de-espera.html", "Lista de espera") +
     '</nav></div></div></footer>';
   var t = document.getElementById("topo"), r = document.getElementById("rodape");
   if (t) t.innerHTML = topo;
