@@ -1,5 +1,17 @@
-/* coletado pela brapi.dev em 2027-01-02T07:40-03:00 */
+/* coletado pela brapi.dev em 2027-01-02T08:40-03:00 */
 window.NOTICIAS = [
+ {
+  "t": "Ajuste fiscal e inflação são os desafios do 4º mandato de Lula, diz planejador",
+  "link": "https://bpmoney.com.br/economia/lula-4-desafio-crescimento-ajuste-fiscal-trabuco-fazenda/",
+  "quando": "02/01 08:00",
+  "fonte": "BP Money"
+ },
+ {
+  "t": "Brasil deve crescer 0,3% em 2027 com inflação acima do teto",
+  "link": "https://www.moneytimes.com.br/2027-sera-um-ano-perdido-o-que-esperar-do-pib-da-inflacao-dos-juros-e-do-dolar/",
+  "quando": "02/01 08:00",
+  "fonte": "Money Times"
+ },
  {
   "t": "Imóveis em SP sobem 3,30% e perdem para inflação de 4,47%",
   "link": "https://www.estadao.com.br/economia/negocios/preco-imoveis-inflacao-sp-estoque-cresce/",
@@ -13,10 +25,10 @@ window.NOTICIAS = [
   "fonte": "InfoMoney"
  },
  {
-  "t": "Brent a US$ 90,33 pressiona inflação após Irã interditar terminais do Golfo",
-  "link": "https://www.infomoney.com.br/mundo/ira-veta-petroleiros-golfo-ameaca-israel/",
-  "quando": "02/01 02:44",
-  "fonte": "InfoMoney"
+  "t": "Emendas parlamentares somam R$ 46,1 bilhões em 2026, mas perdem para a inflação",
+  "link": "https://g1.globo.com/politica/noticia/2027/01/02/governo-paga-r-461-bilhoes-em-emendas-parlamentares-em-2026-valor-e-recorde.ghtml",
+  "quando": "02/01 00:00",
+  "fonte": "g1"
  },
  {
   "t": "Juros de 13,75% e IPCA de 5,10% travam cortes e ameaçam crescimento até 2029",
@@ -55,21 +67,9 @@ window.NOTICIAS = [
   "fonte": "Times Brasil"
  },
  {
-  "t": "BC obriga bancos a cruzar dados do rotativo do cartão a partir de 1º de janeiro",
-  "link": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/cartoes-de-credito-terao-novas-regras-partir-de-janeiro",
-  "quando": "01/01 12:01",
-  "fonte": "Agência Brasil"
- },
- {
-  "t": "Selic a 12,75% e PIB de 0,7% em 2027 definem retorno e crédito no novo mandato",
-  "link": "https://oantagonista.com.br/economia/lula-promete-mandato-historico-em-cenario-de-economia-desacelerada/",
-  "quando": "01/01 11:26",
-  "fonte": "O Antagonista"
- },
- {
-  "t": "Le Pen lidera pesquisa na França com 33% e propõe cortar contribuição à UE",
-  "link": "https://www.infomoney.com.br/mundo/eleicao-na-franca-coloca-orcamento-europeu-e-acordo-com-mercosul-em-debate/",
-  "quando": "02/01 07:00",
-  "fonte": "InfoMoney"
+  "t": "AllianzGI vê volatilidade eleitoral limitando recuperação do real em 2027",
+  "link": "https://valor.globo.com/financas/intraday/post/2027/01/allianz-susto-do-mercado-com-as-eleicoes-limita-potencial-de-recuperacao-do-real.ghtml",
+  "quando": "02/01 08:03",
+  "fonte": "Valor Econômico"
  }
 ];
