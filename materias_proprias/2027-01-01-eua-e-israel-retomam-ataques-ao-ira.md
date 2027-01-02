@@ -1,9 +1,9 @@
 ---
-status: pronto
+status: corrigido
 titulo: "EUA e Israel voltam a atacar o Irã, que responde com mísseis"
 linha_fina: "Trump confirmou a ofensiva. O petróleo não foi negociado nesta sexta e só deve reagir na reabertura dos mercados."
 slug: eua-e-israel-retomam-ataques-ao-ira
-data_publicacao: 2027-01-01T22:20
+data_publicacao: 2027-01-01T22:05
 categoria: Internacional
 ativos: []
 foto_url: https://www.euanaliso.com.br/assets/noticias/2027-01-01-eua-e-israel-retomam-ataques-ao-ira.jpg

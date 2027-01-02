@@ -1,9 +1,9 @@
 ---
-status: pronto
+status: corrigido
 titulo: "BRB chega ao terceiro dia sem enviar Pix"
 linha_fina: "Banco diz que o recebimento foi normalizado, mas as transferências seguem suspensas."
 slug: brb-terceiro-dia-sem-envio-de-pix
-data_publicacao: 2027-01-01T22:20
+data_publicacao: 2027-01-01T22:05
 categoria: Empresas
 ativos: []
 foto_url: https://www.euanaliso.com.br/assets/noticias/2027-01-01-brb-terceiro-dia-sem-envio-de-pix.jpg
